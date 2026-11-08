@@ -349,3 +349,9 @@ Request: a National-Geographic-style golden-hour dawn image brief (ripe golden r
 * Tests: 1 more unit test (fringe is not a simulated plot and overlaps none), E2E scenery test extended (2 mist layers; the fringe water height equals the plots' water height). No existing test changed.
 * Seen in screenshots at the ripening day: golden foreground rice, glare path on the canal, mist over the distant palms. The sun disc itself is hidden behind the top-left HUD panel in the default view.
 * **Performance after the dawn pass (day index 60, supersedes the previous figures):** Intel Iris Xe ~120 fps (unchanged, likely refresh-capped); SwiftShader software ~5-6 fps. Scene: 86 draw calls, 114,411 triangles (was 78 / ~88,500). Files: `docs/evidence/day06/perf_*.json`. The software renderer is now clearly slow; optimisation is still pending (fewer instances, simpler palm crowns, distance culling).
+
+### Day 6 addendum 3 - story media for sharing (video + images)
+Request: record a video of the simulation and images of the daily change, to post on LinkedIn.
+* Added `frontend/scripts/capture_story.mjs` (deterministic per-day capture of the real app on the Iris Xe, 2 camera views x 104 days + clean key-day stills; 0 browser errors; live water height/visibility matched the data on all 208 frames) and `scripts/make_story_media.py` (H.264 video + captioned montage and before/after images). Docs: `docs/visualization/story_media.md`. Output is in git-ignored `media/`.
+* Playwright's bundled ffmpeg is WebM-only; an H.264 ffmpeg came from `imageio-ffmpeg` installed in a scratch virtualenv outside the project (project lock untouched).
+* Every image/frame carries the synthetic-data notice. No application source changed, so the test gate was not re-run for this addendum.
