@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { SimulationResult } from '../contracts/simulationResult'
 import { loadDemoSeason } from '../fixtures/loadDemoSeason'
-import { PLOT_IDS, PLOT_LAYOUTS } from './plots'
+import { FRINGE_LAYOUT, PLOT_IDS, PLOT_LAYOUTS } from './plots'
 import { SceneStateError, buildSceneState, seasonReference } from './sceneState'
 import { VISUAL_STAGES, stageBoundaries, stageForDap } from './stage'
 import { VISUAL, mmToSceneHeight, sceneHeightToMm } from './units'
@@ -230,5 +230,16 @@ describe('display formatting', () => {
     expect(fmtMm(40)).toBe('40.0 mm')
     expect(fmtDate('2030-06-15')).toBe('15 Jun 2030')
     expect(fmtDate('2030-12-31')).toBe('31 Dec 2030')
+  })
+})
+
+describe('decorative foreground fringe', () => {
+  it('is not one of the simulated plots, and does not overlap any of them', () => {
+    expect(PLOT_IDS).not.toContain(FRINGE_LAYOUT.id)
+    for (const p of PLOT_LAYOUTS) {
+      const overlapX = Math.abs(p.centreX - FRINGE_LAYOUT.centreX) < (p.widthX + FRINGE_LAYOUT.widthX) / 2
+      const overlapZ = Math.abs(p.centreZ - FRINGE_LAYOUT.centreZ) < (p.depthZ + FRINGE_LAYOUT.depthZ) / 2
+      expect(overlapX && overlapZ, `fringe overlaps ${p.id}`).toBe(false)
+    }
   })
 })

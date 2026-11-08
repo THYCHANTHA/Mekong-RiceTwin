@@ -2,8 +2,8 @@ import { useEffect, useMemo } from 'react'
 import { useThree } from '@react-three/fiber'
 import { BackSide, Color, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, Vector3, Mesh } from 'three'
 
-/** Low sun on the left of the default view: warm raking light across the paddies. */
-export const SUN_DIRECTION = new Vector3(-0.95, 0.16, -0.27).normalize()
+/** Low sun just left of the default view direction, over the horizon: backlight, glare on the water, golden haze. */
+export const SUN_DIRECTION = new Vector3(-0.5, 0.13, -0.85).normalize()
 
 const VERT = /* glsl */ `
 varying vec3 vDir;

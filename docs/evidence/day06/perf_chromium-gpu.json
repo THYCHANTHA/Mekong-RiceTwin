@@ -14,25 +14,25 @@
   "measurements": [
     {
       "label": "overview, day index 60",
-      "fps": 120.11,
-      "seconds": 4.04,
-      "frames": 485
+      "fps": 120.01,
+      "seconds": 4.03,
+      "frames": 484
     },
     {
       "label": "top view, day index 60",
-      "fps": 119.85,
-      "seconds": 4.03,
+      "fps": 120.03,
+      "seconds": 4.02,
       "frames": 483
     }
   ],
   "scene": {
-    "drawCalls": 77,
-    "triangles": 88474,
-    "geometries": 77,
-    "textures": 4,
+    "drawCalls": 86,
+    "triangles": 114411,
+    "geometries": 83,
+    "textures": 6,
     "plantInstances": 247,
     "plants": 1482
   },
-  "measuredAtUtc": "2026-11-08T10:14:55.361Z",
+  "measuredAtUtc": "2026-11-08T10:26:35.018Z",
   "note": "Frames counted by the R3F render loop over a wall-clock interval, with Playwright driving the page. Not a benchmark."
 }

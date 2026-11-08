@@ -41,7 +41,7 @@ interface FarmHook {
   controlsEnabled: boolean
   selectedPlot: string | null
   plots: Record<string, PlotProbe>
-  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean }
+  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
 }
 const hook = (page: Page) => page.evaluate(() => (window as unknown as { __RICETWIN_FARM__?: FarmHook }).__RICETWIN_FARM__ ?? null)
 
@@ -213,6 +213,12 @@ test.describe('G5: interactive 3D farm driven by the selected simulation day', (
     let sc = (await hook(page))!.scenery
     expect(sc.palms).toBe(56)
     expect(sc.trees).toBe(150)
+    expect(sc.mistLayers).toBe(2)
+    // The decorative foreground fringe is the same crop at the same water depth as the simulated plots (not a different value).
+    await goToDay(page, 60)
+    await expect.poll(async () => (await hook(page))!.plots.F1?.waterVisible).toBe(true)
+    const hh = (await hook(page))!
+    expect(hh.plots.F1.waterY).toBeCloseTo(hh.plots.P1.waterY, 9)
     expect(sc.huts).toBe(3)
     // Young crop: planters bend and seedling bundles lie in the water.
     await goToDay(page, 3)

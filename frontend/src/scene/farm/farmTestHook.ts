@@ -38,7 +38,7 @@ export interface FarmTestState {
   selectedPlot: string | null
   plots: Record<string, FarmPlotProbe>
   /** Decorative scenery actually built in the scene (not data). */
-  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean }
+  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
 }
 
 declare global {
@@ -72,7 +72,7 @@ export function farmState(): FarmTestState {
       controlsEnabled: false,
       selectedPlot: null,
       plots: {},
-      scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false },
+      scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false, mistLayers: 0 },
     }
   }
   return window.__RICETWIN_FARM__

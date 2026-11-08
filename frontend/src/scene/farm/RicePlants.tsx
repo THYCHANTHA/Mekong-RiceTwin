@@ -41,7 +41,27 @@ interface Props {
 export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props) {
   const geoms = sharedHillGeometries()
   const hills = useMemo(() => hillPositions(layout), [layout])
-  const material = useMemo(() => new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: 0.85, metalness: 0 }), [])
+  const time = useMemo(() => ({ value: 0 }), [])
+  const material = useMemo(() => {
+    const m = new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: 0.85, metalness: 0 })
+    // Wind sway on the GPU: each hill sways with its own phase, more at the tips (height squared). Cosmetic only.
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = time
+      shader.vertexShader =
+        'uniform float uTime;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+          float swayH = max(position.y, 0.0);
+          vec4 hillOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          float swayPhase = hillOrigin.x * 0.7 + hillOrigin.z * 0.5;
+          transformed.x += sin(uTime * 1.7 + swayPhase) * 0.05 * swayH * swayH;
+          transformed.z += cos(uTime * 1.3 + swayPhase * 1.2) * 0.04 * swayH * swayH;`,
+        )
+    }
+    m.customProgramCacheKey = () => 'rice-sway-v1'
+    return m
+  }, [time])
   useEffect(() => () => material.dispose(), [material])
   const mesh = useRef<InstancedMesh>(null)
 
@@ -68,7 +88,8 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
   }, [material, biomassFraction])
 
   const tmp = useMemo(() => new Vector3(), [])
-  useFrame(() => {
+  useFrame(({ clock }) => {
+    time.value = clock.elapsedTime
     const m = mesh.current
     if (!m || layout.index !== 0) return
     const s = farmState()

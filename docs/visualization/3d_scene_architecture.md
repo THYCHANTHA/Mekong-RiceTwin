@@ -65,6 +65,14 @@ Purpose: make the scene feel like a Cambodian paddy at sunrise (sky, sugar palms
 * Camera: the default overview camera was lowered ([21, 7.5, 25]) so the horizon, sky and palms are visible; presets (top view, focus plot) unchanged. Far plane 900, ground 640 m, fog 110-560 m.
 * Lighting: low warm sun on the left of the default view (same direction as the sun in the sky), hemisphere fill, environment intensity 0.45. First attempt (stronger orange light and environment) turned the grass mustard and flattened the water; toned down after a screenshot review.
 
+## 4c. Golden-hour dawn pass (second scenery review; frontend only)
+Target mood (from the user's brief): golden-hour dawn, ripe golden rice in the foreground swaying, flooded paddies reflecting the sunrise, silhouetted sugar palms, soft glowing horizon, light morning mist.
+* **Foreground fringe** (`FRINGE_LAYOUT`, `foreground-fringe` group): a 38 x 6 m strip of the SAME crop at the SAME visual stage and water depth along the south bank (567 extra hills, one more instanced mesh). It is decorative: not selectable, not in the inspector, no separate value. It is golden only when the selected day is in the ripening stage, which is the honest consequence of the stage-driven visuals (slide the timeline to the end to see it).
+* **Wind sway** (`RicePlants.tsx`, `onBeforeCompile`): per-hill phase, amplitude proportional to height squared, done in the vertex shader; no CPU cost. Cosmetic only.
+* **Mist** (`Mist.tsx`): two open cylinders (radius 115 m and 175 m) with a code-generated soft alpha texture that slowly drifts; veils distant palms and tree line. Not tied to any humidity or weather value.
+* **Sun**: moved just left of the default view direction, so the camera looks toward a low sun: backlight, a bright glare path on the water, golden haze.
+* Limits (honest): this is a real-time WebGL scene, not photoreal, not 8k, and the people and palms are stylised. It reproduces the mood, not the photograph. No third-party asset was added.
+
 ## 5. Assets and licences
 **No third-party asset is used.** All geometry is generated in code (`riceGeometry.ts`, `sceneryGeometry.ts`, box/plane/cylinder/cone primitives); the only textures (ground noise 64×64, haze disc 16×16) are generated in code with a deterministic hash. No fonts are fetched (plot labels are DOM via `<Html>`). Libraries (three, R3F, drei) are the pinned dependencies of Day 2.
 

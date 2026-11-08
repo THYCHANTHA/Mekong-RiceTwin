@@ -5,6 +5,7 @@ import { FarmCamera, OVERVIEW_POSITION, type CameraRequest } from './FarmCamera'
 import { FarmTerrain } from './FarmTerrain'
 import { DrainageOutlets, VapourHaze } from './FarmIndicators'
 import { IrrigationCanals } from './IrrigationCanals'
+import { MistLayers } from './Mist'
 import { PlotSelector } from './PlotSelector'
 import { RicePlots } from './RicePlots'
 import { Scenery } from './Scenery'
@@ -122,6 +123,7 @@ export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: 
             <SceneLighting />
             <FarmTerrain />
             <Scenery stage={state.visual.stage} />
+            <MistLayers />
             <IrrigationCanals />
             <RicePlots state={state} />
             <VapourHaze intensity={state.visual.vapourIntensity} />

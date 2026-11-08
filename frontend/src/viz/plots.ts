@@ -46,3 +46,9 @@ export function plotLayouts(): PlotLayout[] {
 
 export const PLOT_LAYOUTS: readonly PlotLayout[] = plotLayouts()
 export const PLOT_IDS: readonly string[] = PLOT_LAYOUTS.map((p) => p.id)
+
+/**
+ * DECORATIVE foreground fringe: a strip of the SAME crop at the SAME visual stage and water depth, planted along the south bank so the
+ * default camera has crop detail close up. It is not a seventh simulated plot (not selectable, no inspector entry).
+ */
+export const FRINGE_LAYOUT: PlotLayout = { id: 'F1', index: 6, column: 0, row: 2, centreX: 5, centreZ: 15.2, widthX: 38, depthZ: 6 }

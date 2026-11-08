@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { BUND_WIDTH, FIELD_DEPTH_Z, FIELD_WIDTH_X, PLOT_COLUMNS, PLOT_DEPTH_Z, PLOT_LAYOUTS, PLOT_ROWS, PLOT_WIDTH_X } from '../../viz/plots'
+import { BUND_WIDTH, FRINGE_LAYOUT, FIELD_DEPTH_Z, FIELD_WIDTH_X, PLOT_COLUMNS, PLOT_DEPTH_Z, PLOT_LAYOUTS, PLOT_ROWS, PLOT_WIDTH_X } from '../../viz/plots'
 import type { SceneState } from '../../viz/sceneState'
 import { RicePlants } from './RicePlants'
 import { WaterSurface } from './WaterSurface'
@@ -48,6 +48,21 @@ export function RicePlots({ state }: Props) {
         </group>
       ))}
       <Bunds height={v.bundHeight} />
+      <group name="foreground-fringe">
+        {/* DECORATIVE: the same crop, stage and water depth as the plots, planted along the south bank. Not selectable, not a model plot. */}
+        <mesh position={[FRINGE_LAYOUT.centreX, -0.05, FRINGE_LAYOUT.centreZ]} raycast={() => null}>
+          <boxGeometry args={[FRINGE_LAYOUT.widthX, 0.1, FRINGE_LAYOUT.depthZ]} />
+          <meshStandardMaterial color="#5b4630" roughness={1} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[FRINGE_LAYOUT.centreX, Math.max(v.bundHeight, 0.02) / 2, FRINGE_LAYOUT.centreZ + (side * (FRINGE_LAYOUT.depthZ + BUND_WIDTH)) / 2]} raycast={() => null}>
+            <boxGeometry args={[FRINGE_LAYOUT.widthX + BUND_WIDTH * 2, Math.max(v.bundHeight, 0.02), BUND_WIDTH]} />
+            <meshStandardMaterial color="#8a7447" roughness={1} />
+          </mesh>
+        ))}
+        <RicePlants layout={FRINGE_LAYOUT} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} />
+        <WaterSurface layout={FRINGE_LAYOUT} height={v.waterHeight} visible={v.waterVisible} depthMm={state.scientific.pondedWaterMm} />
+      </group>
     </group>
   )
 }
