@@ -69,6 +69,7 @@ Invoke-Step 'backend: crop engine (contract, validation, adapter, site correspon
 Invoke-Step 'backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)' $backend { & $py -m pytest -q tests/scientific/test_engine_water_balance.py tests/scientific/test_engine_surface_storage_and_tile_drain.py tests/scientific/test_engine_crops_scenarios_reference.py }
 Invoke-Step 'backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check)' $backend { & $py scripts/generate_synthetic_fixture.py --check; $c1 = $LASTEXITCODE; & $py scripts/export_contract_schema.py --check; $c2 = $LASTEXITCODE; & $py scripts/generate_recorded_result.py --check; $c3 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0) -or ($c3 -ne 0)) }
 Invoke-Step 'backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety)' $backend { & $py -m pytest -q tests/integration/test_simulation_api.py }
+Invoke-Step 'backend: scenario laboratory (definitions, metrics, economics, series, orchestration, cache, exports, local-only)' $backend { & $py -m pytest -q tests/unit/test_scenarios_pure.py tests/integration/test_scenario_lab.py }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

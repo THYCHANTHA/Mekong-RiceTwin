@@ -1,0 +1,409 @@
+{
+  "export_header": {
+    "title": "Mekong RiceTwin scenario comparison (illustrative research output)",
+    "comparison_id": "cmp_1cbe9f734e75a1ac817d",
+    "report_sha256": "1cbe9f734e75a1ac817d3c3d27b8135e096101801d5595a7b27a99ce42560e87",
+    "model_status": "PROVISIONAL",
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+    "statements": [
+      "DROUGHT and EXCESS WATER are controlled synthetic perturbations of the real 2021 weather record (rainfall multiplied by a documented factor). They are stress-test scenarios: not weather forecasts and not observed weather.",
+      "The selected engine has no validated paddy waterlogging yield response: excess water cannot reduce simulated yield here. Flood damage is NOT simulated and NOT claimed; surplus water appears only as runoff, deep percolation and ponding.",
+      "ILLUSTRATIVE ESTIMATE from user-configured or synthetic placeholder prices. Not real Cambodian farm profit and not measured farmer income."
+    ],
+    "engine": {
+      "name": "AquaCrop-OSPy",
+      "version": "3.1.0"
+    },
+    "weather": {
+      "dataset_id": "prey_veng_angkor_tret_2019_2023",
+      "source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0"
+    },
+    "scenarios": [
+      {
+        "scenario_id": "normal",
+        "name": "NORMAL",
+        "kind": "BASELINE_REFERENCE",
+        "description": "The approved baseline: the frozen 2021 NASA POWER weather for the study point, unchanged.",
+        "rainfall_transformation": "No change: rainfall as recorded.",
+        "transformation_first_date": null,
+        "transformation_last_date": null,
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+        "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+        "crop": "PaddyRice"
+      },
+      {
+        "scenario_id": "drought",
+        "name": "DROUGHT",
+        "kind": "CONTROLLED_STRESS_TEST",
+        "description": "Rainfall multiplied by 0 on growing-season days 30 to 75 inclusive. All other weather variables and inputs are unchanged.",
+        "rainfall_transformation": "rain x 0 on days after planting 30-75 (planting day = day 1), inclusive",
+        "transformation_first_date": "2021-07-14",
+        "transformation_last_date": "2021-08-28",
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+        "input_sha256": "180edc1e6d7d1425b0df5244a3a6649bd826fe1da53483f84441c9590417c6ff",
+        "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd",
+        "crop": "PaddyRice"
+      },
+      {
+        "scenario_id": "excess_water",
+        "name": "EXCESS WATER",
+        "kind": "CONTROLLED_STRESS_TEST",
+        "description": "Rainfall multiplied by 2 on every day of the simulated season. All other weather variables and inputs are unchanged.",
+        "rainfall_transformation": "rain x 2 on every day from planting to the end of the simulated window (the engine stops itself at maturity)",
+        "transformation_first_date": "2021-06-15",
+        "transformation_last_date": "2021-12-31",
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "723bce69dad181ec9c1104cd01530c9fc55a70ec8ba2a9b2a4b0299f06135f47",
+        "input_sha256": "3d1721dfdf330e421bb8109121c27e131fe031ff7af8e202335350c6ffd8e7d9",
+        "result_sha256": "b4b449c1efcf35c7f9e22d6fe2aff92a66bfc742023bf86fc1a1124fc3f8358b",
+        "crop": "PaddyRice"
+      }
+    ],
+    "last_simulated_dates": {
+      "normal": "2021-09-26",
+      "drought": "2021-09-26",
+      "excess_water": "2021-09-26"
+    },
+    "economics_inputs": {
+      "currency": "USD",
+      "price_per_kg_usd": 0.3,
+      "seed_cost_per_ha_usd": 60.0,
+      "fertilizer_cost_per_ha_usd": 150.0,
+      "labor_cost_per_ha_usd": 300.0,
+      "irrigation_cost_per_ha_usd": 0.0,
+      "other_cost_per_ha_usd": 80.0,
+      "area_ha": 1.0,
+      "yield_basis": "dry"
+    },
+    "economics_inputs_are_defaults": true,
+    "limitations": [
+      "AquaCrop-OSPy mirrors FAO AquaCrop 7.1 and is not the official FAO 7.3 software. The cross-check against FAO 7.3 is BLOCKED BY PERMISSION and has not been run.",
+      "Not calibrated and not validated for Cambodia: no field observations exist.",
+      "Yields are potential-level (about twice the national paddy average, secondary source). They are not forecasts.",
+      "The crop file has no waterlogging response: excess water cannot reduce yield in this engine (surplus is reported separately).",
+      "Initial ponding (40 mm) and bund height (150 mm) are synthetic project assumptions; one field-average result, no spatial detail.",
+      "AquaCrop-OSPy licensing is unresolved: it is executed locally only and is not redistributed or deployed publicly."
+    ]
+  },
+  "request": {
+    "planting_date": null,
+    "engine_crop": "PaddyRice",
+    "scenarios": [
+      "normal",
+      "drought",
+      "excess_water"
+    ],
+    "economics": null
+  },
+  "manifest": {
+    "dataset_id": "prey_veng_angkor_tret_2019_2023",
+    "weather_source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+    "engine_name": "AquaCrop-OSPy",
+    "engine_version": "3.1.0",
+    "entries": [
+      {
+        "scenario_id": "normal",
+        "name": "NORMAL",
+        "description": "The approved baseline: the frozen 2021 NASA POWER weather for the study point, unchanged.",
+        "kind": "BASELINE_REFERENCE",
+        "engine_name": "AquaCrop-OSPy",
+        "engine_version": "3.1.0",
+        "engine_basis": "Independent open-source reimplementation of AquaCrop (README: mirrors FAO AquaCrop v7.1 except salinity, fertility, weeds, perennials); NOT the FAO AquaCrop 7.3 software",
+        "model_status": "PROVISIONAL",
+        "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+        "weather_dataset_id": "prey_veng_angkor_tret_2019_2023",
+        "weather_source": "NASA POWER daily reanalysis-based data (T2M_MAX, T2M_MIN, PRECTOTCORR; FAO-56 reference ET computed by this project), frozen and hash-checked",
+        "weather_source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "crop": {
+          "engine_crop": "PaddyRice",
+          "planting_date": "2021-06-15",
+          "harvest_date_latest": null
+        },
+        "soil": {
+          "preset": "Paddy",
+          "compartment_thickness_m": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "tile_drainage": {
+            "enabled": false,
+            "drain_depth_m": null,
+            "drain_target_m3_m3": null,
+            "drain_coeff": 1.0
+          }
+        },
+        "field": {
+          "bunds": true,
+          "bund_height_mm": 150.0,
+          "initial_ponding_mm": 40.0
+        },
+        "irrigation": {
+          "method": "none",
+          "schedule": [],
+          "constant_depth_mm": 0.0,
+          "max_irrigation_mm_per_day": 25.0,
+          "application_efficiency_pct": 100.0,
+          "max_season_irrigation_mm": 10000.0,
+          "soil_moisture_targets_pct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "net_target_pct_taw": 80.0
+        },
+        "initial_water": {
+          "per_layer": [
+            "SAT",
+            "SAT"
+          ]
+        },
+        "co2": {
+          "source": "package_default_mauna_loa"
+        },
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "rainfall_transformation": {
+          "kind": "none",
+          "factor": 1.0,
+          "first_day_after_planting": null,
+          "last_day_after_planting": null,
+          "description": "No change: rainfall as recorded."
+        },
+        "transformation_first_date": null,
+        "transformation_last_date": null,
+        "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+        "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+        "cache_key": "044a6f057f49c4d30ed7db9daf969e9c14af1be04e5d4c971960549c750edc57",
+        "limitations": [
+          "AquaCrop-OSPy mirrors FAO AquaCrop 7.1 and is not the official FAO 7.3 software. The cross-check against FAO 7.3 is BLOCKED BY PERMISSION and has not been run.",
+          "Not calibrated and not validated for Cambodia: no field observations exist.",
+          "Yields are potential-level (about twice the national paddy average, secondary source). They are not forecasts.",
+          "The crop file has no waterlogging response: excess water cannot reduce yield in this engine (surplus is reported separately).",
+          "Initial ponding (40 mm) and bund height (150 mm) are synthetic project assumptions; one field-average result, no spatial detail.",
+          "AquaCrop-OSPy licensing is unresolved: it is executed locally only and is not redistributed or deployed publicly."
+        ]
+      },
+      {
+        "scenario_id": "drought",
+        "name": "DROUGHT",
+        "description": "Rainfall multiplied by 0 on growing-season days 30 to 75 inclusive. All other weather variables and inputs are unchanged.",
+        "kind": "CONTROLLED_STRESS_TEST",
+        "engine_name": "AquaCrop-OSPy",
+        "engine_version": "3.1.0",
+        "engine_basis": "Independent open-source reimplementation of AquaCrop (README: mirrors FAO AquaCrop v7.1 except salinity, fertility, weeds, perennials); NOT the FAO AquaCrop 7.3 software",
+        "model_status": "PROVISIONAL",
+        "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+        "weather_dataset_id": "prey_veng_angkor_tret_2019_2023",
+        "weather_source": "NASA POWER daily reanalysis-based data (T2M_MAX, T2M_MIN, PRECTOTCORR; FAO-56 reference ET computed by this project), frozen and hash-checked",
+        "weather_source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+        "crop": {
+          "engine_crop": "PaddyRice",
+          "planting_date": "2021-06-15",
+          "harvest_date_latest": null
+        },
+        "soil": {
+          "preset": "Paddy",
+          "compartment_thickness_m": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "tile_drainage": {
+            "enabled": false,
+            "drain_depth_m": null,
+            "drain_target_m3_m3": null,
+            "drain_coeff": 1.0
+          }
+        },
+        "field": {
+          "bunds": true,
+          "bund_height_mm": 150.0,
+          "initial_ponding_mm": 40.0
+        },
+        "irrigation": {
+          "method": "none",
+          "schedule": [],
+          "constant_depth_mm": 0.0,
+          "max_irrigation_mm_per_day": 25.0,
+          "application_efficiency_pct": 100.0,
+          "max_season_irrigation_mm": 10000.0,
+          "soil_moisture_targets_pct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "net_target_pct_taw": 80.0
+        },
+        "initial_water": {
+          "per_layer": [
+            "SAT",
+            "SAT"
+          ]
+        },
+        "co2": {
+          "source": "package_default_mauna_loa"
+        },
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "rainfall_transformation": {
+          "kind": "multiplier",
+          "factor": 0.0,
+          "first_day_after_planting": 30,
+          "last_day_after_planting": 75,
+          "description": "rain x 0 on days after planting 30-75 (planting day = day 1), inclusive"
+        },
+        "transformation_first_date": "2021-07-14",
+        "transformation_last_date": "2021-08-28",
+        "input_sha256": "180edc1e6d7d1425b0df5244a3a6649bd826fe1da53483f84441c9590417c6ff",
+        "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd",
+        "cache_key": "6cab09eb812eeea00c538d8fb57236b7036630e2f6a82118b7dff63d0c718c67",
+        "limitations": [
+          "AquaCrop-OSPy mirrors FAO AquaCrop 7.1 and is not the official FAO 7.3 software. The cross-check against FAO 7.3 is BLOCKED BY PERMISSION and has not been run.",
+          "Not calibrated and not validated for Cambodia: no field observations exist.",
+          "Yields are potential-level (about twice the national paddy average, secondary source). They are not forecasts.",
+          "The crop file has no waterlogging response: excess water cannot reduce yield in this engine (surplus is reported separately).",
+          "Initial ponding (40 mm) and bund height (150 mm) are synthetic project assumptions; one field-average result, no spatial detail.",
+          "AquaCrop-OSPy licensing is unresolved: it is executed locally only and is not redistributed or deployed publicly.",
+          "This scenario multiplies the rainfall of the real weather series by a documented factor; it is not observed weather."
+        ]
+      },
+      {
+        "scenario_id": "excess_water",
+        "name": "EXCESS WATER",
+        "description": "Rainfall multiplied by 2 on every day of the simulated season. All other weather variables and inputs are unchanged.",
+        "kind": "CONTROLLED_STRESS_TEST",
+        "engine_name": "AquaCrop-OSPy",
+        "engine_version": "3.1.0",
+        "engine_basis": "Independent open-source reimplementation of AquaCrop (README: mirrors FAO AquaCrop v7.1 except salinity, fertility, weeds, perennials); NOT the FAO AquaCrop 7.3 software",
+        "model_status": "PROVISIONAL",
+        "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+        "weather_dataset_id": "prey_veng_angkor_tret_2019_2023",
+        "weather_source": "NASA POWER daily reanalysis-based data (T2M_MAX, T2M_MIN, PRECTOTCORR; FAO-56 reference ET computed by this project), frozen and hash-checked",
+        "weather_source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+        "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+        "transformed_weather_sha256": "723bce69dad181ec9c1104cd01530c9fc55a70ec8ba2a9b2a4b0299f06135f47",
+        "crop": {
+          "engine_crop": "PaddyRice",
+          "planting_date": "2021-06-15",
+          "harvest_date_latest": null
+        },
+        "soil": {
+          "preset": "Paddy",
+          "compartment_thickness_m": [
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "tile_drainage": {
+            "enabled": false,
+            "drain_depth_m": null,
+            "drain_target_m3_m3": null,
+            "drain_coeff": 1.0
+          }
+        },
+        "field": {
+          "bunds": true,
+          "bund_height_mm": 150.0,
+          "initial_ponding_mm": 40.0
+        },
+        "irrigation": {
+          "method": "none",
+          "schedule": [],
+          "constant_depth_mm": 0.0,
+          "max_irrigation_mm_per_day": 25.0,
+          "application_efficiency_pct": 100.0,
+          "max_season_irrigation_mm": 10000.0,
+          "soil_moisture_targets_pct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "net_target_pct_taw": 80.0
+        },
+        "initial_water": {
+          "per_layer": [
+            "SAT",
+            "SAT"
+          ]
+        },
+        "co2": {
+          "source": "package_default_mauna_loa"
+        },
+        "planting_date": "2021-06-15",
+        "simulation_start": "2021-06-15",
+        "simulation_end": "2021-12-31",
+        "rainfall_transformation": {
+          "kind": "multiplier",
+          "factor": 2.0,
+          "first_day_after_planting": 1,
+          "last_day_after_planting": null,
+          "description": "rain x 2 on every day from planting to the end of the simulated window (the engine stops itself at maturity)"
+        },
+        "transformation_first_date": "2021-06-15",
+        "transformation_last_date": "2021-12-31",
+        "input_sha256": "3d1721dfdf330e421bb8109121c27e131fe031ff7af8e202335350c6ffd8e7d9",
+        "result_sha256": "b4b449c1efcf35c7f9e22d6fe2aff92a66bfc742023bf86fc1a1124fc3f8358b",
+        "cache_key": "549f692a5f4d5aa3ee746e9b8e0d2fd013bd5ca10ebaff08092750e11bff6e6e",
+        "limitations": [
+          "AquaCrop-OSPy mirrors FAO AquaCrop 7.1 and is not the official FAO 7.3 software. The cross-check against FAO 7.3 is BLOCKED BY PERMISSION and has not been run.",
+          "Not calibrated and not validated for Cambodia: no field observations exist.",
+          "Yields are potential-level (about twice the national paddy average, secondary source). They are not forecasts.",
+          "The crop file has no waterlogging response: excess water cannot reduce yield in this engine (surplus is reported separately).",
+          "Initial ponding (40 mm) and bund height (150 mm) are synthetic project assumptions; one field-average result, no spatial detail.",
+          "AquaCrop-OSPy licensing is unresolved: it is executed locally only and is not redistributed or deployed publicly.",
+          "This scenario multiplies the rainfall of the real weather series by a documented factor; it is not observed weather."
+        ]
+      }
+    ],
+    "manifest_sha256": "699ed0e0e2bc6d8331e29539078feb60b5ecdc21f651397211df9443a71d0930"
+  }
+}

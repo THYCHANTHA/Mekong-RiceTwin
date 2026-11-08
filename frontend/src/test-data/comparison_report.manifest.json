@@ -1,0 +1,9 @@
+{
+  "kind": "RECORDED_API_RESPONSE_FOR_TESTS",
+  "note": "Real AquaCrop-OSPy 3.1.0 scenario comparison (NORMAL, DROUGHT, EXCESS WATER; controlled synthetic stress tests of the 2021 weather; default illustrative economics). TEST DATA ONLY: not imported by the app. Provisional, not calibrated.",
+  "request": {},
+  "comparison_id": "cmp_1cbe9f734e75a1ac817d",
+  "report_sha256": "1cbe9f734e75a1ac817d3c3d27b8135e096101801d5595a7b27a99ce42560e87",
+  "engine": "AquaCrop-OSPy 3.1.0",
+  "generated_by": "backend/scripts/generate_recorded_result.py"
+}

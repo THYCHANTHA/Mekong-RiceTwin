@@ -57,7 +57,7 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
   )
 }
 
-function FarmLayout({ envelope }: { envelope: SimulationEnvelope }) {
+export function FarmPanel({ envelope }: { envelope: SimulationEnvelope }) {
   const { result, scene, selectedPlot, selectPlot } = useSimulation()
   const [camera, setCamera] = useState<CameraRequest>({ preset: 'overview', nonce: 0, plotId: null })
   // The banner follows what the RESULT says about itself (and the provenance check has already confirmed it agrees with the request).
@@ -96,7 +96,7 @@ function FarmLayout({ envelope }: { envelope: SimulationEnvelope }) {
 export function FarmView({ envelope, runKey }: { envelope: SimulationEnvelope; runKey?: number | string }) {
   return (
     <SimulationProvider key={runKey ?? envelope.simulation_id} result={envelope.result}>
-      <FarmLayout envelope={envelope} />
+      <FarmPanel envelope={envelope} />
     </SimulationProvider>
   )
 }

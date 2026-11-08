@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
 import type { SimulationResult } from '../contracts/simulationResult'
 import { buildSceneState, type SceneState } from '../viz/sceneState'
 import { initialTimeline, timelineReducer, type TimelineAction, type TimelineState } from './timeline'
+import { retargetIndex } from './retarget'
 
 interface Simulation {
   result: SimulationResult
@@ -21,7 +22,17 @@ const MAX_TICK_SECONDS = 0.25
 export function SimulationProvider({ result, children }: { result: SimulationResult; children: ReactNode }) {
   const [timeline, dispatch] = useReducer(timelineReducer, result.daily.dates.length, initialTimeline)
   const [selectedPlot, selectPlot] = useState<string | null>(null)
-  const scene = useMemo(() => buildSceneState(result, timeline.index), [result, timeline.index])
+  // The first render after the active result is swapped can still hold the old index: read it clamped, and let the effect below retarget the timeline by DATE.
+  const index = Math.min(timeline.index, Math.max(0, result.daily.dates.length - 1))
+  const scene = useMemo(() => buildSceneState(result, index), [result, index])
+  const previous = useRef(result)
+  useEffect(() => {
+    const before = previous.current
+    if (before === result) return
+    previous.current = result
+    dispatch({ type: 'retarget', index: retargetIndex(before.daily.dates, timeline.index, result.daily.dates), dayCount: result.daily.dates.length })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of the active result retargets; the index is read at that moment
+  }, [result])
 
   useEffect(() => {
     if (!timeline.playing) return

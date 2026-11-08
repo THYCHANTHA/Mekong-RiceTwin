@@ -25,6 +25,7 @@ export type TimelineAction =
   | { type: 'speed'; speed: number }
   | { type: 'tick'; seconds: number }
   | { type: 'load'; dayCount: number }
+  | { type: 'retarget'; index: number; dayCount: number }
 
 export function initialTimeline(dayCount: number): TimelineState {
   return { index: 0, dayCount: Math.max(0, dayCount), playing: false, speed: DEFAULT_SPEED, carry: 0 }
@@ -37,6 +38,11 @@ export function timelineReducer(s: TimelineState, a: TimelineAction): TimelineSt
   switch (a.type) {
     case 'load':
       return initialTimeline(a.dayCount)
+    case 'retarget': {
+      // The active result was swapped (scenario switch): adopt its length and the date-matched index; keep playback state and speed.
+      const n = Math.max(0, a.dayCount)
+      return { ...s, dayCount: n, index: clampIndex(a.index, n), playing: n === 0 ? false : s.playing }
+    }
     case 'select':
       return Number.isFinite(a.index) ? { ...s, index: clampIndex(a.index, s.dayCount), playing: false, carry: 0 } : s
     case 'next':

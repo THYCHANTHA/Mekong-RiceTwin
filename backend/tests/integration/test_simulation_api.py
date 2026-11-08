@@ -143,7 +143,7 @@ def test_exported_api_schemas_match_the_models_so_the_frontend_cannot_drift():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     targets = mod.targets()
-    assert len(targets) == 4
+    assert len(targets) == 5
     for p, text in targets.items():
         assert p.read_text(encoding="utf-8") == text, f"{p.name} is stale: run backend/scripts/export_contract_schema.py"
 

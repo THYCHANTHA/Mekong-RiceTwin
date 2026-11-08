@@ -289,3 +289,16 @@ Full description: `docs/api/simulation_api.md`. Summary of the architecture deci
 * **Frontend structure.** `api/simulations.ts` (client + validation) -> `sim/useSimulationRun.ts` (run lifecycle) -> `ui/SimulationWorkspace.tsx` (source selector, status, loading, error) -> `ui/FarmView.tsx` (envelope -> farm). `fixtures/` and `test-data/` are test-only.
 * **Contracts cannot drift:** the backend exports four JSON Schemas; TypeScript interfaces are checked against them by tests, and the gate re-generates and compares them (`scripts/test-all.ps1`).
 * **Test infrastructure:** the gate's browser tests use API port 8765 (`RICETWIN_API_PORT`) so a developer's dev server on 8000 cannot block or fake a run.
+
+
+---
+
+## Day 8 - Scenario comparison laboratory (gate G7)
+
+Full design: `docs/scenarios/SCENARIO_DESIGN.md`. Methodology, metrics and economics: `docs/scenarios/`.
+
+* **Backend package `ricetwin/scenarios/`** (pure domain + one orchestration module): `models.py` (frozen contracts; the scientific payload is the EXISTING `SimulationResult`), `definitions.py` (the three scenarios, imported constants, an independent weather-transformation implementation), `metrics.py` (17 metrics from the daily arrays), `series.py` (date-aligned series), `economics.py` (separate illustrative calculator), `exports.py` (one implementation of the four downloads), `service.py` (`ComparisonService`). Router `api/comparisons.py`: `POST /api/comparisons`, `POST /api/comparisons/export/{kind}`.
+* **Orchestration:** the comparison service calls the existing `SimulationService` in process, sequentially, so the timeout, one-engine-job-at-a-time worker, provenance verification and local-only guard apply unchanged. It adds an independent weather-transformation check, an input-identity check across scenarios, and a content-keyed cache (engine name and version, original and transformed weather hashes, full input hash, scenario definition).
+* **Front end `frontend/src/lab/`:** `ScenarioLab` owns ONE `SimulationProvider` for the active scenario; the `ScenarioSelector` swaps its `result` in place, the selected calendar date is kept (`sim/retarget.ts`), and the charts, KPIs, the single 3D farm, the date display and the plot inspector read the same selected state. No second scene or geometry is created. Charts are small SVG components (no chart library); all geometry comes from pure, tested functions (`chartMath.ts`).
+* **Contracts:** a fifth exported JSON Schema (`simulation_comparison.schema.json`) is checked against `contracts/comparisonApi.ts` by tests and by the gate.
+* **Safety unchanged:** scientific execution is local-only and can be disabled; a failed scenario fails the comparison with a stable error code and no data; nothing synthetic is ever substituted.

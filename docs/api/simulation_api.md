@@ -98,3 +98,12 @@ Environment variables: `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1` (turn the scientifi
 * The scientific source answers only loopback clients by default and can be disabled; **do not deploy the model dependency publicly**.
 * FAO AquaCrop 7.3 is not downloaded or used (G4 BLOCKED BY PERMISSION).
 * `frontend/src/test-data/*.json` are recorded API responses used only by tests (not in the production bundle). The scientific one contains numbers produced by running the package; it carries no source code. If the upstream licence clarification says output values may not be committed, delete it and regenerate locally with `backend/scripts/generate_recorded_result.py`.
+
+
+## 8. Scenario comparison endpoints (Day 8)
+| Method / path | Purpose |
+|---|---|
+| `POST /api/comparisons` | run NORMAL, DROUGHT and EXCESS WATER sequentially (any subset that includes NORMAL) and return a `ComparisonReport` |
+| `POST /api/comparisons/export/{kind}` | `summary_csv`, `daily_csv`, `manifest_json` or `report_json` for the same request body (attachment; results come from the cache) |
+
+Request body (all optional): `planting_date`, `engine_crop`, `scenarios`, `economics`. Guards and error codes are those of section 5 (local-only, disable switch, timeout per run, provenance verification), plus `WEATHER_TRANSFORMATION_MISMATCH` and `SCENARIO_INPUT_MISMATCH` (500) when the independent checks fail. A failed scenario fails the whole request; no partial report is returned. Details: `docs/scenarios/SCENARIO_DESIGN.md`.

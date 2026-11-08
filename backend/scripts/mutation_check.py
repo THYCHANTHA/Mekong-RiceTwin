@@ -25,6 +25,13 @@ CEWEATHER = BACKEND / "src/ricetwin/crop_engine/weather.py"
 API_SERVICE = BACKEND / "src/ricetwin/api/simulation_service.py"
 API_ROUTES = BACKEND / "src/ricetwin/api/simulations.py"
 API_MODELS = BACKEND / "src/ricetwin/api/simulation_models.py"
+SC_METRICS = BACKEND / "src/ricetwin/scenarios/metrics.py"
+SC_DEFS = BACKEND / "src/ricetwin/scenarios/definitions.py"
+SC_ECON = BACKEND / "src/ricetwin/scenarios/economics.py"
+SC_SERIES = BACKEND / "src/ricetwin/scenarios/series.py"
+SC_SERVICE = BACKEND / "src/ricetwin/scenarios/service.py"
+SC_EXPORTS = BACKEND / "src/ricetwin/scenarios/exports.py"
+API_COMPARISONS = BACKEND / "src/ricetwin/api/comparisons.py"
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -68,6 +75,26 @@ MUTATIONS = [
     ("api: wait limit removed (timeout never raised)", API_SERVICE, "fut.result(timeout=self._timeout_s)", "fut.result()"),
     ("api: planting-date window rule removed", API_SERVICE, "if planting < weather.dates[0] or (end - planting).days + 1 < MIN_WINDOW_DAYS:", "if False:"),
     ("api: disabled scientific source still runs", API_SERVICE, 'if request.source == "local_scientific" and not self._scientific_enabled:', "if False:"),
+    # ---- scenario laboratory (Day 8)
+    ("lab metrics: ET left as transpiration only (Es dropped)", SC_METRICS, "et = tr + es", "et = tr"),
+    ("lab metrics: harvest yield read from the first season row instead of the harvest day", SC_METRICS, "yield_t = c.dry_yield_t_ha[last]", "yield_t = c.dry_yield_t_ha[idx[0]]"),
+    ("lab metrics: inactive post-harvest rows admitted into the season", SC_METRICS, "idx = [i for i, g in enumerate(r.daily.crop.growing_season) if g]", "idx = list(range(len(r.daily.crop.growing_season)))"),
+    ("lab metrics: zero NORMAL value still produces a percentage", SC_METRICS, "        if n.value == 0.0:\n            out.append(MetricDelta(id=m.id, absolute=absolute, percent=None,", "        if False:\n            out.append(MetricDelta(id=m.id, absolute=absolute, percent=None,"),
+    ("lab metrics: irrigation productivity defined even without irrigation", SC_METRICS, "if irrigation > 0.0 else None", "if True else None"),
+    ("lab metrics: ET productivity unit conversion off by 10x", SC_METRICS, "MM_TO_M3_PER_HA = 10.0", "MM_TO_M3_PER_HA = 100.0"),
+    ("lab definitions: drought window excludes its first day", SC_DEFS, "lo <= dap <= hi", "lo < dap <= hi"),
+    ("lab definitions: transformation changes all days regardless of the window", SC_DEFS, 'if (t.kind == "multiplier" and lo <= dap <= hi)', 'if (t.kind == "multiplier")'),
+    ("lab economics: profit adds the costs instead of subtracting", SC_ECON, "profit = revenue - total_cost", "profit = revenue + total_cost"),
+    ("lab economics: revenue ignores the price", SC_ECON, "revenue = quantity_kg * inputs.price_per_kg_usd", "revenue = quantity_kg"),
+    ("lab series: a missing date is zero-filled instead of null", SC_SERIES, "tuple(by_date.get(d) for d in axis)", "tuple(by_date.get(d, 0.0) for d in axis)"),
+    ("lab series: calendar mismatch between scenarios not refused", SC_SERIES, "        if len(seen) > 1:", "        if False:"),
+    ("lab service: independent weather-transformation check removed", SC_SERVICE, "if sw.series_sha256 != expected.series_sha256:", "if False:"),
+    ("lab service: cache key ignores the engine version", SC_SERVICE, '"engine_name": engine.name, "engine_version": engine.version,', '"engine_name": engine.name, "engine_version": "",'),
+    ("lab service: input-identity check between scenarios removed", SC_SERVICE, 'if ex.result.request.model_dump(mode="json", exclude={"scenario_id", "label", "weather"}) != ref:', "if False:"),
+    ("lab service: result-to-scenario consistency check removed", SC_SERVICE, "        if problems:\n            raise ApiError(500, \"PROVENANCE_MISMATCH\"", "        if False:\n            raise ApiError(500, \"PROVENANCE_MISMATCH\""),
+    ("lab api: comparison endpoint no longer local-only", API_COMPARISONS, "    require_local_client(request)\n    return comparison_service_of(request).compare(body)", "    return comparison_service_of(request).compare(body)"),
+    ("lab exports: statements missing from the CSV header", SC_EXPORTS, '    lines += [f"# STATEMENT: {s}" for s in h["statements"]]\n', ""),
+    ("lab exports: weather hashes missing from the CSV header", SC_EXPORTS, 'f"transformed weather sha256 {s[\'transformed_weather_sha256\']}; input sha256', 'f"transformed weather {s[\'planting_date\']}; input sha256'),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]

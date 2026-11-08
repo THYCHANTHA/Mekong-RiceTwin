@@ -233,3 +233,17 @@ Excess water is also reported through separate indicators (ponding days, days at
 
 SCI-5 said "less water never yields more". That is **not true of AquaCrop**: its harvest-index adjustment lets a *mild* deficit raise HI by up to 1.5 % in our tests (ratio 1.0152 at x0.25) (x0.5 rain: same biomass, HI 0.4328 vs 0.4300,
 yield +0.66 %), while a severe deficit lowers it (x0: -24 %). Biomass and transpiration *are* monotone in water supply (relative tolerance 1e-6) and are the tested invariants.
+
+
+---
+
+## Day 8 - Scenario comparison (gate G7)
+
+Detailed: `docs/scenarios/SCENARIO_METHODOLOGY.md`, `METRIC_DEFINITIONS.md`, `ECONOMIC_ASSUMPTIONS.md`.
+
+1. **Scenarios as controlled perturbations.** DROUGHT (rain x 0 on days after planting 30 to 75 inclusive) and EXCESS WATER (rain x 2 on every day) transform only the rainfall column of the frozen 2021 weather; every other input is identical and verified. They are synthetic stress tests, not forecasts. The definitions are the Day 4 constants, fixed before any scenario was run.
+2. **Independent verification of the transformation.** The weather the engine receives is re-derived from the original series and the definition by a separate implementation, and the SHA-256 hashes must match.
+3. **Metrics from the daily arrays**, with explicit harvest-day handling, ET = Tr + Es, ET water productivity in kg/m3 (1 mm = 10 m3/ha), irrigation productivity defined only when irrigation > 0, and percentage differences only where the NORMAL value is a valid non-zero denominator. Every metric is recomputed independently in the tests.
+4. **Time series joined on calendar date** (never by array position); missing records are null, never zero; cumulative water use are running sums.
+5. **Findings (model behaviour, PROVISIONAL):** DROUGHT lowers dry yield by 52.3 % (3.493 vs 7.323 t/ha); EXCESS WATER changes it by +0.9 % because the engine has no validated waterlogging response, so surplus water shows up only as runoff (1,070 vs 188 mm), percolation and ponding. These reproduce the Day 4 results exactly (same hashes).
+6. **Limits unchanged:** potential-level uncalibrated yields, one field-average result, OSPy mirrors FAO 7.1 (cross-check with 7.3 blocked), no flood damage simulated or claimed.

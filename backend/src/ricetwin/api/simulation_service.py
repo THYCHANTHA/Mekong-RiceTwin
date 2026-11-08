@@ -26,7 +26,7 @@ from ricetwin.crop_engine.adapter import OspyAdapter
 from ricetwin.crop_engine.exceptions import (
     EngineError, FieldError, IncompleteOutputError, InvalidConfigurationError, UnsupportedEngineVersionError, WeatherDataError,
 )
-from ricetwin.crop_engine.models import SimulationResult, WeatherSeries
+from ricetwin.crop_engine.models import SimulationRequest, SimulationResult, WeatherSeries
 from ricetwin.crop_engine.protocol import CropEngine
 from ricetwin.crop_engine.scenarios import BASELINE_END, BASELINE_PLANTING, baseline_request, make_scenario
 from ricetwin.crop_engine.weather import load_weather_series
@@ -244,7 +244,9 @@ class SimulationService:
         verify_provenance(request, result)
         return result
 
-    def _compute_scientific(self, request: SimulationRunRequest) -> SimulationResult:
+    def scenario_inputs(self, request: SimulationRunRequest) -> tuple[SimulationRequest, WeatherSeries, WeatherSeries]:
+        """What the engine will be given for a scientific request: (engine request, weather it receives, ORIGINAL untransformed weather slice).
+        No engine is run. Raises ApiError / WeatherDataError exactly as a run would."""
         try:
             weather = self._load_weather()
         except (OSError, KeyError, ValueError, WeatherError) as exc:  # missing / unreadable / tampered / malformed dataset (WeatherDataError is a ValueError)
@@ -262,4 +264,12 @@ class SimulationService:
             )
         base, w = baseline_request(weather, request.engine_crop, planting=planting, end=end)
         sreq, sw = make_scenario(request.scenario, base, w)
+        return sreq, sw, w
+
+    def _compute_scientific(self, request: SimulationRunRequest) -> SimulationResult:
+        sreq, sw, _original = self.scenario_inputs(request)
         return self._engine_factory().run(sreq, sw)
+
+    def engine_metadata(self):
+        """Name, exact version and basis of the engine that scientific runs use."""
+        return self._engine_factory().metadata()

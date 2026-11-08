@@ -1,6 +1,6 @@
 # Scenario comparison laboratory: design (Day 8, gate G7)
 
-Status: **design written before implementation** (the Day 7 mutation suite was still running, so no tested file was touched). Sections marked *(verified)* are updated after the build with what the tests proved.
+Status: **IMPLEMENTED (Day 8).** This design was written before any code, while the Day 7 mutation suite was still running (no tested file was touched). What changed during the build is listed in section 12; the sections below otherwise describe what was built.
 
 **Scientific status unchanged: AquaCrop-OSPy 3.1.0, PROVISIONAL, not calibrated, not validated for Cambodia. FAO 7.3 cross-check: BLOCKED BY PERMISSION. OSPy licensing: unresolved, so execution stays local.**
 
@@ -64,3 +64,12 @@ Summary CSV (one row per scenario x metric with units, delta vs NORMAL), daily C
 Backend: scenario schema, input identity (NORMAL equals the Day 4 baseline hash), weather transformation (independent recomputation), hash verification, three executions, independent metric calculation (from raw arrays and against `summary`), economics (hand-checked arithmetic), zero denominators, invalid inputs, cache correctness (engine called once per scenario across repeated and economics-only requests), determinism (fresh service, same hashes), local-only restrictions, exports (content, units, provenance, limitations).
 Frontend: selection/switching, KPI updates, chart scale calculations, date synchronisation, provider retargeting, export download, provenance labels. Playwright: select each scenario, returned values shown, 3D state follows, timeline behaviour, downloads, warnings visible, no console errors.
 Performance: measure scenario switching and chart rendering before changing anything; one active scene only.
+
+## 12. Differences between the design and what was built
+* **Metrics: 17, not 12** (the 12 required plus canopy development, mean ponded depth, ET itself and the two productivities).
+* **Component files:** `BiomassComparison.tsx` (the second brief's name; no duplicate `BiomassChart.tsx` was created), plus `ReportLine.tsx`, `LineChart.tsx`, `GroupedBarChart.tsx`, `chartMath.ts`, `labData.ts`, `useComparisonRun.ts`, `useLabSelection.ts`, `ExportButtons.tsx`, `LabNotices.tsx`. `CumulativeWaterUse` and `CumulativeRainfall` live in `WaterBalanceChart.tsx`.
+* **`SimulationService` gained two small public methods** (`scenario_inputs()` returns the engine request, the transformed weather and the original slice without running anything; `engine_metadata()`); `_compute_scientific` now uses `scenario_inputs`. Behaviour and the Day 7 tests are unchanged.
+* **Economics re-calculation** is a re-request of the same comparison with other economics (results come from the cache, no engine run) rather than a separate endpoint; the UI keeps the report and the 3D scene on screen while it recalculates.
+* **Two cache layers:** the existing request-keyed cache in `SimulationService` and the new content-keyed cache in `ComparisonService`.
+* **A bug found only by the real-browser test:** a fast click on a chart read React hover state that had not re-rendered yet. The click now computes the date from its own position.
+* **Dashboard colours** use the first three slots of the validated reference palette (validator: all pairs pass in light and dark; one contrast warning, aqua on the light surface, handled by direct labels, a legend, dash patterns and a table view).

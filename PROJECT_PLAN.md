@@ -13,7 +13,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 5 | FAO 7.3 oracle, gate G4 | ⛔ BLOCKED BY PERMISSION (no written FAO authorization; binary not downloaded; see `docs/validation/oracle_report.md`) |
 | 6 | **User re-sequenced:** interactive 3D farm foundation, gate named **G5** in the Day 6 brief (synthetic fixture, no engine run) | 🟡 see DEVELOPMENT_LOG Day 6 for the verdict. Note: the original plan's "G5 API" (Day 7 below) is **still open** and is not satisfied by this gate; read it as "G5-API" |
 | 7 | Simulation API connected to the 3D farm (**G6** in the Day 7 brief) | ✅ passed and approved by the user (final gate 14/14, mutation 38/39 + fix verified; see DEVELOPMENT_LOG Day 7). The original plan's "G5 API" intent is satisfied for `POST /api/simulations`; `/api/compare` remains open |
-| 8-21 | see below | 🟡 not started |
+| 8 | Scenario comparison laboratory (**G7**) | ✅ passed on its own criteria (final gate 15/15; see DEVELOPMENT_LOG Day 8 and `docs/scenarios/`). Model status stays PROVISIONAL; G4 still blocked by the missing written FAO authorization (`docs/status/previous_milestone_audit.md`) |
+| 9-21 | see below | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

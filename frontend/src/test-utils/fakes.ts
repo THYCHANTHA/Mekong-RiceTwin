@@ -4,9 +4,13 @@ import type { SimulationApi } from '../api/simulations'
 import type { RunRequestBody, SimulationEnvelope, SourcesResponse } from '../contracts/simulationApi'
 import ospyJson from '../test-data/ospy_normal_2021_envelope.json'
 import syntheticJson from '../test-data/synthetic_demo_envelope.json'
+import comparisonJson from '../test-data/comparison_report.json'
+import type { ComparisonReport } from '../contracts/comparisonApi'
 
 export const ospyEnvelope = ospyJson as unknown as SimulationEnvelope
 export const syntheticEnvelope = syntheticJson as unknown as SimulationEnvelope
+/** A REAL comparison report recorded from the API (NORMAL, DROUGHT, EXCESS WATER; real AquaCrop-OSPy results). */
+export const comparisonReport = comparisonJson as unknown as ComparisonReport
 
 export const clone = <T>(v: T): T => structuredClone(v)
 

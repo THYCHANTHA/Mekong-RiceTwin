@@ -5,7 +5,9 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from ricetwin.api.simulation_service import ApiError, SimulationService
+from ricetwin.api.comparisons import router as comparisons_router
 from ricetwin.api.simulations import router as simulations_router
+from ricetwin.scenarios.service import ComparisonService
 
 SERVICE_NAME = "mekong-rice-twin-api"
 
@@ -22,6 +24,7 @@ def _error_json(status: int, code: str, message: str, details=()) -> JSONRespons
 def create_app(service: SimulationService | None = None) -> FastAPI:
     app = FastAPI(title="Mekong RiceTwin API", version="0.7.0")
     app.state.simulation_service = service or SimulationService()
+    app.state.comparison_service = ComparisonService(app.state.simulation_service)
 
     @app.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
@@ -37,6 +40,7 @@ def create_app(service: SimulationService | None = None) -> FastAPI:
         return _error_json(422, "INVALID_REQUEST", "the request body is not a valid simulation configuration", details)
 
     app.include_router(simulations_router)
+    app.include_router(comparisons_router)
     return app
 
 

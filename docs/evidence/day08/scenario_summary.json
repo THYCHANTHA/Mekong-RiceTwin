@@ -1,0 +1,677 @@
+{
+  "comparison_id": "cmp_1cbe9f734e75a1ac817d",
+  "report_sha256": "1cbe9f734e75a1ac817d3c3d27b8135e096101801d5595a7b27a99ce42560e87",
+  "manifest_sha256": "699ed0e0e2bc6d8331e29539078feb60b5ecdc21f651397211df9443a71d0930",
+  "engine": "AquaCrop-OSPy 3.1.0",
+  "model_status": "PROVISIONAL",
+  "statements": [
+    "DROUGHT and EXCESS WATER are controlled synthetic perturbations of the real 2021 weather record (rainfall multiplied by a documented factor). They are stress-test scenarios: not weather forecasts and not observed weather.",
+    "The selected engine has no validated paddy waterlogging yield response: excess water cannot reduce simulated yield here. Flood damage is NOT simulated and NOT claimed; surplus water appears only as runoff, deep percolation and ponding.",
+    "ILLUSTRATIVE ESTIMATE from user-configured or synthetic placeholder prices. Not real Cambodian farm profit and not measured farmer income."
+  ],
+  "economics_inputs": {
+    "currency": "USD",
+    "price_per_kg_usd": 0.3,
+    "seed_cost_per_ha_usd": 60.0,
+    "fertilizer_cost_per_ha_usd": 150.0,
+    "labor_cost_per_ha_usd": 300.0,
+    "irrigation_cost_per_ha_usd": 0.0,
+    "other_cost_per_ha_usd": 80.0,
+    "area_ha": 1.0,
+    "yield_basis": "dry"
+  },
+  "economics_inputs_are_defaults": true,
+  "scenarios": [
+    {
+      "scenario_id": "normal",
+      "name": "NORMAL",
+      "kind": "BASELINE_REFERENCE",
+      "simulation_id": "sim_034c84e04ac006ab8c20",
+      "rainfall_transformation": "No change: rainfall as recorded.",
+      "transformation_first_date": null,
+      "transformation_last_date": null,
+      "planting_date": "2021-06-15",
+      "simulation_start": "2021-06-15",
+      "simulation_end": "2021-12-31",
+      "last_simulated_date": "2021-09-26",
+      "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+      "transformed_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+      "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+      "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+      "cache_key": "044a6f057f49c4d30ed7db9daf969e9c14af1be04e5d4c971960549c750edc57",
+      "metrics": {
+        "dry_yield_t_ha": {
+          "value": 7.322825156003448,
+          "unit": "t/ha",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "value": 1702.9825944194063,
+          "unit": "g/m2",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "crop_duration_days": {
+          "value": 104.0,
+          "unit": "days",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "value": 0.9492936291909957,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "value": 73.0,
+          "unit": "days after planting",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "value": 0.6887204577005106,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_rainfall_mm": {
+          "value": 898.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_irrigation_mm": {
+          "value": 0.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_transpiration_mm": {
+          "value": 326.970601704619,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "value": 90.23774015465182,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "value": 417.20834185927083,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_runoff_mm": {
+          "value": 187.514110021033,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_deep_percolation_mm": {
+          "value": 187.90000000000006,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "value": 79.48366956404683,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "max_ponded_depth_mm": {
+          "value": 148.62404909433204,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "value": 1.7551962464052362,
+          "unit": "kg/m3",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "value": null,
+          "unit": "kg/m3",
+          "available": false,
+          "unavailable_reason": "no irrigation was applied (rainfed): productivity per unit of irrigation is undefined, not infinite"
+        }
+      },
+      "deltas_vs_normal": {
+        "dry_yield_t_ha": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "crop_duration_days": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_rainfall_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_irrigation_mm": {
+          "absolute": 0.0,
+          "percent": null,
+          "reason": "the NORMAL value is zero: a percentage of zero is undefined"
+        },
+        "total_transpiration_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_runoff_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "total_deep_percolation_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "max_ponded_depth_mm": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "absolute": null,
+          "percent": null,
+          "reason": "this scenario's value is unavailable"
+        }
+      },
+      "economics": {
+        "harvest_quantity_kg": 7322.825156003449,
+        "gross_revenue_usd": 2196.8475468010347,
+        "total_cost_usd": 590.0,
+        "profit_usd": 1606.8475468010347,
+        "profit_per_ha_usd": 1606.8475468010347,
+        "break_even_price_per_kg_usd": 0.08056999688382593
+      }
+    },
+    {
+      "scenario_id": "drought",
+      "name": "DROUGHT",
+      "kind": "CONTROLLED_STRESS_TEST",
+      "simulation_id": "sim_b096bcfed4c52e119c5f",
+      "rainfall_transformation": "rain x 0 on days after planting 30-75 (planting day = day 1), inclusive",
+      "transformation_first_date": "2021-07-14",
+      "transformation_last_date": "2021-08-28",
+      "planting_date": "2021-06-15",
+      "simulation_start": "2021-06-15",
+      "simulation_end": "2021-12-31",
+      "last_simulated_date": "2021-09-26",
+      "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+      "transformed_weather_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+      "input_sha256": "180edc1e6d7d1425b0df5244a3a6649bd826fe1da53483f84441c9590417c6ff",
+      "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd",
+      "cache_key": "6cab09eb812eeea00c538d8fb57236b7036630e2f6a82118b7dff63d0c718c67",
+      "metrics": {
+        "dry_yield_t_ha": {
+          "value": 3.4925714451403613,
+          "unit": "t/ha",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "value": 1073.1730706190638,
+          "unit": "g/m2",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "crop_duration_days": {
+          "value": 104.0,
+          "unit": "days",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "value": 0.9268918875696521,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "value": 48.0,
+          "unit": "days after planting",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "value": 0.5905600259932997,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_rainfall_mm": {
+          "value": 503.02,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_irrigation_mm": {
+          "value": 0.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_transpiration_mm": {
+          "value": 207.52008323884635,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "value": 120.71569730788269,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "value": 328.2357805467291,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_runoff_mm": {
+          "value": 0.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_deep_percolation_mm": {
+          "value": 87.45727515631974,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "value": 17.661117972925204,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "max_ponded_depth_mm": {
+          "value": 130.7106150613881,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "value": 1.0640434870698516,
+          "unit": "kg/m3",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "value": null,
+          "unit": "kg/m3",
+          "available": false,
+          "unavailable_reason": "no irrigation was applied (rainfed): productivity per unit of irrigation is undefined, not infinite"
+        }
+      },
+      "deltas_vs_normal": {
+        "dry_yield_t_ha": {
+          "absolute": -3.830253710863087,
+          "percent": -52.30568297432231,
+          "reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "absolute": -629.8095238003425,
+          "percent": -36.982734049320214,
+          "reason": null
+        },
+        "crop_duration_days": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "absolute": -0.022401741621343563,
+          "percent": -2.359832714819198,
+          "reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "absolute": -25.0,
+          "percent": -34.24657534246575,
+          "reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "absolute": -0.0981604317072109,
+          "percent": -14.25257963658397,
+          "reason": null
+        },
+        "total_rainfall_mm": {
+          "absolute": -394.98,
+          "percent": -43.98440979955457,
+          "reason": null
+        },
+        "total_irrigation_mm": {
+          "absolute": 0.0,
+          "percent": null,
+          "reason": "the NORMAL value is zero: a percentage of zero is undefined"
+        },
+        "total_transpiration_mm": {
+          "absolute": -119.45051846577266,
+          "percent": -36.5324949224893,
+          "reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "absolute": 30.477957153230875,
+          "percent": 33.77517777040621,
+          "reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "absolute": -88.97256131254176,
+          "percent": -21.32569088049376,
+          "reason": null
+        },
+        "total_runoff_mm": {
+          "absolute": -187.514110021033,
+          "percent": -100.0,
+          "reason": null
+        },
+        "total_deep_percolation_mm": {
+          "absolute": -100.44272484368032,
+          "percent": -53.455415031229535,
+          "reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "absolute": -61.82255159112163,
+          "percent": -77.78019300091056,
+          "reason": null
+        },
+        "max_ponded_depth_mm": {
+          "absolute": -17.91343403294394,
+          "percent": -12.052850223165592,
+          "reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "absolute": -0.6911527593353846,
+          "percent": -39.377520362803494,
+          "reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "absolute": null,
+          "percent": null,
+          "reason": "this scenario's value is unavailable"
+        }
+      },
+      "economics": {
+        "harvest_quantity_kg": 3492.5714451403614,
+        "gross_revenue_usd": 1047.7714335421083,
+        "total_cost_usd": 590.0,
+        "profit_usd": 457.7714335421083,
+        "profit_per_ha_usd": 457.7714335421083,
+        "break_even_price_per_kg_usd": 0.16892997302057733
+      }
+    },
+    {
+      "scenario_id": "excess_water",
+      "name": "EXCESS WATER",
+      "kind": "CONTROLLED_STRESS_TEST",
+      "simulation_id": "sim_b4b449c1efcf35c7f9e2",
+      "rainfall_transformation": "rain x 2 on every day from planting to the end of the simulated window (the engine stops itself at maturity)",
+      "transformation_first_date": "2021-06-15",
+      "transformation_last_date": "2021-12-31",
+      "planting_date": "2021-06-15",
+      "simulation_start": "2021-06-15",
+      "simulation_end": "2021-12-31",
+      "last_simulated_date": "2021-09-26",
+      "original_weather_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+      "transformed_weather_sha256": "723bce69dad181ec9c1104cd01530c9fc55a70ec8ba2a9b2a4b0299f06135f47",
+      "input_sha256": "3d1721dfdf330e421bb8109121c27e131fe031ff7af8e202335350c6ffd8e7d9",
+      "result_sha256": "b4b449c1efcf35c7f9e22d6fe2aff92a66bfc742023bf86fc1a1124fc3f8358b",
+      "cache_key": "549f692a5f4d5aa3ee746e9b8e0d2fd013bd5ca10ebaff08092750e11bff6e6e",
+      "metrics": {
+        "dry_yield_t_ha": {
+          "value": 7.389157662013873,
+          "unit": "t/ha",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "value": 1718.4087586078772,
+          "unit": "g/m2",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "crop_duration_days": {
+          "value": 104.0,
+          "unit": "days",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "value": 0.9492936291909957,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "value": 73.0,
+          "unit": "days after planting",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "value": 0.6966164850496834,
+          "unit": "fraction (0-1)",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_rainfall_mm": {
+          "value": 1796.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_irrigation_mm": {
+          "value": 0.0,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_transpiration_mm": {
+          "value": 329.960157930406,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "value": 96.19591932300158,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "value": 426.1560772534076,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_runoff_mm": {
+          "value": 1070.2750000405604,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "total_deep_percolation_mm": {
+          "value": 193.3013745862725,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "value": 114.56128381910379,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "max_ponded_depth_mm": {
+          "value": 148.6240490946856,
+          "unit": "mm",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "value": 1.7339087851655852,
+          "unit": "kg/m3",
+          "available": true,
+          "unavailable_reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "value": null,
+          "unit": "kg/m3",
+          "available": false,
+          "unavailable_reason": "no irrigation was applied (rainfed): productivity per unit of irrigation is undefined, not infinite"
+        }
+      },
+      "deltas_vs_normal": {
+        "dry_yield_t_ha": {
+          "absolute": 0.06633250601042473,
+          "percent": 0.9058321699247942,
+          "reason": null
+        },
+        "biomass_at_harvest_g_m2": {
+          "absolute": 15.42616418847092,
+          "percent": 0.9058321699247975,
+          "reason": null
+        },
+        "crop_duration_days": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "peak_canopy_cover_fraction": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "peak_canopy_day_after_planting": {
+          "absolute": 0.0,
+          "percent": 0.0,
+          "reason": null
+        },
+        "mean_canopy_cover_fraction": {
+          "absolute": 0.00789602734917283,
+          "percent": 1.1464778286877038,
+          "reason": null
+        },
+        "total_rainfall_mm": {
+          "absolute": 898.0,
+          "percent": 100.0,
+          "reason": null
+        },
+        "total_irrigation_mm": {
+          "absolute": 0.0,
+          "percent": null,
+          "reason": "the NORMAL value is zero: a percentage of zero is undefined"
+        },
+        "total_transpiration_mm": {
+          "absolute": 2.9895562257869983,
+          "percent": 0.9143195780297473,
+          "reason": null
+        },
+        "total_soil_evaporation_mm": {
+          "absolute": 5.9581791683497585,
+          "percent": 6.6027575138057255,
+          "reason": null
+        },
+        "total_evapotranspiration_mm": {
+          "absolute": 8.947735394136771,
+          "percent": 2.1446683818117296,
+          "reason": null
+        },
+        "total_runoff_mm": {
+          "absolute": 882.7608900195273,
+          "percent": 470.77038091720686,
+          "reason": null
+        },
+        "total_deep_percolation_mm": {
+          "absolute": 5.401374586272425,
+          "percent": 2.8746006313317847,
+          "reason": null
+        },
+        "mean_ponded_depth_mm": {
+          "absolute": 35.07761425505696,
+          "percent": 44.1318505391751,
+          "reason": null
+        },
+        "max_ponded_depth_mm": {
+          "absolute": 3.5356606531422585e-10,
+          "percent": 2.3789290324731813e-10,
+          "reason": null
+        },
+        "et_water_productivity_kg_m3": {
+          "absolute": -0.021287461239650973,
+          "percent": -1.212825134696429,
+          "reason": null
+        },
+        "irrigation_water_productivity_kg_m3": {
+          "absolute": null,
+          "percent": null,
+          "reason": "this scenario's value is unavailable"
+        }
+      },
+      "economics": {
+        "harvest_quantity_kg": 7389.157662013873,
+        "gross_revenue_usd": 2216.7472986041616,
+        "total_cost_usd": 590.0,
+        "profit_usd": 1626.7472986041616,
+        "profit_per_ha_usd": 1626.7472986041616,
+        "break_even_price_per_kg_usd": 0.07984671961096021
+      }
+    }
+  ]
+}
