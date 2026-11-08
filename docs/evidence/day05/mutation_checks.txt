@@ -1,0 +1,65 @@
+BASELINE (no mutation): exit=0  438 passed, 1 deselected in 31.72s
+[CAUGHT (tests failed)] PM denominator wind coefficient 0.34 -> 0.35
+      -> 1 failed, 80 passed, 1 deselected in 2.00s
+[CAUGHT (tests failed)] grass albedo 0.23 -> 0.25
+      -> 1 failed, 350 passed, 1 deselected in 18.65s
+[CAUGHT (tests failed)] es from e0(Tmean) instead of mean of e0(Tmax), e0(Tmin)
+      -> 1 failed, 86 passed, 1 deselected in 1.93s
+[CAUGHT (tests failed)] solar constant 0.0820 -> 0.0830
+      -> 1 failed, 44 passed, 1 deselected in 1.76s
+[CAUGHT (tests failed)] Rso elevation term 2e-5 -> 0
+      -> 1 failed, 369 passed, 1 deselected in 20.11s
+[CAUGHT (tests failed)] psychrometric coefficient 0.665e-3 -> 0.655e-3
+      -> 1 failed, 82 passed, 1 deselected in 2.21s
+[CAUGHT (tests failed)] Rnl uses 273.16 -> 273.16+5
+      -> 1 failed, 351 passed, 1 deselected in 18.18s
+[CAUGHT (tests failed)] remove Rs/Rso <= 1 limit
+      -> 1 failed, 94 passed, 1 deselected in 1.91s
+[CAUGHT (tests failed)] remove 0.5 m/s wind floor
+      -> 1 failed, 91 passed, 1 deselected in 1.73s
+[CAUGHT (tests failed)] G ignored in Rn-G term
+      -> 1 failed, 150 passed, 1 deselected in 1.83s
+[CAUGHT (tests failed)] declination phase 1.39 -> 1.30
+      -> 1 failed, 44 passed, 1 deselected in 1.38s
+[CAUGHT (tests failed)] double wind-height conversion applied to WS2M in the pipeline
+      -> 1 failed, 276 passed, 1 deselected in 5.10s
+[CAUGHT (tests failed)] QA ignores the -999 fill value
+      -> 1 failed, 239 passed, 1 deselected in 4.99s
+[CAUGHT (tests failed)] cache skips SHA-256 verification
+      -> 1 failed, 230 passed, 1 deselected in 4.83s
+[CAUGHT (tests failed)] client retries permanent 4xx errors
+      -> 1 failed, 183 passed, 1 deselected in 2.02s
+[CAUGHT (tests failed)] client drops time-standard from the query
+      -> 1 failed, 158 passed, 1 deselected in 1.90s
+[CAUGHT (tests failed)] water balance: transpiration left out of the outputs
+      -> 1 failed, 28 passed, 1 deselected in 1.43s
+[CAUGHT (tests failed)] water balance: ponded water left out of storage
+      -> 1 failed, 28 passed, 1 deselected in 1.40s
+[CAUGHT (tests failed)] adapter: irrigation efficiency ignored
+      -> 1 failed, 307 passed, 1 deselected in 13.58s
+[CAUGHT (tests failed)] adapter: rain and ET0 columns swapped (positional input contract)
+      -> 277 passed, 1 deselected, 2 warnings, 1 error in 5.33s
+[CAUGHT (tests failed)] adapter: output cut one row too long (includes a zero row after harvest)
+      -> 277 passed, 1 deselected, 1 error in 5.34s
+[CAUGHT (tests failed)] adapter: simulation may start before the planting day (engine reset ignored)
+      -> 1 failed, 7 passed, 1 deselected in 1.48s
+[CAUGHT (tests failed)] adapter: unspecified soil layer accepted
+      -> 1 failed, 18 passed, 1 deselected in 1.44s
+[CAUGHT (tests failed)] adapter: initial ponding left out of the initial storage
+      -> 1 failed, 282 passed, 1 deselected in 7.98s
+[CAUGHT (tests failed)] weather: engine ET0 floor removed
+      -> 1 failed, 24 passed, 1 deselected in 1.48s
+[CAUGHT (tests failed)] derive: bund-capacity threshold 0.99 -> 0.5
+      -> 1 failed, 35 passed, 1 deselected in 1.36s
+[CAUGHT (tests failed)] derive: senescence threshold 0.001 -> 0.5
+      -> 1 failed, 33 passed, 1 deselected in 1.45s
+[CAUGHT (tests failed)] scenarios: drought window starts one day late
+      -> 1 failed, 285 passed, 1 deselected in 8.06s
+[CAUGHT (tests failed)] scenarios: excess-water factor 2.0 -> 1.5
+      -> 1 failed, 286 passed, 1 deselected in 7.91s
+[CAUGHT (tests failed)] scenarios: baseline initial ponding 40 -> 0
+      -> 1 failed, 2 passed, 1 deselected in 1.41s
+AFTER RESTORE: exit=0  438 passed, 1 deselected in 19.83s
+SUMMARY: 30/30 mutations caught; survivors/skipped: 0
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (10 files)
+EXIT 0

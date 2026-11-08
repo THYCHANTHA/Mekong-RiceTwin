@@ -300,3 +300,14 @@ See VALIDATION_REPORT D4-12 and ADR-002. In short: uncalibrated potential-level 
 ### 9. G3 verdict
 Engine adapter, output contracts, reproducibility and the required scientific checks (independent water-balance closure, ponded-water semantics, crop comparison, scenarios, input validation, determinism) are verified by the passing gate: **G3 PASSED**,
 with calibration status **PROVISIONAL**. The yield-gap and "uncalibrated" labelling is a condition for any user-facing display.
+
+---
+
+## Day 5 - 2026-11-08 - FAO AquaCrop 7.3 oracle (gate G4): **BLOCKED BY PERMISSION**
+
+* **Task 0 (permission gate):** no written FAO authorization exists (none in the repo, `docs/`, or project folder; no `reference/` directory). FAO COPYRIGHT: non-commercial use "authorized free of charge, upon request"; README calls the release open source. Public availability was not treated as permission. **The FAO 7.3 binary was not downloaded or executed; `run_fao_oracle.py` was not written; no oracle outputs or comparison numbers exist.** G4 is neither passed nor failed.
+* **Task 1 (integrity):** tree clean at `89194bc`; frozen weather `weather_daily.csv` SHA-256 `22ee20e6...` unchanged; full mutation suite re-run: **30/30 caught**, including adapter irrigation efficiency (now caught through `OspyAdapter`); all 10 mutated source files byte-identical after the run; committed source hashes verified (`docs/evidence/day05/source_hashes_before.txt`, 0 mismatches); no lock file left.
+* **Task 2:** `docs/validation/input_parity_matrix.md` (18 settings, none verified equivalent; OSPy mirrors FAO 7.1, oracle is 7.3).
+* **Drafts:** `docs/validation/fao_permission_request.md` (NOT sent; needs the user's name and affiliation), `docs/validation/oracle_report.md` (status only, no results).
+* **Tests:** `scripts/test-all.ps1` PASS (all 12 steps), exit 0 on the second attempt: backend 451 passed, Vitest 11, Playwright 4. The first attempt failed only at Playwright because my own preview API server held port 8000; I stopped that single task and re-ran. No test added, removed or weakened.
+* Next: user sends the request and stores the reply under `docs/validation/permission/`; only then the oracle run.
