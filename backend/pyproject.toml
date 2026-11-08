@@ -7,4 +7,5 @@ requires-python = ">=3.12,<3.13"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers -m \"not live\""
+markers = ["live: calls the real NASA POWER API (never part of ordinary runs; run with -m live)"]

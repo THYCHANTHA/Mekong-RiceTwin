@@ -1,0 +1,117 @@
+{
+  "expected_period": [
+    "2019-01-01",
+    "2023-12-31"
+  ],
+  "expected_records": 1826,
+  "n_records": 1826,
+  "hard_error_issue_count": 0,
+  "warning_issue_count": 1,
+  "flagged_record_counts_by_code": {
+    "warning:PRECIPITATION_VERY_HIGH:PRECTOTCORR": 2
+  },
+  "issue_type_counts": {
+    "warning:PRECIPITATION_VERY_HIGH": 1
+  },
+  "leap_days_present": [
+    "2020-02-29"
+  ],
+  "thresholds": {
+    "T_ABS_MIN_C": -90.0,
+    "T_ABS_MAX_C": 60.0,
+    "RAIN_ABS_MAX_MM": 2000.0,
+    "WIND_ABS_MAX_MS": 100.0,
+    "RAIN_REVIEW_MM": 200.0,
+    "WIND_REVIEW_MS": 25.0,
+    "TEMP_JUMP_REVIEW_C": 8.0,
+    "STUCK_RUN_DAYS": 5,
+    "DEW_ABOVE_MEAN_REVIEW_C": 1.0
+  },
+  "parameter_stats": {
+    "ALLSKY_SFC_SW_DWN": {
+      "units": "MJ/m^2/day",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 5.98,
+      "max": 25.35,
+      "mean": 18.874808324205915
+    },
+    "PRECTOTCORR": {
+      "units": "mm/day",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 391.13,
+      "mean": 5.250815991237679
+    },
+    "RH2M": {
+      "units": "%",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 38.74,
+      "max": 95.07,
+      "mean": 76.95141840087624
+    },
+    "T2MDEW": {
+      "units": "C",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 11.71,
+      "max": 26.34,
+      "mean": 22.736807228915666
+    },
+    "T2M_MAX": {
+      "units": "C",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 24.45,
+      "max": 42.23,
+      "mean": 32.56429901423878
+    },
+    "T2M_MIN": {
+      "units": "C",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 14.84,
+      "max": 29.46,
+      "mean": 23.988521358159915
+    },
+    "WS2M": {
+      "units": "m/s",
+      "n_total": 1826,
+      "n_valid": 1826,
+      "n_fill": 0,
+      "n_null_or_nonfinite": 0,
+      "min": 0.51,
+      "max": 4.88,
+      "mean": 2.0429956188389924
+    }
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "PRECIPITATION_VERY_HIGH",
+      "parameter": "PRECTOTCORR",
+      "count": 2,
+      "dates_listed": [
+        "2020-06-14",
+        "2020-06-15"
+      ],
+      "dates_truncated": false,
+      "message": "PRECTOTCORR > 200.0 mm/day (review)"
+    }
+  ],
+  "verdict": "PASS with warnings"
+}

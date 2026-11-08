@@ -1,0 +1,26 @@
+Frozen dataset summary (computed from weather_daily.csv)
+n=1826  ETo mean 4.598 min 1.667 max 9.231 mm/day ; Rs mean 18.87
+year  rain_mm  ETo_mm  ETo_Eq19_mm  ETo_Eq48_mm
+2019     1559    1771        1699        1690
+2020     2533    1725        1664        1653
+2021     1938    1623        1562        1589
+2022     2162    1527        1472        1520
+2023     1396    1750        1673        1663
+month: mean ETo (mm/day) | mean rain (mm/day) | mean Tmax | mean Tdew
+ 1  4.69   0.44  32.91  19.11
+ 2  5.96   0.27  36.79  18.26
+ 3  6.60   1.16  38.42  19.34
+ 4  5.72   2.61  36.31  22.36
+ 5  4.97   6.44  33.95  24.30
+ 6  4.36  12.89  31.08  25.04
+ 7  4.03   8.81  30.40  24.87
+ 8  4.06   7.13  30.53  24.90
+ 9  3.71   8.99  30.02  24.74
+10  3.59   8.95  30.16  24.62
+11  3.64   4.13  30.28  23.82
+12  3.93   0.99  30.22  21.23
+primary - Eq19(RHmean): mean +0.178 mm/d (+3.9%), max|d| 0.718, 95pct|d| 0.422
+primary - Eq48(Tdew=Tmin): mean +0.153 mm/d (+3.3%), max|d| 2.016, 95pct|d| 0.951
+Eq48 dry-season (Dec-Mar) mean diff +0.387, wet-season (Jun-Sep) -0.079
+u2 floor days 0; Rs/Rso>1 days 0; Rs/Rso raw: min 0.21 max 0.94; ea>es days 0; vpd min 0.187
+rain: max 391.1 on 2020-06-15; days>=1mm 948; 2020 total without 06-14/15: 1856

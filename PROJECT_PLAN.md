@@ -7,7 +7,9 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | Day | Milestone | Status |
 |---|---|---|
 | 1 | Research, decisions, requirements, architecture, plan | ✅ documents written; see DEVELOPMENT_LOG Day 1 for what was and was not verified |
-| 2–21 | see below | 🟡 not started |
+| 2 | Toolchain gate G1 | ✅ passed (commit 55495d9) |
+| 3 | Weather pipeline + FAO-56 ETo, gate G2 | ✅ passed, conditional: the Day 1 sample point was outside Cambodia; a verified candidate site (Prey Veng) awaits user confirmation |
+| 4–21 | see below | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

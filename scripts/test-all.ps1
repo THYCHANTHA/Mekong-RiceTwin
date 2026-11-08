@@ -3,14 +3,17 @@
   Runs every required check for Mekong RiceTwin (Day 2 / gate G1) and exits non-zero if ANY step fails.
 .DESCRIPTION
   Steps (all are always attempted so one failure does not hide another):
-    1. Backend: pytest
-    2. Backend: pip check
-    3. Backend: python compileall
-    4. Backend: requirements.lock matches the installed environment
-    5. Frontend: TypeScript typecheck
-    6. Frontend: Vitest unit tests
-    7. Frontend: production build
-    8. Playwright E2E (chromium-swiftshader + chromium-gpu projects)
+    1. Backend: pytest (everything; network is blocked by tests/conftest.py)
+    2. Backend: weather pipeline offline tests (cache, client, QA, frozen dataset)
+    3. Backend: ETo scientific tests (FAO-56 worked examples, unit and degenerate-input tests)
+    4. Backend: pip check
+    5. Backend: python compileall
+    6. Backend: requirements.lock matches the installed environment
+    7. Frontend: TypeScript typecheck
+    8. Frontend: Vitest unit tests
+    9. Frontend: production build
+   10. Playwright E2E (chromium-swiftshader + chromium-gpu projects)
+  Not part of the default run (about 40 s): backend\scripts\mutation_check.py (TEST-4 mutation checks).
   Nothing is skipped silently: a missing prerequisite is reported as a FAILED step.
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-all.ps1
@@ -54,7 +57,9 @@ if (-not (Test-Path (Join-Path $frontend 'node_modules'))) {
     Write-Host "Missing frontend/node_modules. Run: cd frontend; npm ci" -ForegroundColor Red
 }
 
-Invoke-Step 'backend: pytest'          $backend { & $py -m pytest -q }
+Invoke-Step 'backend: pytest (all)'    $backend { & $py -m pytest -q }
+Invoke-Step 'backend: weather pipeline (offline: cache, client, QA, frozen data)' $backend { & $py -m pytest -q tests/unit/test_raw_cache.py tests/unit/test_power_client.py tests/unit/test_weather_qa.py tests/unit/test_pip.py tests/integration }
+Invoke-Step 'backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)' $backend { & $py -m pytest -q tests/scientific tests/unit/test_eto_fao56.py }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

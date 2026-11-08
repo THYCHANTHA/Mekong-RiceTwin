@@ -1,0 +1,19 @@
+{
+  "site_id": "prey_veng_angkor_tret_candidate",
+  "status": "CANDIDATE study site - selected by the assistant after the Day 1 sample point failed verification; awaiting user confirmation",
+  "latitude": 11.55,
+  "longitude": 105.47,
+  "datum": "WGS84",
+  "province": "Prey Veng",
+  "district": "Svay Antor",
+  "commune": "Angkor Tret",
+  "elevation_m_used_for_eto": 9.925993919372559,
+  "elevation_source": "Copernicus DEM GLO-30 (DSM), point pixel; vertical datum EGM2008 per Copernicus documentation",
+  "day1_sample_coordinate": {
+    "latitude": 11.48,
+    "longitude": 105.99,
+    "verification": "FAILED - lies outside every Cambodian province polygon (about 9.9 km from Svay Rieng); see docs/evidence/day03/location_verification_ORIGINAL_coordinate_FAILED.json"
+  },
+  "weather_is_station_measurement": false,
+  "weather_note": "NASA POWER gridded reanalysis/satellite-derived estimate for the grid cell containing the point; not measured on any farm"
+}

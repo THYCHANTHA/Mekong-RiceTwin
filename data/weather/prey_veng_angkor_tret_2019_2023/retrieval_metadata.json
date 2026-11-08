@@ -1,0 +1,44 @@
+{
+  "api_name": "POWER Daily API",
+  "api_version": "v2.10.3",
+  "attempts": 1,
+  "cache_key": "85c6ab4086a57639cb2a45ce404c344b52b239f5408fb68ea0d4601c5037357b",
+  "client": "ricetwin-power-client/1",
+  "content_type": "application/json",
+  "data_sources_listed_in_header": [
+    "MERRA2",
+    "SYN1DEG",
+    "POWER"
+  ],
+  "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+  "fill_value": -999.0,
+  "from_cache_when_frozen": true,
+  "frozen_utc": "2026-11-08T08:15:59.338762+00:00",
+  "grid_cell_elevation_m_from_power": 15.06,
+  "grid_cell_elevation_note": "MERRA-2 grid-cell mean elevation returned by POWER; NOT the farm elevation and NOT used in calculations",
+  "http_status": 200,
+  "query": {
+    "community": "AG",
+    "end": "20231231",
+    "format": "JSON",
+    "latitude": "11.55",
+    "longitude": "105.47",
+    "parameters": "ALLSKY_SFC_SW_DWN,PRECTOTCORR,RH2M,T2MDEW,T2M_MAX,T2M_MIN,WS2M",
+    "start": "20190101",
+    "time-standard": "LST"
+  },
+  "request_url": "https://power.larc.nasa.gov/api/temporal/daily/point?community=AG&end=20231231&format=JSON&latitude=11.55&longitude=105.47&parameters=ALLSKY_SFC_SW_DWN%2CPRECTOTCORR%2CRH2M%2CT2MDEW%2CT2M_MAX%2CT2M_MIN%2CWS2M&start=20190101&time-standard=LST",
+  "response_bytes": 213253,
+  "response_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+  "retrieved_utc": "2026-11-08T08:14:42.070701+00:00",
+  "time_standard": "LST",
+  "units": {
+    "ALLSKY_SFC_SW_DWN": "MJ/m^2/day",
+    "PRECTOTCORR": "mm/day",
+    "RH2M": "%",
+    "T2MDEW": "C",
+    "T2M_MAX": "C",
+    "T2M_MIN": "C",
+    "WS2M": "m/s"
+  }
+}

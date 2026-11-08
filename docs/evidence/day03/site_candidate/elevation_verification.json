@@ -1,0 +1,95 @@
+{
+  "queried_coordinate": {
+    "latitude": 11.55,
+    "longitude": 105.47
+  },
+  "retrieved_utc": "2026-11-08T08:09:05.900546+00:00",
+  "dataset": "Copernicus DEM GLO-30 (Public), COG tiles on AWS Open Data",
+  "tile": "Copernicus_DSM_COG_10_N11_00_E105_00_DEM",
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E105_00_DEM/Copernicus_DSM_COG_10_N11_00_E105_00_DEM.tif",
+  "http": {
+    "content_length": 49594021,
+    "etag": "\"9061198dfe1efed9992936e2d5720b30\"",
+    "last_modified": "Mon, 09 May 2022 14:04:05 GMT"
+  },
+  "coverage_ok": true,
+  "raster": {
+    "crs": "EPSG:4326",
+    "crs_wkt": "GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AXIS[\"Latitude\",NORTH],AXIS[\"Longitude\",EAST],AUTHORITY[\"EPSG\",\"4326\"]]",
+    "size_px": [
+      3600,
+      3600
+    ],
+    "pixel_size_deg": [
+      0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "nodata": null,
+    "dtype": "float32",
+    "bounds": [
+      104.99986111111112,
+      11.00013888888889,
+      105.99986111111112,
+      12.00013888888889
+    ],
+    "tags": {
+      "AREA_OR_POINT": "Point"
+    }
+  },
+  "pixel_row_col": [
+    1620,
+    1692
+  ],
+  "pixel_size_m_approx": {
+    "east_west": 30.3,
+    "north_south": 30.9
+  },
+  "point_value_m": 9.925993919372559,
+  "point_value_method": "value of the single 1-arc-second pixel that contains the coordinate (no interpolation)",
+  "window_statistics_m": {
+    "3x3": {
+      "half_width_px": 1,
+      "n_valid": 9,
+      "n_total": 9,
+      "min_m": 9.57668685913086,
+      "max_m": 9.925993919372559,
+      "mean_m": 9.741541226704916,
+      "median_m": 9.759333610534668,
+      "std_m": 0.11257934054891461,
+      "approx_extent_m": [
+        91,
+        93
+      ]
+    },
+    "11x11": {
+      "half_width_px": 5,
+      "n_valid": 121,
+      "n_total": 121,
+      "min_m": 9.560405731201172,
+      "max_m": 13.42915153503418,
+      "mean_m": 10.235358348562698,
+      "median_m": 9.88259506225586,
+      "std_m": 0.8823061394032816,
+      "approx_extent_m": [
+        333,
+        340
+      ]
+    },
+    "33x33": {
+      "half_width_px": 16,
+      "n_valid": 1089,
+      "n_total": 1089,
+      "min_m": 9.275778770446777,
+      "max_m": 14.630400657653809,
+      "mean_m": 10.146103896604316,
+      "median_m": 9.887946128845215,
+      "std_m": 0.7957846130105403,
+      "approx_extent_m": [
+        1000,
+        1019
+      ]
+    }
+  },
+  "surface_type_note": "GLO-30 is a Digital SURFACE Model (includes vegetation/buildings), not a bare-earth DTM",
+  "not_used": "NASA POWER/MERRA-2 grid-cell elevation is NOT used as farm elevation"
+}

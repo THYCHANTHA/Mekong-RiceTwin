@@ -1,0 +1,14 @@
+{
+  "cache_key": "85c6ab4086a57639cb2a45ce404c344b52b239f5408fb68ea0d4601c5037357b",
+  "endpoint": "https://power.larc.nasa.gov/api/temporal/daily/point",
+  "query": {
+    "community": "AG",
+    "end": "20231231",
+    "format": "JSON",
+    "latitude": "11.55",
+    "longitude": "105.47",
+    "parameters": "ALLSKY_SFC_SW_DWN,PRECTOTCORR,RH2M,T2MDEW,T2M_MAX,T2M_MIN,WS2M",
+    "start": "20190101",
+    "time-standard": "LST"
+  }
+}

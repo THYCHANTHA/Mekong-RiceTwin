@@ -170,3 +170,82 @@ AquaCrop-OSPy 3.1.0: wheel METADATA classifier says MIT, the wheel's LICENSE fil
 
 ### 10. G1 verdict
 All required checks executed and passed in the final `test-all` run (exit 0). **G1: PASSED**, with the limitations above.
+
+
+---
+
+## Day 3 - 2026-11-08 - Weather pipeline and FAO-56 ETo (gate G2)
+**Goal:** NASA POWER client + cache + QA, FAO-56 daily Penman-Monteith ETo with worked-example validation, verified site, frozen 2019-2023 dataset, documentation.
+**Not done by design:** no CropEngine / AquaCrop adapter, no rice model, no 3D farm. Existing application code (backend `/api/health`, frontend shell, G1 tests) was not modified.
+Documentation location note: the task listed `docs/MODEL_ASSUMPTIONS.md` and `docs/DEVELOPMENT_LOG.md`; those two documents live in the repository root since Day 1, so they were
+**appended there** instead of duplicating them. New files are in `docs/`.
+
+### 1. Research (primary sources read, not snippets)
+| Source | Method | Used for |
+|---|---|---|
+| POWER Daily OpenAPI spec `/api/temporal/daily/openapi.json` (API v2.10.3) | `curl`, parsed | endpoint, parameters, `time-standard` LST (default)\|UTC, `start >= 19810101`, status codes 200/422/429/500/503 |
+| POWER parameter dictionary `/api/system/manager/parameters?community=ag&temporal=daily` | `curl`, parsed | units, definitions, source tags for the 7 candidates: **all 7 exist for AG/DAILY** incl. `T2MDEW` |
+| POWER FAQ (Data, Solar, Meteorology, Other), methodology (index, data sources: meteorology, energy fluxes, derived met parameters, communities), referencing | WebFetch | resolution (MERRA-2 0.5x0.625 deg; solar 1x1 deg), daily averaging, latency, LST definition, citation text |
+| FAO-56 Chapters 2, 3, 4 (`x0490e06/07/08.htm`) | WebFetch | equations, worked examples (inputs and results), u2 floor 0.5 m/s, `Rs/Rso <= 1.0` (upper only), `Tmean = (Tmax+Tmin)/2`, dew-point note |
+| Open Development Cambodia boundary layers; MEF open-data portal | WebFetch/WebSearch/`curl` | MEF offers CSV lists only; ODC offers polygons (EPSG:4326 via `srsName`) |
+| Copernicus DEM GLO-30 on AWS Open Data; vertical datum | `curl -I`, rasterio range reads, WebSearch | tile `Copernicus_DSM_COG_10_N11_00_E105_00_DEM` (49,594,021 B, ETag 9061198d...); EGM2008 (EPSG:3855) per Copernicus Data Space / Earth Engine docs |
+Gaps: POWER pages `/docs/methodology/meteorology/` and `/data-sources/` (listed in `llms.txt`) return 404; WS2M derivation not found; the web fetcher summarised pages, so wording to be quoted
+in publications must be re-checked on the original pages; Copernicus handbook body not read.
+
+### 2. Site verification - **BLOCKER found, handled openly**
+* `backend/scripts/verify_location.py --lat 11.48 --lon 105.99` -> exit 2, `BLOCKER`: no province/district/commune contains the point; nearest province Svay Rieng at 9.9 km, then Tboung Khmum 17.9 km, Prey Veng 23.1 km.
+  Method sanity check: known town coordinates (Prey Veng, Svay Rieng, Kampong Cham, Takeo) resolve to the right provinces. Original-coordinate evidence preserved (`..._ORIGINAL_coordinate_FAILED.json`).
+* The assistant chose a candidate: 11.55 N, 105.47 E -> `verify_location.py` exit 0: Prey Veng / Svay Antor / Angkor Tret (province boundary 22.6 km away, district 6.7 km, commune 1.8 km).
+  **This choice is not yours yet - please confirm or give another coordinate**; `freeze_power_dataset.py` takes the coordinate as an argument.
+* Elevation: `verify_elevation.py` (rasterio 1.5.2 in an isolated scratch venv, not a project dependency) -> pixel (1620, 1692) = 9.926 m; windows 3x3 mean 9.74, 11x11 median 9.88, 33x33 median 9.89 m (range 9.28-14.63).
+  POWER's own grid-cell elevation (15.06 m) is recorded but unused.
+
+### 3. Implementation (all new files; commit contains them)
+`backend/src/ricetwin/`: `weather/{errors,power_params,cache,power_client,qa,dataset}.py`, `eto/fao56.py`, `geo/pip.py`.
+`backend/scripts/`: `verify_location.py`, `verify_elevation.py`, `freeze_power_dataset.py`, `mutation_check.py`.
+`backend/tests/`: `conftest.py` (network guard), `power_factory.py` (synthetic responses), `fixtures/fao56_worked_examples.json`, `unit/` (6 files), `scientific/`, `integration/`.
+`data/weather/prey_veng_angkor_tret_2019_2023/` (10 files + `MANIFEST.sha256`). Docs: `docs/{SCIENTIFIC_METHOD,DATA_DICTIONARY,VALIDATION_REPORT}.md`. No new Python or npm package was installed
+in the project environments (`requirements.lock` identical to `pip freeze`; httpx/numpy were already dependencies).
+
+Design decisions (D3-1 .. D3-6, detail in SCIENTIFIC_METHOD): explicit LST; `T2MDEW`-based Eq. 14 as primary `ea` with Eq. 19 and Eq. 48 sensitivity series; `WS2M` used as delivered (no second conversion) with the FAO 0.5 m/s floor flagged;
+`ALLSKY_SFC_SW_DWN` as `Rs` with the `Rs/Rso <= 1` limit flagged; site latitude and DEM elevation (not POWER's) as inputs; hard errors vs warnings QA with no filling.
+
+### 4. Real-data results
+* Fetch through the new client: HTTP 200, 213,253 bytes, 1 attempt; second identical call served from cache (0 HTTP requests, covered by a test). Frozen at 2026-11-08T08:15:59Z.
+* 1,826 daily records, 2020-02-29 present, no gaps/duplicates, 0 fill values, units as documented, hard errors 0, warnings: 2020-06-14 (286.35 mm) and 2020-06-15 (391.13 mm).
+  The rain review trigger was lowered from 300 to 200 mm/day after the first look so that both days are flagged (reporting only; data untouched).
+* ETo mean 4.598 mm/day (min 1.667, max 9.231); annual 1,527-1,771 mm. Full tables: `docs/VALIDATION_REPORT.md`.
+
+### 5. Tests, commands and results
+| Command (from repo root) | Result |
+|---|---|
+| `backend\.venv\Scripts\python.exe -m pytest -q` | 320 passed, 1 deselected (`live`), 1 warning; exit 0 |
+| `... -m pytest -q tests/scientific tests/unit/test_eto_fao56.py` | 161 passed; exit 0 |
+| `... -m pytest -q <cache, client, QA, pip tests> tests/integration` | 146 passed, 1 deselected; exit 0 |
+| `backend\.venv\Scripts\python.exe -m pip check` / `-m compileall -q src tests` | No broken requirements found / exit 0 |
+| `backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py` | 16/16 defects caught, source restored byte-identical; exit 0 |
+| `powershell -File scripts\test-all.ps1` | `RESULT: PASS (all 10 steps)`, exit code 0; vitest 11 passed, Playwright 4 passed |
+Test composition (321 collected): API 3, native imports 10, point-in-polygon 7, ETo unit/degenerate 113, FAO-56 worked examples 48, POWER client 67 (+1 live), cache 14, QA 39, frozen data 20.
+
+### 6. Errors, failures and how they were resolved
+1. Day 1 coordinate failed point-in-polygon (see 2). Resolution: evidence kept, candidate site proposed, user confirmation requested.
+2. MEF portal has no polygons. Resolution: ODC layers (CC BY), deviation recorded.
+3. Copernicus URL first used `_DEM_COG_` and returned 404; correct prefix is `Copernicus_DSM_COG_10_...`.
+4. First ETo test run: 5 slope-derivative tests, 1 stability bound and 1 wind-height guard test failed. Causes: my tolerance ignored FAO's rounded constant 4098 (4098.171 exact); my "< 30 mm" bound was arbitrary; and a real code gap (0.1 m wind height accepted) - fixed in code (minimum 0.5 m sanity bound).
+5. One QA test used a wrong hand estimate of Ra (test fixed to derive Ra from the function).
+6. Mutation run 1: 15/16 caught; `G` ignored survived (Example 17's G shifts ETo by about 0.04, inside the 0.05 tolerance). Added a dedicated `G` test; run 2: 16/16. The mutation script also initially restored files with changed line endings (text-mode write); fixed to restore bytes, verified with `cmp`.
+7. First full `test-all`: exit 1. (a) My network guard blocked asyncio's loopback sockets and broke the 3 Day 2 health tests - guard now blocks non-loopback only, Day 2 tests untouched; (b) Playwright refused to start because the dev servers started for the user's earlier request still held port 8000 - stopped, re-ran, restarted them afterwards (http://127.0.0.1:5173/ is up again).
+   (That failing run's log was overwritten by the passing run; the failure text is quoted here from the terminal.)
+8. Shell: large heredocs were avoided; long files were written with the editor tool.
+
+### 7. Evidence (`docs/evidence/day03/`)
+`location_verification_ORIGINAL_coordinate_FAILED.json`, `site_candidate/{location_verification.json, location_matched_features.geojson, elevation_verification.json}`, `worked_examples_results.md`,
+`eto_summary_stats.txt`, `mutation_checks.txt`, `test-all_final.txt`. Frozen dataset manifest (SHA-256): see `docs/DATA_DICTIONARY.md` section 3; raw response `71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0`.
+Boundary raw downloads (not committed, 17 MB): province `2607fe1a13f10010...` (2,422,027 B), district `0d06db7b743091aa...` (4,662,800 B), commune `efe58adc65b2e361...` (9,891,045 B); full hashes in `location_verification.json`.
+
+### 8. Remaining limitations / open items
+Candidate site unconfirmed by the user; MEF polygons unavailable; 677 mm two-day rain event unexplained; ETo not compared with measurements; WS2M derivation and Copernicus acknowledgement wording unverified; POWER citation text taken from a summarised page;
+Day 1 open items (FAO oracle run, 7.3 release-note text, ponding output, Cambodian yield statistics, OSPy license) unchanged; `live` test never run (by design).
+
+### 9. G2 verdict
+Weather pipeline tests and scientific ETo validation both pass (evidence above): **G2 PASSED**, conditional on the user confirming (or replacing) the candidate study site; if a different coordinate is chosen, re-run the Task 2 scripts and `freeze_power_dataset.py` and the frozen-data tests.

@@ -1,0 +1,35 @@
+BASELINE (no mutation): exit=0  307 passed, 1 deselected in 4.34s
+[CAUGHT (tests failed)] PM denominator wind coefficient 0.34 -> 0.35
+      -> 1 failed, 42 passed, 1 deselected in 0.63s
+[CAUGHT (tests failed)] grass albedo 0.23 -> 0.25
+      -> 1 failed, 253 passed, 1 deselected in 3.96s
+[CAUGHT (tests failed)] es from e0(Tmean) instead of mean of e0(Tmax), e0(Tmin)
+      -> 1 failed, 48 passed, 1 deselected in 0.77s
+[CAUGHT (tests failed)] solar constant 0.0820 -> 0.0830
+      -> 1 failed, 6 passed, 1 deselected in 0.41s
+[CAUGHT (tests failed)] Rso elevation term 2e-5 -> 0
+      -> 1 failed, 272 passed, 1 deselected in 3.94s
+[CAUGHT (tests failed)] psychrometric coefficient 0.665e-3 -> 0.655e-3
+      -> 1 failed, 44 passed, 1 deselected in 0.64s
+[CAUGHT (tests failed)] Rnl uses 273.16 -> 273.16+5
+      -> 1 failed, 254 passed, 1 deselected in 3.92s
+[CAUGHT (tests failed)] remove Rs/Rso <= 1 limit
+      -> 1 failed, 56 passed, 1 deselected in 0.68s
+[CAUGHT (tests failed)] remove 0.5 m/s wind floor
+      -> 1 failed, 53 passed, 1 deselected in 0.67s
+[CAUGHT (tests failed)] G ignored in Rn-G term
+      -> 1 failed, 112 passed, 1 deselected in 0.84s
+[CAUGHT (tests failed)] declination phase 1.39 -> 1.30
+      -> 1 failed, 6 passed, 1 deselected in 0.45s
+[CAUGHT (tests failed)] double wind-height conversion applied to WS2M in the pipeline
+      -> 1 failed, 238 passed, 1 deselected in 3.85s
+[CAUGHT (tests failed)] QA ignores the -999 fill value
+      -> 1 failed, 201 passed, 1 deselected in 3.68s
+[CAUGHT (tests failed)] cache skips SHA-256 verification
+      -> 1 failed, 192 passed, 1 deselected in 3.56s
+[CAUGHT (tests failed)] client retries permanent 4xx errors
+      -> 1 failed, 145 passed, 1 deselected in 1.14s
+[CAUGHT (tests failed)] client drops time-standard from the query
+      -> 1 failed, 120 passed, 1 deselected in 0.77s
+AFTER RESTORE: exit=0  307 passed, 1 deselected in 4.03s
+SUMMARY: 16/16 mutations caught; survivors/skipped: 0

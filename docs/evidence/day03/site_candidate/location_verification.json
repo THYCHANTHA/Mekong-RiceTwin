@@ -1,0 +1,91 @@
+{
+  "queried_coordinate": {
+    "latitude": 11.55,
+    "longitude": 105.47,
+    "datum": "WGS84 (EPSG:4326)"
+  },
+  "method": "planar even-odd ray casting in lon/lat (ricetwin.geo.pip), boundary-aware",
+  "datasets": {
+    "province": {
+      "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ODCambodia%3Abasemap_province&outputFormat=application%2Fjson&srsName=EPSG:4326",
+      "retrieved_utc": "2026-11-08T08:07:28.718946+00:00",
+      "bytes": 2422027,
+      "sha256": "2607fe1a13f100102cf3e678bc77fcc50cd899acc077c78541ab16086b82af8f",
+      "feature_count": 25,
+      "crs": "urn:ogc:def:crs:EPSG::4326"
+    },
+    "district": {
+      "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ODCambodia%3Abasemap_district&outputFormat=application%2Fjson&srsName=EPSG:4326",
+      "retrieved_utc": "2026-11-08T08:07:28.714942+00:00",
+      "bytes": 4662800,
+      "sha256": "0d06db7b743091aa8fb83d105c26b123eef96a1d7190485352865fd1eb19b5bc",
+      "feature_count": 197,
+      "crs": "urn:ogc:def:crs:EPSG::4326"
+    },
+    "commune": {
+      "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ODCambodia%3Abasemap_commune&outputFormat=application%2Fjson&srsName=EPSG:4326",
+      "retrieved_utc": "2026-11-08T08:07:28.708942+00:00",
+      "bytes": 9891045,
+      "sha256": "efe58adc65b2e3610364aa0a1a87390e96fa351c551eabf1026e7131c0d77e70",
+      "feature_count": 1633,
+      "crs": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "matches": {
+    "province": [
+      {
+        "where": "inside",
+        "properties": {
+          "objectid": 14,
+          "level": 1,
+          "hrname": "Prey Veng",
+          "hrpcode": "KH14",
+          "hrparent": "KH",
+          "pro_code": 14
+        },
+        "distance_to_polygon_boundary_m": 22560.5
+      }
+    ],
+    "district": [
+      {
+        "where": "inside",
+        "properties": {
+          "level": 2,
+          "hrname": "Svay Antor",
+          "hrpcode": "KH1413",
+          "hrparent": "KH14",
+          "dis_name": "Svay Antor",
+          "dis_code": 1413,
+          "pro_code": 14
+        },
+        "distance_to_polygon_boundary_m": 6691.9
+      }
+    ],
+    "commune": [
+      {
+        "where": "inside",
+        "properties": {
+          "objectid": 1003,
+          "level": 3,
+          "hrname": "Angkor Tret",
+          "hrpcode": "KH141301",
+          "hrparent": "KH1413",
+          "com_name": "Angkor Tret",
+          "com_code": 141301,
+          "dis_code": 1413,
+          "pro_code": 14
+        },
+        "distance_to_polygon_boundary_m": 1833.5
+      }
+    ]
+  },
+  "inside_cambodia_province_union": true,
+  "verdict": "OK: exactly one province, one district and one commune contain the coordinate",
+  "dataset_provenance": {
+    "publisher": "Open Development Cambodia (OD Mekong Datahub), layer ODCambodia:basemap_{province,district,commune}",
+    "origin": "OCHA via HDX; Department of Geography, Ministry of Land Management, Urban Planning and Construction (2008), unofficially updated 2014",
+    "license": "Creative Commons Attribution (HDX CC BY 4.0 as stated on the dataset page)",
+    "reference_date": "2014-10-14 (dataset page: uploaded 2016-09-21, last modified 2023-12-04)",
+    "note": "This is NOT the MEF portal: data.mef.gov.kh publishes CSV name lists (2025) but no polygon layer was found."
+  }
+}

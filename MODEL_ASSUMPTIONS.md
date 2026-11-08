@@ -83,3 +83,37 @@ These thresholds may only be changed by an ADR entry in `docs/decisions/` that s
 1. Ask FAO (copyright@fao.org / Maher.Salman@fao.org) for permission to publish validation comparisons or to redistribute anything derived from AquaCrop 7.3? (Contact addresses are in the FAO notice [V].)
 2. Calibrate crop to a literature yield target, or present potential-yield scenarios only? (Decide Day 4 after seeing sensitivity.)
 3. Is a non-AquaCrop flood-damage indicator wanted (S-1)? (Decide Day 6.)
+
+
+---
+
+## Day 3 update (2026-11-08) - weather, ETo and site
+
+Appended, not rewritten. Details: `docs/SCIENTIFIC_METHOD.md`, `docs/DATA_DICTIONARY.md`, `docs/VALIDATION_REPORT.md`.
+
+### Correction of a Day 1 statement (S-site)
+Section 2 above says the farm location (11.48 N, 105.99 E) is "a Mekong-floodplain point in south-east Cambodia" and the Day 1 log says "Prey Veng / Kampong Cham area". **That was wrong.**
+Point-in-polygon against 25 Cambodian province polygons found the point inside none of them (nearest: Svay Rieng, 9.9 km away), i.e. it lies in Vietnam.
+Evidence: `docs/evidence/day03/location_verification_ORIGINAL_coordinate_FAILED.json`. The Day 1 smoke test and the 2023 sample file therefore describe a
+location outside Cambodia; they remain valid as a toolchain test only.
+
+### New study site (candidate, needs user confirmation)
+11.55 N, 105.47 E - Prey Veng province, Svay Antor district, Angkor Tret commune (22.6 km inside the province boundary). It was selected by the assistant as an interior point of a
+rice-growing province after the Day 1 point failed; it is **not** a surveyed farm. Elevation 9.93 m (Copernicus DEM GLO-30 surface model, point pixel). Tag: [S] synthetic site.
+Boundary data are from Open Development Cambodia (OCHA/HDX, MLMUPC 2008, updated 2014, CC BY); the MEF portal offers CSV lists only (no polygons) - a deviation from the task text.
+
+### Weather inputs
+| Item | Tag | Statement |
+|---|---|---|
+| NASA POWER AG daily, LST, 2019-2023, 7 parameters | [V] real, gridded | 1,826 days, 0 fill values, 0 hard QA errors; meteorology 0.5 x 0.625 deg, radiation 1 x 1 deg; **not farm measurements** |
+| 2020-06-14/15 rainfall 286 and 391 mm/day | [A] unverified | kept and flagged; 2020 total 2,533 mm (1,856 mm without them) |
+| FAO-56 PM ETo | [V] code validated against FAO-56 worked examples (tolerance 0.05 mm/day) | not compared with measured ETo |
+| Humidity method | [L] | `T2MDEW` is a daily mean, not FAO's early-morning dew point; primary is 3.5-4.4 % above the Eq. 19 variant per year |
+| WS2M | [A] | already 2 m; derivation not found in the POWER pages read |
+
+New limitations: S-11 gridded precipitation may smooth or exaggerate storms (the 677 mm two-day event); S-12 wind and humidity at 0.5 x 0.625 deg; S-13 radiation grid is coarser than the meteorology grid.
+
+### Status of earlier open items
+* "Farm point's province/elevation not verified" -> **done, and it failed**; replaced by the candidate site above.
+* "NASA POWER resolution/acknowledgement text not read" -> **read** (DATA_DICTIONARY section 2, 5).
+* "FAO oracle not run", "7.3 release-note text", "ponding output", "Cambodian yield statistics", OSPy license discrepancy -> **unchanged** (still open).

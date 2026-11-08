@@ -1,0 +1,118 @@
+{
+  "_purpose": "Inputs and published results transcribed by hand from FAO Irrigation and Drainage Paper 56 (Allen et al., 1998) for independent testing of ricetwin.eto.fao56. Nothing here is produced by our code.",
+  "_transcribed_on": "2026-11-08",
+  "tolerances": {
+    "eto_mm_per_day": 0.05,
+    "eto_note": "Pre-registered on Day 1 (MODEL_ASSUMPTIONS section 7). Never changed to make a test pass.",
+    "intermediate_rule": "abs tolerance = 1.5 x 10^-decimals, i.e. 1.5 units of the last printed decimal place. Declared on Day 3 before the first comparison; accounts for FAO's rounding of printed intermediates."
+  },
+  "sources": {
+    "chapter3": "https://www.fao.org/4/x0490e/x0490e07.htm (Chapter 3 - Meteorological data)",
+    "chapter4": "https://www.fao.org/4/x0490e/x0490e08.htm (Chapter 4 - Determination of ETo)"
+  },
+  "examples": {
+    "ex17_bangkok_monthly_april": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e08.htm", "section": "Chapter 4, Example 17 (ten-day or monthly time step)"},
+      "description": "Bangkok, Thailand, mean April climate, J = 105 (mid-month).",
+      "inputs": {
+        "latitude_deg": {"value": 13.73, "note": "13 deg 44 min N"},
+        "elevation_m": {"value": 2},
+        "doy": {"value": 105},
+        "tmax_c": {"value": 34.8}, "tmin_c": {"value": 25.6},
+        "ea_kpa": {"value": 2.85, "note": "measured, given in the example"},
+        "u2_m_s": {"value": 2.0},
+        "sunshine_hours_n": {"value": 8.5},
+        "tmean_april_c": {"value": 30.2}, "tmean_march_c": {"value": 29.2}
+      },
+      "expected": {
+        "pressure_kpa": {"value": 101.3, "decimals": 1},
+        "gamma_kpa_per_c": {"value": 0.0674, "decimals": 4},
+        "delta_kpa_per_c": {"value": 0.246, "decimals": 3},
+        "e0_tmax_kpa": {"value": 5.56, "decimals": 2}, "e0_tmin_kpa": {"value": 3.28, "decimals": 2},
+        "es_kpa": {"value": 4.42, "decimals": 2}, "vpd_kpa": {"value": 1.57, "decimals": 2},
+        "ra_mj_m2_day": {"value": 38.06, "decimals": 2}, "daylight_hours": {"value": 12.31, "decimals": 2},
+        "n_over_N": {"value": 0.69, "decimals": 2},
+        "rs_mj_m2_day": {"value": 22.65, "decimals": 2}, "rso_mj_m2_day": {"value": 28.54, "decimals": 2},
+        "rs_over_rso": {"value": 0.79, "decimals": 2},
+        "rns_mj_m2_day": {"value": 17.44, "decimals": 2}, "rnl_mj_m2_day": {"value": 3.11, "decimals": 2},
+        "rn_mj_m2_day": {"value": 14.33, "decimals": 2}, "g_mj_m2_day": {"value": 0.14, "decimals": 2},
+        "eto_mm_day": {"value": 5.72, "decimals": 2, "published_rounded": 5.7}
+      },
+      "source_inconsistencies": ["gamma printed as 0.0674 in the parameter list but 0.0667 in the final ETo line of the example; 0.0674 used (0.665e-3 x 101.3 = 0.06736)."]
+    },
+    "ex18_uccle_daily_6_july": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e08.htm", "section": "Chapter 4, Example 18 (daily time step)"},
+      "description": "Uccle (Brussels), Belgium, 6 July, J = 187.",
+      "inputs": {
+        "latitude_deg": {"value": 50.80, "note": "50 deg 48 min N"},
+        "elevation_m": {"value": 100},
+        "doy": {"value": 187},
+        "tmax_c": {"value": 21.5}, "tmin_c": {"value": 12.3},
+        "rh_max_pct": {"value": 84}, "rh_min_pct": {"value": 63},
+        "wind_km_per_h_at_10m": {"value": 10, "note": "printed as 10 km/h = 2.78 m/s; the exact conversion 10/3.6 reproduces the printed u2 = 2.078"},
+        "wind_measurement_height_m": {"value": 10},
+        "sunshine_hours_n": {"value": 9.25}
+      },
+      "expected": {
+        "u2_m_s": {"value": 2.078, "decimals": 3},
+        "pressure_kpa": {"value": 100.1, "decimals": 1},
+        "gamma_kpa_per_c": {"value": 0.0666, "decimals": 4},
+        "delta_kpa_per_c": {"value": 0.122, "decimals": 3},
+        "e0_tmax_kpa": {"value": 2.564, "decimals": 3}, "e0_tmin_kpa": {"value": 1.431, "decimals": 3},
+        "es_kpa": {"value": 1.997, "decimals": 3}, "ea_kpa": {"value": 1.409, "decimals": 3}, "vpd_kpa": {"value": 0.589, "decimals": 3},
+        "ra_mj_m2_day": {"value": 41.09, "decimals": 2}, "daylight_hours": {"value": 16.1, "decimals": 1},
+        "n_over_N": {"value": 0.57, "decimals": 2},
+        "rs_mj_m2_day": {"value": 22.07, "decimals": 2}, "rso_mj_m2_day": {"value": 30.90, "decimals": 2},
+        "rs_over_rso": {"value": 0.71, "decimals": 2},
+        "rns_mj_m2_day": {"value": 17.00, "decimals": 2}, "rnl_mj_m2_day": {"value": 3.71, "decimals": 2},
+        "rn_mj_m2_day": {"value": 13.28, "decimals": 2},
+        "eto_mm_day": {"value": 3.88, "decimals": 2, "published_rounded": 3.9}
+      },
+      "source_inconsistencies": [
+        "es is printed as '(2.564 + 1.431) = 1.997' (division by 2 omitted in the text, value is correct).",
+        "N is printed as 16.1 and once as 16.3; 16.1 used (n/N = 0.57 either way).",
+        "u2 printed with a decimal comma ('2,078')."
+      ]
+    },
+    "ch3_ex2_pressure_gamma": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Example 2"},
+      "inputs": {"elevation_m": {"value": 1800}},
+      "expected": {"pressure_kpa": {"value": 81.8, "decimals": 1}, "gamma_kpa_per_c": {"value": 0.054, "decimals": 3}}
+    },
+    "ch3_ex3_mean_saturation_vapour_pressure": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Example 3"},
+      "inputs": {"tmax_c": {"value": 24.5}, "tmin_c": {"value": 15.0}},
+      "expected": {"e0_tmax_kpa": {"value": 3.075, "decimals": 3}, "e0_tmin_kpa": {"value": 1.705, "decimals": 3}, "es_kpa": {"value": 2.39, "decimals": 2}, "e0_at_mean_temperature_19.75_kpa": {"value": 2.30, "decimals": 2}}
+    },
+    "ch3_ex5_ea_from_rh": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Examples 5 and 6"},
+      "inputs": {"tmin_c": {"value": 18.0}, "rh_max_pct": {"value": 82}, "tmax_c": {"value": 25.0}, "rh_min_pct": {"value": 54}},
+      "expected": {"e0_tmin_kpa": {"value": 2.064, "decimals": 3}, "e0_tmax_kpa": {"value": 3.168, "decimals": 3}, "ea_eq17_kpa": {"value": 1.70, "decimals": 2}, "ea_eq19_kpa": {"value": 1.78, "decimals": 2}, "vpd_eq17_kpa": {"value": 0.91, "decimals": 2}},
+      "note": "Eq.19 uses RHmean = (82 + 54)/2 = 68 %. The es value of Example 6 is not transcribed (the page text could not be read unambiguously)."
+    },
+    "ch3_ex8_9_ra_and_daylight": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Examples 8 and 9"},
+      "description": "3 September at 20 deg S, J = 246.",
+      "inputs": {"latitude_deg": {"value": -20.0}, "doy": {"value": 246}},
+      "expected": {"dr": {"value": 0.985, "decimals": 3}, "declination_rad": {"value": 0.120, "decimals": 3}, "sunset_hour_angle_rad": {"value": 1.527, "decimals": 3}, "ra_mj_m2_day": {"value": 32.2, "decimals": 1}, "daylight_hours": {"value": 11.7, "decimals": 1}}
+    },
+    "ch3_ex10_rs_from_sunshine": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Example 10"},
+      "description": "Rio de Janeiro, May, J = 135, 220 h sunshine in the month = 7.1 h/day.",
+      "inputs": {"latitude_deg": {"value": -22.90}, "doy": {"value": 135}, "sunshine_hours_n": {"value": 7.1}},
+      "expected": {"ra_mj_m2_day": {"value": 25.1, "decimals": 1}, "daylight_hours": {"value": 10.9, "decimals": 1}, "rs_mj_m2_day": {"value": 14.5, "decimals": 1}},
+      "source_inconsistencies": ["the example header gives latitude -22.70 deg in one place and -22.90 deg (-0.40 rad) elsewhere; -22.90 used."]
+    },
+    "ch3_ex11_12_net_radiation": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Examples 11 and 12"},
+      "description": "Rio de Janeiro, May.",
+      "inputs": {"tmax_c": {"value": 25.1}, "tmin_c": {"value": 19.1}, "ea_kpa": {"value": 2.1}, "rs_mj_m2_day": {"value": 14.5}, "rso_mj_m2_day": {"value": 18.8}},
+      "expected": {"rs_over_rso": {"value": 0.77, "decimals": 2}, "rnl_mj_m2_day": {"value": 3.5, "decimals": 1}, "rns_mj_m2_day": {"value": 11.1, "decimals": 1}, "rn_mj_m2_day": {"value": 7.6, "decimals": 1}}
+    },
+    "ch3_ex14_wind_height": {
+      "source": {"url": "https://www.fao.org/4/x0490e/x0490e07.htm", "section": "Chapter 3, Example 14"},
+      "inputs": {"uz_m_s": {"value": 3.2}, "z_m": {"value": 10}},
+      "expected": {"u2_m_s": {"value": 2.4, "decimals": 1}}
+    }
+  }
+}
