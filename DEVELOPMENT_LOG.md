@@ -334,3 +334,10 @@ Re-sequencing note: the original plan had 3D work after the API; the Day 6 brief
   SwiftShader (software): **~12 fps** both views. Scene: 45 draw calls, 66,986 triangles, 41 geometries, 3 textures. Files: `docs/evidence/day06/perf_*.json`. One machine, one resolution: not a benchmark.
 * **Not done / not tested:** mutation suite was **not re-run** (no mutated source file changed; the new backend module is not in its list); no test on other GPUs, phones or browsers other than Chromium; bundle is one 1.27 MB chunk (three.js), no code-splitting; no real engine result displayed (none can be served: no API route yet); canal water is decorative.
 * Visual verdict from my own screenshots (seedling, tillering, dry day, ripening, plot close-up): the scene reads as a bunded paddy with canals, standing water over plants that change by stage; plant geometry is stylised, not photoreal.
+
+### Day 6 addendum (same day) - decorative scenery and sunrise background, frontend only
+Request: "add some objects to feel like real people; background like the second image" (Cambodian sunrise over rice fields with sugar palms).
+* Added (all generated in code, no assets): `SkyBackdrop` (sunrise dome + baked environment map), `Scenery` (56 instanced sugar palms, 150-tree horizon line, 3 stilt houses, 4 farmers in conical hats, seedling bundles), warm low-sun lighting, larger ground, fog, lower default camera, more reflective water material.
+* Honesty: scenery is labelled in the HUD as decorative and not simulated; farmers' pose follows only the visual stage; nothing in the contract, adapter, backend or fixture changed. The two reference photos are not in the repository.
+* First grading was wrong (mustard grass, flat water, camera too high to show the sky); fixed after viewing screenshots.
+* Tests added: `viz/scenery.test.ts` (8) and one E2E test (scenery counts, HUD label, pose by stage, draw calls < 120) on both renderers. No existing test changed in this addendum.

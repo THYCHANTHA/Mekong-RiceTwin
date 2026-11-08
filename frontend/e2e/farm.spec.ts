@@ -41,6 +41,7 @@ interface FarmHook {
   controlsEnabled: boolean
   selectedPlot: string | null
   plots: Record<string, PlotProbe>
+  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean }
 }
 const hook = (page: Page) => page.evaluate(() => (window as unknown as { __RICETWIN_FARM__?: FarmHook }).__RICETWIN_FARM__ ?? null)
 
@@ -201,6 +202,29 @@ test.describe('G5: interactive 3D farm driven by the selected simulation day', (
     }
     expect(heights[1], 'plants are larger at tillering than at the seedling stage').toBeGreaterThan(heights[0])
     expect(heights[2]).toBeGreaterThan(heights[0])
+    expect(errors).toEqual([])
+  })
+
+  test('decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage', async ({ page }) => {
+    const errors = trackBrowserErrors(page)
+    await openFarm(page)
+    await expect(page.getByTestId('scenery-note')).toContainText('decorative scenery, not simulated')
+    await expect.poll(async () => (await hook(page))!.scenery.farmers).toBe(4)
+    let sc = (await hook(page))!.scenery
+    expect(sc.palms).toBe(56)
+    expect(sc.trees).toBe(150)
+    expect(sc.huts).toBe(3)
+    // Young crop: planters bend and seedling bundles lie in the water.
+    await goToDay(page, 3)
+    await expect.poll(async () => (await hook(page))!.scenery.farmerPose).toBe('bending')
+    expect((await hook(page))!.scenery.bundlesVisible).toBe(true)
+    // Ripening crop: farmers stand upright, no bundles.
+    await goToDay(page, N - 5)
+    await expect.poll(async () => (await hook(page))!.scenery.farmerPose).toBe('upright')
+    sc = (await hook(page))!.scenery
+    expect(sc.bundlesVisible).toBe(false)
+    // Scenery is cheap: instanced palms/trees keep the draw-call count modest.
+    expect((await hook(page))!.drawCalls).toBeLessThan(120)
     expect(errors).toEqual([])
   })
 

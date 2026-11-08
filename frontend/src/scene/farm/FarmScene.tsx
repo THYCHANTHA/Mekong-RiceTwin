@@ -7,6 +7,8 @@ import { DrainageOutlets, VapourHaze } from './FarmIndicators'
 import { IrrigationCanals } from './IrrigationCanals'
 import { PlotSelector } from './PlotSelector'
 import { RicePlots } from './RicePlots'
+import { Scenery } from './Scenery'
+import { SkyBackdrop } from './SkyBackdrop'
 import { SceneLighting } from './SceneLighting'
 import { farmState, plotProbe } from './farmTestHook'
 import { PLOT_LAYOUTS } from '../../viz/plots'
@@ -108,16 +110,18 @@ export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: 
     <SceneErrorBoundary>
       <div className="scene-host" data-testid="farm-scene-host">
         <Canvas
-          camera={{ position: OVERVIEW_POSITION, fov: 45, near: 0.1, far: 400 }}
+          camera={{ position: OVERVIEW_POSITION, fov: 45, near: 0.1, far: 900 }}
           dpr={[1, 1.5]}
           gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
           onCreated={() => setReady(true)}
         >
-          <color attach="background" args={['#bfe0f2']} />
-          <fog attach="fog" args={['#bfe0f2', 90, 220]} />
+          <color attach="background" args={['#f3c892']} />
+          <fog attach="fog" args={['#f6cf9d', 110, 560]} />
           <Suspense fallback={null}>
+            <SkyBackdrop />
             <SceneLighting />
             <FarmTerrain />
+            <Scenery stage={state.visual.stage} />
             <IrrigationCanals />
             <RicePlots state={state} />
             <VapourHaze intensity={state.visual.vapourIntensity} />

@@ -10,15 +10,15 @@ function makeGroundTexture(): DataTexture {
     for (let x = 0; x < size; x++) {
       const i = (y * size + x) * 4
       const n = 0.82 + 0.18 * hash01(y * size + x, 3)
-      data[i] = Math.round(120 * n)
+      data[i] = Math.round(88 * n)
       data[i + 1] = Math.round(150 * n)
-      data[i + 2] = Math.round(70 * n)
+      data[i + 2] = Math.round(58 * n)
       data[i + 3] = 255
     }
   }
   const t = new DataTexture(data, size, size, RGBAFormat, UnsignedByteType)
   t.wrapS = t.wrapT = RepeatWrapping
-  t.repeat.set(40, 40)
+  t.repeat.set(110, 110)
   t.colorSpace = SRGBColorSpace
   t.generateMipmaps = true
   t.minFilter = LinearMipmapLinearFilter
@@ -32,7 +32,7 @@ export function FarmTerrain() {
   useEffect(() => () => texture.dispose(), [texture])
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
-      <planeGeometry args={[220, 220]} />
+      <planeGeometry args={[640, 640]} />
       <meshStandardMaterial map={texture} roughness={1} />
     </mesh>
   )

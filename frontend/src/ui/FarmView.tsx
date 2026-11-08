@@ -36,6 +36,7 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
           {scene.scientific.pondedWaterMm > 0 ? fmtMm(scene.scientific.pondedWaterMm) : '0.0 mm - no standing water'}
         </span>
         <span className="hud-note">Water and bunds are drawn {VISUAL.WATER_VERTICAL_EXAGGERATION}&times; taller than real scale (display only).</span>
+        <span className="hud-note" data-testid="scenery-note">Sky, people, palms and houses are decorative scenery, not simulated.</span>
       </div>
       <div className="hud hud-top-right" role="group" aria-label="Camera" data-testid="camera-controls">
         <span className="hud-title">Camera</span>

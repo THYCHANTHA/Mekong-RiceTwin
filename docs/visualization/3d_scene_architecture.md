@@ -30,6 +30,8 @@ scene/farm/*  (R3F: draws `visual`)      ui/*  (DOM: shows `scientific`, formatt
 ```
 FarmScene.tsx            Canvas + WebGL2 check + SceneErrorBoundary + loading overlay
 ├─ SceneLighting.tsx     hemisphere + one directional light (no shadow maps)
+├─ SkyBackdrop.tsx       sunrise sky dome (one shader) + a baked environment map for water/plant reflections
+├─ Scenery.tsx           DECORATIVE: sugar palms, tree-line (instanced), 3 stilt houses, 4 farmers in conical hats, seedling bundles
 ├─ FarmTerrain.tsx       ground plane, 64×64 procedural noise texture (generated in code)
 ├─ IrrigationCanals.tsx  north supply canal, south drainage canal, west feeder (banks + decorative water)
 ├─ RicePlots.tsx         six plots: soil bed, RicePlants, WaterSurface; plus the Bunds lattice
@@ -53,8 +55,18 @@ UI (DOM): `FarmView` (layout + HUD) · `SimulationTimeline` · `SimulationContro
 ## 4. Plot model
 The backend simulates **one field-average result**. P1–P6 are **visualization subdivisions** of it. They show identical values, and the inspector says so. Nothing is invented per plot.
 
+## 4b. Decorative scenery (added after the first G5 review; frontend only)
+Purpose: make the scene feel like a Cambodian paddy at sunrise (sky, sugar palms, stilt houses, planters in the water), as requested.
+* **Not data.** Nothing here reads simulation values except the farmers' **pose**, which follows the *visual stage* (bending to plant/weed at seedling and tillering, upright at reproductive and ripening) and the seedling bundles, which are shown only at the seedling stage.
+  Farmers are not labour, workers or any model quantity. A HUD note says so permanently ("Sky, people, palms and houses are decorative scenery, not simulated").
+* Placement is pure and deterministic (`viz/scenery.ts`, tested): palms (56, 11-18 m tall) and houses (3) are kept outside the field+canal rectangle; the tree-line (150 low trees) is 105+ m away; farmers stand inside plot interiors.
+* Everything is generated in code: palm crown geometry (`sceneryGeometry.ts`), person = primitives (cylinders, sphere, cone hat), huts = boxes + pyramid roof, sky = shader. **No third-party model, texture or image; no licence to track.** The two reference photographs supplied by the user were used only as visual guidance and are not included in the repository.
+* Cost: palms and trees are instanced (2 + 1 draw calls); the rest are a few dozen small meshes. Draw calls stay below the 120 asserted in the E2E test.
+* Camera: the default overview camera was lowered ([21, 7.5, 25]) so the horizon, sky and palms are visible; presets (top view, focus plot) unchanged. Far plane 900, ground 640 m, fog 110-560 m.
+* Lighting: low warm sun on the left of the default view (same direction as the sun in the sky), hemisphere fill, environment intensity 0.45. First attempt (stronger orange light and environment) turned the grass mustard and flattened the water; toned down after a screenshot review.
+
 ## 5. Assets and licences
-**No third-party asset is used.** All geometry is generated in code (`riceGeometry.ts`, box/plane primitives); the only textures (ground noise 64×64, haze disc 16×16) are generated in code with a deterministic hash. No fonts are fetched (plot labels are DOM via `<Html>`). Libraries (three, R3F, drei) are the pinned dependencies of Day 2.
+**No third-party asset is used.** All geometry is generated in code (`riceGeometry.ts`, `sceneryGeometry.ts`, box/plane/cylinder/cone primitives); the only textures (ground noise 64×64, haze disc 16×16) are generated in code with a deterministic hash. No fonts are fetched (plot labels are DOM via `<Html>`). Libraries (three, R3F, drei) are the pinned dependencies of Day 2.
 
 ## 6. Performance design
 * Plants: one `InstancedMesh` per plot (1 482 hills in 6 draw calls). Shared stage geometries (at most 80 triangles per hill) built once. Raycasting disabled on plants/water; clicks hit one flat plane per plot.

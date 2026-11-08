@@ -13,7 +13,7 @@ export interface CameraRequest {
   plotId: string | null
 }
 
-export const OVERVIEW_POSITION: [number, number, number] = [26, 20, 34]
+export const OVERVIEW_POSITION: [number, number, number] = [21, 7.5, 25]
 const GOAL_EPS = 0.02
 
 function goalFor(req: CameraRequest): { pos: Vector3; target: Vector3 } {

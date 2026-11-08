@@ -44,8 +44,9 @@ export function WaterSurface({ layout, height, visible, depthMm }: Props) {
         color={`rgb(${Math.round(92 - 40 * shade)}, ${Math.round(150 - 50 * shade)}, ${Math.round(175 - 40 * shade)})`}
         transparent
         opacity={0.55}
-        roughness={0.12}
-        metalness={0.1}
+        roughness={0.04}
+        metalness={0.15}
+        envMapIntensity={1.4}
         depthWrite={false}
       />
     </mesh>
