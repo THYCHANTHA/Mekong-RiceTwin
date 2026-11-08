@@ -1,0 +1,23 @@
+## Frontend native binaries in node_modules (*.node, *.exe, *.dll)
+23133184 @rolldown/binding-win32-x64-msvc/rolldown-binding.win32-x64-msvc.node
+24520544 @typescript/typescript-win32-x64/lib/tsc.exe
+9484800 lightningcss-win32-x64-msvc/lightningcss.win32-x64-msvc.node
+
+## Backend native extensions in .venv (*.pyd) - count and packages
+     44 pandas
+     19 numpy
+      8 matplotlib
+      8 PIL
+      6 fontTools
+      1 pydantic_core
+      1 kiwisolver
+      1 contourpy
+
+## Import test of every *.pyd in backend/.venv (python -c loop): 85 imported OK, 3 failed
+FAIL fontTools.cu2qu.cu2qu      - "An Application Control policy has blocked this file."  (optional Cython speed-up)
+FAIL fontTools.pens.momentsPen  - "An Application Control policy has blocked this file."  (optional Cython speed-up)
+FAIL matplotlib.backends._tkagg - "Failed to load Tcl_SetVar or Tcl_SetVar2" (Tk GUI backend; not an Application Control message; tkinter.Tcl() itself works; unused - project uses Agg only)
+## Functional checks after the failures: matplotlib.pyplot(Agg) OK, savefig PNG OK, savefig PDF OK (uses fontTools), fontTools.ttLib/subset OK, seaborn OK, aquacrop import OK.
+## Conclusion: Application Control blocks some freshly installed unsigned native extensions (pandas 3.1.1 on Day 1; two optional fontTools extensions on Day 2).
+##   Everything the project needs loads. Each future native dependency must be import-tested when added.
+## Frontend: lightningcss .node loads; rolldown binding and tsc.exe were executed by build/typecheck (exit 0).

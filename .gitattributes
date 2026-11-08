@@ -1,0 +1,5 @@
+# Keep evidence files byte-exact (hashes are recorded in the log); normalise source/docs to LF.
+* text=auto eol=lf
+docs/evidence/** -text
+*.json -text
+*.ps1 text eol=crlf

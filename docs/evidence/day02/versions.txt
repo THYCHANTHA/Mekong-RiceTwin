@@ -1,0 +1,74 @@
+Date: 2026-11-08T14:54:49+07:00
+node v24.11.1 npm 11.6.2
+python: Python 3.12.5
+git: git version 2.52.0.windows.1
+
+## npm ls --depth=0 (frontend)
+ricetwin-frontend@0.0.1 C:\Users\chant\Downloads\Mekong RiceTwin\frontend
++-- @playwright/test@1.65.0
++-- @react-three/drei@10.7.9
++-- @react-three/fiber@9.8.2
++-- @testing-library/dom@10.4.2
++-- @testing-library/react@16.3.3
++-- @types/node@24.19.2
++-- @types/react-dom@19.3.0
++-- @types/react@19.3.0
++-- @types/three@0.187.0
++-- @vitejs/plugin-react@6.2.1
++-- jsdom@29.1.1
++-- react-dom@19.3.1
++-- react@19.3.1
++-- three@0.187.0
++-- typescript@7.0.2
++-- vite@8.3.6
+`-- vitest@5.1.0
+
+
+## npm ls: invalid/missing peers check
+77
+## npm audit
+found 0 vulnerabilities
+
+## Playwright
+Version 1.65.0
+chromium builds: chromium-1223 chromium-1234 chromium-1248 chromium-1254 chromium_headless_shell-1223 chromium_headless_shell-1234 chromium_headless_shell-1248 chromium_headless_shell-1254 ffmpeg-1011 ffmpeg-1013 winldd-1007 
+
+## pip freeze (backend)
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.16.0
+aquacrop==3.1.0
+certifi==2026.10.23
+click==8.5.1
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+fastapi==0.162.2
+fonttools==4.68.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+iniconfig==2.3.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.4
+opentelemetry-api==1.45.2
+packaging==26.3
+pandas==2.3.3
+pillow==13.0.0
+pluggy==1.7.0
+pydantic==2.14.3
+pydantic_core==2.50.4
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+pytz==2026.6
+seaborn==0.13.2
+starlette==1.10.0
+tqdm==4.70.1
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+uvicorn==0.54.0

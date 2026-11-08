@@ -109,7 +109,7 @@ Mekong RiceTwin/
 │  │  ├─ panels/                  # Controls, Timeline, Kpis, Charts, Compare, Provenance
 │  │  └─ App.tsx
 │  └─ tests/ unit/ (vitest)
-├─ e2e/                           # Playwright specs + snapshots
+├─ (e2e/ moved to frontend/e2e/ on Day 2 - Playwright resolves @playwright/test from frontend/node_modules; see DEVELOPMENT_LOG Day 2)
 ├─ scripts/                       # dev.ps1, test-all.ps1, gen-contracts.ps1
 └─ .github/workflows/ci.yml       # Day 20 (optional)
 ```

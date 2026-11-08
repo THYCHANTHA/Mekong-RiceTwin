@@ -1,0 +1,101 @@
+
+=== STEP: backend: pytest ===
+.............                                                            [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\chant\Downloads\Mekong RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 1.31s
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/chant/Downloads/Mekong RiceTwin/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  14:56:06
+   Duration  3.23s (environment 84%, setup 13%, tests 2%, transform 1%, worker 1%)
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    0.50 kB │ gzip:   0.36 kB
+dist/assets/index-Bt73ntJA.js  1,157.15 kB │ gzip: 316.51 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 717ms
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [16188]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:23092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:13980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (3.7s)
+  ok 2 [chromium-swiftshader] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (1.1s)
+(node:15428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium-gpu] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (1.9s)
+  ok 4 [chromium-gpu] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (703ms)
+
+  4 passed (14.0s)
+
+=================== SUMMARY ===================
+
+Step                       Status ExitCode Seconds
+----                       ------ -------- -------
+backend: pytest            PASS          0     2.2
+backend: pip check         PASS          0     0.6
+backend: compileall        PASS          0     0.1
+backend: lock matches env  PASS          0     0.6
+frontend: typecheck        PASS          0     1.2
+frontend: vitest           PASS          0     4.5
+frontend: production build PASS          0     2.1
+e2e: playwright            PASS          0    16.2
+
+
+
+RESULT: PASS (all 8 steps)

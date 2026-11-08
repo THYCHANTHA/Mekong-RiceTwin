@@ -1,0 +1,138 @@
+
+=== STEP: backend: pytest ===
+.............                                                            [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\chant\Downloads\Mekong RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+13 passed, 1 warning in 1.29s
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/chant/Downloads/Mekong RiceTwin/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  14:51:45
+   Duration  3.09s (environment 82%, setup 14%, tests 2%, transform 1%)
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    0.50 kB │ gzip:   0.36 kB
+dist/assets/index-Bt73ntJA.js  1,157.15 kB │ gzip: 316.51 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 721ms
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [21780]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:26464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:25380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (4.1s)
+(node:23056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium-swiftshader] › e2e\webgl.spec.ts:86:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (1.0s)
+(node:25624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium-gpu] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (2.2s)
+  ok 4 [chromium-gpu] › e2e\webgl.spec.ts:86:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (496ms)
+
+
+  1) [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable 
+
+    Error: frame counter must keep increasing
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 51
+    Received:   51
+
+      54 |     await page.waitForTimeout(500)
+      55 |     const f2 = (await readHook(page))!.frames
+    > 56 |     expect(f2, 'frame counter must keep increasing').toBeGreaterThan(f1)
+         |                                                      ^
+      57 |
+      58 |     // 4b. ...and pixels were really drawn: centre pixel is the cube colour, corner pixel is the clear colour.
+      59 |     const px = await canvas.evaluate((c: HTMLCanvasElement) => {
+        at C:\Users\chant\Downloads\Mekong RiceTwin\frontend\e2e\webgl.spec.ts:56:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\webgl-G1-toolchain-React-R-a3daa-ames-test-value-is-readable-chromium-swiftshader\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\webgl-G1-toolchain-React-R-a3daa-ames-test-value-is-readable-chromium-swiftshader\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\webgl-G1-toolchain-React-R-a3daa-ames-test-value-is-readable-chromium-swiftshader\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\webgl-G1-toolchain-React-R-a3daa-ames-test-value-is-readable-chromium-swiftshader\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable 
+  3 passed (15.1s)
+
+=================== SUMMARY ===================
+
+Step                       Status ExitCode Seconds
+----                       ------ -------- -------
+backend: pytest            PASS          0     2.1
+backend: pip check         PASS          0     0.6
+backend: compileall        PASS          0     0.1
+backend: lock matches env  PASS          0     0.6
+frontend: typecheck        PASS          0     1.1
+frontend: vitest           PASS          0     4.1
+frontend: production build PASS          0     2.2
+e2e: playwright            FAIL          1    17.5
+
+
+
+RESULT: FAIL (1 of 8 steps failed)
