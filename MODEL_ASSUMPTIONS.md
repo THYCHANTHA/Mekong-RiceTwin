@@ -1,0 +1,85 @@
+# MODEL_ASSUMPTIONS — Mekong RiceTwin
+
+Status: Day 1. Every assumption is tagged:
+**[V]** verified on Day 1 with evidence · **[S]** synthetic (invented by us, must be labelled in UI) · **[A]** assumption pending verification · **[L]** known limitation.
+
+---
+
+## 1. What the model is — and is not
+
+- The crop-water engine is **AquaCrop-OSPy 3.1.0** [V], an independent open-source Python reimplementation of AquaCrop whose own README states it "is not an official implementation or version of the FAO AquaCrop model" and mirrors FAO AquaCrop **v7.1** except salinity stress, fertility stress, weed management and perennial herbaceous crops [V].
+- It is **not** FAO AquaCrop 7.3. FAO released 7.3 on 2026-07-30 with the first official Python source [V]; 7.3 changes (per its release-note table of contents: maximum crop transpiration coefficient ageing, default value of *fcumul*, soil-water extraction in the root zone, frequency analysis; plus automatic soil hydraulic properties from texture, per the FAO news page) are therefore **not necessarily present** in our engine [V for the titles; the content of the release note PDF could not be text-extracted on Day 1 → [A] for its detailed effect].
+- Our results are described as "simulated with an AquaCrop-compatible model", never "FAO AquaCrop results".
+- This is a **simulation / decision-support demonstration**, not a measured-yield forecast, not a calibrated Cambodian cultivar model and not agronomic advice.
+
+## 2. Data origin catalogue
+
+| Item | Origin | Tag | Notes |
+|---|---|---|---|
+| Daily T2M_MAX, T2M_MIN, PRECTOTCORR, ALLSKY_SFC_SW_DWN, RH2M, WS2M | NASA POWER daily API v2.10.3, community AG, sources MERRA2/SYN1DEG/POWER; 365 records, 0 fill values (-999) for 2023 at 11.48 N, 105.99 E [V] | real **gridded reanalysis/satellite-derived**, **not station measurements** | Coarse grid; point value is a grid-cell estimate. Resolution/known biases to be quoted from the official POWER docs on Day 3 [A]. Required acknowledgement text to be added to UI. |
+| Reference ET (ETo) | Computed by us with FAO-56 Penman-Monteith from POWER variables | derived | Day-1 smoke test used a quick implementation (annual ETo 1604 mm, mean 4.39 mm/d) — plausible magnitude, **not validated** [A]. Validation against FAO-56 worked examples is a Day 3 gate. POWER also provides `EVPTRNS` (an energy flux) — it is **not** FAO-56 ETo and will not be used as such. |
+| Farm location (11.48 N, 105.99 E, ~10 m a.s.l.) | chosen by us as a Mekong-floodplain point in south-east Cambodia | [S] | Treated as a *synthetic farm*, not a surveyed one. Exact province label to be checked against a map on Day 3; elevation to be taken from a DEM or marked assumed. |
+| Soil profile | AquaCrop `Paddy` preset (heavy clay: 0.5 m silty clay + 1.5 m clay; Sat 54/55 %, FC 50/54 %, WP 32/39 %, Ksat 15/2 mm/day, CN 77, from `PADDY.SOL` in FAO GUI data) [V] | [S] for Cambodia | It is a generic AquaCrop paddy soil, **not a Cambodian soil survey**. Mekong alluvial soils vary widely. |
+| Crop parameters | AquaCrop `PaddyRice` default: transplanted, calendar days, CCx 0.95, WP* 19 g/m², HIo 43 %, 3/21/73/104/65 days to recovery/max root/senescence/maturity/flowering, Zmin 0.30 – Zmax 0.50 m, 10⁶ plants/ha, CGC 0.12257, CDC 0.0933 (from FAO `PaddyRice.CRO`, file header "Default Paddy Rice, Calendar (LosBanos, 15Jan04)") [V] | default, not calibrated | Calibrated to **Los Baños, Philippines**, one cultivar-type, 2004. **Not a Cambodian cultivar** (e.g. photoperiod-sensitive wet-season varieties, or 90–130 day IR varieties). Any Cambodian-looking cultivar is synthetic. |
+| Management (bund height, irrigation) | user/synthetic presets | [S] | Smoke test used 0.15 m bund. FAO example bund file uses 0.25 m. |
+| Prices, costs | user inputs with synthetic defaults | [S] | Defaults will be placeholders flagged "illustrative", or sourced with citation and date if a reliable source is found; never presented as market data. |
+| Field observations | **none exist** | — | No measured yield, soil-moisture or water-depth data are used or fabricated. Comparison to literature yield ranges is a plausibility check only. |
+
+## 3. Day-1 smoke-test result (evidence, not validation)
+`docs/evidence/day01/smoke_ospy_paddyrice.py` with real POWER 2023 data, `PaddyRice` planted 15 Jun, simulation 1 Jun–30 Nov, `Paddy` soil, saturated start, bunds 0.15 m:
+- Run time 0.19 s [V].
+- Harvest 2023-09-27 (step 117), dry yield 7.47 t/ha, fresh 8.30, potential 7.51, irrigation 0 mm [V].
+- **Interpretation:** the engine runs end-to-end. The yield is **close to potential**, i.e. almost no water stress under the monsoon rainfall, and **is higher than typical Cambodian farm yields** (commonly reported around 3–4 t/ha; *to be sourced Day 3*, not verified today) because the default crop is an un-calibrated high-input type. It must **not** be shown as a prediction for Cambodian farmers. A Day-4 decision is needed on whether to calibrate to a documented target (and then label as calibrated *to a stated literature range*, not to field data) or present as "potential-yield scenario".
+- Irrigation 0 mm with irrigation method 4 means the model never triggered an irrigation event in this weather — this is not yet evidence that ponded irrigation is represented.
+
+## 4. Scientific risks and known limitations
+
+| ID | Risk / limitation | Consequence | Mitigation |
+|---|---|---|---|
+| **S-1** | **AquaCrop does not penalise waterlogging for paddy rice.** `PaddyRice.CRO` sets "Vol% for Anaerobiotic point = 0" [V], i.e. no aeration stress. | The "excessive water" scenario will **not reduce yield** through the engine. | Do not tune it to make a yield drop. Report engine result honestly: excess water ⇒ more percolation/runoff, lower water productivity, no AquaCrop yield penalty. If we want a flood-damage indicator (submergence of seedlings, ponding deeper than canopy, lodging), implement it as a separate, explicitly non-AquaCrop **risk indicator** with cited thresholds and a UI label, not folded into yield. Decision to be taken Day 6 (ADR). |
+| S-2 | AquaCrop-OSPy is v7.1-based; 7.3 changed transpiration ageing, *fcumul*, root-zone extraction. | Numerical differences vs. current FAO. | Day-5 oracle comparison, pre-registered tolerances (§7), differences published. |
+| S-3 | Paddy physics in AquaCrop is simplified: bunds + surface storage + percolation through low-Ksat soil; no explicit puddled hardpan layer, no explicit water-depth effect on tillering or temperature buffering. | Ponding dynamics are approximations. | Verify on Day 4 how ponding is output (`surface storage`/bund water). Document. Do not claim paddy-specific physics beyond what the engine does. |
+| S-4 | Weather is gridded, not on-farm. POWER rainfall may smooth localised monsoon storms. | Under-/over-estimated rainfall, stress timing errors. | Display data origin; sensitivity scenarios via perturbation clearly marked "modified weather". |
+| S-5 | Single-season, single-field, no pests/disease/nutrients/salinity/weeds/lodging. | Yield is water- and temperature-driven potential only. OSPy excludes fertility & salinity [V]. | Shown in UI "not modelled" list. |
+| S-6 | Default crop calendar is calendar-days based and transplanted; temperature-driven phenology (GDD file) behaves differently. | Planting-date sensitivity may be off. | Test both `PaddyRice` and `PaddyRiceGDD` on Day 4; choose one with documented reason. |
+| S-7 | Drought and flood "scenarios" are **perturbations of real weather** (e.g., rain multiplier, dry spell window), not forecasts. | Could be misread as events that happened. | Perturbation is a first-class field, listed in provenance and in the UI badge "synthetic weather modification". |
+| S-8 | Simulation uses one year (2023). A single year is not climatology. | Results are year-specific. | Allow year selection; Day 16 sensitivity across several POWER years. |
+| S-9 | Economics is arithmetic on simulated yield × user prices − user costs. | Not a market forecast. | Labeled illustrative; inputs editable; formulas unit-tested. |
+| S-10 | Dry-yield vs paddy (rough rice) moisture: AquaCrop's "dry yield" is at 0 % moisture; fresh yield assumes the crop file's dry-matter content (**90 %** in the file [V]). Market paddy is usually quoted at ~14 % moisture. | 5–10 % misstatement in revenue. | Make moisture basis explicit in economics; unit test the conversion. |
+
+## 5. Software and environment risks
+
+| ID | Risk | Status |
+|---|---|---|
+| **R-LIC-1** | FAO license: non-commercial only, "upon request", no redistribution for commercial/educational purposes [V]. A public portfolio is plausibly "dissemination". | **Unresolved.** FAO code and data are not vendored. Email `copyright@fao.org` before publishing any FAO-derived artefact. |
+| R-LIC-2 | OSPy license metadata inconsistent (MIT classifier vs Apache-2.0 LICENSE file in wheel) [V]. | Both are permissive; ship third-party notice; re-check upstream Day 2. |
+| **R-ENV-1** | Windows Application Control blocked `pandas 3.1.1` native extension (`pandas_parser`) in a fresh venv [V]; `pandas 2.3.3` loads and OSPy runs [V]. Other freshly installed natives (numpy 2.5.4, matplotlib 3.11.2, esbuild 0.28.2) loaded fine [V]. | Pin `pandas==2.3.3`. Any new native wheel/binary (rollup, Playwright browsers, numba) can be blocked unpredictably; verify each Day 2. |
+| R-ENV-2 | Playwright browser download and WebGL in headless Chromium not yet tested. | Day 2 gate. Fallback: Edge channel. |
+| R-ENV-3 | No git repo yet; pnpm absent. | Day 2: `git init`, use npm. |
+| R-ENG-1 | OSPy stepping API is private; public accessors need `run_model()`. | Use batch-run design (ARCHITECTURE §2). |
+| R-ENG-2 | OSPy PaddyRice outputs for *ponding depth* and per-day water fluxes not yet inspected. | Day 4 gate: if daily ponding is unavailable, the water-surface visual is driven by a documented derived quantity or is dropped. |
+| R-NET-1 | NASA POWER availability/rate limits/schema change. | Cache + hash raw responses; commit a frozen slice for tests; one opt-in live test. |
+| R-FAO-1 | FAO Python port is a mechanical translation of a Pascal program (globals, file-driven, no tests) — usable as an oracle but not as a library. Its source ships `.codexbak`, indicating AI-assisted editing; correctness relative to the Windows GUI should not be assumed. | Oracle = the **standalone/GUI executables** where possible, Python source second. Not yet run (Day 5). |
+
+## 6. Derived quantities (our own, not engine output)
+FAO-56 ETo; water-balance residual; ponding and stress day counts; water productivity; stage labels; economics; visual mappings. Each is unit-tested and listed with `derived: true` in the API.
+
+## 7. Validation plan and pre-registered tolerances
+Tolerances are fixed **now**, before any comparison, to avoid tuning to pass. If exceeded, the result is reported as a finding, not hidden.
+- Reference: FAO AquaCrop 7.3 standalone/GUI run locally with identical weather (ETo+rain+Tmin/Tmax file), soil (`PADDY.SOL`), crop (`PaddyRice.CRO`), management, planting date.
+- Provisional acceptance: seasonal dry yield within ±10 %, biomass within ±10 %, final canopy cover trajectory RMSE ≤ 0.05 (fraction), total ET within ±10 %, harvest date within ±3 days. 
+- Water balance closure: |Σ inputs − Σ outputs − ΔStorage| ≤ 1 mm per season and ≤ 0.5 mm/day (to be confirmed feasible on Day 4; if OSPy cannot expose the terms, the test is reformulated and the change recorded).
+- FAO-56 ETo: |error| ≤ 0.05 mm/day against the paper's worked examples.
+These thresholds may only be changed by an ADR entry in `docs/decisions/` that states the reason *before* new results are viewed.
+
+## 8. Required wording (UI/README)
+- "Simulated with AquaCrop-OSPy (AquaCrop-compatible, open source). Not the official FAO AquaCrop software."
+- "Weather: NASA POWER gridded data (not a farm weather station)."
+- "Soil, farm, management and prices are synthetic / illustrative."
+- "No measured field observations are used."
+- NASA POWER acknowledgement and AquaCrop citation text as required by their documentation (exact wording gathered Day 3).
+
+## 9. Open questions that need a human decision
+1. Ask FAO (copyright@fao.org / Maher.Salman@fao.org) for permission to publish validation comparisons or to redistribute anything derived from AquaCrop 7.3? (Contact addresses are in the FAO notice [V].)
+2. Calibrate crop to a literature yield target, or present potential-yield scenarios only? (Decide Day 4 after seeing sensitivity.)
+3. Is a non-AquaCrop flood-damage indicator wanted (S-1)? (Decide Day 6.)

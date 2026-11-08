@@ -1,0 +1,63 @@
+# --- Third-party / licensed reference material (FAO AquaCrop files must never be committed) ---
+reference/
+
+# --- Python ---
+.venv/
+venv/
+env/
+**/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+build/
+dist/
+*.whl
+
+# --- Node / frontend ---
+node_modules/
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# --- Playwright artefacts (reports, traces, screenshots from runs) ---
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+e2e/.artifacts/
+
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+secrets/
+credentials*.json
+
+# --- Caches of downloaded data (frozen test fixtures are committed explicitly under tests/fixtures) ---
+backend/.cache/
+.cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.log

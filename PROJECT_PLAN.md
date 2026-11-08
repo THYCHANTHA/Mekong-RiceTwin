@@ -1,0 +1,84 @@
+# PROJECT_PLAN — Mekong RiceTwin (21 days)
+
+Principles: science before graphics · one daily state · evidence for every claim · no milestone is skipped past a failing gate.
+Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before continuing).
+
+## 0. Status board
+| Day | Milestone | Status |
+|---|---|---|
+| 1 | Research, decisions, requirements, architecture, plan | ✅ documents written; see DEVELOPMENT_LOG Day 1 for what was and was not verified |
+| 2–21 | see below | 🟡 not started |
+
+## 1. Gates (critical milestones)
+| Gate | After | Pass condition | If it fails |
+|---|---|---|---|
+| ⛔ G1 Toolchain | Day 2 | Backend pytest and frontend vitest run; R3F canvas renders in Playwright-controlled Chromium with WebGL; pinned versions install on this machine | Pin/replace blocked packages (R-ENV-1); WebGL fallback = Edge channel / SwiftShader; do not start science work on a broken toolchain |
+| ⛔ G2 Weather+ETo | Day 3 | POWER client + cache + QC tested; ETo within 0.05 mm/d of FAO-56 examples | Fix equations; do not use ETo downstream until passing |
+| ⛔ G3 Engine adapter | Day 4 | Baseline run deterministic; water balance closes; ponding availability known; contract fields finalised against what engine really outputs | Re-scope contract (remove fields), consider `PaddyRiceGDD`; if engine unusable → ADR to switch engine before any UI work |
+| ⛔ G4 Oracle | Day 5 | OSPy vs FAO 7.3 on identical inputs reported against pre-registered tolerances | Differences are **documented and shown in the UI limitations**; if gross (>2× tolerance) investigate input mismatch first, then reconsider engine. Never edit tolerances after seeing results |
+| ⛔ G5 API | Day 7 | All three scenarios via HTTP, contract tests green, scientific tests green | Block the frontend work |
+| ⛔ G6 Connected state | Day 14 | E2E CON-3/CON-4 pass: scrub and control changes alter scene-state, charts, KPIs consistently | Fix before polishing anything |
+| ⛔ G7 Release | Day 20 | Full test run green on fresh clone | Day 21 used for repair, not features |
+
+## 2. Daily schedule
+
+### Week 1 — Scientific backbone
+**Day 1 — Plan.** Inspect environment; research FAO AquaCrop 7.3 repo, OSPy, NASA POWER; smoke test; write the five documents. *(this document set)*
+
+**Day 2 — Scaffolding + toolchain (G1).**
+`git init`; `.gitignore` (incl. `reference/`); `backend/` with venv, `pyproject.toml`, pinned `aquacrop==3.1.0`, `pandas==2.3.3`; FastAPI hello + pytest; `frontend/` Vite+React+TS with exact-pinned three/r3f/drei; vitest; Playwright install + one WebGL smoke test (spinning cube reading a counter from the page); `scripts/test-all.ps1`; commit the Day-1 docs. Output: green "hello" tests on both sides, logged.
+
+**Day 3 — Weather (G2).**
+`power_client` (httpx, retries, timeout), cache with hash, QC (fill -999, gaps, ranges, unit checks), FAO-56 ETo (own code) with worked-example tests; fetch & freeze 2019–2023 for the farm point; source Cambodia reference facts (typical yields, NASA POWER resolution & acknowledgement text). Verify the location label with a map/DEM source.
+
+**Day 4 — Engine adapter (G3).**
+`CropEngine` protocol + `OspyAdapter`; map `ScenarioConfig`→OSPy objects; extract daily crop/water arrays (`get_crop_growth`, `get_water_flux`, `get_water_storage`); verify ponding/bund output; own water-balance residual; determinism hash; compare `PaddyRice` vs `PaddyRiceGDD`; sensitivity to planting date; decide calibration policy (open question 2). Finalise `contracts/` against reality.
+
+**Day 5 — Oracle validation (G4).**
+Write `reference/scripts/run_fao_oracle.py` to build the FAO inputs (.CLI/.ETo/.PLU/.Tnx, `PADDY.SOL`, `PaddyRice.CRO`, `.MAN` with bunds, `.PRO`) from our weather; run FAO 7.3 standalone locally; parse outputs; compare daily CC/biomass/ET/yield; write `docs/validation/oracle_report.md`. Email draft to FAO about publication rights.
+
+**Day 6 — Scenarios, economics, derived indicators.**
+Baseline / drought / excessive-water definitions with documented rationale; monotonicity tests; economics module + tests; ADR on non-AquaCrop flood indicator (S-1).
+
+**Day 7 — API (G5).**
+FastAPI routes, Pydantic contracts, schema generation, error model, caching of results by `run_id`, integration + API tests, `/api/compare`. Freeze contract v1.0.0.
+
+### Week 2 — Connected 3D and dashboard
+**Day 8 —** Frontend skeleton: types from schema, API client, store, `DaySnapshot` selectors + tests, layout, timeline slider (no 3D yet), provenance panel stub.
+**Day 9 —** 3D static farm: terrain, plots, bunds, canal, sky, orbit/preset cameras; scene-state hook.
+**Day 10 —** Rice instancing + growth mapping (`scene/mapping/` unit-tested): height, colour, panicle by stage.
+**Day 11 —** Water surface + soil dryness + weather effects mapped to state.
+**Day 12 —** Charts (CC, biomass, water fluxes, stress, weather) with day cursor; KPI cards.
+**Day 13 —** Control panel (all SIM-2 controls) wired to API; scenario presets; compare view (SIM-6).
+**Day 14 — Integration (G6).** E2E CON-3/CON-4, loading/error states, fix inconsistencies. Freeze features.
+
+### Week 3 — Rigor, polish, release
+**Day 15 —** Economics UI, break-even, data-origin badges everywhere, "not modelled" list.
+**Day 16 —** Scientific expansion: planting-date × rainfall sweep, multi-year POWER robustness (SCI-9/10), mutation checks (TEST-4).
+**Day 17 —** Playwright suite complete (desktop + one tablet viewport), axe accessibility pass.
+**Day 18 —** Performance profiling (draw calls, fps, memory), LOD, WebGL-absent fallback.
+**Day 19 —** Docs: README, user guide, limitations, citations/attributions, license notices; export feature.
+**Day 20 — Release candidate (G7).** Fresh-clone install on a clean directory, run all tests, record; bug-bash.
+**Day 21 —** Buffer for fixes; final validation report; demo script; final DEVELOPMENT_LOG; tag `v1.0.0`.
+
+## 3. Cut list (if schedule slips, cut in this order, never cut tests or labelling)
+1. Cosmetic effects (birds, shaders, sound) 2. `/api/compare` for >2 scenarios 3. Export 4. Multi-year robustness UI (keep script) 5. Tablet viewport.
+Never cut: oracle comparison, water-balance test, provenance labelling, connected-state E2E.
+
+## 4. Risk register (top items; full list MODEL_ASSUMPTIONS §4–5)
+| Risk | L | I | Mitigation | Owner day |
+|---|---|---|---|---|
+| FAO licence blocks publication of FAO-derived material | H | M | Not vendored; oracle local; ask FAO | 5 |
+| Excess-water scenario shows no yield penalty (S-1) | H (certain by design) | H (credibility) | Honest warning; separate labelled indicator | 6 |
+| OSPy cannot expose ponding / fluxes needed | M | H | Day-4 gate; reduce contract | 4 |
+| Application Control blocks a native binary (pandas 3.x already) | M | H | Pin; verify each new binary Day 2 | 2 |
+| Default PaddyRice gives non-Cambodian yields (7.5 t/ha smoke test) | H | M | Label; optional documented calibration | 4 |
+| WebGL in headless test browser | M | M | Edge/Chromium flags; scene-state hook tests don't need pixels | 2 |
+| Scope creep into visuals | M | H | Gates + cut list | all |
+
+## 5. Working rules
+- One DEVELOPMENT_LOG entry per day: what was done, exact commands, exit codes, test counts, deviations, open items.
+- Raw outputs → `docs/evidence/dayNN/`. Never edit past entries; append corrections.
+- Decisions that change scope or tolerances → `docs/decisions/ADR-NNN.md`.
+- Existing portfolio projects are not touched; this project lives only in this folder.
+- Reporting rule: "done" requires a command that was run and its output; otherwise "not verified".

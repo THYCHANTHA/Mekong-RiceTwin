@@ -1,0 +1,16 @@
+Date: 2026-11-08T14:29:56+07:00
+OS: Windows 11 10.0.26300
+node v24.11.1 / npm 11.6.2
+python Python 3.12.5 / git git version 2.52.0.windows.1
+RAM 31.8 GB; free disk C: 21.6 GB; GPU NVIDIA RTX 3050 Laptop + Intel Iris Xe
+pnpm: not installed
+--- venv_ospy (isolated test venv) ---
+aquacrop        3.1.0
+matplotlib      3.11.2
+numpy           2.5.4
+pandas          2.3.3
+seaborn         0.13.2
+tqdm            4.70.1
+--- npm latest at 2026-11-08 ---
+react 19.3.1, vite 8.3.6, three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, playwright 1.65.0
+--- Windows Application Control blocked: pandas 3.1.1 _libs/pandas_parser DLL (ImportError). pandas 2.3.3 loads OK.

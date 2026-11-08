@@ -1,0 +1,23 @@
+FAO repo https://github.com/un-fao/fao-AquaCrop  HEAD 227bca87ee9b0e083ee262baf77908e38ba378a0 (2026-08-03, 'Update README.md')
+--- sha256 of inspected release archives
+92a9614a0e3d37e5a7be899426ef04c9442a3a7f09d3f35d88b83f48c01af169 *standalone/aquacrop-7.3-arm64-macos.zip
+b4d68de4ae66604b4c4ccd89bee67d26cb7214d11e47470a9104b8d79ea5c50c *standalone/aquacrop-7.3-x86_64-linux.zip
+4fc7a4a392b7fb8f2ea10001b2caf5d9ea06ec7dcf3973335ad814a6363b2e5b *standalone/aquacrop-7.3-x86_64-windows.zip
+9d6e8351c1c45686aeb64d0917c58795771ad877e5d4863c2e4c88c6853874ab *gui/GUI_AC7.3.zip
+--- LICENSE/COPYRIGHT (verbatim) ---
+COPYRIGHT
+
+All rights reserved.
+
+FAO encourages the reproduction and dissemination of material in this information product. 
+Non-commercial uses will be authorized free of charge, upon request.
+
+Reproduction for resale or other commercial purposes, including educational purposes, 
+is not permitted under FAO regulations.
+
+Applications for permission to reproduce or disseminate FAO copyright materials, 
+and all queries concerning rights and licences, should be addressed by e-mail to:
+copyright@fao.org
+maher.Salman@fao.org
+
+© FAO 2026
