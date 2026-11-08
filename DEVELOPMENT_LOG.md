@@ -311,3 +311,26 @@ with calibration status **PROVISIONAL**. The yield-gap and "uncalibrated" labell
 * **Drafts:** `docs/validation/fao_permission_request.md` (NOT sent; needs the user's name and affiliation), `docs/validation/oracle_report.md` (status only, no results).
 * **Tests:** `scripts/test-all.ps1` PASS (all 12 steps), exit 0 on the second attempt: backend 451 passed, Vitest 11, Playwright 4. The first attempt failed only at Playwright because my own preview API server held port 8000; I stopped that single task and re-ran. No test added, removed or weakened.
 * Next: user sends the request and stores the reply under `docs/validation/permission/`; only then the oracle run.
+
+---
+
+## Day 6 - 2026-11-08 - Interactive 3D farm foundation (user-defined gate G5)
+
+**Data status: SYNTHETIC DEMONSTRATION DATA - NOT MEASURED FARM OBSERVATIONS.** Not engine output, not calibrated. FAO 7.3 not downloaded (G4 still BLOCKED BY PERMISSION); AquaCrop-OSPy licence still unresolved; nothing third-party distributed.
+Re-sequencing note: the original plan had 3D work after the API; the Day 6 brief moved it forward and called its gate "G5". The original "G5 API" remains open (recorded in PROJECT_PLAN).
+
+* **Inspection (Task 1):** commit `035bbb1`, planning docs, `models.py`, frontend (Vite 8 / React 19.3.1 / three 0.187.0 / R3F 9.8.2 / drei 10.7.9, lockfile unchanged: **no package added**). Finding: **no generated TypeScript contracts existed** and the contract has **no `crop_stage` field**.
+  Decisions: export the Pydantic JSON Schema (`backend/scripts/export_contract_schema.py`), hand-write TS interfaces and enforce parity by tests; derive the visual stage from the phenology milestones (documented visual classification). CropEngine/OspyAdapter untouched.
+* **Synthetic fixture (Task 3):** `backend/src/ricetwin/synthetic/demo_season.py` builds a real `SimulationResult` (104 days from 2030-06-15) from illustrative closed-form curves + a trivial pond bucket; deterministic, versioned (`synthetic_demo_season_v1`), manifest with SHA-256, declares itself synthetic in `engine`, `label`, warnings, provenance. See `docs/visualization/synthetic_demo_data.md`.
+* **Adapter (Task 2):** `frontend/src/viz/sceneState.ts` (pure): scientific values copied, visual values documented in `docs/visualization/visualization_mapping.md`. Water: `mm/1000 x 3` (documented x3 vertical exaggeration on ponding and bund).
+* **Scene (Task 4-6, 8):** `frontend/src/scene/farm/*` (FarmScene, FarmTerrain, RicePlots, IrrigationCanals, WaterSurface, RicePlants, FarmCamera, PlotSelector, SceneLighting + FarmIndicators). 6 plots x 247 hills = 1,482 plants as 6 InstancedMeshes; 4 procedural stages; no external assets. Plots are visualization subdivisions of one field-average result and are labelled so.
+* **Timeline UI (Task 7):** `sim/timeline.ts` (pure reducer, selects an index only) + SimulationTimeline / Controls / DateDisplay / SelectedDaySummary / PlotInspector.
+* **Design problem found by looking at the screenshots and fixed:** with x4 exaggeration a 60 mm pond hid all seedlings; lowered to x3, water opacity 0.72 -> 0.55, minimum plant scale 0.45 -> 0.7, seedling length 0.22 -> 0.3. Haze points were squares -> round sprite. Tests/E2E constants updated with it (they are my own Day 6 tests).
+* **Routing / G1 tests:** the farm is the default page; the Day 2 cube shell is at `/?view=toolchain`. The two G1 Playwright tests only changed their URL to that (every assertion kept). `tsconfig.json` gained `resolveJsonModule`; `src/vite-env.d.ts` added for CSS import types.
+* **Gate:** `scripts/test-all.ps1` now has 13 steps (new: fixture and schema `--check` against their generators). **PASS, exit 0**: backend pytest 460 passed (9 new), Vitest 108 passed (97 new incl. contract parity, validation, adapter, stage, timeline, UI, geometry, error boundary), Playwright 22 passed (18 new: 9 farm tests x 2 renderers; the 4 old G1 tests included).
+  Evidence: `docs/evidence/day06/test-all_final.txt`.
+* **Performance (measured by `e2e/farm.spec.ts`, 4 s windows, viewport 1280x720, canvas 940x513 CSS px, headless):**
+  Intel Iris Xe (ANGLE D3D11, hardware): **~120 fps** overview / ~119 fps top view (probably capped by display refresh, so headroom is not measured);
+  SwiftShader (software): **~12 fps** both views. Scene: 45 draw calls, 66,986 triangles, 41 geometries, 3 textures. Files: `docs/evidence/day06/perf_*.json`. One machine, one resolution: not a benchmark.
+* **Not done / not tested:** mutation suite was **not re-run** (no mutated source file changed; the new backend module is not in its list); no test on other GPUs, phones or browsers other than Chromium; bundle is one 1.27 MB chunk (three.js), no code-splitting; no real engine result displayed (none can be served: no API route yet); canal water is decorative.
+* Visual verdict from my own screenshots (seedling, tillering, dry day, ripening, plot close-up): the scene reads as a bunded paddy with canals, standing water over plants that change by stage; plant geometry is stylised, not photoreal.

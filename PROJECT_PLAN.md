@@ -10,7 +10,9 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 2 | Toolchain gate G1 | ✅ passed (commit 55495d9) |
 | 3 | Weather pipeline + FAO-56 ETo, gate G2 | ✅ passed, conditional: the Day 1 sample point was outside Cambodia; a verified candidate site (Prey Veng) awaits user confirmation |
 | 4 | Crop engine adapter, gate G3 | 🟡 implemented and tested; see DEVELOPMENT_LOG Day 4 for the G3 verdict and evidence |
-| 5–21 | see below | 🟡 not started |
+| 5 | FAO 7.3 oracle, gate G4 | ⛔ BLOCKED BY PERMISSION (no written FAO authorization; binary not downloaded; see `docs/validation/oracle_report.md`) |
+| 6 | **User re-sequenced:** interactive 3D farm foundation, gate named **G5** in the Day 6 brief (synthetic fixture, no engine run) | 🟡 see DEVELOPMENT_LOG Day 6 for the verdict. Note: the original plan's "G5 API" (Day 7 below) is **still open** and is not satisfied by this gate; read it as "G5-API" |
+| 7–21 | see below | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

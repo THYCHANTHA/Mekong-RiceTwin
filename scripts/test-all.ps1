@@ -65,6 +65,7 @@ Invoke-Step 'backend: weather pipeline (offline: cache, client, QA, frozen data)
 Invoke-Step 'backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)' $backend { & $py -m pytest -q tests/scientific tests/unit/test_eto_fao56.py }
 Invoke-Step 'backend: crop engine (contract, validation, adapter, site correspondence)' $backend { & $py -m pytest -q tests/unit/test_engine_contract_and_validation.py tests/unit/test_engine_derive_and_balance.py tests/integration/test_engine_ospy_adapter.py }
 Invoke-Step 'backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)' $backend { & $py -m pytest -q tests/scientific/test_engine_water_balance.py tests/scientific/test_engine_surface_storage_and_tile_drain.py tests/scientific/test_engine_crops_scenarios_reference.py }
+Invoke-Step 'backend: synthetic fixture and contract schema match their generators (--check)' $backend { & $py scripts/generate_synthetic_fixture.py --check; $c1 = $LASTEXITCODE; & $py scripts/export_contract_schema.py --check; $c2 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0)) }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

@@ -1,0 +1,169 @@
+
+=== STEP: backend: pytest (all) ===
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 46%]
+........................................................................ [ 62%]
+........................................................................ [ 78%]
+........................................................................ [ 93%]
+............................                                             [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\chant\Downloads\Mekong RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+460 passed, 1 deselected, 1 warning in 23.47s
+
+=== STEP: backend: weather pipeline (offline: cache, client, QA, frozen data) ===
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+....................................                                     [100%]
+180 passed, 1 deselected in 8.76s
+
+=== STEP: backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate) ===
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+220 passed in 15.23s
+
+=== STEP: backend: crop engine (contract, validation, adapter, site correspondence) ===
+........................................................................ [100%]
+72 passed in 5.54s
+
+=== STEP: backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference) ===
+...........................................................              [100%]
+59 passed in 15.43s
+
+=== STEP: backend: synthetic fixture and contract schema match their generators (--check) ===
+fixture matches generator: True
+schema matches models: True
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/chant/Downloads/Mekong RiceTwin/frontend
+
+(node:23040) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:21540) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:23848) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  10 passed (10)
+      Tests  108 passed (108)
+   Start at  16:57:19
+   Duration  10.15s (environment 76%, setup 12%, import 8%, tests 2%, transform 1%)
+
+Environment  jsdom was created 10 times · 40.08s total, 76% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 606 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.58 kB │ gzip:   0.39 kB
+dist/assets/index-DBPFzZib.css      3.86 kB │ gzip:   1.42 kB
+dist/assets/index-5vUxWUkn.js   1,266.03 kB │ gzip: 347.66 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 763ms
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [22396]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:17700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 1 worker
+
+(node:12668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-swiftshader] › e2e\farm.spec.ts:82:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (3.9s)
+  ok  2 [chromium-swiftshader] › e2e\farm.spec.ts:137:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (3.1s)
+  ok  3 [chromium-swiftshader] › e2e\farm.spec.ts:156:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (2.7s)
+  ok  4 [chromium-swiftshader] › e2e\farm.spec.ts:184:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (2.7s)
+  ok  5 [chromium-swiftshader] › e2e\farm.spec.ts:207:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (3.3s)
+  ok  6 [chromium-swiftshader] › e2e\farm.spec.ts:218:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (2.4s)
+  ok  7 [chromium-swiftshader] › e2e\farm.spec.ts:236:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (2.8s)
+  ok  8 [chromium-swiftshader] › e2e\farm.spec.ts:252:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (684ms)
+  ok  9 [chromium-swiftshader] › e2e\farm.spec.ts:267:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (12.7s)
+  ok 10 [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (1.5s)
+  ok 11 [chromium-swiftshader] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (696ms)
+(node:25084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 [chromium-gpu] › e2e\farm.spec.ts:82:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (2.3s)
+  ok 13 [chromium-gpu] › e2e\farm.spec.ts:137:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (1.5s)
+  ok 14 [chromium-gpu] › e2e\farm.spec.ts:156:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (1.3s)
+  ok 15 [chromium-gpu] › e2e\farm.spec.ts:184:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (1.4s)
+  ok 16 [chromium-gpu] › e2e\farm.spec.ts:207:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (2.4s)
+  ok 17 [chromium-gpu] › e2e\farm.spec.ts:218:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (1.3s)
+  ok 18 [chromium-gpu] › e2e\farm.spec.ts:236:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (1.3s)
+  ok 19 [chromium-gpu] › e2e\farm.spec.ts:252:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (642ms)
+  ok 20 [chromium-gpu] › e2e\farm.spec.ts:267:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (11.3s)
+  ok 21 [chromium-gpu] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (2.5s)
+  ok 22 [chromium-gpu] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (1.0s)
+
+  22 passed (1.2m)
+
+=================== SUMMARY ===================
+
+Step                                                                                                                   
+----                                                                                                                   
+backend: pytest (all)                                                                                                  
+backend: weather pipeline (offline: cache, client, QA, frozen data)                                                    
+backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)                                               
+backend: crop engine (contract, validation, adapter, site correspondence)                                              
+backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)
+backend: synthetic fixture and contract schema match their generators (--check)                                        
+backend: pip check                                                                                                     
+backend: compileall                                                                                                    
+backend: lock matches env                                                                                              
+frontend: typecheck                                                                                                    
+frontend: vitest                                                                                                       
+frontend: production build                                                                                             
+e2e: playwright                                                                                                        
+
+
+
+RESULT: PASS (all 13 steps)

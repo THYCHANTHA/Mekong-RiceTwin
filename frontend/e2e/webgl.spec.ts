@@ -29,7 +29,7 @@ test.describe('G1 toolchain: React + R3F + WebGL2 + FastAPI', () => {
     const errors = trackBrowserErrors(page)
 
     // 1. The application opens.
-    await page.goto('/')
+    await page.goto('/?view=toolchain') // Day 6: the farm is now the default page; this G1 shell moved to ?view=toolchain (assertions unchanged)
     await expect(page).toHaveTitle('Mekong RiceTwin')
     await expect(page.getByText('Mekong RiceTwin', { exact: true })).toBeVisible()
 
@@ -86,7 +86,7 @@ test.describe('G1 toolchain: React + R3F + WebGL2 + FastAPI', () => {
 
   test('health indicator reports failure honestly when the API returns 503', async ({ page }) => {
     await page.route('**/api/health', (route) => route.fulfill({ status: 503, body: 'down' }))
-    await page.goto('/')
+    await page.goto('/?view=toolchain') // Day 6: the farm is now the default page; this G1 shell moved to ?view=toolchain (assertions unchanged)
     const health = page.getByTestId('health-indicator')
     await expect(health).toHaveAttribute('data-state', 'error')
     await expect(health).toContainText('HTTP 503')

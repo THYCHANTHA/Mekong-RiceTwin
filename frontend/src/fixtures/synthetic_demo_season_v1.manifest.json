@@ -1,0 +1,19 @@
+{
+  "fixture_id": "synthetic_demo_season_v1",
+  "fixture_version": "1.0.0",
+  "contract_version": "1.0.0",
+  "notice": "SYNTHETIC DEMONSTRATION DATA \u2014 NOT MEASURED FARM OBSERVATIONS.",
+  "kind": "SYNTHETIC_DEMONSTRATION",
+  "is_measured_observation": false,
+  "is_engine_output": false,
+  "generator": "backend/src/ricetwin/synthetic/demo_season.py",
+  "generation_command": "backend\\.venv\\Scripts\\python.exe backend\\scripts\\generate_synthetic_fixture.py",
+  "days": 104,
+  "first_date": "2030-06-15",
+  "last_date": "2030-09-26",
+  "fixture_file": "synthetic_demo_season_v1.json",
+  "fixture_file_sha256": "6474ae252f374e1948eef492c75bd2ab08f96d720955914de0934edc676ac333",
+  "result_sha256": "567f621fffc0cbc306c2d6aa7a595824502a91752cced8cb56565ce15bd33a69",
+  "input_sha256": "f8491b8638c920c557e9d6535966c377b282920696cf4fea3d3ae91289037b1c",
+  "request_hash_check": true
+}

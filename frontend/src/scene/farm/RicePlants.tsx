@@ -1,0 +1,86 @@
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Color, DoubleSide, MeshStandardMaterial, Object3D, Vector3, type InstancedMesh } from 'three'
+import { sharedHillGeometries } from './riceGeometry'
+import { farmState } from './farmTestHook'
+import { hash01 } from '../../viz/hash'
+import { HILL_SPACING, type PlotLayout } from '../../viz/plots'
+import type { VisualStage } from '../../viz/stage'
+
+const MARGIN = 0.4
+
+/** Hill centres of one plot on a regular transplanting grid (HILL_SPACING apart), with a small deterministic jitter. */
+export function hillPositions(layout: PlotLayout): Array<{ x: number; z: number; k: number }> {
+  const nx = Math.floor((layout.widthX - 2 * MARGIN) / HILL_SPACING) + 1
+  const nz = Math.floor((layout.depthZ - 2 * MARGIN) / HILL_SPACING) + 1
+  const x0 = layout.centreX - ((nx - 1) * HILL_SPACING) / 2
+  const z0 = layout.centreZ - ((nz - 1) * HILL_SPACING) / 2
+  const out: Array<{ x: number; z: number; k: number }> = []
+  for (let i = 0; i < nx; i++)
+    for (let j = 0; j < nz; j++) {
+      const k = i * nz + j
+      out.push({ x: x0 + i * HILL_SPACING + (hash01(k, 5 + layout.index) - 0.5) * 0.08, z: z0 + j * HILL_SPACING + (hash01(k, 9 + layout.index) - 0.5) * 0.08, k })
+    }
+  return out
+}
+
+interface Props {
+  layout: PlotLayout
+  stage: VisualStage
+  /** Visual scale from the canopy mapping (0.45..1). */
+  plantScale: number
+  /** 0..1 development indicator: a fully developed crop is drawn slightly darker. */
+  biomassFraction: number
+}
+
+/**
+ * All rice hills of one plot as ONE InstancedMesh (one draw call per plot, regardless of the number of hills). The geometry is chosen by the
+ * visual stage; the per-instance scale comes from canopy cover. Raycasting is disabled: plots are selected through PlotSelector, not by testing
+ * every plant.
+ */
+export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props) {
+  const geoms = sharedHillGeometries()
+  const hills = useMemo(() => hillPositions(layout), [layout])
+  const material = useMemo(() => new MeshStandardMaterial({ vertexColors: true, side: DoubleSide, roughness: 0.85, metalness: 0 }), [])
+  useEffect(() => () => material.dispose(), [material])
+  const mesh = useRef<InstancedMesh>(null)
+
+  useLayoutEffect(() => {
+    const m = mesh.current
+    if (!m) return
+    const o = new Object3D()
+    hills.forEach((h, idx) => {
+      const sxz = plantScale * (0.9 + 0.2 * hash01(h.k, 31))
+      const sy = plantScale * (0.88 + 0.24 * hash01(h.k, 37))
+      o.position.set(h.x, 0, h.z)
+      o.rotation.set(0, hash01(h.k, 41) * Math.PI * 2, 0)
+      o.scale.set(sxz, sy, sxz)
+      o.updateMatrix()
+      m.setMatrixAt(idx, o.matrix)
+    })
+    m.instanceMatrix.needsUpdate = true
+    m.computeBoundingSphere()
+  }, [hills, plantScale, stage])
+
+  useLayoutEffect(() => {
+    // A fully developed crop is drawn up to 18 % darker (documented display transformation of the biomass share).
+    material.color = new Color().setScalar(1 - 0.18 * biomassFraction)
+  }, [material, biomassFraction])
+
+  const tmp = useMemo(() => new Vector3(), [])
+  useFrame(() => {
+    const m = mesh.current
+    if (!m || layout.index !== 0) return
+    const s = farmState()
+    s.plantStage = (m.geometry.userData.stage as string | undefined) ?? null
+    s.plantInstances = m.count
+    const mat = new Object3D()
+    const mx = m.instanceMatrix
+    mat.matrix.fromArray(mx.array as Float32Array, 0)
+    tmp.setFromMatrixScale(mat.matrix)
+    s.plantScaleY = tmp.y
+  })
+
+  const geometry = geoms[stage]
+  return <instancedMesh key={stage} ref={mesh} name={`plants-${layout.id}`} args={[geometry, material, hills.length]} frustumCulled={false} raycast={() => null} />
+}

@@ -1,0 +1,81 @@
+/**
+ * Browser-side values the Playwright farm tests read. The values are written FROM THE REAL THREE.js OBJECTS (water mesh position / visibility,
+ * instanced-plant matrices, renderer info) each frame, not from React props, so a test that reads them proves what the scene actually holds.
+ * Carries no agricultural computation.
+ */
+export const FARM_MARKER = 'ricetwin-g5-farm-v1'
+
+export interface FarmPlotProbe {
+  waterVisible: boolean
+  /** Real y position of the water mesh in scene metres. */
+  waterY: number
+  screen: { x: number; y: number } | null
+}
+
+export interface FarmTestState {
+  marker: string
+  canvasMounted: boolean
+  webgl2: boolean | null
+  rendererString: string | null
+  vendorString: string | null
+  frames: number
+  drawCalls: number
+  triangles: number
+  geometries: number
+  textures: number
+  canvasCssWidth: number
+  canvasCssHeight: number
+  dayIndex: number
+  date: string
+  /** Stage of the geometry actually bound to the instanced plant mesh of plot P1. */
+  plantStage: string | null
+  plantInstances: number
+  /** Real y-scale of the first plant instance matrix. */
+  plantScaleY: number
+  cameraPosition: [number, number, number]
+  controlsPresent: boolean
+  controlsEnabled: boolean
+  selectedPlot: string | null
+  plots: Record<string, FarmPlotProbe>
+}
+
+declare global {
+  interface Window {
+    __RICETWIN_FARM__?: FarmTestState
+  }
+}
+
+export function farmState(): FarmTestState {
+  if (!window.__RICETWIN_FARM__) {
+    window.__RICETWIN_FARM__ = {
+      marker: FARM_MARKER,
+      canvasMounted: false,
+      webgl2: null,
+      rendererString: null,
+      vendorString: null,
+      frames: 0,
+      drawCalls: 0,
+      triangles: 0,
+      geometries: 0,
+      textures: 0,
+      canvasCssWidth: 0,
+      canvasCssHeight: 0,
+      dayIndex: -1,
+      date: '',
+      plantStage: null,
+      plantInstances: 0,
+      plantScaleY: 0,
+      cameraPosition: [0, 0, 0],
+      controlsPresent: false,
+      controlsEnabled: false,
+      selectedPlot: null,
+      plots: {},
+    }
+  }
+  return window.__RICETWIN_FARM__
+}
+
+export function plotProbe(id: string): FarmPlotProbe {
+  const s = farmState()
+  return (s.plots[id] ??= { waterVisible: false, waterY: 0, screen: null })
+}
