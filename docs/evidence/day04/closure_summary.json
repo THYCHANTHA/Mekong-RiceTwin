@@ -1,0 +1,187 @@
+{
+ "tolerance_mm": 1e-09,
+ "configs": {
+  "rainfed_bund150": {
+   "days": 104,
+   "max_abs_residual_mm": 1.461053500406706e-13,
+   "dry_yield_t_ha": 6.967432984852713,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 752.6224518804152,
+   "sum_dS_mm": 145.37754811958564
+  },
+  "rainfed_bund50": {
+   "days": 104,
+   "max_abs_residual_mm": 1.794120407794253e-13,
+   "dry_yield_t_ha": 6.967432986233548,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 852.6224518804468,
+   "sum_dS_mm": 45.37754811955392
+  },
+  "rainfed_bund250": {
+   "days": 104,
+   "max_abs_residual_mm": 1.461053500406706e-13,
+   "dry_yield_t_ha": 6.967432984852713,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 652.6224518804153,
+   "sum_dS_mm": 245.37754811958564
+  },
+  "no_bunds_curve_number_runoff": {
+   "days": 104,
+   "max_abs_residual_mm": 2.9309887850104133e-13,
+   "dry_yield_t_ha": 6.8806710238827415,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 901.9009585452163,
+   "sum_dS_mm": -3.900958545215076
+  },
+  "initial_ponding_50": {
+   "days": 104,
+   "max_abs_residual_mm": 1.5720758028692217e-13,
+   "dry_yield_t_ha": 7.3616070430017615,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 802.6224518802721,
+   "sum_dS_mm": 95.37754811972843
+  },
+  "initial_fc": {
+   "days": 104,
+   "max_abs_residual_mm": 1.603162047558726e-13,
+   "dry_yield_t_ha": 6.688466576244068,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 725.6224518804308,
+   "sum_dS_mm": 172.37754811956995
+  },
+  "initial_wp_dry_start": {
+   "days": 104,
+   "max_abs_residual_mm": 1.7896795156957523e-13,
+   "dry_yield_t_ha": 2.279461003225929,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 534.2419797727116,
+   "sum_dS_mm": 363.75802022728897
+  },
+  "schedule_3x40_eff100": {
+   "days": 104,
+   "max_abs_residual_mm": 2.495781359357352e-13,
+   "dry_yield_t_ha": 7.366655718937571,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 1017.9999999999999,
+   "sum_output_mm": 872.6224518803201,
+   "sum_dS_mm": 145.3775481196808
+  },
+  "schedule_3x40_eff70": {
+   "days": 104,
+   "max_abs_residual_mm": 2.0339285811132868e-13,
+   "dry_yield_t_ha": 7.317575634402649,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 982.0,
+   "sum_output_mm": 836.6224518803517,
+   "sum_dS_mm": 145.37754811964908
+  },
+  "constant_20_mm_per_day": {
+   "days": 104,
+   "max_abs_residual_mm": 1.2079226507921703e-13,
+   "dry_yield_t_ha": 7.402707932827262,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 2978.0,
+   "sum_output_mm": 2829.9927852854153,
+   "sum_dS_mm": 148.00721471458473
+  },
+  "soil_moisture_threshold": {
+   "days": 104,
+   "max_abs_residual_mm": 1.4033219031261979e-13,
+   "dry_yield_t_ha": 7.402707947290355,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 973.5866467262395,
+   "sum_output_mm": 828.2090986066544,
+   "sum_dS_mm": 145.37754811958564
+  },
+  "net_irrigation_eff100": {
+   "days": 104,
+   "max_abs_residual_mm": 2.113864638886298e-13,
+   "dry_yield_t_ha": 7.30491787353245,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 938.1846139008022,
+   "sum_output_mm": 792.8070657812175,
+   "sum_dS_mm": 145.37754811958564
+  },
+  "net_irrigation_eff70": {
+   "days": 104,
+   "max_abs_residual_mm": 2.113864638886298e-13,
+   "dry_yield_t_ha": 7.30491787353245,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 938.1846139008022,
+   "sum_output_mm": 792.8070657812175,
+   "sum_dS_mm": 145.37754811958564
+  },
+  "tile_drainage": {
+   "days": 104,
+   "max_abs_residual_mm": 2.7844393457598926e-13,
+   "dry_yield_t_ha": 6.724292595756326,
+   "sum_rain_mm": 898.0,
+   "sum_input_mm": 898.0,
+   "sum_output_mm": 795.135733417337,
+   "sum_dS_mm": 102.86426658266532
+  },
+  "paddyrice_gdd": {
+   "days": 100,
+   "max_abs_residual_mm": 2.1316282072803006e-13,
+   "dry_yield_t_ha": 6.648655114472355,
+   "sum_rain_mm": 875.16,
+   "sum_input_mm": 875.16,
+   "sum_output_mm": 727.417996644318,
+   "sum_dS_mm": 147.74200335568287
+  },
+  "drought_window": {
+   "days": 104,
+   "max_abs_residual_mm": 2.1582735598713043e-13,
+   "dry_yield_t_ha": 3.279529595025698,
+   "sum_rain_mm": 503.02000000000004,
+   "sum_input_mm": 503.02000000000004,
+   "sum_output_mm": 375.51596791053737,
+   "sum_dS_mm": 127.50403208946375
+  },
+  "rain_x2": {
+   "days": 104,
+   "max_abs_residual_mm": 1.6342482922482304e-13,
+   "dry_yield_t_ha": 7.23957612456206,
+   "sum_rain_mm": 1796.0,
+   "sum_input_mm": 1796.0,
+   "sum_output_mm": 1649.7324518803994,
+   "sum_dS_mm": 146.26754811960154
+  },
+  "year_2019": {
+   "days": 104,
+   "max_abs_residual_mm": 1.2967404927621828e-13,
+   "dry_yield_t_ha": 7.328679874077519,
+   "sum_rain_mm": 823.58,
+   "sum_input_mm": 823.58,
+   "sum_output_mm": 675.6606973955755,
+   "sum_dS_mm": 147.9193026044245
+  },
+  "year_2022": {
+   "days": 104,
+   "max_abs_residual_mm": 2.1316282072803006e-13,
+   "dry_yield_t_ha": 7.438306838931397,
+   "sum_rain_mm": 1125.9299999999998,
+   "sum_input_mm": 1125.9299999999998,
+   "sum_output_mm": 977.5611864806315,
+   "sum_dS_mm": 148.3688135193688
+  },
+  "year_2023": {
+   "days": 104,
+   "max_abs_residual_mm": 2.7400304247748863e-13,
+   "dry_yield_t_ha": 7.487761726957772,
+   "sum_rain_mm": 709.3299999999999,
+   "sum_input_mm": 709.3299999999999,
+   "sum_output_mm": 582.2129999437689,
+   "sum_dS_mm": 127.11700005623175
+  }
+ },
+ "total_day_evaluations": 2076,
+ "max_abs_residual_mm_overall": 2.9309887850104133e-13
+}

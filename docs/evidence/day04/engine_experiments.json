@@ -1,0 +1,859 @@
+{
+  "engine": {
+    "name": "AquaCrop-OSPy",
+    "version": "3.1.0",
+    "basis": "Independent open-source reimplementation of AquaCrop (README: mirrors FAO AquaCrop v7.1 except salinity, fertility, weeds, perennials); NOT the FAO AquaCrop 7.3 software",
+    "official_fao": false,
+    "python_version": "3.12.5",
+    "numpy_version": "2.5.4",
+    "pandas_version": "2.3.3",
+    "license_note": "Wheel METADATA classifier says MIT, wheel LICENSE file text is Apache-2.0 (discrepancy unresolved); used as an unmodified pip dependency, no source redistributed.",
+    "contract_version": "1.0.0"
+  },
+  "weather_series_sha256_full": "fb09d1c3063088632103ee5e80a987c2392feee32108c436ba0f23658a0486de",
+  "scenarios": {
+    "PaddyRice": {
+      "results": {
+        "normal": {
+          "yield_dry_t_ha": 7.322825156003448,
+          "yield_potential_t_ha": 7.3775263879615505,
+          "season_days": 104,
+          "harvest_date": "2021-09-27",
+          "rain_mm": 898.0,
+          "irrigation_mm": 0.0,
+          "et_mm": 417.2083418592709,
+          "transpiration_mm": 326.97060170461907,
+          "soil_evaporation_mm": 90.23774015465182,
+          "runoff_mm": 187.514110021033,
+          "deep_percolation_mm": 187.90000000000006,
+          "peak_biomass_g_m2": 1702.9825944194063,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 21,
+            "peak_canopy_dap": 73,
+            "senescence_start_dap": 75,
+            "harvest_index_build_start_dap": 68,
+            "maturity_dap": 104,
+            "peak_canopy_cover_fraction": 0.9492936291909957,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 1.5631940186722204e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 91,
+            "days_ponding_at_bund_capacity": 3,
+            "max_ponded_depth_mm": 148.62404909433204,
+            "mean_ponded_depth_mm": 79.48366956404682,
+            "ponded_depth_mm_days": 8266.30163466087,
+            "overtopping_runoff_mm": 187.514110021033,
+            "deep_percolation_mm": 187.90000000000006,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.4180558018051593,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+        },
+        "drought": {
+          "yield_dry_t_ha": 3.4925714451403613,
+          "yield_potential_t_ha": 7.31549981956969,
+          "season_days": 104,
+          "harvest_date": "2021-09-27",
+          "rain_mm": 503.02000000000004,
+          "irrigation_mm": 0.0,
+          "et_mm": 328.2357805467291,
+          "transpiration_mm": 207.52008323884638,
+          "soil_evaporation_mm": 120.71569730788269,
+          "runoff_mm": 0.0,
+          "deep_percolation_mm": 87.45727515631974,
+          "peak_biomass_g_m2": 1073.1730706190638,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 21,
+            "peak_canopy_dap": 48,
+            "senescence_start_dap": 53,
+            "harvest_index_build_start_dap": 68,
+            "maturity_dap": 104,
+            "peak_canopy_cover_fraction": 0.9268918875696521,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 2.1405099914773018e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 39,
+            "days_ponding_at_bund_capacity": 0,
+            "max_ponded_depth_mm": 130.7106150613881,
+            "mean_ponded_depth_mm": 17.6611179729252,
+            "ponded_depth_mm_days": 1836.7562691842209,
+            "overtopping_runoff_mm": 0.0,
+            "deep_percolation_mm": 87.45727515631974,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.17386440928058472,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd"
+        },
+        "excess_water": {
+          "yield_dry_t_ha": 7.389157662013873,
+          "yield_potential_t_ha": 7.4240297123603805,
+          "season_days": 104,
+          "harvest_date": "2021-09-27",
+          "rain_mm": 1796.0,
+          "irrigation_mm": 0.0,
+          "et_mm": 426.1560772534076,
+          "transpiration_mm": 329.960157930406,
+          "soil_evaporation_mm": 96.19591932300156,
+          "runoff_mm": 1070.2750000405604,
+          "deep_percolation_mm": 193.30137458627252,
+          "peak_biomass_g_m2": 1718.4087586078772,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 21,
+            "peak_canopy_dap": 73,
+            "senescence_start_dap": 75,
+            "harvest_index_build_start_dap": 68,
+            "maturity_dap": 104,
+            "peak_canopy_cover_fraction": 0.9492936291909957,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 2.4158453015843406e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 95,
+            "days_ponding_at_bund_capacity": 3,
+            "max_ponded_depth_mm": 148.6240490946856,
+            "mean_ponded_depth_mm": 114.5612838191038,
+            "ponded_depth_mm_days": 11914.373517186796,
+            "overtopping_runoff_mm": 1070.2750000405604,
+            "deep_percolation_mm": 193.30137458627252,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.7035503199481252,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "b4b449c1efcf35c7f9e22d6fe2aff92a66bfc742023bf86fc1a1124fc3f8358b"
+        }
+      },
+      "deltas_vs_normal": {
+        "normal": {
+          "dry_yield_t_ha_delta": 0.0,
+          "dry_yield_t_ha_delta_pct": 0.0,
+          "rain_mm_delta": 0.0,
+          "rain_mm_delta_pct": 0.0,
+          "transpiration_mm_delta": 0.0,
+          "transpiration_mm_delta_pct": 0.0,
+          "soil_evaporation_mm_delta": 0.0,
+          "soil_evaporation_mm_delta_pct": 0.0,
+          "evapotranspiration_mm_delta": 0.0,
+          "evapotranspiration_mm_delta_pct": 0.0,
+          "runoff_mm_delta": 0.0,
+          "runoff_mm_delta_pct": 0.0,
+          "deep_percolation_mm_delta": 0.0,
+          "deep_percolation_mm_delta_pct": 0.0,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        },
+        "drought": {
+          "dry_yield_t_ha_delta": -3.830253710863087,
+          "dry_yield_t_ha_delta_pct": -52.30568297432231,
+          "rain_mm_delta": -394.97999999999996,
+          "rain_mm_delta_pct": -43.98440979955456,
+          "transpiration_mm_delta": -119.45051846577269,
+          "transpiration_mm_delta_pct": -36.532494922489306,
+          "soil_evaporation_mm_delta": 30.477957153230875,
+          "soil_evaporation_mm_delta_pct": 33.77517777040621,
+          "evapotranspiration_mm_delta": -88.97256131254181,
+          "evapotranspiration_mm_delta_pct": -21.325690880493774,
+          "runoff_mm_delta": -187.514110021033,
+          "runoff_mm_delta_pct": -100.0,
+          "deep_percolation_mm_delta": -100.44272484368032,
+          "deep_percolation_mm_delta_pct": -53.455415031229535,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        },
+        "excess_water": {
+          "dry_yield_t_ha_delta": 0.06633250601042473,
+          "dry_yield_t_ha_delta_pct": 0.9058321699247942,
+          "rain_mm_delta": 898.0,
+          "rain_mm_delta_pct": 100.0,
+          "transpiration_mm_delta": 2.9895562257869415,
+          "transpiration_mm_delta_pct": 0.9143195780297297,
+          "soil_evaporation_mm_delta": 5.958179168349744,
+          "soil_evaporation_mm_delta_pct": 6.602757513805709,
+          "evapotranspiration_mm_delta": 8.947735394136714,
+          "evapotranspiration_mm_delta_pct": 2.144668381811715,
+          "runoff_mm_delta": 882.7608900195273,
+          "runoff_mm_delta_pct": 470.77038091720686,
+          "deep_percolation_mm_delta": 5.401374586272453,
+          "deep_percolation_mm_delta_pct": 2.8746006313317998,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        }
+      }
+    },
+    "PaddyRiceGDD": {
+      "results": {
+        "normal": {
+          "yield_dry_t_ha": 6.976603716275606,
+          "yield_potential_t_ha": 7.03398518896173,
+          "season_days": 100,
+          "harvest_date": "2021-09-23",
+          "rain_mm": 875.16,
+          "irrigation_mm": 0.0,
+          "et_mm": 402.47157345153215,
+          "transpiration_mm": 314.3311851146292,
+          "soil_evaporation_mm": 88.14038833690294,
+          "runoff_mm": 185.04642319278545,
+          "deep_percolation_mm": 179.90000000000006,
+          "peak_biomass_g_m2": 1622.4659805292101,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 20,
+            "peak_canopy_dap": 69,
+            "senescence_start_dap": 70,
+            "harvest_index_build_start_dap": 64,
+            "maturity_dap": 100,
+            "peak_canopy_cover_fraction": 0.9494727613539584,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 2.1049828546892968e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 87,
+            "days_ponding_at_bund_capacity": 1,
+            "max_ponded_depth_mm": 148.91116048094898,
+            "mean_ponded_depth_mm": 76.10093921469671,
+            "ponded_depth_mm_days": 7610.093921469671,
+            "overtopping_runoff_mm": 185.04642319278545,
+            "deep_percolation_mm": 179.90000000000006,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.41700537409477756,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "7bb0cba941fbef04281733fb8b429413a987c31ccc1255fbe70c40a5734bf980"
+        },
+        "drought": {
+          "yield_dry_t_ha": 1.574315886483931,
+          "yield_potential_t_ha": 6.9831316824241325,
+          "season_days": 100,
+          "harvest_date": "2021-09-23",
+          "rain_mm": 480.17999999999995,
+          "irrigation_mm": 0.0,
+          "et_mm": 317.8445481947533,
+          "transpiration_mm": 204.5706618745202,
+          "soil_evaporation_mm": 113.27388632023309,
+          "runoff_mm": 0.0,
+          "deep_percolation_mm": 79.13844501502028,
+          "peak_biomass_g_m2": 1049.8908461807848,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 20,
+            "peak_canopy_dap": 50,
+            "senescence_start_dap": 52,
+            "harvest_index_build_start_dap": 64,
+            "maturity_dap": 100,
+            "peak_canopy_cover_fraction": 0.9432306792750111,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 2.1049828546892968e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 35,
+            "days_ponding_at_bund_capacity": 0,
+            "max_ponded_depth_mm": 123.19700679022714,
+            "mean_ponded_depth_mm": 13.24473200390665,
+            "ponded_depth_mm_days": 1324.473200390665,
+            "overtopping_runoff_mm": 0.0,
+            "deep_percolation_mm": 79.13844501502028,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.1648099567141911,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "e924399d9749084b81d43af7d04d010043ac1a06af1b2f6ef22066b8e3629d4e"
+        },
+        "excess_water": {
+          "yield_dry_t_ha": 7.036835824728335,
+          "yield_potential_t_ha": 7.066040189754644,
+          "season_days": 100,
+          "harvest_date": "2021-09-23",
+          "rain_mm": 1750.32,
+          "irrigation_mm": 0.0,
+          "et_mm": 410.59916109088897,
+          "transpiration_mm": 317.05738332542035,
+          "soil_evaporation_mm": 93.54177776546865,
+          "runoff_mm": 1046.4804372048216,
+          "deep_percolation_mm": 185.49839834860708,
+          "peak_biomass_g_m2": 1636.4734476112403,
+          "phenology": {
+            "first_green_canopy_dap": 3,
+            "max_root_depth_reached_dap": 20,
+            "peak_canopy_dap": 69,
+            "senescence_start_dap": 70,
+            "harvest_index_build_start_dap": 64,
+            "maturity_dap": 100,
+            "peak_canopy_cover_fraction": 0.9494727613539584,
+            "max_root_depth_m": 0.5
+          },
+          "wb_max_abs_residual_mm": 2.8066438062523957e-13,
+          "wb_closes": true,
+          "excess": {
+            "days_with_ponding": 91,
+            "days_ponding_at_bund_capacity": 1,
+            "max_ponded_depth_mm": 148.9111604810342,
+            "mean_ponded_depth_mm": 113.35603165177247,
+            "ponded_depth_mm_days": 11335.603165177246,
+            "overtopping_runoff_mm": 1046.4804372048216,
+            "deep_percolation_mm": 185.49839834860708,
+            "rain_lost_to_runoff_and_percolation_fraction": 0.7038592003481813,
+            "bund_height_mm": 150.0
+          },
+          "result_sha256": "e26ad2df606bddf7dfcb4c66a2cdebecfc2dd1685cb8779c08306232dfdb4cc5"
+        }
+      },
+      "deltas_vs_normal": {
+        "normal": {
+          "dry_yield_t_ha_delta": 0.0,
+          "dry_yield_t_ha_delta_pct": 0.0,
+          "rain_mm_delta": 0.0,
+          "rain_mm_delta_pct": 0.0,
+          "transpiration_mm_delta": 0.0,
+          "transpiration_mm_delta_pct": 0.0,
+          "soil_evaporation_mm_delta": 0.0,
+          "soil_evaporation_mm_delta_pct": 0.0,
+          "evapotranspiration_mm_delta": 0.0,
+          "evapotranspiration_mm_delta_pct": 0.0,
+          "runoff_mm_delta": 0.0,
+          "runoff_mm_delta_pct": 0.0,
+          "deep_percolation_mm_delta": 0.0,
+          "deep_percolation_mm_delta_pct": 0.0,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        },
+        "drought": {
+          "dry_yield_t_ha_delta": -5.402287829791675,
+          "dry_yield_t_ha_delta_pct": -77.43435129028133,
+          "rain_mm_delta": -394.98,
+          "rain_mm_delta_pct": -45.13231866173043,
+          "transpiration_mm_delta": -109.760523240109,
+          "transpiration_mm_delta_pct": -34.91875080739504,
+          "soil_evaporation_mm_delta": 25.133497983330145,
+          "soil_evaporation_mm_delta_pct": 28.515302073847522,
+          "evapotranspiration_mm_delta": -84.62702525677884,
+          "evapotranspiration_mm_delta_pct": -21.026832909224108,
+          "runoff_mm_delta": -185.04642319278545,
+          "runoff_mm_delta_pct": -100.0,
+          "deep_percolation_mm_delta": -100.76155498497978,
+          "deep_percolation_mm_delta_pct": -56.00975819065022,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        },
+        "excess_water": {
+          "dry_yield_t_ha_delta": 0.06023210845272953,
+          "dry_yield_t_ha_delta_pct": 0.8633442703964254,
+          "rain_mm_delta": 875.16,
+          "rain_mm_delta_pct": 100.0,
+          "transpiration_mm_delta": 2.7261982107911535,
+          "transpiration_mm_delta_pct": 0.867301222370594,
+          "soil_evaporation_mm_delta": 5.401389428565707,
+          "soil_evaporation_mm_delta_pct": 6.128166134144696,
+          "evapotranspiration_mm_delta": 8.127587639356818,
+          "evapotranspiration_mm_delta_pct": 2.019419053538594,
+          "runoff_mm_delta": 861.4340140120361,
+          "runoff_mm_delta_pct": 465.5231909641264,
+          "deep_percolation_mm_delta": 5.59839834860702,
+          "deep_percolation_mm_delta_pct": 3.111950165985002,
+          "season_length_days_delta": 0.0,
+          "season_length_days_delta_pct": 0.0
+        }
+      }
+    }
+  },
+  "cd_vs_gdd_normal": {
+    "common_days": 100,
+    "canopy_rmse_fraction": 0.09391482755983824,
+    "canopy_max_abs_diff": 0.364649918346459,
+    "snapshots_by_dap": {
+      "10": {
+        "PaddyRice": {
+          "canopy_cover": 0.15995692531737807,
+          "biomass_g_m2": 32.22786892282913,
+          "root_depth_m": 0.4151788315701795,
+          "harvest_index": 0.0,
+          "ponded_mm": 0.0,
+          "soil_water_mm": 647.2798892872885
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.1762758402374136,
+          "biomass_g_m2": 34.14543061083025,
+          "root_depth_m": 0.4267900718116645,
+          "harvest_index": 0.0,
+          "ponded_mm": 0.0,
+          "soil_water_mm": 647.2616828275249
+        }
+      },
+      "21": {
+        "PaddyRice": {
+          "canopy_cover": 0.49183256215387633,
+          "biomass_g_m2": 149.83288832010481,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 0.0,
+          "soil_water_mm": 599.932313409044
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.5660335270449568,
+          "biomass_g_m2": 166.82677378293045,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 0.0,
+          "soil_water_mm": 597.9808878037277
+        }
+      },
+      "40": {
+        "PaddyRice": {
+          "canopy_cover": 0.9042266277377304,
+          "biomass_g_m2": 533.26217149484,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 54.915819341086504,
+          "soil_water_mm": 655.0000000000001
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.9177949490810373,
+          "biomass_g_m2": 561.3453352895604,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 52.99367864687623,
+          "soil_water_mm": 655.0000000000001
+        }
+      },
+      "60": {
+        "PaddyRice": {
+          "canopy_cover": 0.946524302960365,
+          "biomass_g_m2": 984.8757509353161,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 70.7091214152933,
+          "soil_water_mm": 655.0000000000001
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.9482559391327093,
+          "biomass_g_m2": 1013.7725477408337,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.0,
+          "ponded_mm": 68.98900062510053,
+          "soil_water_mm": 655.0000000000001
+        }
+      },
+      "75": {
+        "PaddyRice": {
+          "canopy_cover": 0.939259215015995,
+          "biomass_g_m2": 1319.7380545471647,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.05945938336799862,
+          "ponded_mm": 139.79398808865258,
+          "soil_water_mm": 655.0000000000001
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.9043766413669078,
+          "biomass_g_m2": 1342.0017076225945,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.11230074885598057,
+          "ponded_mm": 140.25115460191105,
+          "soil_water_mm": 655.0000000000001
+        }
+      },
+      "90": {
+        "PaddyRice": {
+          "canopy_cover": 0.7544661630392832,
+          "biomass_g_m2": 1601.8866169249493,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.2642438689683377,
+          "ponded_mm": 141.68694638324197,
+          "soil_water_mm": 655.0000000000001
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.6068061219881375,
+          "biomass_g_m2": 1581.8827036970697,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.3194959126455585,
+          "ponded_mm": 143.56315306787113,
+          "soil_water_mm": 655.0000000000001
+        }
+      },
+      "100": {
+        "PaddyRice": {
+          "canopy_cover": 0.364649918346459,
+          "biomass_g_m2": 1697.139878702367,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.4023739781613896,
+          "ponded_mm": 148.1149210663132,
+          "soil_water_mm": 655.0000000000001
+        },
+        "PaddyRiceGDD": {
+          "canopy_cover": 0.0,
+          "biomass_g_m2": 1622.4659805292101,
+          "root_depth_m": 0.5,
+          "harvest_index": 0.43,
+          "ponded_mm": 147.74200335568284,
+          "soil_water_mm": 655.0000000000001
+        }
+      }
+    },
+    "configured_stage_lengths": {
+      "PaddyRice": {
+        "EmergenceCD": 3.0,
+        "MaxRootingCD": 21.0,
+        "SenescenceCD": 73.0,
+        "MaturityCD": 104.0,
+        "HIstartCD": 65.0,
+        "FloweringCD": 19.0,
+        "YldFormCD": 36.0,
+        "Emergence": 3.0,
+        "MaxRooting": 21.0,
+        "Senescence": 73.0,
+        "Maturity": 104.0,
+        "HIstart": 65.0,
+        "Flowering": -9.0,
+        "YldForm": 36.0,
+        "CGC": 0.12257,
+        "CDC": 0.0933,
+        "CGC_CD": 0.12257,
+        "CDC_CD": 0.0933,
+        "CalendarType": 1
+      },
+      "PaddyRiceGDD": {
+        "EmergenceCD": 3.0,
+        "MaxRootingCD": 21.0,
+        "SenescenceCD": 73.0,
+        "MaturityCD": 101,
+        "HIstartCD": 61,
+        "FloweringCD": 18,
+        "YldFormCD": 36,
+        "Emergence": 50.0,
+        "MaxRooting": 370.0,
+        "Senescence": 1300.0,
+        "Maturity": 1900.0,
+        "HIstart": 1150.0,
+        "Flowering": 350.0,
+        "YldForm": 680.0,
+        "CGC": 0.007004,
+        "CDC": 0.005003,
+        "CGC_CD": 0.12257,
+        "CDC_CD": 0.0933,
+        "CalendarType": 2
+      }
+    },
+    "gdd_accumulated_at_last_day": {
+      "PaddyRice": 1969.32,
+      "PaddyRiceGDD": 1894.9099999999999
+    }
+  },
+  "years_normal_rainfed": {
+    "2019": {
+      "PaddyRice": {
+        "days": 104,
+        "yield": 7.328679872611779,
+        "rain_mm": 823.58,
+        "gdd_total": 1974.3149999999994
+      },
+      "PaddyRiceGDD": {
+        "days": 100,
+        "yield": 6.974664618727964,
+        "rain_mm": 790.38,
+        "gdd_total": 1898.7249999999995
+      }
+    },
+    "2021": {
+      "PaddyRice": {
+        "days": 104,
+        "yield": 7.322825156003448,
+        "rain_mm": 898.0,
+        "gdd_total": 1969.32
+      },
+      "PaddyRiceGDD": {
+        "days": 100,
+        "yield": 6.976603716275606,
+        "rain_mm": 875.16,
+        "gdd_total": 1894.9099999999999
+      }
+    },
+    "2022": {
+      "PaddyRice": {
+        "days": 104,
+        "yield": 7.438306835957204,
+        "rain_mm": 1125.9299999999998,
+        "gdd_total": 1967.2449999999994
+      },
+      "PaddyRiceGDD": {
+        "days": 100,
+        "yield": 7.105186340680603,
+        "rain_mm": 1098.1999999999998,
+        "gdd_total": 1892.2849999999994
+      }
+    },
+    "2023": {
+      "PaddyRice": {
+        "days": 104,
+        "yield": 7.474566285654634,
+        "rain_mm": 709.3299999999999,
+        "gdd_total": 2015.865
+      },
+      "PaddyRiceGDD": {
+        "days": 98,
+        "yield": 6.967750251856966,
+        "rain_mm": 589.66,
+        "gdd_total": 1901.1000000000001
+      }
+    }
+  },
+  "sensitivity_paddyrice": {
+    "initial_ponding_mm": {
+      "0.0": {
+        "yield": 6.967432984852713,
+        "peak_canopy": 0.9492936291909957
+      },
+      "25.0": {
+        "yield": 7.232972229477326,
+        "peak_canopy": 0.9492936291909957
+      },
+      "40.0": {
+        "yield": 7.322825156003448,
+        "peak_canopy": 0.9492936291909957
+      },
+      "50.0": {
+        "yield": 7.3616070430017615,
+        "peak_canopy": 0.9492936291909957
+      },
+      "100.0": {
+        "yield": 7.402707936028128,
+        "peak_canopy": 0.9492936291909957
+      }
+    },
+    "bund_height_mm": {
+      "50.0": {
+        "yield": 7.322825157519562,
+        "runoff_mm": 289.76651041047955,
+        "deep_percolation_mm": 185.64759953740645,
+        "max_ponded_mm": 48.62404909415523
+      },
+      "100.0": {
+        "yield": 7.322825156003448,
+        "runoff_mm": 237.51411002103288,
+        "deep_percolation_mm": 187.90000000000006,
+        "max_ponded_mm": 98.62404909433201
+      },
+      "150.0": {
+        "yield": 7.322825156003448,
+        "runoff_mm": 187.514110021033,
+        "deep_percolation_mm": 187.90000000000006,
+        "max_ponded_mm": 148.62404909433204
+      },
+      "250.0": {
+        "yield": 7.322825156003448,
+        "runoff_mm": 87.51411002103296,
+        "deep_percolation_mm": 187.90000000000006,
+        "max_ponded_mm": 248.62404909433204
+      }
+    }
+  },
+  "determinism": {
+    "hash_run1": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+    "hash_run2": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+    "identical": true
+  },
+  "reference_cross_check": {
+    "reference": "aquacrop/data/paddyrice_hyderabad_windows.OUT (AquaCrop 6.1, May 2018, created 04/02/2020)",
+    "n_seasons": 11,
+    "rows": [
+      {
+        "year": 2000,
+        "yield_ospy": 6.600317900871952,
+        "yield_windows": 6.595,
+        "yield_diff_pct": 0.0806353430166995,
+        "days_ospy": 104,
+        "days_windows": 102.0,
+        "runoff_ospy": 325.0902866259968,
+        "runoff_windows": 326.0,
+        "drain_ospy": 146.1910718290515,
+        "drain_windows": 144.0,
+        "tr_ospy": 330.9410095101636,
+        "tr_windows": 336.0,
+        "e_ospy": 70.89520417227334,
+        "e_windows": 91.0
+      },
+      {
+        "year": 2001,
+        "yield_ospy": 6.6147527486732685,
+        "yield_windows": 6.314,
+        "yield_diff_pct": 4.763268113292174,
+        "days_ospy": 104,
+        "days_windows": 97.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 92.19505916755942,
+        "drain_windows": 92.0,
+        "tr_ospy": 303.4133204477498,
+        "tr_windows": 293.0,
+        "e_ospy": 72.0730675130784,
+        "e_windows": 100.0
+      },
+      {
+        "year": 2002,
+        "yield_ospy": 5.671603376113613,
+        "yield_windows": 5.325,
+        "yield_diff_pct": 6.508983588988038,
+        "days_ospy": 104,
+        "days_windows": 102.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 66.27954749478715,
+        "drain_windows": 67.0,
+        "tr_ospy": 285.77177403794497,
+        "tr_windows": 272.0,
+        "e_ospy": 78.89017169708458,
+        "e_windows": 111.0
+      },
+      {
+        "year": 2003,
+        "yield_ospy": 6.7841702904825505,
+        "yield_windows": 7.148,
+        "yield_diff_pct": -5.08995116840304,
+        "days_ospy": 104,
+        "days_windows": 100.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 167.0180075526054,
+        "drain_windows": 168.0,
+        "tr_ospy": 321.0208208864776,
+        "tr_windows": 334.0,
+        "e_ospy": 80.84114195760792,
+        "e_windows": 106.0
+      },
+      {
+        "year": 2004,
+        "yield_ospy": 5.1195566511627915,
+        "yield_windows": 4.707,
+        "yield_diff_pct": 8.764747209747004,
+        "days_ospy": 104,
+        "days_windows": 94.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 27.614753246606504,
+        "drain_windows": 32.0,
+        "tr_ospy": 250.63750594275342,
+        "tr_windows": 230.0,
+        "e_ospy": 75.79586936511733,
+        "e_windows": 95.0
+      },
+      {
+        "year": 2005,
+        "yield_ospy": 6.85005362063177,
+        "yield_windows": 6.88,
+        "yield_diff_pct": -0.4352671419800891,
+        "days_ospy": 104,
+        "days_windows": 95.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 108.34557948751342,
+        "drain_windows": 102.0,
+        "tr_ospy": 297.30319100264865,
+        "tr_windows": 293.0,
+        "e_ospy": 77.02061991381927,
+        "e_windows": 88.0
+      },
+      {
+        "year": 2006,
+        "yield_ospy": 6.856306690917766,
+        "yield_windows": 6.87,
+        "yield_diff_pct": -0.1993203650980213,
+        "days_ospy": 104,
+        "days_windows": 94.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 116.32820029606411,
+        "drain_windows": 140.0,
+        "tr_ospy": 311.65190085556026,
+        "tr_windows": 304.0,
+        "e_ospy": 77.18145034756017,
+        "e_windows": 99.0
+      },
+      {
+        "year": 2007,
+        "yield_ospy": 6.476294022012096,
+        "yield_windows": 6.333,
+        "yield_diff_pct": 2.2626562768371494,
+        "days_ospy": 104,
+        "days_windows": 95.0,
+        "runoff_ospy": 0.0,
+        "runoff_windows": 0.0,
+        "drain_ospy": 111.25254586418387,
+        "drain_windows": 111.0,
+        "tr_ospy": 285.9617634028498,
+        "tr_windows": 280.0,
+        "e_ospy": 88.1696954655666,
+        "e_windows": 101.0
+      },
+      {
+        "year": 2008,
+        "yield_ospy": 6.928321443017903,
+        "yield_windows": 7.048,
+        "yield_diff_pct": -1.6980499004270344,
+        "days_ospy": 104,
+        "days_windows": 96.0,
+        "runoff_ospy": 77.80801189062501,
+        "runoff_windows": 78.0,
+        "drain_ospy": 182.04749764371292,
+        "drain_windows": 179.0,
+        "tr_ospy": 320.85196288973066,
+        "tr_windows": 327.0,
+        "e_ospy": 80.69570007664629,
+        "e_windows": 97.0
+      },
+      {
+        "year": 2009,
+        "yield_ospy": 6.70212375766762,
+        "yield_windows": 6.641,
+        "yield_diff_pct": 0.9203999046471845,
+        "days_ospy": 104,
+        "days_windows": 92.0,
+        "runoff_ospy": 200.772841998997,
+        "runoff_windows": 203.0,
+        "drain_ospy": 154.68175989548746,
+        "drain_windows": 148.0,
+        "tr_ospy": 309.4685498043886,
+        "tr_windows": 307.0,
+        "e_ospy": 70.90862760620541,
+        "e_windows": 74.0
+      },
+      {
+        "year": 2010,
+        "yield_ospy": 6.95985561675417,
+        "yield_windows": 6.901,
+        "yield_diff_pct": 0.8528563505893372,
+        "days_ospy": 104,
+        "days_windows": 93.0,
+        "runoff_ospy": 68.95460721284596,
+        "runoff_windows": 70.0,
+        "drain_ospy": 178.66411483670646,
+        "drain_windows": 169.0,
+        "tr_ospy": 288.3516129272962,
+        "tr_windows": 281.0,
+        "e_ospy": 75.82528015741964,
+        "e_windows": 85.0
+      }
+    ],
+    "yield_diff_pct_mean": 1.5209962010190365,
+    "yield_diff_pct_mean_abs": 2.87055776027507,
+    "yield_diff_pct_max_abs": 8.764747209747004,
+    "runoff_max_abs_diff_mm": 2.227158001003005,
+    "drain_max_abs_diff_mm": 23.67179970393589,
+    "predeclared_yield_criteria": {
+      "mean_abs_pct_le": 2.0,
+      "max_abs_pct_le": 5.0
+    },
+    "predeclared_yield_criteria_met": false,
+    "configuration": {
+      "crop": "PaddyRice",
+      "soil": "Paddy",
+      "bund_m": 0.2,
+      "initial_water": "FC",
+      "planting": "08/01",
+      "irrigation": "none",
+      "how_found": "searched bunds x bund height x initial water on season 1 only, then applied unchanged to all 11 seasons"
+    }
+  }
+}

@@ -237,3 +237,41 @@ All commands and outputs are appended to `DEVELOPMENT_LOG.md` with date, exit co
 ## 7. Technology versions (npm latest observed 2026-11-08; to be pinned exactly on Day 2)
 React 19.3.1 · Vite 8.3.6 · three 0.187.0 · @react-three/fiber 9.8.2 · @react-three/drei 10.7.9 · Playwright 1.65.0 · Node 24.11.1 · npm 11.6.2 · Python 3.12.5 · aquacrop 3.1.0 · **pandas pinned to 2.3.3** (see Risk R-ENV-1) · numpy 2.4.x/2.5.x · FastAPI 0.128 · pytest 9.0.3.
 Compatibility of this exact combination is **not yet tested** (Day 2 task).
+
+
+---
+
+## Day 4 update (2026-11-08) - the crop-engine layer as built
+
+Appended, not rewritten. Details: `docs/SCIENTIFIC_METHOD.md` (Day 4), `docs/DATA_DICTIONARY.md` (Engine daily output), `docs/decisions/ADR-001/002`.
+
+### Package (replaces the `engine/` entry of section 3)
+The task suggested `backend/simulation/crop_engine/`; the project's installed package is `ricetwin`, so the layer lives in **`backend/src/ricetwin/crop_engine/`** (the name `engine/` from Day 1 is superseded):
+
+```
+crop_engine/
+  protocol.py      CropEngine (typing.Protocol): metadata(), validate(), run()
+  models.py        Pydantic v2 contracts, all frozen: SimulationRequest, WeatherSeries/WeatherBinding, SimulationResult (daily/summary/water_balance/excess_water/provenance), EngineMetadata ...
+  adapter.py       OspyAdapter - the ONLY module that imports aquacrop
+  exceptions.py    InvalidConfigurationError / WeatherDataError / UnsupportedEngineVersionError / EngineExecutionError / IncompleteOutputError
+  weather.py       site-correspondence check, WeatherSeries loader (frozen dataset), documented rain modifications
+  water_balance.py independent accounting on contract numbers only
+  derive.py        phenology milestones, excess-water indicators, parameter provenance
+  scenarios.py     baseline + NORMAL / DROUGHT / EXCESS WATER
+  reference_check.py  cross-check against the package's bundled Windows AquaCrop 6.1 output
+```
+
+### Flow
+`load_weather_series(frozen dir)` (manifest + approved-point checks) -> `baseline_request()` -> `make_scenario()` -> `OspyAdapter.run(request, weather)`:
+validate (nothing executes if invalid) -> build engine objects (weather columns in the engine's positional order) -> `run_model(till_termination=True)` **completely** -> read getters ->
+cut the zero rows after harvest -> derive balance/indicators -> `SimulationResult` (immutable, `result_sha256` over everything except the run timestamp).
+
+### Guarantees (each is a test)
+No third-party object crosses the interface; every selected configuration and hash is echoed (`input_sha256`, `weather_series_sha256`, `weather_source_raw_sha256`, resolved crop parameters, soil layers,
+initial state, engine name/version/`official_fao=false`); one date index for all arrays; same inputs -> same hash; unavailable outputs (stress coefficients, growth-stage index) are **absent**, not invented;
+`calibration_status = NOT_CALIBRATED_NOT_LOCALLY_VALIDATED` is constant; ponded water is exposed only with its verified semantics.
+
+### Deviations from the Day 1 design (with reasons)
+* Day 1 listed `drainage_events` and `threshold_ponding` irrigation as possible contract items: the engine supports neither natively, so they are **not** in the contract (supported: none, schedule, constant depth, soil-moisture threshold, net). A ponding-threshold controller would need the private stepping API, which is not used.
+* `daily.crop.growth_stage` and `daily.crop.stress.*` of the Day 1 draft are not available from the public outputs and were removed; phenology is derived from outputs instead.
+* Contract version 1.0.0 of the engine layer is independent of the API contract of section 4, which still has to be built on top of it (Day 7).

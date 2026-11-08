@@ -13,7 +13,10 @@ G1 Explore a 3D Cambodian rice farm · G2 control farming and weather inputs · 
 | SCI-2 | P0 | FAO AquaCrop 7.3 and OSPy feasibility documented. | MODEL_ASSUMPTIONS §1–2, ARCHITECTURE §1 (done Day 1). | M |
 | SCI-3 | P0 | Oracle comparison against FAO 7.3 on identical inputs. | `docs/validation/oracle_report.md` with inputs, commands, per-metric differences vs. the pre-registered tolerances (MODEL_ASSUMPTIONS §7), including failures. | S |
 | SCI-4 | P0 | Water balance closes. | Per-day and per-season residual within limits in MODEL_ASSUMPTIONS §7 for all three scenarios. | S |
-| SCI-5 | P0 | Physical monotonicity. | Less seasonal water supply never yields more dry yield (±numerical tolerance) in a rainfall-multiplier sweep; higher heat stress never raises yield; test fails if violated. | S |
+| SCI-5 | P0 | Physical monotonicity. **(Revised Day 4, see below.)** | In a rainfall-multiplier sweep, biomass and transpiration never decrease as supply increases (rel. tolerance 1e-6) and yield must equal biomass x adjusted harvest index; any non-monotonicity of yield must stay below 2 % of baseline and be explained by the bounded harvest-index adjustment; test fails if violated. | S |
+
+> **SCI-5 revision (2026-11-08, Day 4).** The original wording ("less supply never yields more dry yield") is false for AquaCrop: its documented harvest-index adjustment lets a mild water deficit raise HI by up to 1.5 % (x0.5 rain: identical biomass, yield +0.66 %), while severe deficit lowers it. The requirement was changed because the original statement contradicts the model's documented physics, not to make a failing test pass; the measured values are in docs/VALIDATION_REPORT.md. "Higher heat stress never raises yield" was not tested on Day 4 (no heat-stress response was triggered in any tested window).
+
 | SCI-6 | P0 | Determinism. | Same `ScenarioConfig` + same weather hash ⇒ byte-identical `daily` arrays and `run_id`. | S |
 | SCI-7 | P0 | FAO-56 ETo is correct. | Matches FAO-56 worked examples within 0.05 mm/day; handles extreme/degenerate inputs without NaN. | U |
 | SCI-8 | P0 | Known limitations are surfaced, not hidden. | `warnings[]` includes S-1 (no waterlogging penalty for rice) when excess-water scenario runs; UI "Not modelled" list present. | I, E |

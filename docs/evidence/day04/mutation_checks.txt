@@ -1,0 +1,66 @@
+BASELINE (no mutation): exit=0  437 passed, 1 deselected in 16.57s
+[CAUGHT (tests failed)] PM denominator wind coefficient 0.34 -> 0.35
+      -> 1 failed, 80 passed, 1 deselected in 1.54s
+[CAUGHT (tests failed)] grass albedo 0.23 -> 0.25
+      -> 1 failed, 349 passed, 1 deselected in 14.75s
+[CAUGHT (tests failed)] es from e0(Tmean) instead of mean of e0(Tmax), e0(Tmin)
+      -> 1 failed, 86 passed, 1 deselected in 1.60s
+[CAUGHT (tests failed)] solar constant 0.0820 -> 0.0830
+      -> 1 failed, 44 passed, 1 deselected in 1.23s
+[CAUGHT (tests failed)] Rso elevation term 2e-5 -> 0
+      -> 1 failed, 368 passed, 1 deselected in 15.16s
+[CAUGHT (tests failed)] psychrometric coefficient 0.665e-3 -> 0.655e-3
+      -> 1 failed, 82 passed, 1 deselected in 1.51s
+[CAUGHT (tests failed)] Rnl uses 273.16 -> 273.16+5
+      -> 1 failed, 350 passed, 1 deselected in 15.77s
+[CAUGHT (tests failed)] remove Rs/Rso <= 1 limit
+      -> 1 failed, 94 passed, 1 deselected in 1.75s
+[CAUGHT (tests failed)] remove 0.5 m/s wind floor
+      -> 1 failed, 91 passed, 1 deselected in 1.49s
+[CAUGHT (tests failed)] G ignored in Rn-G term
+      -> 1 failed, 150 passed, 1 deselected in 1.81s
+[CAUGHT (tests failed)] declination phase 1.39 -> 1.30
+      -> 1 failed, 44 passed, 1 deselected in 1.24s
+[CAUGHT (tests failed)] double wind-height conversion applied to WS2M in the pipeline
+      -> 1 failed, 276 passed, 1 deselected in 4.69s
+[CAUGHT (tests failed)] QA ignores the -999 fill value
+      -> 1 failed, 239 passed, 1 deselected in 5.09s
+[CAUGHT (tests failed)] cache skips SHA-256 verification
+      -> 1 failed, 230 passed, 1 deselected in 4.99s
+[CAUGHT (tests failed)] client retries permanent 4xx errors
+      -> 1 failed, 183 passed, 1 deselected in 1.80s
+[CAUGHT (tests failed)] client drops time-standard from the query
+      -> 1 failed, 158 passed, 1 deselected in 1.64s
+[CAUGHT (tests failed)] water balance: transpiration left out of the outputs
+      -> 1 failed, 28 passed, 1 deselected in 1.19s
+[CAUGHT (tests failed)] water balance: ponded water left out of storage
+      -> 1 failed, 28 passed, 1 deselected in 1.19s
+[SURVIVED (tests still pass)  <-- test gap] adapter: irrigation efficiency ignored
+      -> 437 passed, 1 deselected in 16.85s
+[CAUGHT (tests failed)] adapter: rain and ET0 columns swapped (positional input contract)
+      -> 277 passed, 1 deselected, 2 warnings, 1 error in 4.64s
+[CAUGHT (tests failed)] adapter: output cut one row too long (includes a zero row after harvest)
+      -> 277 passed, 1 deselected, 1 error in 4.64s
+[CAUGHT (tests failed)] adapter: simulation may start before the planting day (engine reset ignored)
+      -> 1 failed, 7 passed, 1 deselected in 1.24s
+[CAUGHT (tests failed)] adapter: unspecified soil layer accepted
+      -> 1 failed, 18 passed, 1 deselected in 1.38s
+[CAUGHT (tests failed)] adapter: initial ponding left out of the initial storage
+      -> 1 failed, 282 passed, 1 deselected in 7.03s
+[CAUGHT (tests failed)] weather: engine ET0 floor removed
+      -> 1 failed, 24 passed, 1 deselected in 1.17s
+[CAUGHT (tests failed)] derive: bund-capacity threshold 0.99 -> 0.5
+      -> 1 failed, 35 passed, 1 deselected in 1.26s
+[CAUGHT (tests failed)] derive: senescence threshold 0.001 -> 0.5
+      -> 1 failed, 33 passed, 1 deselected in 1.11s
+[CAUGHT (tests failed)] scenarios: drought window starts one day late
+      -> 1 failed, 285 passed, 1 deselected in 6.73s
+[CAUGHT (tests failed)] scenarios: excess-water factor 2.0 -> 1.5
+      -> 1 failed, 286 passed, 1 deselected in 6.96s
+[CAUGHT (tests failed)] scenarios: baseline initial ponding 40 -> 0
+      -> 1 failed, 2 passed, 1 deselected in 1.14s
+AFTER RESTORE: exit=0  437 passed, 1 deselected in 15.70s
+SUMMARY: 29/30 mutations caught; survivors/skipped: 1
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (10 files)
+mutation exit: 1
+FOLLOW-UP (after the 30-mutation run): survivor 'adapter: irrigation efficiency ignored' exposed a gap (efficiency tested on the raw engine but not through the adapter). Added test_adapter_applies_irrigation_efficiency_to_the_field_amount_and_keeps_the_balance_closed; the same mutation now FAILS that test (verified one-off). Full-suite baseline afterwards: 451 passed.

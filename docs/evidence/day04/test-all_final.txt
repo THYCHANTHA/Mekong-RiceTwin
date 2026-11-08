@@ -1,0 +1,132 @@
+
+=== STEP: backend: pytest (all) ===
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 63%]
+........................................................................ [ 79%]
+........................................................................ [ 95%]
+...................                                                      [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\chant\Downloads\Mekong RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+451 passed, 1 deselected, 1 warning in 24.21s
+
+=== STEP: backend: weather pipeline (offline: cache, client, QA, frozen data) ===
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+....................................                                     [100%]
+180 passed, 1 deselected in 9.32s
+
+=== STEP: backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate) ===
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+220 passed in 16.05s
+
+=== STEP: backend: crop engine (contract, validation, adapter, site correspondence) ===
+........................................................................ [100%]
+72 passed in 5.84s
+
+=== STEP: backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference) ===
+...........................................................              [100%]
+59 passed in 15.42s
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/chant/Downloads/Mekong RiceTwin/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  16:18:41
+   Duration  3.56s (environment 83%, setup 13%, tests 2%, transform 1%)
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    0.50 kB │ gzip:   0.36 kB
+dist/assets/index-Bt73ntJA.js  1,157.15 kB │ gzip: 316.51 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 897ms
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [3852]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[WebServer] (node:3156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:12388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (4.0s)
+  ok 2 [chromium-swiftshader] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (1.4s)
+(node:3692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium-gpu] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (1.8s)
+  ok 4 [chromium-gpu] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (735ms)
+
+  4 passed (14.5s)
+
+=================== SUMMARY ===================
+
+Step                                                                                                                   
+----                                                                                                                   
+backend: pytest (all)                                                                                                  
+backend: weather pipeline (offline: cache, client, QA, frozen data)                                                    
+backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)                                               
+backend: crop engine (contract, validation, adapter, site correspondence)                                              
+backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)
+backend: pip check                                                                                                     
+backend: compileall                                                                                                    
+backend: lock matches env                                                                                              
+frontend: typecheck                                                                                                    
+frontend: vitest                                                                                                       
+frontend: production build                                                                                             
+e2e: playwright                                                                                                        
+
+
+
+RESULT: PASS (all 12 steps)

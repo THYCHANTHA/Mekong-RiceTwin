@@ -129,3 +129,107 @@ from 300 to 200 mm/day after the first real-data look so that both 2020-06-14 (2
 
 * Allen, R.G., Pereira, L.S., Raes, D., Smith, M. (1998). *Crop evapotranspiration - Guidelines for computing crop water requirements.* FAO Irrigation and Drainage Paper 56. https://www.fao.org/4/x0490e/x0490e00.htm
 * NASA POWER: see `DATA_DICTIONARY.md` section 5 for the reference text.
+
+
+---
+
+# Day 4 - the crop-water engine: AquaCrop-OSPy 3.1.0 as inspected
+
+Everything in this section was read from the **installed** `aquacrop==3.1.0` source (`backend/.venv/Lib/site-packages/aquacrop/`) and then confirmed by
+running it. Nothing is redistributed. Implementation: `backend/src/ricetwin/crop_engine/`. Naming rule: this is *AquaCrop-OSPy, an independent open-source
+reimplementation (README: mirrors FAO AquaCrop v7.1 except salinity, fertility stress, weeds, perennial herbaceous crops)*, **not** FAO AquaCrop 7.3.
+
+## 1. How the engine runs
+
+* Public entry: `AquaCropModel(sim_start 'YYYY/MM/DD', sim_end, weather_df, soil, crop, initial_water_content, irrigation_management, field_management,
+  fallow_field_management, groundwater, co2_concentration, off_season)`; `run_model(till_termination=True)` executes the whole simulation. The getters
+  `get_simulation_results / get_water_flux / get_water_storage / get_crop_growth` raise `ValueError` before `run_model()` - the adapter calls them only afterwards
+  (test: call order recorded).
+* Daily order of processes (`timestep/run_single_timestep.py`): root development -> pre-irrigation -> **drainage** (deep percolation) -> optional
+  **tile drainage** -> rainfall partition (runoff) -> **irrigation** -> **infiltration / ponding** -> capillary rise -> germination -> growth stage -> canopy cover ->
+  **soil evaporation** (ponded water first) -> **transpiration** (ponded water first) -> groundwater inflow -> harvest-index reference -> biomass -> harvest index ->
+  yield -> root-zone water. Outputs are written once per day at the end.
+* The run **terminates at harvest** of the last season; the output arrays are allocated for the whole window, so the rows after harvest are all-zero rows
+  (including `time_step_counter = 0`). The adapter cuts at `Harvest Date (Step) + 1` and verifies the remainder is exactly zero.
+* `Harvest Date (YYYY/MM/DD)` in the final statistics is the **end of the last simulated day** (= last simulated date + 1 day).
+* One season is created **per planting-date year inside the window**; the adapter requires the window to end before the next planting anniversary.
+
+## 2. Input contract (verified traps, each demonstrated by a test)
+
+| Fact | Evidence | Consequence in the adapter |
+|---|---|---|
+| The weather array is `weather_df.values`: columns are read **by position** `[MinTemp, MaxTemp, Precipitation, ReferenceET, Date]` (`core.py`, `run_single_timestep.py`) | swapping rain and ET0 changes the yield (or gives NaN); swapping MinTemp/MaxTemp changed nothing in four tropical windows (symmetric GDD method, no heat-stress threshold crossed) - so this mistake would be **invisible** in results | the adapter builds the DataFrame in that exact order and records `weather_column_order`; a mutation test (rain/ET0 swapped) fails the suite |
+| `InitialWaterContent(value=['SAT'])` initialises only **layer 1**; other layers start at **0 m3/m3** (`read_model_initial_conditions.py`) | raw run: layer-2 compartments are far below wilting point after day 1. **The Day 1 smoke test had this flaw** | `initial_water.per_layer` needs exactly one entry per layer; otherwise a validation error |
+| On the planting day the engine **resets** soil water to the initial state and surface storage to `bund_water` (`reset_initial_conditions.py`) | raw run starting 14 days earlier: soil water jumps by about -27 mm on the planting day without any flux | `simulation_start` must equal the planting date |
+| `prepare_weather` clips ET0 at 0.1 mm/day | `utils/prepare_weather.py` | the adapter refuses ET0 < 0.1 instead of clipping silently |
+| Irrigation is applied only in the growing season, is **gross**, is capped per day (`MaxIrr`, default 25 mm) and per season; only `AppEff` % reaches infiltration | `irrigation.py`, `infiltration.py` | validation refuses schedule/constant depths above `MaxIrr` (the engine would silently cap); the lost fraction is not an input to the balance |
+| Method `net` adds water directly to the soil after transpiration (efficiency not applied) | `transpiration.py` | accounted separately |
+| Bunds: `z_bund` (m) is converted to mm; bunds smaller than 0.001 mm are ignored | `fieldManagement.py`, `rainfall_partition.py` | project rule: bund height >= 1 mm or `bunds=false` |
+| CO2 comes from a table that the engine **linearly interpolates** to the simulation year | `compute_variables.py` | the resolved config reports the interpolated ppm |
+| Soil `Paddy` preset = FAO `PADDY.SOL` values (layer 1: 0.5 m, WP .32 FC .50 SAT .54, Ksat 15 mm/d; layer 2: WP .39 FC .54 SAT .55, Ksat 2 mm/d; CN 77, REW 10) but the engine models only the **12 x 0.1 m = 1.2 m** compartments by default | `soil.py` | reported in `resolved.soil.modelled_depth_m` |
+
+## 3. Output fields (names, units, meaning)
+
+See `docs/DATA_DICTIONARY.md` section "Engine daily output". Key interpretations confirmed in code: `biomass` is in g m-2 (yield t ha-1 = biomass/100 x HI);
+`Wr` is root-zone water in mm; `IrrDay` is the gross irrigation of the day (net amount for method 4); `Tr` **includes transpiration taken from ponded water**;
+`z_gw` is NaN without a water table and is not exposed; `CR` and `GwIn` are zero without a water table.
+
+## 4. Surface storage = ponded water (decision D4-1)
+
+**Verdict: suitable as the model's field-average ponded depth, with stated caveats; it is exposed as `daily.water.ponded_water_mm`.**
+* Meaning: depth (mm) of free water above the soil retained between bunds, **end of day**, after infiltration, evaporation and transpiration.
+* Range and sign: `0 <= value <= bund height`; never negative (checked on every day of every run). Zero is meaningful: no standing water (the soil may still be wet).
+* It exists only with bunds (`FieldMngt.bunds` and height > 0). Without bunds the engine keeps no surface storage (always 0) and excess rain leaves as runoff.
+* Mechanics (`infiltration.py`): available water = infiltrating water + previous storage. At most `Ksat` of the top layer (15 mm/day) is offered to the soil per day; the
+  rest ponds. If lower layers back up (saturated clay, Ksat 2 mm/day) further water also ponds. Above the bund height the excess leaves as **runoff** (overtopping).
+* Removal: infiltration, soil evaporation (ponded water is evaporated first), transpiration (drawn from ponded water first, and then counted in `Tr`).
+  `TileDrain` does **not** touch it (operates on soil compartments only).
+* Verified identity (no rain, saturated profile, pond > 20 mm): daily fall of the pond = `Es + Tr + DeepPerc`, with `DeepPerc = 2.0 mm/day` = Ksat of the clay layer.
+  So the **effective** drainage of a puddled saturated field is set by the lower layer, not by the 15 mm/day of the top layer.
+* Initial value = `bund_water` (limited to the bund height).
+* Caveats: field-average (not spatial); depends on the synthetic bund height; no operator drainage/irrigation control other than the configured methods; not measured.
+  The visual layer may use it with the label "model-derived ponded depth".
+
+## 5. Water balance (decision D4-2)
+
+`dS = P + Irr_to_field + CR + GwIn - Runoff - DeepPerc - TileDrain - Es - Tr`, with `S` = soil water (sum of theta x thickness x 1000) + ponded water, end-of-day values;
+`Irr_to_field = IrrDay x AppEff/100` (for method 4: `IrrDay`). **Infiltration is an internal transfer between ponding and soil and is not a term** (adding it breaks closure: by 6 mm on the hand-computed example and by more than 1 mm on real runs - tested). Day 0 uses the initial storage computed from the selected initial water content and ponding.
+Result (20 configurations, 2,076 simulated days, independently coded from the raw engine DataFrames): **max |daily residual| = 2.9e-13 mm**, tolerance 1e-9 mm (float64
+arithmetic; not tuned). Terms the engine does not output: none known; `CR` and `GwIn` are zero by construction. See `VALIDATION_REPORT.md`.
+
+## 6. TileDrain in aquacrop 3.1.0 (decision D4-3)
+
+Optional `Soil(tile_drainage=True, drain_depth, drain_target, drain_coeff)`; **off by default**. For every compartment whose mid-point is at or below `drain_depth` (m): if
+`theta > target` (default: field capacity) it removes `drain_coeff x (theta - target)` (m3/m3), contributing `x dz x 1000` mm to the output `TileDrain` (lateral outflow, mm). It runs
+after normal drainage and before rainfall partition; it ignores ponded water; enabling it without a depth raises a `TypeError` inside the engine (the adapter validates first).
+Hand-computed test of the function: 0.46 vs 0.40, coeff 0.5 -> -0.03 m3/m3 -> 7.5 mm for a 0.25 m compartment.
+
+## 7. Crop calendars: PaddyRice vs PaddyRiceGDD
+
+| | PaddyRice (`CalendarType 1`) | PaddyRiceGDD (`CalendarType 2`) |
+|---|---|---|
+| Stage lengths | days: emergence/recovery 3, max rooting 21, senescence 73, maturity 104, HI build start 65, flowering 19, yield formation 36 | growing degree days: 50, 370, 1300, **1900**, 1150, 350, 680 |
+| Canopy coefficients | CGC 0.12257 d-1, CDC 0.0933 d-1 | CGC 0.007004 GDD-1, CDC 0.005003 GDD-1 |
+| Season end | exactly day 104 | the day whose cumulative GDD is nearest to 1900 (within half a day of thermal time); the engine converts the thermal target to days with the planting-time weather (`MaturityCD`) |
+| Season length, 2019/2021/2022/2023 | 104 / 104 / 104 / 104 | 100 / 100 / 100 / 98 |
+| Identical | CCx 0.95, WP 19 g m-2, HI0 0.43, Zmin/Zmax 0.3/0.5 m, 10^6 plants ha-1, Tbase 8 / Tupp 30 degC, Aer -1e10, LagAer 1e10 | same |
+
+GDD method 3 (`growing_degree_day.py`): `tmax` is limited to [Tbase, Tupp], `tmin` only above Tupp, `Tmean = (tmax + tmin)/2` limited below by Tbase.
+Neither crop is a Cambodian cultivar. The calendar crop's FAO origin file is headed "Default Paddy Rice, Calendar (LosBanos, 15Jan04)" (Philippines); the header of the thermal-time file was not read. No observed Cambodian phenology exists, so neither can be verified.
+
+## 8. Derived milestones (not engine fields)
+
+First green canopy = first day CC > 0; max root depth = first day the final maximum is reached; peak canopy = first day of maximum CC; senescence start = first day after the peak with
+CC < peak - 0.001; harvest-index build start = first day HI > 0; maturity = last simulated day (days after planting).
+
+## 9. Scenarios (fixed before any scenario run)
+
+NORMAL = real 2021 weather, rainfed, bunds 150 mm, 40 mm initial ponding, saturated soil. DROUGHT = rainfall x 0 on days after planting 30-75 (14 July - 28 August, 46 days). EXCESS WATER =
+rainfall x 2 on every simulated day. Crop parameters are never modified; weather changes are recorded in the request (`weather.modifications`) and in a `WEATHER_MODIFIED` warning.
+Excess water is also reported through separate indicators (ponding days, days at bund capacity, overtopping runoff, share of rain lost) because the engine has no waterlogging yield response
+(`Aer = -1e10`, `LagAer = 1e10`, the numerical encoding of the FAO file's "anaerobiotic point = 0").
+
+## 10. A correction to a Day 1 requirement (SCI-5)
+
+SCI-5 said "less water never yields more". That is **not true of AquaCrop**: its harvest-index adjustment lets a *mild* deficit raise HI by up to 1.5 % in our tests (ratio 1.0152 at x0.25) (x0.5 rain: same biomass, HI 0.4328 vs 0.4300,
+yield +0.66 %), while a severe deficit lowers it (x0: -24 %). Biomass and transpiration *are* monotone in water supply (relative tolerance 1e-6) and are the tested invariants.

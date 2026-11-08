@@ -117,3 +117,45 @@ New limitations: S-11 gridded precipitation may smooth or exaggerate storms (the
 * "Farm point's province/elevation not verified" -> **done, and it failed**; replaced by the candidate site above.
 * "NASA POWER resolution/acknowledgement text not read" -> **read** (DATA_DICTIONARY section 2, 5).
 * "FAO oracle not run", "7.3 release-note text", "ponding output", "Cambodian yield statistics", OSPy license discrepancy -> **unchanged** (still open).
+
+
+---
+
+## Day 4 update (2026-11-08) - crop engine
+
+Appended, not rewritten. Details: `docs/SCIENTIFIC_METHOD.md` (Day 4), `docs/decisions/ADR-001-crop-variant.md`, `docs/decisions/ADR-002-calibration-status.md`.
+
+### Calibration status: **PROVISIONAL** (ADR-002)
+No parameter is calibrated and no field observation exists. The configuration is the unmodified AquaCrop-OSPy `PaddyRice` default (origin: FAO file for Los Banos, Philippines) on the generic `Paddy` soil.
+Baseline dry yield 7.3 t/ha is about **twice** the Cambodian national paddy average (3.3-3.5 t/ha, USDA IPAD, secondary source): it is a potential-level yield. Results may be used to demonstrate the
+connected twin and **relative** scenario behaviour, labelled "uncalibrated"; never as local validation or as a yield forecast.
+
+### Classification of every input
+| Class | Items |
+|---|---|
+| Source-model defaults (uncalibrated) | all crop and soil parameters, compartments, CO2 series, engine physics |
+| Cambodia-specific | verified location, NASA POWER weather (gridded, not farm measurements), DEM elevation for ETo |
+| Calibrated | none |
+| Synthetic assumptions | baseline year 2021, planting 15 June, bunds 150 mm, initial ponding 40 mm, saturated start, rainfed, scenario definitions |
+| Measured observations | none |
+
+### New and changed assumptions / limitations
+| ID | Statement | Tag |
+|---|---|---|
+| E-1 | **Correction:** the Day 1 smoke test (7.47 t/ha) initialised only soil layer 1 (`InitialWaterContent(value=['SAT'])`); layer 2 started at 0 m3/m3. It was never a baseline and is superseded. The 7.47 figure must not be quoted. | [V] |
+| E-2 | The engine resets soil water at the planting day; simulations therefore start on the planting day. Land preparation / fallow is not simulated. | [V][L] |
+| E-3 | Weather enters the engine **by column position**; a mistake in Tmin/Tmax order is invisible in tropical yields. Guarded in code and by tests. | [V] |
+| E-4 | Waterlogging has no yield effect in this engine (`Aer = -1e10`, `LagAer = 1e10`); EXCESS WATER shows +0.9 % yield and is reported through separate surplus indicators. Real flood damage is not modelled. (Refines S-1.) | [V][L] |
+| E-5 | Yield is **not** monotone in water supply: a mild deficit raises the harvest index by up to 1.5 % (documented AquaCrop mechanism); severe deficit lowers it. Biomass and transpiration are monotone. SCI-5 was revised accordingly. | [V] |
+| E-6 | Ponded depth (`surface_storage`) is a field-average, end-of-day depth, bounded by the synthetic bund height; it exists only with bunds; no operator drainage control. | [V][S] |
+| E-7 | Modelled soil depth is 1.2 m (12 x 0.1 m); deep percolation of a saturated profile is limited to 2 mm/day (clay Ksat). | [V] |
+| E-8 | Yield depends by about 5 % on the assumed initial ponding (0 vs 40 mm) because canopy-expansion water stress starts at the first drying (crop file `p_up = 0`); bund height changes runoff almost 1:1 but not yield. | [V][S] |
+| E-9 | Thermal-time crop ends the season on the day nearest to 1900 growing degree days; season length 98-100 days vs a fixed 104 for the calendar crop. Neither is verified against Cambodian phenology. | [V][L] |
+| E-10 | Reference cross-check: with bunds 0.20 m and field-capacity start, OSPy reproduces runoff of the bundled Windows AquaCrop 6.1 paddy output (max 2.2 mm difference over 11 seasons) and drainage (max 24 mm), but yield differs by 2.9 % on average (max 8.8 %); the criterion declared in advance (2 % / 5 %) is **not met**. The configuration was found by searching on season 1. | [V] |
+| E-11 | CO2 is the engine's default series, interpolated to the planting year; identical in all comparisons. | [V] |
+| E-12 | Irrigation efficiency below 100 % loses water outside the model (not tracked); irrigation outside the growing season is ignored by the engine. | [V] |
+
+### Licensing status (unchanged and unresolved)
+AquaCrop-OSPy 3.1.0: wheel metadata says MIT, the wheel's LICENSE file is Apache-2.0. Used as an unmodified pip dependency; **no AquaCrop-OSPy source is copied or redistributed**. The bundled
+Windows AquaCrop 6.1 reference output and climate file are read from the installed package at test time and are not copied; only derived comparison numbers appear in docs/evidence. FAO AquaCrop
+7.3 was not used on Day 4 (oracle comparison is Day 5; nothing from `reference/` is committed).

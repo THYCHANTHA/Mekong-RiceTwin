@@ -176,3 +176,143 @@ earlier occupied port 8000 (stopped, run repeated, servers restarted).
 * `T2MDEW` is a daily mean, not FAO's early-morning dew point; `WS2M` derivation not found in the docs read.
 * The candidate site is a project choice made after the Day 1 point failed; elevation is a surface model (vegetation included) at 30 m, vertical datum taken from documentation.
 * The mutation checks cover the listed defects, not all possible ones; coverage was not measured.
+
+
+---
+
+# Day 4 validation - crop-engine adapter (gate G3)
+
+Date 2026-11-08. All numbers come from code in this repository (`backend/scripts/engine_experiments.py`, the tests, `docs/evidence/day04/`). This section validates the **adapter and the engine's
+water accounting**. It does **not** validate the crop model against Cambodian data (none exists) - see ADR-002 (PROVISIONAL).
+
+## D4-1. Location evidence (Task 0)
+
+Approved point 11.55 N, 105.47 E. Boundary layers re-retrieved 2026-11-08 (Open Development Cambodia GeoServer; OCHA/HDX from the Dept. of Geography, MLMUPC; CC BY). WGS84 point-in-polygon:
+
+| Level | Feature | Code | Result | Distance to polygon boundary |
+|---|---|---|---|---|
+| Cambodia (union of 25 provinces) | - | - | inside | - |
+| Province | Prey Veng | KH14 | inside | 22,560 m |
+| District | Svay Antor | KH1413 | inside | 6,692 m |
+| Commune | Angkor Tret | KH141301 | inside | 1,834 m |
+
+The re-retrieved files have the same byte sizes and feature counts as Day 3 but **different SHA-256**: the only differing bytes are the server-injected `"timeStamp"` (6 bytes per file); all features and
+geometries are identical (checked feature by feature). Hashes: province `02ce7bce...`, district `2dadae21...`, commune `b2a2c654...` (Day 3: `2607fe1a...`, `0d06db7b...`, `efe58adc...`).
+"Ta Ream Lech": the MEF 2025 village list (API `data.mef.gov.kh/api/v1/public-datasets/pd_66a8603a00604c000123e147`, 14,576 villages, found by binary search after an HTTP 429) contains
+**Ta Ream Lech, code 14130105, commune 141301 (Angkor Tret)**, and Ta Ream Kaeut 14130106. No village polygons or coordinates exist in any source found, so "near" Ta Ream Lech is a statement about the
+commune, not a measured distance. Dataset correspondence: 15 checks (manifest hashes, request/retrieval/site/location/elevation coordinates, LST, AG, period, province/district/commune codes) pass; four tamper
+tests (changed site coordinates, another longitude in `request.json`, failed verdict, wrong commune) and a wrong requested point are all refused. Evidence: `docs/evidence/day04/location/`.
+
+## D4-2. Independent water-balance closure
+
+`dS = P + Irr_to_field + CR + GwIn - Runoff - DeepPerc - TileDrain - Es - Tr` (infiltration internal), coded from the **raw engine DataFrames** (not from the adapter). Tolerance 1e-9 mm/day (float64 arithmetic, fixed in advance).
+
+| Configurations (20) | Days | Max abs daily residual |
+|---|---|---|
+| rainfed bund 50/150/250 mm; no bunds (curve-number runoff); initial ponding 50 mm; initial FC; initial WP (dry start); schedule 3x40 mm at 100 % and 70 % efficiency; constant 20 mm/day; soil-moisture threshold; net irrigation at 100 % and 70 %; tile drainage; PaddyRiceGDD; drought window; rain x2; years 2019, 2022, 2023 | 2,076 | **2.93e-13 mm** |
+
+Day-type coverage inside these runs (each separately within tolerance): 467 ordinary days (rain < 1 mm, no irrigation), 266 heavy-rain days (>= 20 mm), 441 days with runoff/bund overtopping, 147 irrigation days,
+104 tile-drain days. Every term except capillary rise and groundwater inflow is non-zero somewhere (those two are zero by construction: no water table). Counter-tests: counting infiltration as an input
+breaks closure (> 1 mm); treating the lost 30 % of irrigation as inflow gives a residual of exactly 12 mm on a 40 mm event; leaving out one real term gives a residual equal to that term.
+Through the adapter, all six scenario results (2 crops x 3 scenarios) close (max 2.8e-13 mm) and their stored residual equals an independent recomputation from the result's own arrays.
+**Full closure is demonstrated; no process is known to be missing from the outputs.** Missing from the *physics* (not the accounting): a groundwater table, lateral seepage, sub-bund horizontal exchange.
+
+## D4-3. Surface storage (ponded water) - see SCIENTIFIC_METHOD Day 4 section 4
+
+Verified by the ponded-water tests (13 on ponding and TileDrain, plus the adapter-level efficiency test): range [0, bund]; rises only with rain/irrigation (every rising day has inflow); falls no faster than 15 + Es + Tr when nothing enters; on bund-overtopping days the end-of-day depth is
+>= bund - (Es + Tr); no bunds -> always 0 and runoff instead; irrigation raises it on the day of application and not before; initial ponding enters the storage. Draining a full 150 mm pond with the
+rain switched off, the daily fall equals **Es + Tr + 2.0 mm** (clay Ksat) to 1e-6 mm while the pond exceeds 20 mm. Verdict: usable as the model-derived field-average ponded depth.
+
+## D4-4. PaddyRice vs PaddyRiceGDD (identical weather, soil, bunds, initial state, CO2; 2021, planted 15 June)
+
+| Quantity | PaddyRice | PaddyRiceGDD |
+|---|---|---|
+| Season length | 104 d (fixed) | 100 d (98-100 across 2019-2023) |
+| Milestones (DAP): green canopy / max root depth / peak canopy / senescence start / HI build start / maturity | 3 / 21 / 73 / 75 / 68 / 104 | 3 / 20 / 69 / 70 / 64 / 100 |
+| Peak canopy cover | 0.949 | 0.949 |
+| Peak biomass (g m-2) | 1703 | 1622 |
+| Dry yield (t/ha) / yield potential | 7.323 / 7.378 | 6.977 / 7.034 |
+| Rain / ET / runoff / deep percolation (mm) | 898 / 417 / 188 / 188 | 875 / 402 / 185 / 180 |
+| Accumulated GDD at last day | 1969 | 1895 (target 1900) |
+| Canopy RMSE vs the other model over the common 100 days | 0.094 (max 0.365) | |
+
+Mathematical differences: stage lengths in days vs growing degree days; canopy growth/decline coefficients per day (0.12257 / 0.0933) vs per GDD (0.007004 / 0.005003); the thermal crop ends on the day nearest
+1900 GDD (measured: 1898.7 / 1894.9 / 1892.3 / 1901.1 in 2019 / 2021 / 2022 / 2023). Daily GDD are identical in both models (a weather quantity). Yield differs by 4.7 % - smaller than the unknown calibration error, so it
+was **not** used to choose; the default is PaddyRice for reasons independent of yield (ADR-001). No observed Cambodian phenology exists.
+
+## D4-5. Scenarios (PaddyRice; GDD shown for comparison)
+
+| Scenario | Rain (mm) | Dry yield (t/ha) | vs NORMAL | ET (mm) | Runoff | Deep perc. | Days ponded / at bund capacity | Rain lost (runoff + percolation) |
+|---|---|---|---|---|---|---|---|---|
+| NORMAL | 898 | 7.323 | - | 417 | 188 | 188 | 91 / 3 | 42 % |
+| DROUGHT (rain x0, DAP 30-75) | 503 | 3.493 | **-52.3 %** | 328 | 0 | 87 | 39 / 0 | 17 % |
+| EXCESS WATER (rain x2) | 1796 | 7.389 | **+0.9 %** | 426 | 1070 | 193 | 95 / 3 | 70 % |
+| *GDD: NORMAL / DROUGHT / EXCESS* | 875 / 480 / 1750 | 6.977 / 1.574 / 7.037 | 0 / -77.4 % / +0.9 % | | | | | |
+
+Same baseline, crop parameters untouched, weather changes recorded in the request. **Excess water does not reduce yield** (the engine has no waterlogging response: `Aer=-1e10`, `LagAer=1e10`); it is shown through the
+separate surplus indicators and the `AERATION_STRESS_DISABLED` warning. The thermal crop is hurt more by the same calendar drought window (-77 % vs -52 %) because its shorter season places the window closer to
+flowering and yield formation (HI build starts DAP 64 vs 68). Rainfall sweep (drought-window rain x 0 / 0.25 / 0.5 / 0.75 / 1): biomass and transpiration are monotone (relative 1e-6); yield 3.49 / 7.05 / 7.37 / 7.32 / 7.32
+t/ha - the 0.5 value exceeds the baseline by 0.66 % through the bounded harvest-index adjustment (SCI-5 revised).
+
+## D4-6. Sensitivity to synthetic assumptions (PaddyRice, 2021)
+
+| Assumption | Values -> dry yield (t/ha) |
+|---|---|
+| Initial ponding (mm) | 0: 6.967 · 25: 7.233 · 40: 7.323 · 50: 7.362 · 100: 7.403 |
+| Bund height (mm), 40 mm initial ponding | 50: 7.323 · 100: 7.323 · 150: 7.323 · 250: 7.323 (runoff 290 / 238 / 188 / 88 mm) |
+| Year (planted 15 June) | 2019: 7.329 · 2021: 7.323 · 2022: 7.438 · 2023: 7.475 |
+
+Yield is insensitive to bund height (runoff absorbs the difference) and to the year in the calendar crop, but about 5 % sensitive to initial ponding. Season length is 104 d every year (calendar crop) and 98-100 d (thermal crop).
+
+## D4-7. Cross-check with the Windows AquaCrop 6.1 paddy reference shipped inside the engine package (plausibility, not validation)
+
+Configuration (found by searching bunds x height x initial water on season 1 only, then applied unchanged): `PaddyRice`, `Paddy` soil, bunds 0.20 m, field-capacity start, planting 1 August, rainfed.
+
+| Year | Yield OSPy / Windows (t/ha) | diff | Days OSPy / Win | Runoff mm | Drainage mm |
+|---|---|---|---|---|---|
+| 2000 | 6.600 / 6.595 | +0.1 % | 104 / 102 | 325 / 326 | 146 / 144 |
+| 2001 | 6.615 / 6.314 | +4.8 % | 104 / 97 | 0 / 0 | 92 / 92 |
+| 2002 | 5.672 / 5.325 | +6.5 % | 104 / 102 | 0 / 0 | 66 / 67 |
+| 2003 | 6.784 / 7.148 | -5.1 % | 104 / 100 | 0 / 0 | 167 / 168 |
+| 2004 | 5.120 / 4.707 | +8.8 % | 104 / 94 | 0 / 0 | 28 / 32 |
+| 2005 | 6.850 / 6.880 | -0.4 % | 104 / 95 | 0 / 0 | 108 / 102 |
+| 2006 | 6.856 / 6.870 | -0.2 % | 104 / 94 | 0 / 0 | 116 / 140 |
+| 2007 | 6.476 / 6.333 | +2.3 % | 104 / 95 | 0 / 0 | 111 / 111 |
+| 2008 | 6.928 / 7.048 | -1.7 % | 104 / 96 | 78 / 78 | 182 / 179 |
+| 2009 | 6.702 / 6.641 | +0.9 % | 104 / 92 | 201 / 203 | 155 / 148 |
+| 2010 | 6.960 / 6.901 | +0.9 % | 104 / 93 | 69 / 70 | 179 / 169 |
+
+Runoff agrees within 2.2 mm in every season; drainage within 24 mm (2006) and mostly within 6 mm; yield mean difference +1.5 %, mean |difference| 2.9 %, max 8.8 %.
+**The acceptance criterion declared before examining seasons 2-11 (mean |diff| <= 2 %, max <= 5 %) is NOT met.** Season lengths differ (reference 92-102 d: a thermal-time crop; `PaddyRiceGDD` gave 121 and 116 days in the first two
+Hyderabad years before the engine raised an error on the third), so the reference's inputs are not reproducible from the package. The regression guards in the test (runoff <= 5 mm, mean |yield diff| <= 4 %, max <= 10 %) were
+set after seeing these results and are labelled as such.
+
+## D4-8. Determinism and independence from run time
+Two independent runs: identical `result_sha256` (`034c84e0...`); run timestamp and wall time are excluded from the hash; JSON round trip preserves the hash; a one-number edit changes it. The adapter run takes about 0.2 s per season.
+
+## D4-9. Defects and traps found while testing (all fixed or documented)
+(1) NaN rainfall crashed validation inside the hash function instead of being reported - fixed. (2) The Day 1 smoke test started soil layer 2 at 0 m3/m3 (E-1). (3) Planting-day reset (E-2). (4) Positional weather columns (E-3).
+(5) The reported CO2 for the planting year was `None` because the engine interpolates its table - fixed to mirror `np.interp`. (6) SCI-5 was false for AquaCrop (E-5). (7) Several hand-derived expectations in my own tests were wrong
+(means, a muddled example, a guessed Ksat-limited pond decay, coverage floors) and were corrected from the measured behaviour, never by loosening a tolerance of a published or pre-registered number.
+(8) Process incident: a mutation-check run launched in a background subshell kept running after I believed it had died; a second run collided with it and left one source file mutated. Detected because the script's own baseline check failed; all
+sources were then verified against backups/Git (byte-identical or restored), the script now uses a lock file and an end-of-run hash check, and the final run reported "SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True".
+
+## D4-10. Mutation checks (TEST-4)
+30 deliberate defects (16 from Day 3 plus 14 in the engine layer). Result: **29 of 30 caught**. The survivor - "adapter: irrigation efficiency ignored" - exposed a real gap (efficiency was tested on the raw engine, not through the adapter);
+a test was added and the same mutation now fails it (verified one-off). After the run the suite was 451 passed. Evidence: `docs/evidence/day04/mutation_checks.txt`. The final 30-mutation run was not repeated after adding the test (about 12 minutes); the one-off verification stands in for it.
+
+## D4-11. Commands and results
+| Command | Result |
+|---|---|
+| `backend\.venv\Scripts\python.exe -m pytest -q` | **451 passed, 1 deselected** (live test), 1 warning (Starlette/httpx deprecation, unchanged); exit 0 |
+| `pip check` / `compileall` / lock = installed | No broken requirements / exit 0 / identical (no package added) |
+| `npm run typecheck`, `npm test`, `npm run build` | exit 0 / 11 passed / built |
+| `npx playwright test` | 4 passed |
+| `scripts\test-all.ps1` | `RESULT: PASS (all 12 steps)`, exit code **0** (`docs/evidence/day04/test-all_final.txt`) |
+First gate attempt failed at the Playwright step because the dev API server I had started for the user's preview still occupied port 8000; I stopped that single process and re-ran.
+Test files added: `test_engine_contract_and_validation` (28), `test_engine_derive_and_balance` (10), `test_engine_ospy_adapter` (34), `test_engine_water_balance` (28), `test_engine_surface_storage_and_tile_drain` (14),
+`test_engine_crops_scenarios_reference` (17) = 131 new tests (320 -> 451). No earlier test was deleted or weakened; the Day 3 network guard was refined (loopback allowed) before Day 4.
+
+## D4-12. Not validated / limitations
+No Cambodian yield, phenology, soil-moisture or ponding observations. FAO AquaCrop 7.3 not yet used (Day 5). Absolute yields are about twice the national average. No waterlogging response. Initial ponding changes yield by ~5 %.
+Single field, 1.2 m modelled depth, no water table, no lateral flow, no pests/nutrients/salinity/lodging. The village "Ta Ream Lech" is not geometrically verified. Reference cross-check is a plausibility check with an unpublished reference crop.

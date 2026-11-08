@@ -101,3 +101,62 @@ Other data used for **site verification only** (not in the crop model):
 * Elevation: Copernicus DEM GLO-30 (Public) via AWS Open Data (2021 release). The licence's required acknowledgement wording has **not** been verified yet (Day 19 task).
 
 These weather data are **not measurements from any farm**. They are gridded estimates for the cell containing the site.
+
+
+---
+
+# Day 4 - Engine daily output (AquaCrop-OSPy 3.1.0 -> RiceTwin contract)
+
+Source of every row: the installed engine (`timestep/outputs_when_model_is_finished.py`, `run_single_timestep.py`, solution modules). The contract is `ricetwin.crop_engine.models`
+(`SimulationResult.daily`); arrays are columnar, one value per simulated day, all sharing `daily.dates`.
+
+## Water fluxes (engine `water_flux` -> `daily.water`)
+
+| Contract field | Engine column | Unit | Meaning |
+|---|---|---|---|
+| `ponded_water_mm` | `surface_storage` | mm | free water above the soil retained by bunds, end of day (0 .. bund height) |
+| `root_zone_water_mm` | `Wr` | mm | water in the current root zone (sum of theta x dz x 1000 over the rooted compartments) |
+| `irrigation_reported_mm` | `IrrDay` | mm | gross irrigation of the day (method `net`: net amount) |
+| `irrigation_to_field_mm` | derived | mm | `IrrDay x efficiency` (method `net`: `IrrDay`) |
+| `infiltration_mm` | `Infl` | mm | infiltration reported by the engine (rain + effective irrigation - runoff); **internal transfer, not a balance term** |
+| `runoff_mm` | `Runoff` | mm | surface runoff: curve-number runoff (no bunds) and bund overtopping |
+| `deep_percolation_mm` | `DeepPerc` | mm | drainage leaving the bottom of the modelled profile (1.2 m) |
+| `tile_drainage_mm` | `TileDrain` | mm | lateral tile outflow (0 unless enabled) |
+| `capillary_rise_mm` | `CR` | mm | 0 without a water table |
+| `groundwater_inflow_mm` | `GwIn` | mm | 0 without a water table |
+| `soil_evaporation_mm` / `_potential_mm` | `Es` / `EsPot` | mm | actual / potential evaporation (ponded water evaporates first) |
+| `transpiration_mm` / `_potential_mm` | `Tr` / `TrPot` | mm | actual / potential transpiration (includes the part drawn from ponded water) |
+| (not exposed) | `z_gw`, `time_step_counter`, `season_counter`, `dap` | - | NaN without water table / indices |
+
+## Soil water (engine `water_storage`)
+
+| Contract field | Engine columns | Unit | Meaning |
+|---|---|---|---|
+| `soil_water_content_m3_m3[day][k]` | `th1 .. th12` | m3 m-3 | volumetric water content of compartment k (0.1 m each), end of day |
+| `soil_water_mm` | derived | mm | `sum(theta x thickness x 1000)` |
+| `total_storage_mm` | derived | mm | `soil_water_mm + ponded_water_mm` |
+| `storage_change_mm`, `external_input_mm`, `external_output_mm`, `water_balance_residual_mm` | derived | mm | balance terms of `ricetwin.crop_engine.water_balance` |
+
+## Crop growth (engine `crop_growth` -> `daily.crop`)
+
+| Contract field | Engine column | Unit | Meaning |
+|---|---|---|---|
+| `days_after_planting` | `dap` | day | 1 on the planting day |
+| `growing_season` | `growing_season` (water_storage) | bool | true on every day of a single-season run |
+| `gdd_c_day`, `gdd_cumulative_c_day` | `gdd`, `gdd_cum` | degC day | daily and cumulative growing degree days (method 3, Tbase 8, Tupp 30) |
+| `root_depth_m` | `z_root` | m | effective rooting depth (0.3 -> 0.5 m) |
+| `canopy_cover_fraction` | `canopy_cover` | 0-1 | green canopy cover of the ground |
+| `canopy_cover_no_stress_fraction` | `canopy_cover_ns` | 0-1 | canopy cover without water stress |
+| `biomass_g_m2`, `biomass_no_stress_g_m2` | `biomass`, `biomass_ns` | g m-2 | above-ground dry biomass (t ha-1 = /100) |
+| `harvest_index`, `harvest_index_adjusted` | `harvest_index`, `harvest_index_adj` | 0-1 | reference and stress-adjusted harvest index |
+| `dry_yield_t_ha`, `fresh_yield_t_ha`, `yield_potential_t_ha` | `DryYield`, `FreshYield`, `YieldPot` | t ha-1 | `biomass/100 x HI_adj`; fresh = dry / (YldWC/100) with YldWC = 90 %; potential = `biomass_ns/100 x HI` |
+
+## Season summary (engine `final_stats` + sums)
+
+`Dry yield (tonne/ha)`, `Fresh yield (tonne/ha)`, `Yield potential (tonne/ha)`, `Seasonal irrigation (mm)` -> `summary.*`; the final statistic equals the last daily value (checked at run time).
+Derived: `evapotranspiration_mm = Es + Tr`; water productivity (kg m-3) = `yield_t_ha x 100 / (rain + gross irrigation in mm)` (and per ET). **Not available from the engine** (so not in the contract):
+stress coefficients (Ksw, Kst), growth-stage index, soil salinity/fertility, groundwater level.
+
+## Engine input -> weather dataset column
+
+`MinTemp <- T2M_MIN`, `MaxTemp <- T2M_MAX`, `Precipitation <- PRECTOTCORR`, `ReferenceET <- eto_mm_day` (FAO-56 PM computed on Day 3). Order is positional (see SCIENTIFIC_METHOD).

@@ -1,0 +1,179 @@
+{
+  "source": "https://data.mef.gov.kh/api/v1/public-datasets/pd_66a8603a00604c000123e147/json",
+  "retrieved_utc": "2026-11-08T08:41:04.478035+00:00",
+  "method": "binary search over sorted pages (page_size=200, 73 pages, 14,576 villages); HTTP 429 seen when crawling all pages quickly",
+  "http_calls": [
+    [
+      37,
+      200
+    ],
+    [
+      55,
+      200
+    ],
+    [
+      46,
+      200
+    ],
+    [
+      50,
+      429
+    ],
+    [
+      50,
+      200
+    ],
+    [
+      48,
+      429
+    ],
+    [
+      48,
+      200
+    ],
+    [
+      47,
+      200
+    ],
+    [
+      49,
+      429
+    ],
+    [
+      49,
+      200
+    ]
+  ],
+  "commune_141301_villages": [
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130101",
+      "village_kh": "អង្គរទ្រេត",
+      "village_en": "Angkor Tret"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130102",
+      "village_kh": "ត្របែកលិច",
+      "village_en": "Trabaek Lech"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130103",
+      "village_kh": "ត្របែកកើត",
+      "village_en": "Trabaek Kaeut"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130104",
+      "village_kh": "គក",
+      "village_en": "Kok"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130105",
+      "village_kh": "តារាមលិច",
+      "village_en": "Ta Ream Lech"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130106",
+      "village_kh": "តារាមកើត",
+      "village_en": "Ta Ream Kaeut"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130107",
+      "village_kh": "វត្ដត្រាច",
+      "village_en": "Voat Trach"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130108",
+      "village_kh": "ឫស្សីធ្លក",
+      "village_en": "Ruessei Thlok"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130109",
+      "village_kh": "ស្រឡូងទី១",
+      "village_en": "Sraloung Ti Muoy"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130110",
+      "village_kh": "ស្រឡូងទី២",
+      "village_en": "Sraloung Ti Pir"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130111",
+      "village_kh": "ស្រឡូងទី៣",
+      "village_en": "Sraloung Ti Bei"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130112",
+      "village_kh": "តាឡើក",
+      "village_en": "Ta Laeuk"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130113",
+      "village_kh": "បឹងរ៉ាច់",
+      "village_en": "Boeng Rach"
+    }
+  ],
+  "names_containing_ream_in_searched_pages": [
+    {
+      "province_code": "14",
+      "district_code": "1410",
+      "commune_code": "141002",
+      "village_code": "14100205",
+      "village_kh": "ឯករាម",
+      "village_en": "Aek Ream"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130105",
+      "village_kh": "តារាមលិច",
+      "village_en": "Ta Ream Lech"
+    },
+    {
+      "province_code": "14",
+      "district_code": "1413",
+      "commune_code": "141301",
+      "village_code": "14130106",
+      "village_kh": "តារាមកើត",
+      "village_en": "Ta Ream Kaeut"
+    }
+  ]
+}

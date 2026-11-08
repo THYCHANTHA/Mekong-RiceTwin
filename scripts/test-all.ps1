@@ -6,13 +6,16 @@
     1. Backend: pytest (everything; network is blocked by tests/conftest.py)
     2. Backend: weather pipeline offline tests (cache, client, QA, frozen dataset)
     3. Backend: ETo scientific tests (FAO-56 worked examples, unit and degenerate-input tests)
-    4. Backend: pip check
-    5. Backend: python compileall
-    6. Backend: requirements.lock matches the installed environment
-    7. Frontend: TypeScript typecheck
-    8. Frontend: Vitest unit tests
-    9. Frontend: production build
-   10. Playwright E2E (chromium-swiftshader + chromium-gpu projects)
+    4. Backend: crop engine contract, validation, adapter and approved-site dataset correspondence
+    5. Backend: engine scientific tests (independent water-balance closure, ponded-water semantics, TileDrain,
+       PaddyRice vs PaddyRiceGDD, NORMAL/DROUGHT/EXCESS scenarios, bundled-reference cross-check)
+    6. Backend: pip check
+    7. Backend: python compileall
+    8. Backend: requirements.lock matches the installed environment
+    9. Frontend: TypeScript typecheck
+   10. Frontend: Vitest unit tests
+   11. Frontend: production build
+   12. Playwright E2E (chromium-swiftshader + chromium-gpu projects)
   Not part of the default run (about 40 s): backend\scripts\mutation_check.py (TEST-4 mutation checks).
   Nothing is skipped silently: a missing prerequisite is reported as a FAILED step.
 .EXAMPLE
@@ -60,6 +63,8 @@ if (-not (Test-Path (Join-Path $frontend 'node_modules'))) {
 Invoke-Step 'backend: pytest (all)'    $backend { & $py -m pytest -q }
 Invoke-Step 'backend: weather pipeline (offline: cache, client, QA, frozen data)' $backend { & $py -m pytest -q tests/unit/test_raw_cache.py tests/unit/test_power_client.py tests/unit/test_weather_qa.py tests/unit/test_pip.py tests/integration }
 Invoke-Step 'backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)' $backend { & $py -m pytest -q tests/scientific tests/unit/test_eto_fao56.py }
+Invoke-Step 'backend: crop engine (contract, validation, adapter, site correspondence)' $backend { & $py -m pytest -q tests/unit/test_engine_contract_and_validation.py tests/unit/test_engine_derive_and_balance.py tests/integration/test_engine_ospy_adapter.py }
+Invoke-Step 'backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)' $backend { & $py -m pytest -q tests/scientific/test_engine_water_balance.py tests/scientific/test_engine_surface_storage_and_tile_drain.py tests/scientific/test_engine_crops_scenarios_reference.py }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

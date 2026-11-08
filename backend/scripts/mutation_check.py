@@ -5,6 +5,8 @@ tests, restores the original file (always, via finally), and reports whether the
 """
 from __future__ import annotations
 
+import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,6 +17,11 @@ DATASET = BACKEND / "src/ricetwin/weather/dataset.py"
 QA = BACKEND / "src/ricetwin/weather/qa.py"
 CACHE = BACKEND / "src/ricetwin/weather/cache.py"
 CLIENT = BACKEND / "src/ricetwin/weather/power_client.py"
+ADAPTER = BACKEND / "src/ricetwin/crop_engine/adapter.py"
+WBAL = BACKEND / "src/ricetwin/crop_engine/water_balance.py"
+DERIVE = BACKEND / "src/ricetwin/crop_engine/derive.py"
+SCEN = BACKEND / "src/ricetwin/crop_engine/scenarios.py"
+CEWEATHER = BACKEND / "src/ricetwin/crop_engine/weather.py"
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -33,6 +40,21 @@ MUTATIONS = [
     ("cache skips SHA-256 verification", CACHE, 'if meta.get("response_sha256") != actual:', "if False:"),
     ("client retries permanent 4xx errors", CLIENT, "if resp.status_code == 429 or 500 <= resp.status_code <= 599:", "if resp.status_code == 429 or 400 <= resp.status_code <= 599:"),
     ("client drops time-standard from the query", CLIENT, '"time-standard": self.time_standard,', ""),
+    # ---- crop-engine layer (Day 4)
+    ("water balance: transpiration left out of the outputs", WBAL, "out = runoff + deep_percolation + tile_drainage + soil_evaporation + transpiration", "out = runoff + deep_percolation + tile_drainage + soil_evaporation"),
+    ("water balance: ponded water left out of storage", WBAL, "total = soil + ponded_mm", "total = soil"),
+    ("adapter: irrigation efficiency ignored", ADAPTER, 'irr_field = arr["IrrDay"] * (1.0 if ir.method == "net" else eff)', 'irr_field = arr["IrrDay"]'),
+    ("adapter: rain and ET0 columns swapped (positional input contract)", ADAPTER, '"Precipitation": np.array(weather.rain_mm[i0:i1], dtype=float), "ReferenceET": np.array(weather.eto_mm[i0:i1], dtype=float),', '"Precipitation": np.array(weather.eto_mm[i0:i1], dtype=float), "ReferenceET": np.array(weather.rain_mm[i0:i1], dtype=float),'),
+    ("adapter: output cut one row too long (includes a zero row after harvest)", ADAPTER, "n = step + 1", "n = step + 2"),
+    ("adapter: simulation may start before the planting day (engine reset ignored)", ADAPTER, "if request.simulation_start != c.planting_date:", "if False:"),
+    ("adapter: unspecified soil layer accepted", ADAPTER, "if len(request.initial_water.per_layer) != 2:", "if False:"),
+    ("adapter: initial ponding left out of the initial storage", ADAPTER, "initial_storage_mm(theta0, dz, f.initial_ponding_mm if f.bunds else 0.0)", "initial_storage_mm(theta0, dz, 0.0)"),
+    ("weather: engine ET0 floor removed", CEWEATHER, "ENGINE_ETO_MIN = 0.1", "ENGINE_ETO_MIN = 0.0"),
+    ("derive: bund-capacity threshold 0.99 -> 0.5", DERIVE, "BUND_CAPACITY_FRACTION = 0.99", "BUND_CAPACITY_FRACTION = 0.5"),
+    ("derive: senescence threshold 0.001 -> 0.5", DERIVE, "SENESCENCE_DROP = 0.001", "SENESCENCE_DROP = 0.5"),
+    ("scenarios: drought window starts one day late", SCEN, "DROUGHT_DAP_FIRST, DROUGHT_DAP_LAST, DROUGHT_FACTOR = 30, 75, 0.0", "DROUGHT_DAP_FIRST, DROUGHT_DAP_LAST, DROUGHT_FACTOR = 31, 75, 0.0"),
+    ("scenarios: excess-water factor 2.0 -> 1.5", SCEN, "EXCESS_FACTOR = 2.0", "EXCESS_FACTOR = 1.5"),
+    ("scenarios: baseline initial ponding 40 -> 0", SCEN, "BASELINE_INITIAL_PONDING_MM = 40.0", "BASELINE_INITIAL_PONDING_MM = 0.0"),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]
@@ -44,7 +66,25 @@ def run_tests() -> tuple[int, str]:
     return p.returncode, last
 
 
+LOCK = BACKEND / ".mutation.lock"
+
+
 def main() -> int:
+    if LOCK.exists():
+        print(f"REFUSED: {LOCK} exists - another mutation run is active (or crashed: verify sources against git/backups, then delete the lock)")
+        return 3
+    LOCK.write_text(str(os.getpid()))
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in {m[1] for m in MUTATIONS}}
+    try:
+        return _run()
+    finally:
+        after = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in before}
+        clean = before == after
+        print(f"SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: {clean} ({len(before)} files)")
+        LOCK.unlink(missing_ok=True)
+
+
+def _run() -> int:
     code, last = run_tests()
     print(f"BASELINE (no mutation): exit={code}  {last}")
     if code != 0:

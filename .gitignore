@@ -61,3 +61,4 @@ desktop.ini
 !.vscode/extensions.json
 *.swp
 *.log
+.mutation.lock
