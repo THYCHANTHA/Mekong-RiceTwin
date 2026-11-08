@@ -1,0 +1,38 @@
+{
+  "project": "chromium-swiftshader",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "webgl2": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "canvasCssPx": {
+    "width": 940,
+    "height": 470
+  },
+  "measurements": [
+    {
+      "label": "overview, day index 60",
+      "fps": 5.27,
+      "seconds": 4.18,
+      "frames": 22
+    },
+    {
+      "label": "top view, day index 60",
+      "fps": 6.79,
+      "seconds": 5.3,
+      "frames": 36
+    }
+  ],
+  "scene": {
+    "drawCalls": 86,
+    "triangles": 114411,
+    "geometries": 86,
+    "textures": 6,
+    "plantInstances": 247,
+    "plants": 1482
+  },
+  "measuredAtUtc": "2026-11-08T19:02:28.636Z",
+  "note": "Frames counted by the R3F render loop over a wall-clock interval, with Playwright driving the page. Not a benchmark."
+}

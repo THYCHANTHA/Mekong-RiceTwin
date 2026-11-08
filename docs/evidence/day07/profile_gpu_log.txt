@@ -1,0 +1,38 @@
+round 1 no mist                                                      678.97 fps vs baseline 473.36/717.44  part cost 0.2804 ms
+round 1 no wind sway                                                 669.17 fps vs baseline 717.44/658.14  part cost -0.0377 ms
+round 1 no vapour haze                                                672.7 fps vs baseline 658.14/620.46  part cost 0.079 ms
+round 1 no palms                                                     653.07 fps vs baseline 620.46/531.98  part cost 0.2145 ms
+round 1 no tree line                                                 704.06 fps vs baseline 531.98/645.98  part cost 0.2936 ms
+round 1 no huts                                                      692.46 fps vs baseline 645.98/589.56  part cost 0.178 ms
+round 1 no farmers                                                   614.49 fps vs baseline 589.56/606.23  part cost 0.0455 ms
+round 1 no foreground fringe                                         630.95 fps vs baseline 606.23/583.56  part cost 0.0967 ms
+round 1 no sky dome / environment map                                747.49 fps vs baseline 583.56/568.12  part cost 0.3991 ms
+round 1 no rice plants at all                                        616.64 fps vs baseline 568.12/570.63  part cost 0.1346 ms
+round 1 no scenery (palms, trees, huts, farmers, mist, haze)         628.36 fps vs baseline 570.63/614.49  part cost 0.0985 ms
+round 1 rice + terrain only                                          865.52 fps vs baseline 614.49/704.46  part cost 0.3681 ms
+round 2 no mist                                                      678.19 fps vs baseline 675.13/657.2  part cost 0.0269 ms
+round 2 no wind sway                                                 697.59 fps vs baseline 657.2/550.46  part cost 0.2356 ms
+round 2 no vapour haze                                               423.39 fps vs baseline 550.46/394.68  part cost -0.1867 ms
+round 2 no palms                                                     414.07 fps vs baseline 394.68/444.3  part cost -0.0228 ms
+round 2 no tree line                                                 504.54 fps vs baseline 444.3/615.45  part cost -0.0442 ms
+round 2 no huts                                                      557.45 fps vs baseline 615.45/651.83  part cost -0.2144 ms
+round 2 no farmers                                                   534.76 fps vs baseline 651.83/517.68  part cost -0.1371 ms
+round 2 no foreground fringe                                         637.64 fps vs baseline 517.68/522.83  part cost 0.3539 ms
+round 2 no sky dome / environment map                                 379.6 fps vs baseline 522.83/398.35  part cost -0.4228 ms
+round 2 no rice plants at all                                        625.89 fps vs baseline 398.35/595.01  part cost 0.4978 ms
+round 2 no scenery (palms, trees, huts, farmers, mist, haze)         533.87 fps vs baseline 595.01/542.77  part cost -0.1116 ms
+round 2 rice + terrain only                                         1335.04 fps vs baseline 542.77/499.3  part cost 1.1736 ms
+round 3 no mist                                                      519.86 fps vs baseline 423.68/471.69  part cost 0.3166 ms
+round 3 no wind sway                                                 449.47 fps vs baseline 471.69/486  part cost -0.136 ms
+round 3 no vapour haze                                               457.86 fps vs baseline 486/515.15  part cost -0.1847 ms
+round 3 no palms                                                     657.04 fps vs baseline 515.15/590.79  part cost 0.2949 ms
+round 3 no tree line                                                 636.03 fps vs baseline 590.79/605.82  part cost 0.0994 ms
+round 3 no huts                                                      609.98 fps vs baseline 605.82/606.27  part cost 0.0106 ms
+round 3 no farmers                                                   592.13 fps vs baseline 606.27/544.08  part cost 0.0549 ms
+round 3 no foreground fringe                                          544.3 fps vs baseline 544.08/465.32  part cost 0.1563 ms
+round 3 no sky dome / environment map                                705.43 fps vs baseline 465.32/477.08  part cost 0.705 ms
+round 3 no rice plants at all                                        486.35 fps vs baseline 477.08/506.51  part cost -0.0209 ms
+round 3 no scenery (palms, trees, huts, farmers, mist, haze)         578.71 fps vs baseline 506.51/447.68  part cost 0.376 ms
+round 3 rice + terrain only                                         1093.54 fps vs baseline 447.68/496.39  part cost 1.2097 ms
+baseline median 550.46 fps (range 394.68-717.44); default flags (vsync) 59.85
+EXIT 0

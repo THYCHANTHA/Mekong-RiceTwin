@@ -4,22 +4,25 @@
 The visible notice `SYNTHETIC DEMONSTRATION DATA — NOT MEASURED FARM OBSERVATIONS.` is rendered whenever the loaded result carries the `SYNTHETIC_FIXTURE` warning.
 
 ## 1. Data flow (one direction, one selected day)
+**Day 7 update:** the scene no longer imports the demo season. A result comes from the simulation API (`docs/api/simulation_api.md`), either the synthetic demonstration or a local scientific run, through the SAME contract.
 
 ```
-backend SimulationResult (Pydantic, immutable)            backend/src/ricetwin/crop_engine/models.py
-   │  JSON Schema export (scripts/export_contract_schema.py)  → frontend/src/contracts/simulation_result.schema.json
+backend SimulationResult (Pydantic, immutable)  ── produced by demo_season.build() (synthetic) or OspyAdapter (local scientific)
+   │  wrapped in SimulationEnvelope (id, provenance) by POST /api/simulations
+   │  JSON Schema export (scripts/export_contract_schema.py) -> frontend/src/contracts/*.schema.json
    ▼
-frontend contracts/    simulationResult.ts (types) · schemaCheck.ts + validate.ts (runtime validation; rejects, never repairs)
+frontend api/simulations.ts      schema check -> validateSimulationResult -> provenance cross-check; any failure = error, never other data
    ▼
-fixtures/loadDemoSeason.ts          the ONLY entry point of the demo data (components contain no data)
+sim/useSimulationRun + ui/SimulationWorkspace    run lifecycle (idle | loading | ready | error), source selector, status, clear
    ▼
-sim/SimulationContext.tsx           holds: immutable result · timeline index · selected plot
-   │      sim/timeline.ts           pure reducer; the index is the ONLY thing it changes
+ui/FarmView -> sim/SimulationContext             immutable result + timeline index + selected plot
+   │      sim/timeline.ts                        pure reducer; the index is the ONLY thing it changes
    ▼
-viz/sceneState.ts   buildSceneState(result, dayIndex) → SceneState { scientific, visual, plots }   (pure adapter)
+viz/sceneState.ts   buildSceneState(result, dayIndex) -> SceneState { scientific, visual, plots }   (pure adapter)
    ▼                                          ▼
-scene/farm/*  (R3F: draws `visual`)      ui/*  (DOM: shows `scientific`, formatted by viz/format.ts)
+scene/farm/*  (R3F: draws `visual`)      ui/*  (DOM: shows `scientific`; ProvenanceBadge/Panel show the envelope's provenance)
 ```
+`fixtures/synthetic_demo_season_v1.json` and `test-data/*.json` are now used only by tests; `provenance/notice.ts` holds the fixed notice wording so nothing imports a data file into the bundle.
 
 * **No second simulation engine.** The front end contains no agricultural equation. `buildSceneState` copies contract values and applies monotone rescalings documented in `visualization_mapping.md`.
 * The 3D `Canvas` is a separate React root; the selected-day `SceneState` is passed to it **as a prop** (context does not cross the R3F boundary), so scene and panels necessarily read the same day.
@@ -88,4 +91,4 @@ Target mood (from the user's brief): golden-hour dawn, ripe golden rice in the f
 * Loading overlay until the Canvas is created.
 
 ## 8. Routing
-`/` = farm. `/?view=toolchain` = the Day 2 spinning-cube shell. The two G1 Playwright tests moved to that URL with every assertion unchanged (documented in DEVELOPMENT_LOG Day 6).
+`/` = the simulation workspace (source selector + farm). `/?view=toolchain` = the Day 2 spinning-cube shell. `/?hide=mist,palms,...` removes scene parts for profiling only (`viz/profileFlags.ts`). The two G1 Playwright tests moved to that URL with every assertion unchanged (documented in DEVELOPMENT_LOG Day 6).

@@ -5,6 +5,7 @@ import type { SimulationResult } from '../contracts/simulationResult'
 import { SYNTHETIC_NOTICE, loadDemoSeason } from '../fixtures/loadDemoSeason'
 import { SimulationProvider, useSimulation } from '../sim/SimulationContext'
 import { PLOT_IDS } from '../viz/plots'
+import { syntheticEnvelope } from '../test-utils/fakes'
 import { DataError, FarmView } from './FarmView'
 import { PlotInspector } from './PlotInspector'
 import { SelectedDaySummary } from './SelectedDaySummary'
@@ -228,7 +229,7 @@ describe('FarmView without WebGL (the page stays usable and honest)', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('shows the synthetic notice, a clear WebGL message, and a working timeline', () => {
-    render(<FarmView />)
+    render(<FarmView envelope={syntheticEnvelope} />)
     expect(screen.getByTestId('synthetic-notice').textContent).toContain(SYNTHETIC_NOTICE)
     expect(screen.getByTestId('webgl-unavailable')).toBeTruthy()
     fireEvent.click(screen.getByTestId('btn-next'))

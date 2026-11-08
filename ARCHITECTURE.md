@@ -275,3 +275,17 @@ initial state, engine name/version/`official_fao=false`); one date index for all
 * Day 1 listed `drainage_events` and `threshold_ponding` irrigation as possible contract items: the engine supports neither natively, so they are **not** in the contract (supported: none, schedule, constant depth, soil-moisture threshold, net). A ponding-threshold controller would need the private stepping API, which is not used.
 * `daily.crop.growth_stage` and `daily.crop.stress.*` of the Day 1 draft are not available from the public outputs and were removed; phenology is derived from outputs instead.
 * Contract version 1.0.0 of the engine layer is independent of the API contract of section 4, which still has to be built on top of it (Day 7).
+
+---
+
+## Day 7 - Simulation API and the connected farm (gate G6)
+
+Full description: `docs/api/simulation_api.md`. Summary of the architecture decisions:
+
+* **One contract, two sources.** `POST /api/simulations` returns a `SimulationEnvelope` that wraps the existing `SimulationResult`. Source `synthetic_demonstration` serves the deterministic fixture (no crop model); source `local_scientific` runs `OspyAdapter` on the frozen weather dataset with the documented baseline configuration. The envelope's `provenance` is derived from the result and **verified** server-side (`verify_provenance`) and again client-side (`provenance/checkProvenance.ts`).
+* **No second simulation engine and no new infrastructure.** The browser selects an index into the returned daily arrays. The server keeps an in-process cache of immutable, deterministic results, joins identical in-flight requests, serialises engine runs on one worker and enforces a 120 s wait limit. No database, no queue.
+* **Failure is an error, not other data.** Every failure has a stable code (`docs/api/simulation_api.md` section 5); the UI shows the error and no scene. Synthetic data is never substituted for a failed scientific run.
+* **Local only.** The scientific source answers loopback clients only by default and can be disabled; the model dependency is not deployed publicly (licence unresolved).
+* **Frontend structure.** `api/simulations.ts` (client + validation) -> `sim/useSimulationRun.ts` (run lifecycle) -> `ui/SimulationWorkspace.tsx` (source selector, status, loading, error) -> `ui/FarmView.tsx` (envelope -> farm). `fixtures/` and `test-data/` are test-only.
+* **Contracts cannot drift:** the backend exports four JSON Schemas; TypeScript interfaces are checked against them by tests, and the gate re-generates and compares them (`scripts/test-all.ps1`).
+* **Test infrastructure:** the gate's browser tests use API port 8765 (`RICETWIN_API_PORT`) so a developer's dev server on 8000 cannot block or fake a run.

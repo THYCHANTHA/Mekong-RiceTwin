@@ -6,6 +6,7 @@ import { BEND_RADIANS, farmerPlacements, farmerPosition, hutPlacements, palmPlac
 import type { VisualStage } from '../../viz/stage'
 import { farmState } from './farmTestHook'
 import { buildPalmCrown } from './sceneryGeometry'
+import { hiddenParts } from '../../viz/profileFlags'
 
 /**
  * DECORATIVE SCENERY ONLY. People, palms, trees and houses make the scene feel like a Cambodian paddy landscape. They are generated in code
@@ -222,11 +223,11 @@ function SeedlingBundles({ stage }: { stage: VisualStage }) {
 export function Scenery({ stage }: { stage: VisualStage }) {
   return (
     <group name="scenery">
-      <SugarPalms />
-      <TreeLine />
-      <Huts />
-      <Farmers stage={stage} />
-      <SeedlingBundles stage={stage} />
+      {!hiddenParts().has('palms') && <SugarPalms />}
+      {!hiddenParts().has('trees') && <TreeLine />}
+      {!hiddenParts().has('huts') && <Huts />}
+      {!hiddenParts().has('farmers') && <Farmers stage={stage} />}
+      {!hiddenParts().has('farmers') && <SeedlingBundles stage={stage} />}
     </group>
   )
 }

@@ -11,6 +11,8 @@
   --tillering: #6fba46;
   --reproductive: #4f9a35;
   --ripening: #e0b83c;
+  --sci-bg: #d8ebfb;
+  --sci-ink: #0b3556;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -22,6 +24,8 @@
     --accent: #6cc17a;
     --warn-bg: #4a3b05;
     --warn-ink: #ffe9a8;
+    --sci-bg: #123a5a;
+    --sci-ink: #cfe8ff;
   }
 }
 * { box-sizing: border-box; }
@@ -82,3 +86,32 @@ button[aria-pressed='true'] { background: var(--accent); color: #fff; border-col
   .farm-main { grid-template-columns: 1fr; grid-template-rows: minmax(320px, 55vh) auto; overflow: auto; }
   .side { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+.scientific-notice { background: var(--sci-bg); color: var(--sci-ink); padding: 6px 16px; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.notice-badge { margin-left: 10px; }
+.prov-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; border: 1px solid currentColor; }
+.prov-synthetic { color: var(--warn-ink); }
+.prov-scientific { color: var(--sci-ink); }
+
+.workspace { display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 0; }
+.workspace-body { min-height: 0; }
+.source-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 6px 16px; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 0.88rem; }
+.source-bar label { display: flex; gap: 6px; align-items: center; }
+.sim-status { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.hint { color: var(--muted); }
+.source-unavailable { color: #b33; }
+.state-card { margin: 24px auto; max-width: 560px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: grid; gap: 8px; justify-items: start; }
+.state-error { border-color: #b33; }
+.mono { font-family: monospace; font-size: 0.85rem; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
+.spinner-large { width: 28px; height: 28px; border-width: 3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+.provenance { border-top: 1px solid var(--line); padding-top: 6px; font-size: 0.82rem; }
+.provenance summary { font-weight: 600; cursor: pointer; font-size: 1rem; }
+.provenance dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0; }
+.provenance dt { color: var(--muted); }
+.provenance dd { margin: 0; word-break: break-word; }
+.provenance h4 { margin: 8px 0 2px; }
+.provenance ul { padding-left: 18px; margin: 4px 0; }
+.prov-license { color: var(--muted); font-size: 0.75rem; }

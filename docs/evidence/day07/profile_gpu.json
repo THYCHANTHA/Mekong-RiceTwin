@@ -1,0 +1,313 @@
+{
+  "gl": "gpu",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "dayIndex": 60,
+  "secondsPerRun": 3,
+  "rounds": 3,
+  "uncappedFrameRate": true,
+  "baseline_spread_fps": {
+    "min": 394.68,
+    "max": 717.44
+  },
+  "baselineRepeatAtEnd_fps": 496.39,
+  "baselineWithDefaultVsync_fps": 59.85,
+  "measuredAtUtc": "2026-11-08T18:41:49.478Z",
+  "note": "Paired design: each variant is compared with the mean of the baseline runs immediately before and after it; \"part cost\" = baseline frame time minus frame time without the part (median over rounds). A cost smaller than the baseline spread is noise. One machine, one resolution, headless.",
+  "conditions": [
+    {
+      "label": "baseline (all parts)",
+      "hide": null,
+      "fps_runs": [
+        473.36,
+        717.44,
+        658.14,
+        620.46,
+        531.98,
+        645.98,
+        589.56,
+        606.23,
+        583.56,
+        568.12,
+        570.63,
+        614.49,
+        704.46,
+        675.13,
+        657.2,
+        550.46,
+        394.68,
+        444.3,
+        615.45,
+        651.83,
+        517.68,
+        522.83,
+        398.35,
+        595.01,
+        542.77,
+        499.3,
+        423.68,
+        471.69,
+        486,
+        515.15,
+        590.79,
+        605.82,
+        606.27,
+        544.08,
+        465.32,
+        477.08,
+        506.51,
+        447.68,
+        496.39
+      ],
+      "fps_median": 550.46,
+      "frame_ms_median": 1.817,
+      "part_cost_ms_median": 0,
+      "share_of_frame_pct": 100,
+      "drawCalls": 89,
+      "triangles": 114443
+    },
+    {
+      "label": "no mist",
+      "hide": "mist",
+      "fps_runs": [
+        678.97,
+        678.19,
+        519.86
+      ],
+      "fps_median": 678.19,
+      "frame_ms_median": 1.475,
+      "part_cost_ms_runs": [
+        0.2804,
+        0.0269,
+        0.3166
+      ],
+      "part_cost_ms_median": 0.28,
+      "share_of_frame_pct": 15.2,
+      "drawCalls": 85,
+      "triangles": 114059
+    },
+    {
+      "label": "no wind sway",
+      "hide": "sway",
+      "fps_runs": [
+        669.17,
+        697.59,
+        449.47
+      ],
+      "fps_median": 669.17,
+      "frame_ms_median": 1.494,
+      "part_cost_ms_runs": [
+        -0.0377,
+        0.2356,
+        -0.136
+      ],
+      "part_cost_ms_median": -0.038,
+      "share_of_frame_pct": -2,
+      "drawCalls": 89,
+      "triangles": 114443
+    },
+    {
+      "label": "no vapour haze",
+      "hide": "haze",
+      "fps_runs": [
+        672.7,
+        423.39,
+        457.86
+      ],
+      "fps_median": 457.86,
+      "frame_ms_median": 2.184,
+      "part_cost_ms_runs": [
+        0.079,
+        -0.1867,
+        -0.1847
+      ],
+      "part_cost_ms_median": -0.185,
+      "share_of_frame_pct": -10,
+      "drawCalls": 88,
+      "triangles": 114443
+    },
+    {
+      "label": "no palms",
+      "hide": "palms",
+      "fps_runs": [
+        653.07,
+        414.07,
+        657.04
+      ],
+      "fps_median": 653.07,
+      "frame_ms_median": 1.531,
+      "part_cost_ms_runs": [
+        0.2145,
+        -0.0228,
+        0.2949
+      ],
+      "part_cost_ms_median": 0.214,
+      "share_of_frame_pct": 11.6,
+      "drawCalls": 87,
+      "triangles": 106827
+    },
+    {
+      "label": "no tree line",
+      "hide": "trees",
+      "fps_runs": [
+        704.06,
+        504.54,
+        636.03
+      ],
+      "fps_median": 636.03,
+      "frame_ms_median": 1.572,
+      "part_cost_ms_runs": [
+        0.2936,
+        -0.0442,
+        0.0994
+      ],
+      "part_cost_ms_median": 0.099,
+      "share_of_frame_pct": 5.4,
+      "drawCalls": 88,
+      "triangles": 102443
+    },
+    {
+      "label": "no huts",
+      "hide": "huts",
+      "fps_runs": [
+        692.46,
+        557.45,
+        609.98
+      ],
+      "fps_median": 609.98,
+      "frame_ms_median": 1.639,
+      "part_cost_ms_runs": [
+        0.178,
+        -0.2144,
+        0.0106
+      ],
+      "part_cost_ms_median": 0.011,
+      "share_of_frame_pct": 0.6,
+      "drawCalls": 86,
+      "triangles": 114411
+    },
+    {
+      "label": "no farmers",
+      "hide": "farmers",
+      "fps_runs": [
+        614.49,
+        534.76,
+        592.13
+      ],
+      "fps_median": 592.13,
+      "frame_ms_median": 1.689,
+      "part_cost_ms_runs": [
+        0.0455,
+        -0.1371,
+        0.0549
+      ],
+      "part_cost_ms_median": 0.045,
+      "share_of_frame_pct": 2.5,
+      "drawCalls": 61,
+      "triangles": 113531
+    },
+    {
+      "label": "no foreground fringe",
+      "hide": "fringe",
+      "fps_runs": [
+        630.95,
+        637.64,
+        544.3
+      ],
+      "fps_median": 630.95,
+      "frame_ms_median": 1.585,
+      "part_cost_ms_runs": [
+        0.0967,
+        0.3539,
+        0.1563
+      ],
+      "part_cost_ms_median": 0.156,
+      "share_of_frame_pct": 8.5,
+      "drawCalls": 84,
+      "triangles": 88890
+    },
+    {
+      "label": "no sky dome / environment map",
+      "hide": "sky",
+      "fps_runs": [
+        747.49,
+        379.6,
+        705.43
+      ],
+      "fps_median": 705.43,
+      "frame_ms_median": 1.418,
+      "part_cost_ms_runs": [
+        0.3991,
+        -0.4228,
+        0.705
+      ],
+      "part_cost_ms_median": 0.399,
+      "share_of_frame_pct": 21.6,
+      "drawCalls": 88,
+      "triangles": 113483
+    },
+    {
+      "label": "no rice plants at all",
+      "hide": "plants",
+      "fps_runs": [
+        616.64,
+        625.89,
+        486.35
+      ],
+      "fps_median": 616.64,
+      "frame_ms_median": 1.622,
+      "part_cost_ms_runs": [
+        0.1346,
+        0.4978,
+        -0.0209
+      ],
+      "part_cost_ms_median": 0.135,
+      "share_of_frame_pct": 7.3,
+      "drawCalls": 82,
+      "triangles": 22238
+    },
+    {
+      "label": "no scenery (palms, trees, huts, farmers, mist, haze)",
+      "hide": "palms,trees,huts,farmers,mist,haze",
+      "fps_runs": [
+        628.36,
+        533.87,
+        578.71
+      ],
+      "fps_median": 578.71,
+      "frame_ms_median": 1.728,
+      "part_cost_ms_runs": [
+        0.0985,
+        -0.1116,
+        0.376
+      ],
+      "part_cost_ms_median": 0.099,
+      "share_of_frame_pct": 5.3,
+      "drawCalls": 50,
+      "triangles": 93499
+    },
+    {
+      "label": "rice + terrain only",
+      "hide": "palms,trees,huts,farmers,mist,haze,fringe,canals,sky",
+      "fps_runs": [
+        865.52,
+        1335.04,
+        1093.54
+      ],
+      "fps_median": 1093.54,
+      "frame_ms_median": 0.914,
+      "part_cost_ms_runs": [
+        0.3681,
+        1.1736,
+        1.2097
+      ],
+      "part_cost_ms_median": 1.174,
+      "share_of_frame_pct": 63.5,
+      "drawCalls": 32,
+      "triangles": 66872
+    }
+  ]
+}

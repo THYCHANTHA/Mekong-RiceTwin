@@ -22,6 +22,9 @@ WBAL = BACKEND / "src/ricetwin/crop_engine/water_balance.py"
 DERIVE = BACKEND / "src/ricetwin/crop_engine/derive.py"
 SCEN = BACKEND / "src/ricetwin/crop_engine/scenarios.py"
 CEWEATHER = BACKEND / "src/ricetwin/crop_engine/weather.py"
+API_SERVICE = BACKEND / "src/ricetwin/api/simulation_service.py"
+API_ROUTES = BACKEND / "src/ricetwin/api/simulations.py"
+API_MODELS = BACKEND / "src/ricetwin/api/simulation_models.py"
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -55,6 +58,16 @@ MUTATIONS = [
     ("scenarios: drought window starts one day late", SCEN, "DROUGHT_DAP_FIRST, DROUGHT_DAP_LAST, DROUGHT_FACTOR = 30, 75, 0.0", "DROUGHT_DAP_FIRST, DROUGHT_DAP_LAST, DROUGHT_FACTOR = 31, 75, 0.0"),
     ("scenarios: excess-water factor 2.0 -> 1.5", SCEN, "EXCESS_FACTOR = 2.0", "EXCESS_FACTOR = 1.5"),
     ("scenarios: baseline initial ponding 40 -> 0", SCEN, "BASELINE_INITIAL_PONDING_MM = 40.0", "BASELINE_INITIAL_PONDING_MM = 0.0"),
+    # ---- simulation API (Day 7): the safety-critical logic
+    ("api: provenance accepts any engine name for the scientific source", API_SERVICE, "if result.engine.name != OspyAdapter.name:", "if False:"),
+    ("api: synthetic result accepted without its SYNTHETIC warnings", API_SERVICE, "if not SYNTHETIC_CODES <= codes:", "if False:"),
+    ("api: result hash not verified before returning", API_SERVICE, "if result.result_sha256 != result.compute_hash():", "if False:"),
+    ("api: an engine failure is silently answered with the synthetic season", API_SERVICE, '            raise ApiError(500, "ENGINE_ERROR", f"the crop engine failed: {exc}") from exc', "            return demo_season.build()"),
+    ("api: cache key ignores the scenario", API_MODELS, "return sha256_of(self.model_dump(mode=\"json\"))", "return sha256_of({\"source\": self.source})"),
+    ("api: local-only guard removed", API_ROUTES, 'if host in LOOPBACK_HOSTS or os.environ.get(ENV_ALLOW_REMOTE) == "1":', "if True:"),
+    ("api: wait limit removed (timeout never raised)", API_SERVICE, "fut.result(timeout=self._timeout_s)", "fut.result()"),
+    ("api: planting-date window rule removed", API_SERVICE, "if planting < weather.dates[0] or (end - planting).days + 1 < MIN_WINDOW_DAYS:", "if False:"),
+    ("api: disabled scientific source still runs", API_SERVICE, 'if request.source == "local_scientific" and not self._scientific_enabled:', "if False:"),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]

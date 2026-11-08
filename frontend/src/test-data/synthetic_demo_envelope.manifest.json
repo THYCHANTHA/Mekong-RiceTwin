@@ -1,0 +1,11 @@
+{
+  "kind": "RECORDED_API_RESPONSE_FOR_TESTS",
+  "note": "The synthetic demonstration season as served by the API. SYNTHETIC: not engine output, not measured. TEST DATA ONLY: not imported by the app.",
+  "request": {
+    "source": "synthetic_demonstration"
+  },
+  "simulation_id": "sim_567f621fffc0cbc306c2",
+  "result_sha256": "567f621fffc0cbc306c2d6aa7a595824502a91752cced8cb56565ce15bd33a69",
+  "engine": "synthetic-demo-fixture-generator 1.0.0",
+  "generated_by": "backend/scripts/generate_recorded_result.py"
+}

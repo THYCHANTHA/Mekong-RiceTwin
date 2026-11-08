@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { BUND_WIDTH, FRINGE_LAYOUT, FIELD_DEPTH_Z, FIELD_WIDTH_X, PLOT_COLUMNS, PLOT_DEPTH_Z, PLOT_LAYOUTS, PLOT_ROWS, PLOT_WIDTH_X } from '../../viz/plots'
 import type { SceneState } from '../../viz/sceneState'
 import { RicePlants } from './RicePlants'
+import { hiddenParts } from '../../viz/profileFlags'
 import { WaterSurface } from './WaterSurface'
 
 /** The bund lattice around and between the plots. Height = simulated bund height with the same exaggeration as the water. */
@@ -48,7 +49,7 @@ export function RicePlots({ state }: Props) {
         </group>
       ))}
       <Bunds height={v.bundHeight} />
-      <group name="foreground-fringe">
+      <group name="foreground-fringe" visible={!hiddenParts().has('fringe')}>
         {/* DECORATIVE: the same crop, stage and water depth as the plots, planted along the south bank. Not selectable, not a model plot. */}
         <mesh position={[FRINGE_LAYOUT.centreX, -0.05, FRINGE_LAYOUT.centreZ]} raycast={() => null}>
           <boxGeometry args={[FRINGE_LAYOUT.widthX, 0.1, FRINGE_LAYOUT.depthZ]} />

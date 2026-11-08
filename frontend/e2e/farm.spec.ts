@@ -325,7 +325,7 @@ test.describe('G5: interactive 3D farm driven by the selected simulation day', (
       measuredAtUtc: new Date().toISOString(),
       note: 'Frames counted by the R3F render loop over a wall-clock interval, with Playwright driving the page. Not a benchmark.',
     }
-    const dir = resolve(process.cwd(), '..', 'docs', 'evidence', 'day06')
+    const dir = resolve(process.cwd(), '..', 'docs', 'evidence', 'day07')
     mkdirSync(dir, { recursive: true })
     writeFileSync(resolve(dir, `perf_${testInfo.project.name}.json`), JSON.stringify(record, null, 2) + '\n')
     await testInfo.attach('performance', { body: JSON.stringify(record, null, 2), contentType: 'application/json' })

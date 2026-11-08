@@ -1,7 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
 const FRONTEND_PORT = 4173
-const BACKEND_PORT = 8000
+// The API port is configurable so the test run can use a port of its own and never collide with a developer's running dev server
+// (scripts/test-all.ps1 sets RICETWIN_API_PORT). The default for everyday use stays 8000.
+const BACKEND_PORT = Number(process.env.RICETWIN_API_PORT ?? 8000)
 
 // Two WebGL configurations are ALWAYS run (nothing is silently skipped):
 //  - swiftshader: headless shell forced onto SwiftShader (software). Deterministic; works with no GPU.

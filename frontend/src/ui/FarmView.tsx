@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { SimulationProvider, useSimulation } from '../sim/SimulationContext'
-import { isSyntheticResult, loadDemoSeason } from '../fixtures/loadDemoSeason'
+import type { SimulationEnvelope } from '../contracts/simulationApi'
+import { isSyntheticResult } from '../provenance/notice'
 import { FarmScene } from '../scene/farm/FarmScene'
 import type { CameraPreset, CameraRequest } from '../scene/farm/FarmCamera'
 import { VISUAL } from '../viz/units'
@@ -10,7 +11,8 @@ import { SelectedDaySummary } from './SelectedDaySummary'
 import { SimulationControls } from './SimulationControls'
 import { SimulationDateDisplay } from './SimulationDateDisplay'
 import { SimulationTimeline } from './SimulationTimeline'
-import { SyntheticNotice } from './SyntheticNotice'
+import { ProvenanceBadge, ProvenancePanel } from './ProvenancePanel'
+import { ScientificNotice, SyntheticNotice } from './SyntheticNotice'
 
 /** Shown instead of the farm when the result is missing or invalid. Nothing is repaired or invented. */
 export function DataError({ errors }: { errors: string[] }) {
@@ -55,13 +57,18 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
   )
 }
 
-function FarmLayout() {
+function FarmLayout({ envelope }: { envelope: SimulationEnvelope }) {
   const { result, scene, selectedPlot, selectPlot } = useSimulation()
   const [camera, setCamera] = useState<CameraRequest>({ preset: 'overview', nonce: 0, plotId: null })
+  // The banner follows what the RESULT says about itself (and the provenance check has already confirmed it agrees with the request).
   const synthetic = isSyntheticResult(result)
   return (
     <div className="farm-layout">
-      {synthetic && <SyntheticNotice detail={`Scenario "${result.label}". Not engine output; not calibrated for Cambodia.`} />}
+      {synthetic ? (
+        <SyntheticNotice detail={`Scenario "${result.label}". Not engine output; not calibrated for Cambodia.`} badge={<ProvenanceBadge envelope={envelope} />} />
+      ) : (
+        <ScientificNotice detail={`${result.label}. Scenario: ${result.scenario_id}.`} badge={<ProvenanceBadge envelope={envelope} />} />
+      )}
       <div className="farm-main">
         <div className="scene-wrap">
           <FarmScene state={scene} selectedPlot={selectedPlot} onSelectPlot={selectPlot} cameraRequest={camera} />
@@ -71,6 +78,7 @@ function FarmLayout() {
           <SimulationDateDisplay />
           <SelectedDaySummary />
           <PlotInspector />
+          <ProvenancePanel envelope={envelope} />
         </aside>
       </div>
       <footer className="bottom">
@@ -81,12 +89,14 @@ function FarmLayout() {
   )
 }
 
-export function FarmView() {
-  const { report } = useMemo(loadDemoSeason, [])
-  if (!report.ok || !report.result) return <DataError errors={report.errors} />
+/**
+ * The farm for ONE simulation envelope returned by the API. `runKey` changes on every new run, which remounts the provider so the timeline starts at day 1
+ * (a re-run is a fresh start, even when the deterministic result is identical).
+ */
+export function FarmView({ envelope, runKey }: { envelope: SimulationEnvelope; runKey?: number | string }) {
   return (
-    <SimulationProvider result={report.result}>
-      <FarmLayout />
+    <SimulationProvider key={runKey ?? envelope.simulation_id} result={envelope.result}>
+      <FarmLayout envelope={envelope} />
     </SimulationProvider>
   )
 }

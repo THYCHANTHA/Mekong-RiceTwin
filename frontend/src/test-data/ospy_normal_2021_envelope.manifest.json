@@ -1,0 +1,12 @@
+{
+  "kind": "RECORDED_API_RESPONSE_FOR_TESTS",
+  "note": "Real AquaCrop-OSPy 3.1.0 adapter output (documented NORMAL configuration, frozen NASA POWER weather 2021, PaddyRice). TEST DATA ONLY: not imported by the app. Provisional, not calibrated, not validated for Cambodia.",
+  "request": {
+    "source": "local_scientific",
+    "scenario": "normal"
+  },
+  "simulation_id": "sim_034c84e04ac006ab8c20",
+  "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+  "engine": "AquaCrop-OSPy 3.1.0",
+  "generated_by": "backend/scripts/generate_recorded_result.py"
+}

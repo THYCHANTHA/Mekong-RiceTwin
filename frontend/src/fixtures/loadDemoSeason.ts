@@ -19,9 +19,5 @@ export function loadDemoSeason(): { report: ValidationReport; manifest: FixtureM
   return { report: validateSimulationResult(demoJson), manifest: manifestJson as unknown as FixtureManifest }
 }
 
-export const SYNTHETIC_NOTICE = 'SYNTHETIC DEMONSTRATION DATA \u2014 NOT MEASURED FARM OBSERVATIONS.'
-
-/** A result is treated as synthetic when it says so itself (warning code) - the banner does not depend on the file name. */
-export function isSyntheticResult(r: { warnings: Array<{ code: string }> }): boolean {
-  return r.warnings.some((w) => w.code === 'SYNTHETIC_FIXTURE')
-}
+// The notice wording and the synthetic check live in provenance/notice.ts (no data file there); re-exported for the tests that import them from here.
+export { SYNTHETIC_NOTICE, isSyntheticResult } from '../provenance/notice'

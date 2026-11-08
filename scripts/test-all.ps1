@@ -27,6 +27,8 @@ $backend  = Join-Path $root 'backend'
 $frontend = Join-Path $root 'frontend'
 $py       = Join-Path $backend '.venv\Scripts\python.exe'
 $results  = [System.Collections.Generic.List[object]]::new()
+# The browser tests start their own API on a port of their own, so a dev server left running on 8000 cannot block (or fake) a test run.
+$env:RICETWIN_API_PORT = '8765'
 
 function Invoke-Step {
     param([string]$Name, [string]$WorkDir, [scriptblock]$Action)
@@ -65,7 +67,8 @@ Invoke-Step 'backend: weather pipeline (offline: cache, client, QA, frozen data)
 Invoke-Step 'backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)' $backend { & $py -m pytest -q tests/scientific tests/unit/test_eto_fao56.py }
 Invoke-Step 'backend: crop engine (contract, validation, adapter, site correspondence)' $backend { & $py -m pytest -q tests/unit/test_engine_contract_and_validation.py tests/unit/test_engine_derive_and_balance.py tests/integration/test_engine_ospy_adapter.py }
 Invoke-Step 'backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)' $backend { & $py -m pytest -q tests/scientific/test_engine_water_balance.py tests/scientific/test_engine_surface_storage_and_tile_drain.py tests/scientific/test_engine_crops_scenarios_reference.py }
-Invoke-Step 'backend: synthetic fixture and contract schema match their generators (--check)' $backend { & $py scripts/generate_synthetic_fixture.py --check; $c1 = $LASTEXITCODE; & $py scripts/export_contract_schema.py --check; $c2 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0)) }
+Invoke-Step 'backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check)' $backend { & $py scripts/generate_synthetic_fixture.py --check; $c1 = $LASTEXITCODE; & $py scripts/export_contract_schema.py --check; $c2 = $LASTEXITCODE; & $py scripts/generate_recorded_result.py --check; $c3 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0) -or ($c3 -ne 0)) }
+Invoke-Step 'backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety)' $backend { & $py -m pytest -q tests/integration/test_simulation_api.py }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

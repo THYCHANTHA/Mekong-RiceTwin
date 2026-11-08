@@ -15,3 +15,8 @@
 
 ## npm / PyPI dependencies
 - Full list: frontend/package-lock.json and backend/requirements.lock. A generated notices file is a Day 19 task.
+
+## Day 7 additions (simulation API)
+- The scientific data source executes AquaCrop-OSPy on the machine that runs the API. It answers only loopback clients by default (`LOCAL_ONLY`), can be switched off (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`), and must not be deployed publicly while the licence discrepancy above is unresolved.
+- `frontend/src/test-data/ospy_normal_2021_envelope.json` is a recorded API response (numbers computed by the pip-installed package, no source code), used only by tests and not part of the production bundle. If upstream clarifies that output values may not be committed, delete it and regenerate locally with `backend/scripts/generate_recorded_result.py`.
+- FAO AquaCrop 7.3 is not downloaded or used (G4 BLOCKED BY PERMISSION).

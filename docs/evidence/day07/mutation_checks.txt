@@ -1,0 +1,83 @@
+BASELINE (no mutation): exit=0  507 passed, 1 deselected in 32.79s
+[CAUGHT (tests failed)] PM denominator wind coefficient 0.34 -> 0.35
+      -> 1 failed, 80 passed, 1 deselected in 2.47s
+[CAUGHT (tests failed)] grass albedo 0.23 -> 0.25
+      -> 1 failed, 359 passed, 1 deselected in 23.77s
+[CAUGHT (tests failed)] es from e0(Tmean) instead of mean of e0(Tmax), e0(Tmin)
+      -> 1 failed, 86 passed, 1 deselected in 2.69s
+[CAUGHT (tests failed)] solar constant 0.0820 -> 0.0830
+      -> 1 failed, 44 passed, 1 deselected in 2.12s
+[CAUGHT (tests failed)] Rso elevation term 2e-5 -> 0
+      -> 1 failed, 378 passed, 1 deselected in 19.88s
+[CAUGHT (tests failed)] psychrometric coefficient 0.665e-3 -> 0.655e-3
+      -> 1 failed, 82 passed, 1 deselected in 1.97s
+[CAUGHT (tests failed)] Rnl uses 273.16 -> 273.16+5
+      -> 1 failed, 360 passed, 1 deselected in 20.32s
+[CAUGHT (tests failed)] remove Rs/Rso <= 1 limit
+      -> 1 failed, 94 passed, 1 deselected in 2.52s
+[CAUGHT (tests failed)] remove 0.5 m/s wind floor
+      -> 1 failed, 91 passed, 1 deselected in 3.41s
+[CAUGHT (tests failed)] G ignored in Rn-G term
+      -> 1 failed, 150 passed, 1 deselected in 2.40s
+[CAUGHT (tests failed)] declination phase 1.39 -> 1.30
+      -> 1 failed, 44 passed, 1 deselected in 1.85s
+[CAUGHT (tests failed)] double wind-height conversion applied to WS2M in the pipeline
+      -> 1 failed, 285 passed, 1 deselected in 5.49s
+[CAUGHT (tests failed)] QA ignores the -999 fill value
+      -> 1 failed, 248 passed, 1 deselected in 5.33s
+[CAUGHT (tests failed)] cache skips SHA-256 verification
+      -> 1 failed, 230 passed, 1 deselected in 5.11s
+[CAUGHT (tests failed)] client retries permanent 4xx errors
+      -> 1 failed, 183 passed, 1 deselected in 2.67s
+[CAUGHT (tests failed)] client drops time-standard from the query
+      -> 1 failed, 158 passed, 1 deselected in 2.26s
+[CAUGHT (tests failed)] water balance: transpiration left out of the outputs
+      -> 1 failed, 28 passed, 1 deselected in 2.01s
+[CAUGHT (tests failed)] water balance: ponded water left out of storage
+      -> 1 failed, 28 passed, 1 deselected in 2.01s
+[CAUGHT (tests failed)] adapter: irrigation efficiency ignored
+      -> 1 failed, 316 passed, 1 deselected in 14.86s
+[CAUGHT (tests failed)] adapter: rain and ET0 columns swapped (positional input contract)
+      -> 286 passed, 1 deselected, 2 warnings, 1 error in 5.75s
+[CAUGHT (tests failed)] adapter: output cut one row too long (includes a zero row after harvest)
+      -> 286 passed, 1 deselected, 1 error in 5.87s
+[CAUGHT (tests failed)] adapter: simulation may start before the planting day (engine reset ignored)
+      -> 1 failed, 7 passed, 1 deselected in 2.49s
+[CAUGHT (tests failed)] adapter: unspecified soil layer accepted
+      -> 1 failed, 18 passed, 1 deselected in 1.79s
+[CAUGHT (tests failed)] adapter: initial ponding left out of the initial storage
+      -> 1 failed, 291 passed, 1 deselected in 11.40s
+[CAUGHT (tests failed)] weather: engine ET0 floor removed
+      -> 1 failed, 24 passed, 1 deselected in 2.64s
+[CAUGHT (tests failed)] derive: bund-capacity threshold 0.99 -> 0.5
+      -> 1 failed, 35 passed, 1 deselected in 2.16s
+[CAUGHT (tests failed)] derive: senescence threshold 0.001 -> 0.5
+      -> 1 failed, 33 passed, 1 deselected in 2.08s
+[CAUGHT (tests failed)] scenarios: drought window starts one day late
+      -> 1 failed, 294 passed, 1 deselected in 9.72s
+[CAUGHT (tests failed)] scenarios: excess-water factor 2.0 -> 1.5
+      -> 1 failed, 295 passed, 1 deselected in 10.10s
+[CAUGHT (tests failed)] scenarios: baseline initial ponding 40 -> 0
+      -> 1 failed, 2 passed, 1 deselected in 2.22s
+[CAUGHT (tests failed)] api: provenance accepts any engine name for the scientific source
+      -> 1 failed, 475 passed, 1 deselected in 26.68s
+[SURVIVED (tests still pass)  <-- test gap] api: synthetic result accepted without its SYNTHETIC warnings
+      -> 507 passed, 1 deselected in 29.37s
+[CAUGHT (tests failed)] api: result hash not verified before returning
+      -> 1 failed, 477 passed, 1 deselected in 26.30s
+[CAUGHT (tests failed)] api: an engine failure is silently answered with the synthetic season
+      -> 1 failed, 495 passed, 1 deselected in 27.17s
+[CAUGHT (tests failed)] api: cache key ignores the scenario
+      -> 1 failed, 465 passed, 1 deselected in 29.69s
+[CAUGHT (tests failed)] api: local-only guard removed
+      -> 1 failed, 503 passed, 1 deselected in 36.53s
+[CAUGHT (tests failed)] api: wait limit removed (timeout never raised)
+      -> 1 failed, 501 passed, 1 deselected in 32.83s
+[CAUGHT (tests failed)] api: planting-date window rule removed
+      -> 1 failed, 489 passed, 1 deselected in 25.44s
+[CAUGHT (tests failed)] api: disabled scientific source still runs
+      -> 1 failed, 505 passed, 1 deselected in 32.19s
+AFTER RESTORE: exit=0  507 passed, 1 deselected in 28.34s
+SUMMARY: 38/39 mutations caught; survivors/skipped: 1
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (13 files)
+EXIT 1

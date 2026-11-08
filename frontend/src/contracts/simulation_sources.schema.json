@@ -1,0 +1,92 @@
+{
+ "$defs": {
+  "SourceInfo": {
+   "additionalProperties": false,
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "description": {
+     "title": "Description",
+     "type": "string"
+    },
+    "id": {
+     "enum": [
+      "synthetic_demonstration",
+      "local_scientific"
+     ],
+     "title": "Id",
+     "type": "string"
+    },
+    "is_synthetic": {
+     "title": "Is Synthetic",
+     "type": "boolean"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "runs_crop_model": {
+     "title": "Runs Crop Model",
+     "type": "boolean"
+    },
+    "scenarios": {
+     "items": {
+      "enum": [
+       "normal",
+       "drought",
+       "excess_water"
+      ],
+      "type": "string"
+     },
+     "title": "Scenarios",
+     "type": "array"
+    },
+    "unavailable_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unavailable Reason"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "description",
+    "is_synthetic",
+    "runs_crop_model",
+    "available",
+    "scenarios"
+   ],
+   "title": "SourceInfo",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "api_version": {
+   "default": "1",
+   "title": "Api Version",
+   "type": "string"
+  },
+  "sources": {
+   "items": {
+    "$ref": "#/$defs/SourceInfo"
+   },
+   "title": "Sources",
+   "type": "array"
+  }
+ },
+ "required": [
+  "sources"
+ ],
+ "title": "SourcesResponse",
+ "type": "object"
+}

@@ -6,6 +6,7 @@ import { farmState } from './farmTestHook'
 import { hash01 } from '../../viz/hash'
 import { HILL_SPACING, type PlotLayout } from '../../viz/plots'
 import type { VisualStage } from '../../viz/stage'
+import { hiddenParts } from '../../viz/profileFlags'
 
 const MARGIN = 0.4
 
@@ -47,23 +48,25 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
     // Wind sway on the GPU: each hill sways with its own phase, more at the tips (height squared). Cosmetic only.
     m.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = time
+      shader.uniforms.uSway = { value: hiddenParts().has('sway') ? 0 : 1 }
       shader.vertexShader =
-        'uniform float uTime;\n' +
+        'uniform float uTime;\nuniform float uSway;\n' +
         shader.vertexShader.replace(
           '#include <begin_vertex>',
           `#include <begin_vertex>
           float swayH = max(position.y, 0.0);
           vec4 hillOrigin = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
           float swayPhase = hillOrigin.x * 0.7 + hillOrigin.z * 0.5;
-          transformed.x += sin(uTime * 1.7 + swayPhase) * 0.05 * swayH * swayH;
-          transformed.z += cos(uTime * 1.3 + swayPhase * 1.2) * 0.04 * swayH * swayH;`,
+          transformed.x += sin(uTime * 1.7 + swayPhase) * uSway * 0.05 * swayH * swayH;
+          transformed.z += cos(uTime * 1.3 + swayPhase * 1.2) * uSway * 0.04 * swayH * swayH;`,
         )
     }
-    m.customProgramCacheKey = () => 'rice-sway-v1'
+    m.customProgramCacheKey = () => 'rice-sway-v2'
     return m
   }, [time])
   useEffect(() => () => material.dispose(), [material])
   const mesh = useRef<InstancedMesh>(null)
+  const hidePlants = hiddenParts().has('plants')
 
   useLayoutEffect(() => {
     const m = mesh.current
@@ -103,5 +106,5 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
   })
 
   const geometry = geoms[stage]
-  return <instancedMesh key={stage} ref={mesh} name={`plants-${layout.id}`} args={[geometry, material, hills.length]} frustumCulled={false} raycast={() => null} />
+  return <instancedMesh key={stage} ref={mesh} visible={!hidePlants} name={`plants-${layout.id}`} args={[geometry, material, hills.length]} frustumCulled={false} raycast={() => null} />
 }

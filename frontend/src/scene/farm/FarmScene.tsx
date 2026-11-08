@@ -13,6 +13,7 @@ import { SkyBackdrop } from './SkyBackdrop'
 import { SceneLighting } from './SceneLighting'
 import { farmState, plotProbe } from './farmTestHook'
 import { PLOT_LAYOUTS } from '../../viz/plots'
+import { hiddenParts } from '../../viz/profileFlags'
 import type { SceneState } from '../../viz/sceneState'
 
 export function webgl2Available(): boolean {
@@ -119,14 +120,14 @@ export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: 
           <color attach="background" args={['#f3c892']} />
           <fog attach="fog" args={['#f6cf9d', 110, 560]} />
           <Suspense fallback={null}>
-            <SkyBackdrop />
+            {!hiddenParts().has('sky') && <SkyBackdrop />}
             <SceneLighting />
             <FarmTerrain />
             <Scenery stage={state.visual.stage} />
-            <MistLayers />
-            <IrrigationCanals />
+            {!hiddenParts().has('mist') && <MistLayers />}
+            {!hiddenParts().has('canals') && <IrrigationCanals />}
             <RicePlots state={state} />
-            <VapourHaze intensity={state.visual.vapourIntensity} />
+            {!hiddenParts().has('haze') && <VapourHaze intensity={state.visual.vapourIntensity} />}
             <DrainageOutlets flow={state.visual.drainageFlow} />
             <PlotSelector selected={selectedPlot} onSelect={onSelectPlot} lift={state.visual.bundHeight} />
             <FarmCamera request={cameraRequest} />

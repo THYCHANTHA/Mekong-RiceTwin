@@ -10,3 +10,4 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `decisions/ADR-001-crop-variant.md`, `decisions/ADR-002-calibration-status.md` | Day 4 decisions: default crop; calibration status PROVISIONAL |
 | `licenses/third-party-notes.md` | licence notes (AquaCrop-OSPy discrepancy still unresolved) |
 | `evidence/dayNN/` | raw evidence (append-only) |
+| `api/simulation_api.md` | Day 7 simulation API: endpoints, data-source modes, provenance, errors, local execution, licensing |
