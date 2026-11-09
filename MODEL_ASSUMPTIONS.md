@@ -175,3 +175,16 @@ Windows AquaCrop 6.1 reference output and climate file are read from the install
 | D9-9 | Challenge configurations (A: DROUGHT, 95 %, 500 mm; B: DROUGHT, 95 %, 100 mm; C: DROUGHT, 85 %, 300 mm) | experiment settings, not advice | `decision/capabilities.py` |
 
 Unchanged, and decisive for every Day 9 number: PROVISIONAL calibration status (ADR-002), potential-level yields, no waterlogging response, no ponding-depth irrigation rule.
+
+## Day 10 update (2026-11-09) - calibration foundation (gate G9)
+
+| Id | Assumption / rule | Type | Where |
+|---|---|---|---|
+| D10-1 | Calibration status stays **PROVISIONAL - NOT LOCALLY CALIBRATED**; no crop parameter was changed; the baseline result hash is unchanged (`034c84e0...`) | status | ADR-002 |
+| D10-2 | Official statistics are Level 1 (national) / Level 2 (provincial) evidence: plausibility screening only, never calibration | protocol rule | `docs/calibration/CALIBRATION_PROTOCOL.md` |
+| D10-3 | Moisture of official paddy yields is UNKNOWN; screening uses an ASSUMED 12-14 % range (FAO cereal convention), never a point conversion | screening assumption | `comparability.py` |
+| D10-4 | The model's DryYield is dry matter (0 %); FreshYield is 10 % moisture (engine formula with YldWC = 90) | source fact | engine source |
+| D10-5 | The model is assumed to simulate rough (husked) paddy grain; not stated by the package | unverified assumption (G-6) | `DATA_GAP_REGISTER.md` |
+| D10-6 | Sensitivity ranges: WP 15-20 g/m2 (literature); all others exploratory windows (+/-10-20 %, phenology-consistent) | exploratory | `sensitivity.py` |
+| D10-7 | The earlier statement "potential-level yields, about twice the national mean" is refined by Level 1 data: about 2.5-2.7x the national and 2.1-2.3x the Prey Veng non-aromatic averages (paddy at an assumed 12-14 % moisture). The wording inside API provenance was left unchanged so that recorded result hashes stay valid. | refinement | `DATA_COMPARABILITY.md` |
+| D10-8 | Field observations must carry harvest moisture; pseudonymous ids only; coordinates protected | data rule | `observations.py` |

@@ -49,6 +49,8 @@ IRRIGATION_CODES = {"none": 0, "soil_moisture_threshold": 1, "schedule": 3, "net
 SOIL_PRESET_LAYER_BOUNDARY_M = 0.5  # 'Paddy' preset: layer 1 is 0-0.5 m, layer 2 below (nominally to 2.0 m)
 SOIL_PRESET_TOTAL_M = 2.0
 STATE_TO_COLUMN = {"SAT": "th_s", "FC": "th_fc", "WP": "th_wp"}
+# Day 10: crop parameters a sensitivity experiment may change (all are in the installed engine's Crop `allowed_keys`; verified in source and by test).
+SENSITIVITY_PARAMETERS = ("WP", "HI0", "CCx", "CGC_CD", "CDC_CD", "MaturityCD", "HIstartCD", "SenescenceCD", "Kcb", "Zmax", "p_up2", "p_up3", "WPy", "dHI0")
 
 
 def _t(a) -> tuple[float, ...]:
@@ -64,6 +66,19 @@ def _anniversary(d: date, years: int) -> date | None:
 
 class OspyAdapter:
     name = "AquaCrop-OSPy"
+
+    def __init__(self, crop_parameter_overrides: dict[str, float] | None = None):
+        """Day 10: `crop_parameter_overrides` exists ONLY for sensitivity experiments (ricetwin.calibration.sensitivity). Default None: behaviour and every
+        hash identical to Day 4. Names must be in SENSITIVITY_PARAMETERS (the engine itself silently ignores unknown names, so they are rejected here);
+        any override is echoed in `resolved.crop_parameters` and recorded as a CROP_PARAMETERS_OVERRIDDEN warning inside the result (part of its hash)."""
+        overrides = dict(crop_parameter_overrides or {})
+        unknown = sorted(set(overrides) - set(SENSITIVITY_PARAMETERS))
+        if unknown:
+            raise InvalidConfigurationError([FieldError("crop_parameter_overrides", f"not an allowed sensitivity parameter: {', '.join(unknown)}")])
+        for k, v in overrides.items():
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not np.isfinite(v):
+                raise InvalidConfigurationError([FieldError(f"crop_parameter_overrides.{k}", "must be a finite number")])
+        self._overrides = {k: float(overrides[k]) for k in sorted(overrides)}
 
     # ------------------------------------------------------------------------------------------ metadata
     def _import(self):
@@ -198,7 +213,11 @@ class OspyAdapter:
         if request.crop.harvest_date_latest is not None:
             h = request.crop.harvest_date_latest
             crop_kwargs["harvest_date"] = f"{h.month:02d}/{h.day:02d}"
+        crop_kwargs.update(self._overrides)  # empty unless this adapter was built for a sensitivity experiment
         crop = ac.Crop(request.crop.engine_crop, planting_date=planting_mm_dd, **crop_kwargs)
+        for k, v in self._overrides.items():
+            if not np.isclose(float(getattr(crop, k)), v, rtol=0, atol=1e-12):
+                raise EngineExecutionError(f"crop parameter override {k}={v} was not applied by the engine (has {getattr(crop, k)!r})")
         iwc = ac.InitialWaterContent(wc_type="Prop", method="Layer", depth_layer=[1, 2], value=list(request.initial_water.per_layer))
         f = request.field
         field = lambda: ac.FieldMngt(bunds=f.bunds, z_bund=(f.bund_height_mm / 1000.0) if f.bunds else 0, bund_water=f.initial_ponding_mm)  # noqa: E731
@@ -361,6 +380,9 @@ class OspyAdapter:
             warns.append(ModelWarning(code="NO_PONDING_WITHOUT_BUNDS", message="Without bunds the engine keeps no surface storage: ponded depth is always 0 and excess rainfall leaves as runoff."))
         if request.weather.modifications:
             warns.append(ModelWarning(code="WEATHER_MODIFIED", message="Rainfall was changed by documented multipliers (see request.weather.modifications); this is a scenario, not observed weather."))
+        if self._overrides:
+            warns.append(ModelWarning(code="CROP_PARAMETERS_OVERRIDDEN", message="SENSITIVITY EXPERIMENT, not a calibration: crop parameters changed from the source-model defaults: "
+                                      + ", ".join(f"{k}={v:g}" for k, v in self._overrides.items())))
         if ir.method == "net":
             warns.append(ModelWarning(code="NET_IRRIGATION_ADDED_TO_SOIL", message="Method 'net' adds water directly to the soil after transpiration; efficiency is not applied."))
 

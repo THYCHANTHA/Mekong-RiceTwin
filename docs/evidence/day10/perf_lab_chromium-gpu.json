@@ -1,0 +1,36 @@
+{
+  "project": "chromium-gpu",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "apiColdMsThreeScenarios": 56,
+  "apiCachedMs": 49,
+  "clickRunToFullDashboardMs": 296,
+  "scenarioSwitchMs": {
+    "samples": [
+      23.2,
+      24,
+      28.1,
+      25,
+      25.4,
+      27.1,
+      25.4,
+      24.3,
+      24.3,
+      27.2,
+      27.7,
+      27.4
+    ],
+    "median": 25.4,
+    "max": 28.1
+  },
+  "framesPerSecondWithLabPage": 60.07,
+  "labPageScene": {
+    "canvasCount": 1,
+    "drawCalls": 89,
+    "triangles": 114443
+  },
+  "measuredAtUtc": "2026-11-09T04:47:21.549Z",
+  "note": "Wall-clock measurements driven by Playwright on one machine, headless. Scenario switch = click until the DOM shows the new scenario and at least two 3D frames were rendered after it. Not a benchmark."
+}

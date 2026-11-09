@@ -1,0 +1,174 @@
+
+=== STEP: backend: pytest (all) ===
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+........................................................................ [ 89%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\chant\Downloads\Mekong RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+722 passed, 1 deselected, 1 warning in 58.41s
+
+=== STEP: backend: weather pipeline (offline: cache, client, QA, frozen data) ===
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+........................................                                 [100%]
+328 passed, 1 deselected in 43.75s
+
+=== STEP: backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate) ===
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+220 passed in 12.44s
+
+=== STEP: backend: crop engine (contract, validation, adapter, site correspondence) ===
+........................................................................ [100%]
+72 passed in 4.46s
+
+=== STEP: backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference) ===
+...........................................................              [100%]
+59 passed in 11.89s
+
+=== STEP: backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check) ===
+fixture matches generator: True
+schemas match models: True
+ospy_normal_2021_envelope matches a fresh run: True
+synthetic_demo_envelope matches a fresh run: True
+comparison_report matches a fresh run: True
+decision_report matches a fresh run: True
+decision_capabilities matches a fresh run: True
+
+=== STEP: backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety) ===
+.............................................................            [100%]
+61 passed in 8.33s
+
+=== STEP: backend: scenario laboratory (definitions, metrics, economics, series, orchestration, cache, exports, local-only) ===
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed in 11.74s
+
+=== STEP: backend: decision lab (strategy contracts, engine-backed methods, budget, feasibility, selection, Pareto, cache, determinism, exports, local-only) ===
+......................................................                   [100%]
+54 passed in 18.90s
+
+=== STEP: backend: calibration foundation (sources, units, rice classification, geography, ingestion, comparability, observation contract, split, metrics, sensitivity) ===
+.......................................                                  [100%]
+39 passed in 6.64s
+
+=== STEP: data: source register vs preserved originals, processed reference data and blank observation template vs their generators (--check) ===
+source register matches the preserved originals: True
+processed agriculture data match a fresh build: True []
+observation template matches the contract: True []
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/chant/Downloads/Mekong RiceTwin/frontend
+
+(node:24384) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17928) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:5068) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:9292) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:1620) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:20492) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  29 passed (29)
+      Tests  351 passed (351)
+   Start at  12:07:45
+   Duration  24.07s (environment 68%, tests 11%, setup 11%, import 8%, transform 1%)
+
+Environment  jsdom was created 29 times · 102.24s total, 68% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 662 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.58 kB │ gzip:   0.39 kB
+dist/assets/index-WfJixoHZ.css     13.98 kB │ gzip:   3.72 kB
+dist/assets/index-DnxseSub.js   1,496.69 kB │ gzip: 391.39 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 790ms[39m
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [20512]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+
+Running 64 tests using 1 worker
+
+  ok  1 [chromium-swiftshader] › e2e\decision.spec.ts:100:3 › G8: the Smart Farm Decision Lab › choose, configure, run, observe REAL candidates, switch strategies, see the 3D water and timeline follow, export (1.1m)
+  ok  2 [chromium-swiftshader] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected (1.2m)
+  ok  3 [chromium-swiftshader] › e2e\decision.spec.ts:201:3 › G8: the Smart Farm Decision Lab › a failing API shows an error and NO data; an invalid configuration is explained (7.9s)
+  ok  4 [chromium-swiftshader] › e2e\decision.spec.ts:219:3 › G8: the Smart Farm Decision Lab › PERFORMANCE record: search latency (cold and cached), strategy switching and frame rate (evidence, not a promise) (28.8s)
+  ok  5 [chromium-swiftshader] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (47.1s)
+  ok  6 [chromium-swiftshader] › e2e\farm.spec.ts:138:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (6.5s)
+  ok  7 [chromium-swiftshader] › e2e\farm.spec.ts:157:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (5.2s)
+  ok  8 [chromium-swiftshader] › e2e\farm.spec.ts:185:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (5.8s)
+  ok  9 [chromium-swiftshader] › e2e\farm.spec.ts:208:3 › G5: interactive 3D farm driven by the selected simulation day › decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage (5.7s)
+  ok 10 [chromium-swiftshader] › e2e\farm.spec.ts:237:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (6.2s)
+  ok 11 [chromium-swiftshader] › e2e\farm.spec.ts:248:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (7.2s)
+  ok 12 [chromium-swiftshader] › e2e\farm.spec.ts:266:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (8.4s)
+  ok 13 [chromium-swiftshader] › e2e\farm.spec.ts:282:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (900ms)
+  ok 14 [chromium-swiftshader] › e2e\farm.spec.ts:297:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (16.1s)
+  ok 15 [chromium-swiftshader] › e2e\lab.spec.ts:109:3 › G7: the scenario laboratory › executes NORMAL, DROUGHT and EXCESS WATER and displays the returned values, labels and provenance (8.4s)
+  ok 16 [chromium-swiftshader] › e2e\lab.spec.ts:155:3 › G7: the scenario laboratory › the ONE 3D scene follows the active scenario and the selected date: water, plant stage and daily values (12.3s)
+  ok 17 [chromium-swiftshader] › e2e\lab.spec.ts:187:3 › G7: the scenario laboratory › timeline behaviour: date changes with the slider and next/prev, and charts mark and select the same day (10.9s)
+  ok 18 [chromium-swiftshader] › e2e\lab.spec.ts:222:3 › G7: the scenario laboratory › exports: the four downloads carry provenance, dates, engine version, weather hashes, definitions, units and limitations (8.4s)
+  ok 19 [chromium-swiftshader] › e2e\lab.spec.ts:261:3 › G7: the scenario laboratory › changing the economics assumptions recalculates in place: the 3D scene, selected day and active scenario are kept (41.5s)

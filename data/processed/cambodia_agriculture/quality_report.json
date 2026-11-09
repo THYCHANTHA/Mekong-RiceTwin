@@ -1,0 +1,2400 @@
+{
+ "tables": [
+  {
+   "source_id": "nis_cas_2023",
+   "source_file": "CAS2023_TabPlan_Final_ENG.xlsx",
+   "source_file_sha256": "85439e6e9d0b2caba1ee5e82ae087f570e90e4d704245e4e2650861081071e24",
+   "table_title": "Table 4.a: Temporary Crops (top 32 crops only), mixed cropping, areas planted/harvested, production/yield, Number of holdings and share of crops for own use or sold, quantity sold, average price, Zone/Province name, 1 July 2023 - 30 June 2023 (spread across multiple pages as needed)",
+   "issue_counts": {
+    "info:MISSING_VALUE": 120,
+    "warning:MISSING_VALUE": 87,
+    "warning:REFERENCE_PERIOD_LABEL_MISMATCH": 1
+   },
+   "issues": [
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols E,F,G,H",
+     "message": "Phnom Penh / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols E,F,G,H",
+     "message": "Phnom Penh / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols E,F,G,H",
+     "message": "Phnom Penh / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols E,F,G,H",
+     "message": "Phnom Penh / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols R,S,T,U",
+     "message": "Kampong Chhnang / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols R,S,T,U",
+     "message": "Kampong Chhnang / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols R,S,T,U",
+     "message": "Kampong Thom / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols R,S,T,U",
+     "message": "Kampong Thom / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols R,S,T,U",
+     "message": "Kampong Thom / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols R,S,T,U",
+     "message": "Kampong Thom / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols R,S,T,U",
+     "message": "Pursat / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols R,S,T,U",
+     "message": "Pursat / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols R,S,T,U",
+     "message": "Oddar Meanchey / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols R,S,T,U",
+     "message": "Oddar Meanchey / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols R,S,T,U",
+     "message": "Oddar Meanchey / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols R,S,T,U",
+     "message": "Oddar Meanchey / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols R,S,T,U",
+     "message": "Coastal Zone / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols R,S,T,U",
+     "message": "Coastal Zone / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols R,S,T,U",
+     "message": "Coastal Zone / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols R,S,T,U",
+     "message": "Coastal Zone / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols R,S,T,U",
+     "message": "Kampot / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols R,S,T,U",
+     "message": "Kampot / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols R,S,T,U",
+     "message": "Kampot / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols R,S,T,U",
+     "message": "Kampot / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols E,F,G,H",
+     "message": "Stung Treng / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols E,F,G,H",
+     "message": "Stung Treng / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols E,F,G,H",
+     "message": "Stung Treng / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols E,F,G,H",
+     "message": "Stung Treng / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "REFERENCE_PERIOD_LABEL_MISMATCH",
+     "where": "Table 4.a title",
+     "message": "table title states 2023-07-01..2023-06-30 (an impossible period); the survey reference period is 2022-07-01..2023-06-30. Unresolved: the survey period is attached to the records."
+    }
+   ]
+  },
+  {
+   "source_id": "nis_cas_2024",
+   "source_file": "CAS_2024_Data_Tabulations.xlsx",
+   "source_file_sha256": "a287f817d8459769ba141574fc910d83d74c71bd159a6469e9bde9560a158cc6",
+   "table_title": "Table 4.a: Temporary Crops (top 32 crops only), mixed cropping, areas planted/harvested, production/yield, Number of holdings and share of crops for own use or sold, quantity sold, average price, Zone/Province name, 1 July 2022 - 30 June 2023 (spread across multiple pages as needed)",
+   "issue_counts": {
+    "info:MISSING_VALUE": 118,
+    "warning:MISSING_VALUE": 68,
+    "warning:REFERENCE_PERIOD_LABEL_MISMATCH": 1
+   },
+   "issues": [
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!944 cols AE,AF,AG,AH",
+     "message": "Cambodia / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!947 cols AE,AF,AG,AH",
+     "message": "Plain Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols R,S,T,U",
+     "message": "Kampong Cham / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!950 cols AE,AF,AG,AH",
+     "message": "Kampong Cham / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols R,S,T,U",
+     "message": "Kandal / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!953 cols AE,AF,AG,AH",
+     "message": "Kandal / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols R,S,T,U",
+     "message": "Phnom Penh / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!956 cols AE,AF,AG,AH",
+     "message": "Phnom Penh / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!959 cols AE,AF,AG,AH",
+     "message": "Prey Veng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols R,S,T,U",
+     "message": "Svay Rieng / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!962 cols AE,AF,AG,AH",
+     "message": "Svay Rieng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!965 cols AE,AF,AG,AH",
+     "message": "Takeo / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols R,S,T,U",
+     "message": "Tboung Khmum / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!968 cols AE,AF,AG,AH",
+     "message": "Tboung Khmum / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!971 cols AE,AF,AG,AH",
+     "message": "Tonle Sap Lake Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols E,F,G,H",
+     "message": "Banteay Meanchey / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols E,F,G,H",
+     "message": "Banteay Meanchey / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!974 cols AE,AF,AG,AH",
+     "message": "Banteay Meanchey / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!977 cols AE,AF,AG,AH",
+     "message": "Battambang / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols R,S,T,U",
+     "message": "Kampong Chhnang / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols R,S,T,U",
+     "message": "Kampong Chhnang / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols R,S,T,U",
+     "message": "Kampong Chhnang / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!980 cols AE,AF,AG,AH",
+     "message": "Kampong Chhnang / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!983 cols AE,AF,AG,AH",
+     "message": "Kampong Thom / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols R,S,T,U",
+     "message": "Pursat / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols R,S,T,U",
+     "message": "Pursat / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!986 cols AE,AF,AG,AH",
+     "message": "Pursat / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!989 cols AE,AF,AG,AH",
+     "message": "Siem Reap / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!992 cols AE,AF,AG,AH",
+     "message": "Oddar Meanchey / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols E,F,G,H",
+     "message": "Pailin / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols R,S,T,U",
+     "message": "Pailin / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!995 cols AE,AF,AG,AH",
+     "message": "Pailin / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!998 cols AE,AF,AG,AH",
+     "message": "Coastal Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1001 cols AE,AF,AG,AH",
+     "message": "Kampot / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols R,S,T,U",
+     "message": "Koh Kong / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1004 cols AE,AF,AG,AH",
+     "message": "Koh Kong / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols E,F,G,H",
+     "message": "Preah Sihanouk / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols R,S,T,U",
+     "message": "Preah Sihanouk / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1007 cols AE,AF,AG,AH",
+     "message": "Preah Sihanouk / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols R,S,T,U",
+     "message": "Kep / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1010 cols AE,AF,AG,AH",
+     "message": "Kep / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1013 cols AE,AF,AG,AH",
+     "message": "Plateau and Mountainous Zone / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1016 cols AE,AF,AG,AH",
+     "message": "Kampong Speu / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols R,S,T,U",
+     "message": "Kratie / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols R,S,T,U",
+     "message": "Kratie / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols R,S,T,U",
+     "message": "Kratie / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols R,S,T,U",
+     "message": "Kratie / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1019 cols AE,AF,AG,AH",
+     "message": "Kratie / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols E,F,G,H",
+     "message": "Mondul Kiri / non_aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols R,S,T,U",
+     "message": "Mondul Kiri / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1022 cols AE,AF,AG,AH",
+     "message": "Mondul Kiri / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1025 cols AE,AF,AG,AH",
+     "message": "Preah Vihear / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols R,S,T,U",
+     "message": "Ratanak Kiri / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1028 cols AE,AF,AG,AH",
+     "message": "Ratanak Kiri / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols R,S,T,U",
+     "message": "Stung Treng / aromatic_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: area planted not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: area harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: quantity harvested not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "info",
+     "code": "MISSING_VALUE",
+     "where": "CropProdInput!1031 cols AE,AF,AG,AH",
+     "message": "Stung Treng / sticky_paddy: yield not published (left missing, not interpolated)"
+    },
+    {
+     "severity": "warning",
+     "code": "REFERENCE_PERIOD_LABEL_MISMATCH",
+     "where": "Table 4.a title",
+     "message": "table title states 2022-07-01..2023-06-30; the survey reference period is 2023-07-01..2024-06-30. Unresolved: the survey period is attached to the records."
+    }
+   ]
+  }
+ ]
+}

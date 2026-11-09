@@ -55,3 +55,21 @@ Method: Git inspection, re-verification of every committed evidence hash, a fres
 | Licence L2 | unchanged (metadata MIT vs bundled Apache-2.0 text) | open | local execution only |
 
 **Verdict:** every previous mandatory item has a verified disposition. The only open item is G4, which is blocked by an external dependency (the written FAO authorization), not by unfinished engineering work. G8 does not depend on the FAO oracle; its outputs stay labelled PROVISIONAL. G8 work may begin.
+
+---
+
+## 7. Day 10 pre-flight re-audit (performed 2026-11-09, before any G9 work)
+
+| Item | Checked today | Result | Disposition |
+|---|---|---|---|
+| Git | HEAD `08bf740 feat(agriculture): add smart irrigation decision lab` exists (`git cat-file -t` = commit); `git status --short` empty | clean | n/a |
+| Evidence Days 1-7 | `sha256sum -c docs/status/evidence_hashes_days01-07.txt` | all OK | unchanged |
+| Evidence Day 8 / Day 9 | `docs/evidence/day08/evidence_hashes.txt`, `docs/evidence/day09/evidence_hashes.txt` | all OK (0 failures) | unchanged |
+| Day 1-7 milestones | sections 1 and 6 | - | as recorded (G1, G2, G3, G5 PASSED; G6 APPROVED/PASSED) |
+| Day 5 / **G4** | `docs/validation/permission/` **does not exist**; no `reference/` directory; no FAO correspondence in the repository. The user reports FAO agreed, but the written text is not available, so its scope cannot be read. Nothing was downloaded or executed. | not verifiable | **BLOCKED BY PERMISSION** (unchanged; independent of the OSPy licence issue) |
+| Day 8 / G7 | gate 15/15, mutation 58/58 (section 6) | - | PASSED |
+| Day 9 / **G8** | `docs/evidence/day09/test-all_final.txt` = PASS 16/16 exit 0; `mutation_checks.txt` = 81/81 caught; **fresh backend run on HEAD: 683 passed** | consistent | **PASSED** (kept) |
+| Day 10 dependency | G4 does not block a data catalogue or calibration framework | - | Day 10 may proceed |
+
+Found during Day 10 (not a regression of earlier work): the `.gitignore` rule `reference/` (meant for the root FAO folder) matched any directory named `reference`,
+which would have hidden `data/reference/` entirely. It was anchored to the root (`/reference/`); the root folder is still ignored (verified with `git check-ignore`).

@@ -1,0 +1,101 @@
+{
+ "_TEMPLATE": "BLANK FIELD-OBSERVATION TEMPLATE - contains no data. Fill only with real, measured or recorded field information. Do not invent values.",
+ "_privacy": "Use pseudonymous ids (e.g. FLD-0001). No names, phone numbers or national ids. Coordinates are PROTECTED: never publish or commit them.",
+ "_units": "Units are part of every field name (mm, ha, m2, kg, pct, c, m_s, mj_m2_day, g_m2, cm, m3_m3). Dates: ISO 8601 (YYYY-MM-DD).",
+ "_required_for_yield": "harvest.paddy_grain_weight_kg AND harvest.moisture_pct AND harvest.harvested_area_m2 (a paddy weight without moisture is rejected).",
+ "_schema_version": "1.0.0",
+ "record": {
+  "schema_version": null,
+  "observation_id": null,
+  "farm_pseudonym": null,
+  "season_id": null,
+  "field": {
+   "field_id": null,
+   "province": null,
+   "district": null,
+   "commune": null,
+   "coordinates": {
+    "latitude": null,
+    "longitude": null,
+    "protected": null
+   },
+   "field_area_ha": null,
+   "soil_classification": null,
+   "soil_classification_system": null
+  },
+  "crop": {
+   "rice_type": null,
+   "variety": null,
+   "seed_source": null,
+   "planting_method": null,
+   "growing_season": null,
+   "planting_date": null,
+   "transplanting_date": null,
+   "harvest_date": null
+  },
+  "weather": [
+   {
+    "date": null,
+    "rainfall_mm": null,
+    "tmin_c": null,
+    "tmax_c": null,
+    "solar_radiation_mj_m2_day": null,
+    "relative_humidity_pct": null,
+    "wind_speed_2m_m_s": null,
+    "source": null
+   }
+  ],
+  "irrigation": [
+   {
+    "date": null,
+    "amount_mm": null,
+    "amount_method": null
+   }
+  ],
+  "water": [
+   {
+    "date": null,
+    "ponding_depth_mm": null,
+    "drainage_event": null,
+    "soil_moisture_m3_m3": null,
+    "soil_moisture_depth_m": null,
+    "method": null
+   }
+  ],
+  "development": [
+   {
+    "date": null,
+    "crop_stage": null,
+    "canopy_cover_fraction": null,
+    "canopy_cover_method": null,
+    "biomass_dry_g_m2": null,
+    "biomass_sample_area_m2": null,
+    "plant_height_cm": null
+   }
+  ],
+  "harvest": {
+   "harvest_date": null,
+   "harvested_area_m2": null,
+   "paddy_grain_weight_kg": null,
+   "moisture_pct": null,
+   "moisture_method": null,
+   "measurement_method": null,
+   "crop_cut_sample_count": null
+  },
+  "provenance": {
+   "observer_pseudonym": null,
+   "observation_date": null,
+   "measurement_method": null,
+   "data_source": null,
+   "verification_status": null,
+   "synthetic": null,
+   "notes": null
+  },
+  "missing": [
+   {
+    "item": null,
+    "reason": null
+   }
+  ]
+ }
+}

@@ -47,6 +47,18 @@ function trackBrowserErrors(page: Page, ignore: RegExp | null = null) {
   return errors
 }
 
+/**
+ * The SwiftShader project runs Chromium's old headless shell, which STOPS issuing requestAnimationFrame callbacks when nothing changes on screen and no
+ * input arrives (diagnosed Day 10: 0 rAF callbacks in 3 s; any mouse input resumes rendering). Values written by the render loop (mesh height, inflow
+ * visibility) therefore need a frame to be drawn. `frameNudge` moves the mouse by one pixel over the page HEADER (never over the 3D canvas, so the camera
+ * is not touched) before each read. The assertions are unchanged; a normal browser renders continuously and does not need it.
+ */
+let nudgeX = 0
+async function frameNudge(page: Page) {
+  nudgeX = 1 - nudgeX
+  await page.mouse.move(10 + nudgeX, 10)
+}
+
 async function goToDay(page: Page, index: number) {
   await page.getByTestId('timeline-slider').evaluate((el: HTMLInputElement, v: number) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(el, String(v))
@@ -119,10 +131,10 @@ test.describe('G8: the Smart Farm Decision Lab', () => {
     expect(day, 'an irrigation day where the two runs differ').toBeGreaterThanOrEqual(0)
     const date = first.result.daily.dates[day]
     await goToDay(page, day)
-    // Mesh values are written by the render loop: wait for a frame that drew this day (the software renderer runs at ~5 fps).
+    // Mesh values are written by the render loop: wait for a frame that drew this day (see frameNudge for the headless-shell behaviour).
     const firstY = (first.result.daily.water.ponded_water_mm[day] / 1000) * EXAG
-    await expect.poll(async () => Math.abs((await hook(page))!.plots.P1.waterY - firstY)).toBeLessThan(5e-7)
-    await expect.poll(async () => (await hook(page))!.irrigationInflowVisible).toBe(true)
+    await expect.poll(async () => { await frameNudge(page); return Math.abs((await hook(page))!.plots.P1.waterY - firstY) }).toBeLessThan(5e-7)
+    await expect.poll(async () => { await frameNudge(page); return (await hook(page))!.irrigationInflowVisible }).toBe(true)
     const before = (await hook(page))!
     expect(before.date).toBe(date)
     expect(before.irrigationMm).toBe(first.result.daily.water.irrigation_reported_mm[day])
@@ -135,8 +147,8 @@ test.describe('G8: the Smart Farm Decision Lab', () => {
     await expect.poll(async () => (await hook(page))?.date).toBe(date) // the timeline keeps the CALENDAR date
     await expect.poll(async () => (await hook(page))?.dayIndex).toBe(refDay)
     const refY = (ref.result.daily.water.ponded_water_mm[refDay] / 1000) * EXAG
-    await expect.poll(async () => Math.abs((await hook(page))!.plots.P1.waterY - refY)).toBeLessThan(5e-7) // the next rendered frame holds the new run's water
-    await expect.poll(async () => (await hook(page))!.irrigationInflowVisible).toBe(false)
+    await expect.poll(async () => { await frameNudge(page); return Math.abs((await hook(page))!.plots.P1.waterY - refY) }).toBeLessThan(5e-7) // the next rendered frame holds the new run's water
+    await expect.poll(async () => { await frameNudge(page); return (await hook(page))!.irrigationInflowVisible }).toBe(false)
     const after = (await hook(page))!
     expect(Math.abs(after.plots.P1.waterY - before.plots.P1.waterY)).toBeGreaterThan(0.002) // the 3D water level changed with the strategy
     expect(after.irrigationInflowVisible).toBe(false) // rainfed: no irrigation event
@@ -260,7 +272,8 @@ test.describe('G8: the Smart Farm Decision Lab', () => {
       measuredAtUtc: new Date().toISOString(),
       note: 'Wall-clock measurements driven by Playwright on one machine, headless. Cold = a planting date no earlier test used (every run executes); cached = the same request again. Not a benchmark.',
     }
-    const dir = resolve(process.cwd(), '..', 'docs', 'evidence', 'day09')
+    // Committed evidence is written ONLY when the gate names its folder (RICETWIN_PERF_EVIDENCE_DIR); otherwise into the git-ignored test-results, so no run can overwrite earlier days' evidence.
+    const dir = process.env.RICETWIN_PERF_EVIDENCE_DIR ? resolve(process.env.RICETWIN_PERF_EVIDENCE_DIR) : resolve(process.cwd(), 'test-results', 'perf')
     mkdirSync(dir, { recursive: true })
     writeFileSync(resolve(dir, `perf_decision_${testInfo.project.name}.json`), JSON.stringify(record, null, 2) + '\n')
     await testInfo.attach('performance', { body: JSON.stringify(record, null, 2), contentType: 'application/json' })

@@ -1,0 +1,779 @@
+{
+ "$defs": {
+  "Crop": {
+   "additionalProperties": false,
+   "properties": {
+    "growing_season": {
+     "enum": [
+      "wet_season",
+      "dry_season",
+      "recession",
+      "other"
+     ],
+     "title": "Growing Season",
+     "type": "string"
+    },
+    "harvest_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Harvest Date"
+    },
+    "planting_date": {
+     "format": "date",
+     "title": "Planting Date",
+     "type": "string"
+    },
+    "planting_method": {
+     "enum": [
+      "transplanted",
+      "broadcast_wet",
+      "broadcast_dry",
+      "drill_seeded",
+      "other"
+     ],
+     "title": "Planting Method",
+     "type": "string"
+    },
+    "rice_type": {
+     "enum": [
+      "non_aromatic",
+      "aromatic",
+      "sticky"
+     ],
+     "title": "Rice Type",
+     "type": "string"
+    },
+    "seed_source": {
+     "enum": [
+      "own_saved",
+      "exchanged",
+      "purchased_certified",
+      "purchased_uncertified",
+      "government_or_ngo",
+      "unknown"
+     ],
+     "title": "Seed Source",
+     "type": "string"
+    },
+    "transplanting_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Transplanting Date"
+    },
+    "variety": {
+     "minLength": 1,
+     "title": "Variety",
+     "type": "string"
+    }
+   },
+   "required": [
+    "rice_type",
+    "variety",
+    "seed_source",
+    "planting_method",
+    "growing_season",
+    "planting_date"
+   ],
+   "title": "Crop",
+   "type": "object"
+  },
+  "DevelopmentObservation": {
+   "additionalProperties": false,
+   "properties": {
+    "biomass_dry_g_m2": {
+     "anyOf": [
+      {
+       "maximum": 5000,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Biomass Dry G M2"
+    },
+    "biomass_sample_area_m2": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "maximum": 100,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Biomass Sample Area M2"
+    },
+    "canopy_cover_fraction": {
+     "anyOf": [
+      {
+       "maximum": 1,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Canopy Cover Fraction"
+    },
+    "canopy_cover_method": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Canopy Cover Method"
+    },
+    "crop_stage": {
+     "enum": [
+      "seedling",
+      "tillering",
+      "panicle_initiation",
+      "booting",
+      "heading",
+      "flowering",
+      "milk",
+      "dough",
+      "mature"
+     ],
+     "title": "Crop Stage",
+     "type": "string"
+    },
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "plant_height_cm": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "maximum": 250,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Plant Height Cm"
+    }
+   },
+   "required": [
+    "date",
+    "crop_stage"
+   ],
+   "title": "DevelopmentObservation",
+   "type": "object"
+  },
+  "FieldSite": {
+   "additionalProperties": false,
+   "properties": {
+    "commune": {
+     "minLength": 2,
+     "title": "Commune",
+     "type": "string"
+    },
+    "coordinates": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ProtectedCoordinates"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "district": {
+     "minLength": 2,
+     "title": "District",
+     "type": "string"
+    },
+    "field_area_ha": {
+     "exclusiveMinimum": 0,
+     "maximum": 1000,
+     "title": "Field Area Ha",
+     "type": "number"
+    },
+    "field_id": {
+     "pattern": "^[A-Z]{2,6}-[0-9A-Z]{3,12}$",
+     "title": "Field Id",
+     "type": "string"
+    },
+    "province": {
+     "title": "Province",
+     "type": "string"
+    },
+    "soil_classification": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Soil Classification"
+    },
+    "soil_classification_system": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Soil Classification System"
+    }
+   },
+   "required": [
+    "field_id",
+    "province",
+    "district",
+    "commune",
+    "field_area_ha"
+   ],
+   "title": "FieldSite",
+   "type": "object"
+  },
+  "Harvest": {
+   "additionalProperties": false,
+   "properties": {
+    "crop_cut_sample_count": {
+     "anyOf": [
+      {
+       "maximum": 100,
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Crop Cut Sample Count"
+    },
+    "harvest_date": {
+     "format": "date",
+     "title": "Harvest Date",
+     "type": "string"
+    },
+    "harvested_area_m2": {
+     "exclusiveMinimum": 0,
+     "maximum": 10000000.0,
+     "title": "Harvested Area M2",
+     "type": "number"
+    },
+    "measurement_method": {
+     "enum": [
+      "crop_cut",
+      "whole_field_weighed",
+      "farmer_estimate"
+     ],
+     "title": "Measurement Method",
+     "type": "string"
+    },
+    "moisture_method": {
+     "enum": [
+      "grain_moisture_meter",
+      "oven_dry",
+      "other"
+     ],
+     "title": "Moisture Method",
+     "type": "string"
+    },
+    "moisture_pct": {
+     "exclusiveMaximum": 40,
+     "exclusiveMinimum": 0,
+     "title": "Moisture Pct",
+     "type": "number"
+    },
+    "paddy_grain_weight_kg": {
+     "exclusiveMinimum": 0,
+     "title": "Paddy Grain Weight Kg",
+     "type": "number"
+    }
+   },
+   "required": [
+    "harvest_date",
+    "harvested_area_m2",
+    "paddy_grain_weight_kg",
+    "moisture_pct",
+    "moisture_method",
+    "measurement_method"
+   ],
+   "title": "Harvest",
+   "type": "object"
+  },
+  "IrrigationEventObs": {
+   "additionalProperties": false,
+   "properties": {
+    "amount_method": {
+     "enum": [
+      "flow_meter",
+      "pump_hours_x_rate",
+      "depth_gauge_change",
+      "farmer_estimate"
+     ],
+     "title": "Amount Method",
+     "type": "string"
+    },
+    "amount_mm": {
+     "exclusiveMinimum": 0,
+     "maximum": 300,
+     "title": "Amount Mm",
+     "type": "number"
+    },
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    }
+   },
+   "required": [
+    "date",
+    "amount_mm",
+    "amount_method"
+   ],
+   "title": "IrrigationEventObs",
+   "type": "object"
+  },
+  "MissingData": {
+   "additionalProperties": false,
+   "properties": {
+    "item": {
+     "title": "Item",
+     "type": "string"
+    },
+    "reason": {
+     "enum": [
+      "not_measured",
+      "instrument_failure",
+      "access_problem",
+      "refused",
+      "lost",
+      "other"
+     ],
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "item",
+    "reason"
+   ],
+   "title": "MissingData",
+   "type": "object"
+  },
+  "ProtectedCoordinates": {
+   "additionalProperties": false,
+   "description": "Exact field location. PROTECTED: never published, never committed; a published dataset must drop or coarsen it.",
+   "properties": {
+    "latitude": {
+     "maximum": 15.0,
+     "minimum": 9.5,
+     "title": "Latitude",
+     "type": "number"
+    },
+    "longitude": {
+     "maximum": 108.0,
+     "minimum": 102.0,
+     "title": "Longitude",
+     "type": "number"
+    },
+    "protected": {
+     "const": true,
+     "default": true,
+     "title": "Protected",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "latitude",
+    "longitude"
+   ],
+   "title": "ProtectedCoordinates",
+   "type": "object"
+  },
+  "Provenance": {
+   "additionalProperties": false,
+   "properties": {
+    "data_source": {
+     "enum": [
+      "field_measurement",
+      "farmer_recall",
+      "weather_station",
+      "remote_sensing",
+      "laboratory",
+      "other"
+     ],
+     "title": "Data Source",
+     "type": "string"
+    },
+    "measurement_method": {
+     "minLength": 3,
+     "title": "Measurement Method",
+     "type": "string"
+    },
+    "notes": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Notes"
+    },
+    "observation_date": {
+     "format": "date",
+     "title": "Observation Date",
+     "type": "string"
+    },
+    "observer_pseudonym": {
+     "pattern": "^[A-Z]{2,6}-[0-9A-Z]{3,12}$",
+     "title": "Observer Pseudonym",
+     "type": "string"
+    },
+    "synthetic": {
+     "default": false,
+     "title": "Synthetic",
+     "type": "boolean"
+    },
+    "verification_status": {
+     "default": "unverified",
+     "enum": [
+      "unverified",
+      "supervisor_checked",
+      "independently_verified",
+      "rejected"
+     ],
+     "title": "Verification Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "observer_pseudonym",
+    "observation_date",
+    "measurement_method",
+    "data_source"
+   ],
+   "title": "Provenance",
+   "type": "object"
+  },
+  "WaterObservation": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "drainage_event": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Drainage Event"
+    },
+    "method": {
+     "minLength": 3,
+     "title": "Method",
+     "type": "string"
+    },
+    "ponding_depth_mm": {
+     "anyOf": [
+      {
+       "maximum": 1000,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ponding Depth Mm"
+    },
+    "soil_moisture_depth_m": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "maximum": 2,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Soil Moisture Depth M"
+    },
+    "soil_moisture_m3_m3": {
+     "anyOf": [
+      {
+       "maximum": 0.7,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Soil Moisture M3 M3"
+    }
+   },
+   "required": [
+    "date",
+    "method"
+   ],
+   "title": "WaterObservation",
+   "type": "object"
+  },
+  "WeatherDay": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "rainfall_mm": {
+     "anyOf": [
+      {
+       "maximum": 500,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Rainfall Mm"
+    },
+    "relative_humidity_pct": {
+     "anyOf": [
+      {
+       "maximum": 100,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Relative Humidity Pct"
+    },
+    "solar_radiation_mj_m2_day": {
+     "anyOf": [
+      {
+       "maximum": 40,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Solar Radiation Mj M2 Day"
+    },
+    "source": {
+     "enum": [
+      "field_measurement",
+      "farmer_recall",
+      "weather_station",
+      "remote_sensing",
+      "laboratory",
+      "other"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "tmax_c": {
+     "anyOf": [
+      {
+       "maximum": 48,
+       "minimum": 10,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tmax C"
+    },
+    "tmin_c": {
+     "anyOf": [
+      {
+       "maximum": 40,
+       "minimum": 5,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tmin C"
+    },
+    "wind_speed_2m_m_s": {
+     "anyOf": [
+      {
+       "maximum": 40,
+       "minimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Wind Speed 2M M S"
+    }
+   },
+   "required": [
+    "date",
+    "source"
+   ],
+   "title": "WeatherDay",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "description": "One field in one growing season: the unit of calibration/validation splitting.",
+ "properties": {
+  "crop": {
+   "$ref": "#/$defs/Crop"
+  },
+  "development": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/DevelopmentObservation"
+   },
+   "title": "Development",
+   "type": "array"
+  },
+  "farm_pseudonym": {
+   "pattern": "^[A-Z]{2,6}-[0-9A-Z]{3,12}$",
+   "title": "Farm Pseudonym",
+   "type": "string"
+  },
+  "field": {
+   "$ref": "#/$defs/FieldSite"
+  },
+  "harvest": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Harvest"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "irrigation": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/IrrigationEventObs"
+   },
+   "title": "Irrigation",
+   "type": "array"
+  },
+  "missing": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/MissingData"
+   },
+   "title": "Missing",
+   "type": "array"
+  },
+  "observation_id": {
+   "pattern": "^[A-Z]{2,6}-[0-9A-Z]{3,12}$",
+   "title": "Observation Id",
+   "type": "string"
+  },
+  "provenance": {
+   "$ref": "#/$defs/Provenance"
+  },
+  "schema_version": {
+   "const": "1.0.0",
+   "default": "1.0.0",
+   "title": "Schema Version",
+   "type": "string"
+  },
+  "season_id": {
+   "pattern": "^\\d{4}-(WS|DS|RS)$",
+   "title": "Season Id",
+   "type": "string"
+  },
+  "water": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/WaterObservation"
+   },
+   "title": "Water",
+   "type": "array"
+  },
+  "weather": {
+   "default": [],
+   "items": {
+    "$ref": "#/$defs/WeatherDay"
+   },
+   "title": "Weather",
+   "type": "array"
+  }
+ },
+ "required": [
+  "observation_id",
+  "farm_pseudonym",
+  "season_id",
+  "field",
+  "crop",
+  "provenance"
+ ],
+ "title": "FieldSeasonObservation",
+ "type": "object"
+}

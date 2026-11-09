@@ -1,0 +1,1491 @@
+{
+ "title": "Crop-parameter sensitivity of the PROVISIONAL AquaCrop-OSPy PaddyRice baseline (not a calibration)",
+ "status": "SENSITIVITY_EXPERIMENT_NOT_CALIBRATION",
+ "calibration_status": "PROVISIONAL_NOT_LOCALLY_CALIBRATED",
+ "engine_name": "AquaCrop-OSPy",
+ "engine_version": "3.1.0",
+ "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+ "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+ "baseline_result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+ "baseline_parameters": {
+  "WP": 19.0,
+  "HI0": 0.43,
+  "CCx": 0.95,
+  "CGC_CD": 0.12257,
+  "CDC_CD": 0.0933,
+  "MaturityCD": 104.0,
+  "HIstartCD": 65.0,
+  "Kcb": 1.1,
+  "Zmax": 0.5,
+  "p_up2": 0.5
+ },
+ "parameters": [
+  {
+   "name": "WP",
+   "meaning": "Normalised water productivity WP* (biomass per unit transpiration, normalised for ETo and CO2)",
+   "unit": "g/m2",
+   "low": 15.0,
+   "high": 20.0,
+   "range_kind": "literature",
+   "range_source": "FAO AquaCrop 7.3 Reference Manual, Chapter 1 (Raes et al.): 'C3 crops with a WP* of about 15 to 20 g/m2' (rice is a C3 crop)",
+   "integer": false,
+   "observations_that_constrain_it": "Biomass samples over the season + transpiration/ET estimates",
+   "expected_influence": "Biomass and yield roughly proportional"
+  },
+  {
+   "name": "HI0",
+   "meaning": "Reference harvest index",
+   "unit": "fraction",
+   "low": 0.387,
+   "high": 0.473,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-10 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "Grain dry weight and above-ground biomass at harvest (crop cuts)",
+   "expected_influence": "Yield proportional; biomass unchanged"
+  },
+  {
+   "name": "CCx",
+   "meaning": "Maximum canopy cover",
+   "unit": "fraction",
+   "low": 0.855,
+   "high": 0.99,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-10 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER) (upper end capped at 0.99)",
+   "integer": false,
+   "observations_that_constrain_it": "Canopy cover time series (photos / NDVI) near flowering",
+   "expected_influence": "Transpiration, biomass, yield"
+  },
+  {
+   "name": "CGC_CD",
+   "meaning": "Canopy growth coefficient (calendar days)",
+   "unit": "fraction/day",
+   "low": 0.110313,
+   "high": 0.134827,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-10 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "Early-season canopy cover time series",
+   "expected_influence": "Speed of canopy closure; early transpiration"
+  },
+  {
+   "name": "CDC_CD",
+   "meaning": "Canopy decline coefficient (calendar days)",
+   "unit": "fraction/day",
+   "low": 0.08397,
+   "high": 0.10263,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-10 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "Late-season canopy cover",
+   "expected_influence": "Late transpiration; small yield effect"
+  },
+  {
+   "name": "MaturityCD",
+   "meaning": "Days from sowing/transplanting to maturity",
+   "unit": "days",
+   "low": 101.0,
+   "high": 110.0,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window -3/+6 days around 104 (kept >= HIstartCD + YldFormCD = 101 to respect phenology); variety-specific in reality",
+   "integer": true,
+   "observations_that_constrain_it": "Observed transplanting and harvest dates, phenology notes",
+   "expected_influence": "Season length, ET, yield"
+  },
+  {
+   "name": "HIstartCD",
+   "meaning": "Days to start of yield formation (flowering)",
+   "unit": "days",
+   "low": 62.0,
+   "high": 68.0,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window -3/+3 days around 65 (kept <= MaturityCD - YldFormCD)",
+   "integer": true,
+   "observations_that_constrain_it": "Observed heading/flowering dates",
+   "expected_influence": "Length of grain filling; yield"
+  },
+  {
+   "name": "Kcb",
+   "meaning": "Crop transpiration coefficient at full canopy",
+   "unit": "-",
+   "low": 0.99,
+   "high": 1.21,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-10 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "ET measurements (eddy covariance, lysimeter) or water-balance studies",
+   "expected_influence": "Transpiration and water use; biomass"
+  },
+  {
+   "name": "Zmax",
+   "meaning": "Maximum effective rooting depth",
+   "unit": "m",
+   "low": 0.4,
+   "high": 0.6,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-20 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "Root sampling; soil-moisture profiles",
+   "expected_influence": "Drought response (small under ponding)"
+  },
+  {
+   "name": "p_up2",
+   "meaning": "Upper soil-water depletion threshold for stomatal closure stress",
+   "unit": "fraction TAW",
+   "low": 0.4,
+   "high": 0.6,
+   "range_kind": "exploratory",
+   "range_source": "EXPLORATORY window of +/-20 % around the engine default; no verified literature range for Cambodian rice (see DATA_GAP_REGISTER)",
+   "integer": false,
+   "observations_that_constrain_it": "Soil moisture and stress responses in drought periods",
+   "expected_influence": "Water-stress sensitivity"
+  }
+ ],
+ "lhs_samples": 8,
+ "lhs_seed": 20261109,
+ "experiments": [
+  {
+   "experiment_id": "baseline",
+   "design": "baseline",
+   "parameter_changes": {},
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "7337a0d670ea72f0107b7b2ec0e8819fca8c5c7a50c70eb8a506514abc0e28ca",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+   "outputs": {
+    "dry_yield_t_ha": 7.322825156003448,
+    "fresh_yield_t_ha": 8.136472395559387,
+    "biomass_at_harvest_g_m2": 1702.9825944194063,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": null,
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:40.956785+00:00",
+   "wall_seconds": 0.23243150000052992
+  },
+  {
+   "experiment_id": "oat_WP_low",
+   "design": "oat",
+   "parameter_changes": {
+    "WP": 15.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "80b4b81b28d8b5d63427fe65d0e4d8dd841d24d17df691abb2bc1350619f9436",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "ba587a643d78e7f403af6ad15f31d619cffc3d6c3e9ce4db00fb0f31a068530f",
+   "outputs": {
+    "dry_yield_t_ha": 5.781177754739563,
+    "fresh_yield_t_ha": 6.423530838599514,
+    "biomass_at_harvest_g_m2": 1344.4599429626887,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.2105263157894739,
+    "fresh_yield_t_ha": -0.210526315789474,
+    "biomass_at_harvest_g_m2": -0.21052631578947395,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 1.000000000000001,
+    "fresh_yield_t_ha": 1.0000000000000016,
+    "biomass_at_harvest_g_m2": 1.0000000000000013,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": -0.0,
+    "transpiration_mm": -0.0,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:41.185374+00:00",
+   "wall_seconds": 0.22738530000060564
+  },
+  {
+   "experiment_id": "oat_WP_high",
+   "design": "oat",
+   "parameter_changes": {
+    "WP": 20.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "ad06c7253912b304ff6402bfed5491714b43725ad9932bcbabf12f0566768075",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "6638dbb7257bad6652640f3cde125729c553feb8f575b041d883d15c7283b668",
+   "outputs": {
+    "dry_yield_t_ha": 7.708237006319417,
+    "fresh_yield_t_ha": 8.564707784799353,
+    "biomass_at_harvest_g_m2": 1792.6132572835852,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.052631578947368175,
+    "fresh_yield_t_ha": 0.05263157894736815,
+    "biomass_at_harvest_g_m2": 0.05263157894736822,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.9999999999999953,
+    "fresh_yield_t_ha": 0.9999999999999949,
+    "biomass_at_harvest_g_m2": 0.9999999999999962,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:41.404234+00:00",
+   "wall_seconds": 0.21880330000021786
+  },
+  {
+   "experiment_id": "oat_HI0_low",
+   "design": "oat",
+   "parameter_changes": {
+    "HI0": 0.387
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "adee27c704c07d3b35df582666f74a9cfcaf48ecd0fb5bfee39d6a78c48e4b5b",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "91c35ae15df596180ef9ae49d1325201425cfbc2a8d77d83c1bc38e8494c178c",
+   "outputs": {
+    "dry_yield_t_ha": 6.590542640403104,
+    "fresh_yield_t_ha": 7.322825156003448,
+    "biomass_at_harvest_g_m2": 1702.9825944194063,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.3870000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.09999999999999992,
+    "fresh_yield_t_ha": -0.10000000000000005,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": -0.09999999999999994
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.9999999999999996,
+    "fresh_yield_t_ha": 1.0000000000000009,
+    "biomass_at_harvest_g_m2": -0.0,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": -0.0,
+    "transpiration_mm": -0.0,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": 0.9999999999999997
+   },
+   "executed_utc": "2026-11-09T03:53:41.599532+00:00",
+   "wall_seconds": 0.19409989999985555
+  },
+  {
+   "experiment_id": "oat_HI0_high",
+   "design": "oat",
+   "parameter_changes": {
+    "HI0": 0.473
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "1703a1d9745fdb90ad1847993c6019db76da956d21fa495939033e9f1ea739c8",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "9cc04d90110972ca6e5768731b88af99e72e701de1044f5216e5f4eb7d003595",
+   "outputs": {
+    "dry_yield_t_ha": 8.055107671603793,
+    "fresh_yield_t_ha": 8.950119635115325,
+    "biomass_at_harvest_g_m2": 1702.9825944194063,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4730000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.09999999999999992,
+    "fresh_yield_t_ha": 0.09999999999999983,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.09999999999999994
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.9999999999999996,
+    "fresh_yield_t_ha": 0.9999999999999986,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.9999999999999997
+   },
+   "executed_utc": "2026-11-09T03:53:41.821846+00:00",
+   "wall_seconds": 0.22215569999934814
+  },
+  {
+   "experiment_id": "oat_CCx_low",
+   "design": "oat",
+   "parameter_changes": {
+    "CCx": 0.855
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "96fc97daeb65cfeebf9d3b1fec4ae763a14dfc9fe1adc53b1a584308b73ed00a",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "ff1d83bad9bcba229d72326aa1c9bd768b99a3fac15832bf5bdf2a0f64e3ed71",
+   "outputs": {
+    "dry_yield_t_ha": 6.874461327632966,
+    "fresh_yield_t_ha": 7.638290364036629,
+    "biomass_at_harvest_g_m2": 1598.711936658829,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 418.7595961397178,
+    "transpiration_mm": 307.5218952413904,
+    "peak_canopy_cover_fraction": 0.8544278396447065,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.061228258058694925,
+    "fresh_yield_t_ha": -0.06122825805869501,
+    "biomass_at_harvest_g_m2": -0.06122825805869495,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0037181765674526757,
+    "transpiration_mm": -0.05948151412339631,
+    "peak_canopy_cover_fraction": -0.09993303086541881,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.6122825805869494,
+    "fresh_yield_t_ha": 0.6122825805869502,
+    "biomass_at_harvest_g_m2": 0.6122825805869496,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": -0.037181765674526766,
+    "transpiration_mm": 0.5948151412339633,
+    "peak_canopy_cover_fraction": 0.9993303086541884,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:42.030552+00:00",
+   "wall_seconds": 0.2072732000015094
+  },
+  {
+   "experiment_id": "oat_CCx_high",
+   "design": "oat",
+   "parameter_changes": {
+    "CCx": 0.99
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "1e7dcc30b1dbd1742292f76a51e504ceaa6963926fd5e7d4512c1afd457ce82c",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "ea1a80058ae2e2f7f7835a4e5d270bb6a61d4ab460cd61e5a87669fbbdcd6cc1",
+   "outputs": {
+    "dry_yield_t_ha": 7.502771539090624,
+    "fresh_yield_t_ha": 8.336412821211804,
+    "biomass_at_harvest_g_m2": 1744.830590486191,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 416.7593594462909,
+    "transpiration_mm": 334.76394952999317,
+    "peak_canopy_cover_fraction": 0.9892328930416564,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.024573355126422843,
+    "fresh_yield_t_ha": 0.024573355126422718,
+    "biomass_at_harvest_g_m2": 0.024573355126422756,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.0010761587627398117,
+    "transpiration_mm": 0.023835010807529745,
+    "peak_canopy_cover_fraction": 0.04207261338591057,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.5836171842525419,
+    "fresh_yield_t_ha": 0.583617184252539,
+    "biomass_at_harvest_g_m2": 0.5836171842525398,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.025558770615070503,
+    "transpiration_mm": 0.5660815066788308,
+    "peak_canopy_cover_fraction": 0.9992245679153751,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:42.240123+00:00",
+   "wall_seconds": 0.2086419000006572
+  },
+  {
+   "experiment_id": "oat_CGC_CD_low",
+   "design": "oat",
+   "parameter_changes": {
+    "CGC_CD": 0.110313
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "69f4c8f4e8b7c5c7fd61f8dd5b951fde83ebe90b44ba774af2ad5db29b4686f1",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "8960c104492ad88b1e22bef5d5923f5b9e725889d603eeffdd829297b597d08e",
+   "outputs": {
+    "dry_yield_t_ha": 7.184474863289332,
+    "fresh_yield_t_ha": 7.982749848099258,
+    "biomass_at_harvest_g_m2": 1670.808107741705,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 416.5398625640032,
+    "transpiration_mm": 320.35862233665756,
+    "peak_canopy_cover_fraction": 0.948334084127373,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.01889302144551311,
+    "fresh_yield_t_ha": -0.018893021445513216,
+    "biomass_at_harvest_g_m2": -0.018893021445513008,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.001602267328329592,
+    "transpiration_mm": -0.020221938405137366,
+    "peak_canopy_cover_fraction": -0.0010107990131993881,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.18893021445513103,
+    "fresh_yield_t_ha": 0.18893021445513208,
+    "biomass_at_harvest_g_m2": 0.18893021445513,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": 0.016022673283295912,
+    "transpiration_mm": 0.2022193840513736,
+    "peak_canopy_cover_fraction": 0.010107990131993878,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:42.448460+00:00",
+   "wall_seconds": 0.2069947999989381
+  },
+  {
+   "experiment_id": "oat_CGC_CD_high",
+   "design": "oat",
+   "parameter_changes": {
+    "CGC_CD": 0.134827
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "90e22345362b11bff68e440ff421a45111c20a1e5215432c542f46b44c8402ea",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "3ee8d9cc294b6aac480f36a546babce67f6fbf0c76e9f01dff45356d85d34d3c",
+   "outputs": {
+    "dry_yield_t_ha": 7.43473700824863,
+    "fresh_yield_t_ha": 8.260818898054033,
+    "biomass_at_harvest_g_m2": 1729.0086065694484,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 418.1582438830036,
+    "transpiration_mm": 332.4739087004749,
+    "peak_canopy_cover_fraction": 0.9497004892455784,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.015282606079080522,
+    "fresh_yield_t_ha": 0.015282606079080425,
+    "biomass_at_harvest_g_m2": 0.015282606079080387,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0022768049639168464,
+    "transpiration_mm": 0.016831198178567295,
+    "peak_canopy_cover_fraction": 0.00042859242079757104,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.15282606079080518,
+    "fresh_yield_t_ha": 0.1528260607908042,
+    "biomass_at_harvest_g_m2": 0.15282606079080382,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.022768049639168456,
+    "transpiration_mm": 0.1683119817856729,
+    "peak_canopy_cover_fraction": 0.004285924207975709,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:42.648769+00:00",
+   "wall_seconds": 0.19949409999935597
+  },
+  {
+   "experiment_id": "oat_CDC_CD_low",
+   "design": "oat",
+   "parameter_changes": {
+    "CDC_CD": 0.08397
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "f5491f23e86eb2a6203f3fa12545a2fd884fb8f5601e6a2e0b0fbe637d3e5a8e",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "9008c053259c9becc660cb53011ec16ceee7351629a8edd29ef0ef4802891e5d",
+   "outputs": {
+    "dry_yield_t_ha": 7.513073100145153,
+    "fresh_yield_t_ha": 8.34785900016128,
+    "biomass_at_harvest_g_m2": 1747.2263023593375,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 421.0004178332978,
+    "transpiration_mm": 334.3034911954538,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.025980129265510906,
+    "fresh_yield_t_ha": 0.025980129265510785,
+    "biomass_at_harvest_g_m2": 0.025980129265510875,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.009089166235573489,
+    "transpiration_mm": 0.022426754737599124,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": -0.2598012926551093,
+    "fresh_yield_t_ha": -0.2598012926551081,
+    "biomass_at_harvest_g_m2": -0.259801292655109,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": -0.09089166235573497,
+    "transpiration_mm": -0.22426754737599144,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:42.837040+00:00",
+   "wall_seconds": 0.18784649999906833
+  },
+  {
+   "experiment_id": "oat_CDC_CD_high",
+   "design": "oat",
+   "parameter_changes": {
+    "CDC_CD": 0.10263
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "d0579cccd9923edfe798e793c9f5b085d1253e1455ea8e80d64e44d1ff0dbdb7",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "f54efd4974f40fcc9388d83c04353694778966e61251e39961c373979d26f6c3",
+   "outputs": {
+    "dry_yield_t_ha": 7.154059630000803,
+    "fresh_yield_t_ha": 7.948955144445336,
+    "biomass_at_harvest_g_m2": 1663.7347976746048,
+    "season_length_days": 102,
+    "evapotranspiration_mm": 410.8343789610203,
+    "transpiration_mm": 320.40256548991346,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.023046504922254903,
+    "fresh_yield_t_ha": -0.023046504922254962,
+    "biomass_at_harvest_g_m2": -0.023046504922255014,
+    "season_length_days": -0.019230769230769232,
+    "evapotranspiration_mm": -0.015277649698578121,
+    "transpiration_mm": -0.02008754359096507,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": -0.2304650492225489,
+    "fresh_yield_t_ha": -0.23046504922254948,
+    "biomass_at_harvest_g_m2": -0.23046504922255,
+    "season_length_days": -0.1923076923076922,
+    "evapotranspiration_mm": -0.15277649698578114,
+    "transpiration_mm": -0.2008754359096506,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:43.028552+00:00",
+   "wall_seconds": 0.1909877999987657
+  },
+  {
+   "experiment_id": "oat_MaturityCD_low",
+   "design": "oat",
+   "parameter_changes": {
+    "MaturityCD": 101.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "f38f2e8843ddf987239a27bf5020411cd5e16979d81f39bafd62359abb25ac5c",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "8689083b558c10ba11958a1f7e8fb2ce26c5d59b96723c58f045f8ff6423d968",
+   "outputs": {
+    "dry_yield_t_ha": 7.07570865753675,
+    "fresh_yield_t_ha": 7.861898508374167,
+    "biomass_at_harvest_g_m2": 1700.127308920951,
+    "season_length_days": 101,
+    "evapotranspiration_mm": 412.2779636643935,
+    "transpiration_mm": 326.54939393467936,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4161869890806949
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.03374606018882009,
+    "fresh_yield_t_ha": -0.03374606018882013,
+    "biomass_at_harvest_g_m2": -0.0016766380982470965,
+    "season_length_days": -0.028846153846153848,
+    "evapotranspiration_mm": -0.01181754461788893,
+    "transpiration_mm": -0.0012882129700462377,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": -0.03212328120768651
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 1.1698634198790965,
+    "fresh_yield_t_ha": 1.1698634198790976,
+    "biomass_at_harvest_g_m2": 0.05812345407256601,
+    "season_length_days": 1.0,
+    "evapotranspiration_mm": 0.40967488008681624,
+    "transpiration_mm": 0.044658049628269574,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": 1.1136070818664656
+   },
+   "executed_utc": "2026-11-09T03:53:43.208656+00:00",
+   "wall_seconds": 0.17897160000029544
+  },
+  {
+   "experiment_id": "oat_MaturityCD_high",
+   "design": "oat",
+   "parameter_changes": {
+    "MaturityCD": 110.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "c57c83834099ec9c5ad64df46e061bfd83c837840989ba7ccf0ce6a5c7ed34ae",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "c46c484d8e804e2c65aab9731a887380d16de91070e8a56f92a4e00f24c875be",
+   "outputs": {
+    "dry_yield_t_ha": 7.322825156003448,
+    "fresh_yield_t_ha": 8.136472395559387,
+    "biomass_at_harvest_g_m2": 1702.9825944194063,
+    "season_length_days": 105,
+    "evapotranspiration_mm": 419.66728977696687,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.0,
+    "fresh_yield_t_ha": 0.0,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.009615384615384616,
+    "evapotranspiration_mm": 0.00589381292506709,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.0,
+    "fresh_yield_t_ha": 0.0,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.16666666666666666,
+    "evapotranspiration_mm": 0.10215942403449622,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:43.392868+00:00",
+   "wall_seconds": 0.1835265999998228
+  },
+  {
+   "experiment_id": "oat_HIstartCD_low",
+   "design": "oat",
+   "parameter_changes": {
+    "HIstartCD": 62.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "438a2c5e142c681c737abeeb31f4ee1341b647c98defae4e88768acc498560a3",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "6d86f9df543d466e85704596b216899ffc2cbcd293b4212f090adce3be39aab3",
+   "outputs": {
+    "dry_yield_t_ha": 7.321344352052548,
+    "fresh_yield_t_ha": 8.134827057836164,
+    "biomass_at_harvest_g_m2": 1702.6382214075688,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.1839861857852,
+    "transpiration_mm": 326.90631985114726,
+    "peak_canopy_cover_fraction": 0.9490973992441295,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.00020221757577899312,
+    "fresh_yield_t_ha": -0.00020221757577909016,
+    "biomass_at_harvest_g_m2": -0.000202217575779064,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.000058377724129705716,
+    "transpiration_mm": -0.0001965982664395103,
+    "peak_canopy_cover_fraction": -0.00020671153880324604,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.004381380808544851,
+    "fresh_yield_t_ha": 0.004381380808546953,
+    "biomass_at_harvest_g_m2": 0.004381380808546387,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": 0.0012648506894769572,
+    "transpiration_mm": 0.00425962910618939,
+    "peak_canopy_cover_fraction": 0.004478750007403664,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:43.582715+00:00",
+   "wall_seconds": 0.1892277999995713
+  },
+  {
+   "experiment_id": "oat_HIstartCD_high",
+   "design": "oat",
+   "parameter_changes": {
+    "HIstartCD": 68.0
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "655012c19fe1e8402f9c45e28745a856fa1a0f51bc647e70ba784c0f70fa90e5",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "999f42764c5134395283918f6c20dc83f245671f2e234e1dc8f9488d26bf8bf4",
+   "outputs": {
+    "dry_yield_t_ha": 7.1005932166965025,
+    "fresh_yield_t_ha": 7.889548018551669,
+    "biomass_at_harvest_g_m2": 1706.1064865052188,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.54977082141124,
+    "transpiration_mm": 327.5551975239466,
+    "peak_canopy_cover_fraction": 0.9495673797489531,
+    "harvest_index_at_harvest": 0.4161869890806949
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.030347841792283427,
+    "fresh_yield_t_ha": -0.03034784179228351,
+    "biomass_at_harvest_g_m2": 0.0018343652460391156,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0008183656170890354,
+    "transpiration_mm": 0.0017879155382160706,
+    "peak_canopy_cover_fraction": 0.0002883729012178397,
+    "harvest_index_at_harvest": -0.03212328120768651
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": -0.6575365721661409,
+    "fresh_yield_t_ha": -0.6575365721661427,
+    "biomass_at_harvest_g_m2": 0.039744580330847504,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0177312550369291,
+    "transpiration_mm": 0.03873816999468153,
+    "peak_canopy_cover_fraction": 0.006248079526386526,
+    "harvest_index_at_harvest": -0.696004426166541
+   },
+   "executed_utc": "2026-11-09T03:53:43.765021+00:00",
+   "wall_seconds": 0.18132060000061756
+  },
+  {
+   "experiment_id": "oat_Kcb_low",
+   "design": "oat",
+   "parameter_changes": {
+    "Kcb": 0.99
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "7056b356366469d6b0839833056b3e8c2599dc3c497dc9ed3e46fd98d65baffa",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "aa18e744866ebc76265af9dff8e574fa5c006d57f509c69ddb8e53b12601cd35",
+   "outputs": {
+    "dry_yield_t_ha": 6.594009800853202,
+    "fresh_yield_t_ha": 7.326677556503558,
+    "biomass_at_harvest_g_m2": 1533.4906513612093,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 384.5057716511461,
+    "transpiration_mm": 294.4606049160142,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.0995265269378641,
+    "fresh_yield_t_ha": -0.09952652693786415,
+    "biomass_at_harvest_g_m2": -0.09952652693786423,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.07838426734802852,
+    "transpiration_mm": -0.09942788929377204,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.9952652693786402,
+    "fresh_yield_t_ha": 0.9952652693786408,
+    "biomass_at_harvest_g_m2": 0.9952652693786416,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": 0.7838426734802846,
+    "transpiration_mm": 0.9942788929377196,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:43.950490+00:00",
+   "wall_seconds": 0.18472140000085346
+  },
+  {
+   "experiment_id": "oat_Kcb_high",
+   "design": "oat",
+   "parameter_changes": {
+    "Kcb": 1.21
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "80ae9bbe3861b574b629868babf2f32ea7c016effb66572aa5a802a677089730",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "e4c32a565316807781eaa10c891530e423fe462134c3bc88674daa6e531e050e",
+   "outputs": {
+    "dry_yield_t_ha": 8.043875070484507,
+    "fresh_yield_t_ha": 8.937638967205007,
+    "biomass_at_harvest_g_m2": 1870.6686210429082,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 449.5493634692418,
+    "transpiration_mm": 359.1341864942953,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.09846608366579976,
+    "fresh_yield_t_ha": 0.09846608366579966,
+    "biomass_at_harvest_g_m2": 0.0984660836657997,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.07751767729725771,
+    "transpiration_mm": 0.09836843013407179,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.9846608366579988,
+    "fresh_yield_t_ha": 0.9846608366579978,
+    "biomass_at_harvest_g_m2": 0.9846608366579982,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.775176772972578,
+    "transpiration_mm": 0.983684301340719,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:44.133660+00:00",
+   "wall_seconds": 0.18222880000030273
+  },
+  {
+   "experiment_id": "oat_Zmax_low",
+   "design": "oat",
+   "parameter_changes": {
+    "Zmax": 0.4
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "fc2fe9177b453def212a25707412d644e6475374ba1c4da41267d6adb0b02276",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "530bd354738ecf07bc72425fbfb9c6a50e77cf29dc7d5fa0bd16f442f63a165b",
+   "outputs": {
+    "dry_yield_t_ha": 7.169586168334735,
+    "fresh_yield_t_ha": 7.966206853705261,
+    "biomass_at_harvest_g_m2": 1667.3456205429611,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 416.0944632726097,
+    "transpiration_mm": 320.1660752521432,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.020926211455845507,
+    "fresh_yield_t_ha": -0.02092621145584563,
+    "biomass_at_harvest_g_m2": -0.020926211455845667,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": -0.0026698377642624532,
+    "transpiration_mm": -0.020810820352048093,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.10463105727922756,
+    "fresh_yield_t_ha": 0.10463105727922817,
+    "biomass_at_harvest_g_m2": 0.10463105727922836,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": 0.01334918882131227,
+    "transpiration_mm": 0.10405410176024049,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:44.314945+00:00",
+   "wall_seconds": 0.1812896000010369
+  },
+  {
+   "experiment_id": "oat_Zmax_high",
+   "design": "oat",
+   "parameter_changes": {
+    "Zmax": 0.6
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "37951367647ef002f45c96fa9d35369f449889d7dfec5d98ed2d92ea9bef055e",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "debb9ea5e605480e2fe6194b54bb280b2805daed3ee1ba6682095320e4f665c2",
+   "outputs": {
+    "dry_yield_t_ha": 7.3560085614426685,
+    "fresh_yield_t_ha": 8.17334284604741,
+    "biomass_at_harvest_g_m2": 1710.699665451783,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.5248714267849,
+    "transpiration_mm": 328.4604964198,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.004531503174292713,
+    "fresh_yield_t_ha": 0.004531503174292713,
+    "biomass_at_harvest_g_m2": 0.004531503174292654,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0007586846564558363,
+    "transpiration_mm": 0.004556662609462594,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.02265751587146357,
+    "fresh_yield_t_ha": 0.02265751587146357,
+    "biomass_at_harvest_g_m2": 0.022657515871463276,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0037934232822791824,
+    "transpiration_mm": 0.022783313047312972,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:44.532166+00:00",
+   "wall_seconds": 0.2152940000014496
+  },
+  {
+   "experiment_id": "oat_p_up2_low",
+   "design": "oat",
+   "parameter_changes": {
+    "p_up2": 0.4
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "a2e8ac2b08bebf062bce7cc65ff45e2c0516b0c5bbd2e7b6d467fdcf3dd60589",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "f6e57db076b29e73369cb09eb7a4560001a780b10fcc510df3904f2bfd9453eb",
+   "outputs": {
+    "dry_yield_t_ha": 7.322821169883918,
+    "fresh_yield_t_ha": 8.136467966537687,
+    "biomass_at_harvest_g_m2": 1702.9816674148642,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083442883819,
+    "transpiration_mm": 326.9704337421549,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -5.443417595713783e-7,
+    "fresh_yield_t_ha": -5.443417595713782e-7,
+    "biomass_at_harvest_g_m2": -5.443417596288209e-7,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 5.822297344173216e-9,
+    "transpiration_mm": -5.13692861943593e-7,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 2.721708797856892e-6,
+    "fresh_yield_t_ha": 2.7217087978568917e-6,
+    "biomass_at_harvest_g_m2": 2.7217087981441054e-6,
+    "season_length_days": -0.0,
+    "evapotranspiration_mm": -2.9111486720866087e-8,
+    "transpiration_mm": 2.5684643097179655e-6,
+    "peak_canopy_cover_fraction": -0.0,
+    "harvest_index_at_harvest": -0.0
+   },
+   "executed_utc": "2026-11-09T03:53:44.717426+00:00",
+   "wall_seconds": 0.18512850000115577
+  },
+  {
+   "experiment_id": "oat_p_up2_high",
+   "design": "oat",
+   "parameter_changes": {
+    "p_up2": 0.6
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "14c46399640fecee6a42dc87cff7b80b6dfba9dd289d1e219e6277b5f47dad2e",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "342889e479889d8a52dc90bc6b05e9ef8a4849e8d891a8d798cb9c22e019a351",
+   "outputs": {
+    "dry_yield_t_ha": 7.322825156003448,
+    "fresh_yield_t_ha": 8.136472395559387,
+    "biomass_at_harvest_g_m2": 1702.9825944194063,
+    "season_length_days": 104,
+    "evapotranspiration_mm": 417.2083418592709,
+    "transpiration_mm": 326.97060170461907,
+    "peak_canopy_cover_fraction": 0.9492936291909957,
+    "harvest_index_at_harvest": 0.4300000000000001
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.0,
+    "fresh_yield_t_ha": 0.0,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "normalized_sensitivity": {
+    "dry_yield_t_ha": 0.0,
+    "fresh_yield_t_ha": 0.0,
+    "biomass_at_harvest_g_m2": 0.0,
+    "season_length_days": 0.0,
+    "evapotranspiration_mm": 0.0,
+    "transpiration_mm": 0.0,
+    "peak_canopy_cover_fraction": 0.0,
+    "harvest_index_at_harvest": 0.0
+   },
+   "executed_utc": "2026-11-09T03:53:44.899819+00:00",
+   "wall_seconds": 0.1815141000006406
+  },
+  {
+   "experiment_id": "lhs_000",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 17.996679705877156,
+    "HI0": 0.4031373648162518,
+    "CCx": 0.8829454527453914,
+    "CGC_CD": 0.12543545924089314,
+    "CDC_CD": 0.10188941084981845,
+    "MaturityCD": 106.0,
+    "HIstartCD": 65.0,
+    "Kcb": 1.073737129613269,
+    "Zmax": 0.4185313446585612,
+    "p_up2": 0.576111638257344
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "77e005eaa646e4a7ae0bb4860e7834e443d76c1445f84f3f050bee4352e958d9",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "cc51e3580f8b99317f8fcaf40f5a0371013f24703deccefaffa1a1e79be04f73",
+   "outputs": {
+    "dry_yield_t_ha": 5.889035304546676,
+    "fresh_yield_t_ha": 6.543372560607417,
+    "biomass_at_harvest_g_m2": 1460.8011607236829,
+    "season_length_days": 102,
+    "evapotranspiration_mm": 404.3184148523041,
+    "transpiration_mm": 297.4117492989343,
+    "peak_canopy_cover_fraction": 0.8824461757432078,
+    "harvest_index_at_harvest": 0.4031373648162519
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.19579736248124308,
+    "fresh_yield_t_ha": -0.19579736248124316,
+    "biomass_at_harvest_g_m2": -0.14221016379694104,
+    "season_length_days": -0.019230769230769232,
+    "evapotranspiration_mm": -0.030895659826750792,
+    "transpiration_mm": -0.09040217148448058,
+    "peak_canopy_cover_fraction": -0.07041809972406157,
+    "harvest_index_at_harvest": -0.06247124461336791
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:45.076866+00:00",
+   "wall_seconds": 0.17608370000016293
+  },
+  {
+   "experiment_id": "lhs_001",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 16.800537766965828,
+    "HI0": 0.4322921434899753,
+    "CCx": 0.9582066520505097,
+    "CGC_CD": 0.12676989326284852,
+    "CDC_CD": 0.09728873593167187,
+    "MaturityCD": 103.0,
+    "HIstartCD": 67.0,
+    "Kcb": 1.2050313510503825,
+    "Zmax": 0.44544467310504854,
+    "p_up2": 0.45366686089435815
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "d8ec7f8b0b7a5e35713935c5ecffac24d63ddf6f8036ec1bd60bb5666b3d9bf5",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "2120ca3540ffe386dd5e9a39bfbc658ab49625b641e9d0be681de14f432a1039",
+   "outputs": {
+    "dry_yield_t_ha": 6.830043569870332,
+    "fresh_yield_t_ha": 7.588937299855925,
+    "biomass_at_harvest_g_m2": 1632.338739987404,
+    "season_length_days": 103,
+    "evapotranspiration_mm": 444.38012443899305,
+    "transpiration_mm": 355.0333660167383,
+    "peak_canopy_cover_fraction": 0.9577910155946351,
+    "harvest_index_at_harvest": 0.4184207237477582
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.06729391671042707,
+    "fresh_yield_t_ha": -0.06729391671042712,
+    "biomass_at_harvest_g_m2": -0.04148242892411159,
+    "season_length_days": -0.009615384615384616,
+    "evapotranspiration_mm": 0.06512761096442198,
+    "transpiration_mm": 0.08582656717704164,
+    "peak_canopy_cover_fraction": 0.00895127297007251,
+    "harvest_index_at_harvest": -0.026928549423818414
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:45.257616+00:00",
+   "wall_seconds": 0.17905620000055933
+  },
+  {
+   "experiment_id": "lhs_002",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 19.80258433639549,
+    "HI0": 0.4145624110698128,
+    "CCx": 0.928248874401688,
+    "CGC_CD": 0.12133095598940465,
+    "CDC_CD": 0.08553429659007425,
+    "MaturityCD": 105.0,
+    "HIstartCD": 63.0,
+    "Kcb": 1.0434405254044472,
+    "Zmax": 0.5302380600174598,
+    "p_up2": 0.5694180102614776
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "ed424af89c8928b7c5ace229ea25e9e4e231b5ffb57a055c9d1e4be6055d18a6",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "b72a1e7a11bca0047b45c12bb0c7d4c16aa097f8122c8f44981f7db2b5692963",
+   "outputs": {
+    "dry_yield_t_ha": 7.039550318321828,
+    "fresh_yield_t_ha": 7.8217225759131415,
+    "biomass_at_harvest_g_m2": 1698.067680607048,
+    "season_length_days": 105,
+    "evapotranspiration_mm": 405.568975038252,
+    "transpiration_mm": 312.02211191701434,
+    "peak_canopy_cover_fraction": 0.9273113796972132,
+    "harvest_index_at_harvest": 0.4145624110698129
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.03868381828690587,
+    "fresh_yield_t_ha": -0.03868381828690598,
+    "biomass_at_harvest_g_m2": -0.0028860622700808435,
+    "season_length_days": 0.009615384615384616,
+    "evapotranspiration_mm": -0.02789821212382415,
+    "transpiration_mm": -0.04571814624823365,
+    "peak_canopy_cover_fraction": -0.023156427914212505,
+    "harvest_index_at_harvest": -0.03590136960508652
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:45.459501+00:00",
+   "wall_seconds": 0.20154769999862765
+  },
+  {
+   "experiment_id": "lhs_003",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 15.821656121688521,
+    "HI0": 0.4543323314160327,
+    "CCx": 0.8998259478633202,
+    "CGC_CD": 0.11798069146690585,
+    "CDC_CD": 0.08844018199246596,
+    "MaturityCD": 109.0,
+    "HIstartCD": 63.0,
+    "Kcb": 1.0489090267284396,
+    "Zmax": 0.4980008731418758,
+    "p_up2": 0.5165330268724265
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "8871108a1eca02f95fd4ab194b5575b88c7582d36e7e7981f718a59a7f2db0f1",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "99d29e45ff76292a044bda861a2939218355eef3ed2da57c2177725892ebe875",
+   "outputs": {
+    "dry_yield_t_ha": 5.989808063419255,
+    "fresh_yield_t_ha": 6.6553422926880605,
+    "biomass_at_harvest_g_m2": 1318.3759220372056,
+    "season_length_days": 106,
+    "evapotranspiration_mm": 408.9785378899899,
+    "transpiration_mm": 303.5582594880195,
+    "peak_canopy_cover_fraction": 0.8987195862964907,
+    "harvest_index_at_harvest": 0.4543323314160328
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.18203590338236472,
+    "fresh_yield_t_ha": -0.1820359033823648,
+    "biomass_at_harvest_g_m2": -0.22584298491513574,
+    "season_length_days": 0.019230769230769232,
+    "evapotranspiration_mm": -0.01972588547152533,
+    "transpiration_mm": -0.07160381421003102,
+    "peak_canopy_cover_fraction": -0.05327544748994578,
+    "harvest_index_at_harvest": 0.056586817246587644
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:45.658812+00:00",
+   "wall_seconds": 0.19729030000053172
+  },
+  {
+   "experiment_id": "lhs_004",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 17.165761220640565,
+    "HI0": 0.4678816150917838,
+    "CCx": 0.9207645122881241,
+    "CGC_CD": 0.13118237857083054,
+    "CDC_CD": 0.09984401772030395,
+    "MaturityCD": 104.0,
+    "HIstartCD": 66.0,
+    "Kcb": 1.1770916301442822,
+    "Zmax": 0.5897161226921669,
+    "p_up2": 0.47579062720141496
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "a98941b82ecdc50e963b8b0ca74fa72abbe9acb4a4ca33d3b645e1beb063022a",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "b6b5a94310d857843b6c835ecf6029787f662588dda05adbe08bdca3f1172e91",
+   "outputs": {
+    "dry_yield_t_ha": 7.55691922625398,
+    "fresh_yield_t_ha": 8.396576918059978,
+    "biomass_at_harvest_g_m2": 1615.1348936357642,
+    "season_length_days": 103,
+    "evapotranspiration_mm": 437.363219873223,
+    "transpiration_mm": 344.51527485694913,
+    "peak_canopy_cover_fraction": 0.9204851823291498,
+    "harvest_index_at_harvest": 0.4678816150917839
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": 0.031967726289165166,
+    "fresh_yield_t_ha": 0.03196772628916516,
+    "biomass_at_harvest_g_m2": -0.0515846145882611,
+    "season_length_days": -0.009615384615384616,
+    "evapotranspiration_mm": 0.04830890466890657,
+    "transpiration_mm": 0.053658258757402565,
+    "peak_canopy_cover_fraction": -0.030347245547615198,
+    "harvest_index_at_harvest": 0.08809677928321807
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:45.864050+00:00",
+   "wall_seconds": 0.20527640000000247
+  },
+  {
+   "experiment_id": "lhs_005",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 18.1597299275789,
+    "HI0": 0.42059240790672914,
+    "CCx": 0.8608800993961164,
+    "CGC_CD": 0.11509040999270487,
+    "CDC_CD": 0.09160598317340478,
+    "MaturityCD": 109.0,
+    "HIstartCD": 64.0,
+    "Kcb": 1.1115918103561682,
+    "Zmax": 0.5519830814366564,
+    "p_up2": 0.40169040726670463
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "16b6ce9737f837a60710f9e9c24a87385e3a16ba51ac0a0eaf3b62da3159a5ff",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "59b63b3ea185b8d83c1d24f89abdf658eee0b0145d00c46f6c20b42fc5ff4416",
+   "outputs": {
+    "dry_yield_t_ha": 6.499648506723648,
+    "fresh_yield_t_ha": 7.221831674137386,
+    "biomass_at_harvest_g_m2": 1545.3556423122625,
+    "season_length_days": 105,
+    "evapotranspiration_mm": 424.5369847964194,
+    "transpiration_mm": 310.50022240211104,
+    "peak_canopy_cover_fraction": 0.8599009363904803,
+    "harvest_index_at_harvest": 0.42059240790672925
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.11241244079205392,
+    "fresh_yield_t_ha": -0.11241244079205402,
+    "biomass_at_harvest_g_m2": -0.09255934419041033,
+    "season_length_days": 0.009615384615384616,
+    "evapotranspiration_mm": 0.01756590701060467,
+    "transpiration_mm": -0.05037266107913628,
+    "peak_canopy_cover_fraction": -0.09416758951252777,
+    "harvest_index_at_harvest": -0.021878121147141518
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:46.072156+00:00",
+   "wall_seconds": 0.20696110000062617
+  },
+  {
+   "experiment_id": "lhs_006",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 15.301542101641148,
+    "HI0": 0.44732957616479097,
+    "CCx": 0.9429458499656526,
+    "CGC_CD": 0.11275619015380224,
+    "CDC_CD": 0.09067859144592116,
+    "MaturityCD": 101.0,
+    "HIstartCD": 67.0,
+    "Kcb": 1.1312704014478512,
+    "Zmax": 0.45726767217800485,
+    "p_up2": 0.5396001626856626
+   },
+   "status": "REJECTED_CONSTRAINT",
+   "reason": "HIstartCD + YldFormCD = 103 > MaturityCD = 101",
+   "configuration_sha256": "4aeebc46724479e8cb6c950f85c391086f9dea2715fc48a6f6954eb9b1475c0c",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": null,
+   "outputs": null,
+   "relative_change_vs_baseline": null,
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:46.072156+00:00",
+   "wall_seconds": 0.0
+  },
+  {
+   "experiment_id": "lhs_007",
+   "design": "lhs",
+   "parameter_changes": {
+    "WP": 19.300511914684016,
+    "HI0": 0.3917788709727402,
+    "CCx": 0.9732245826515423,
+    "CGC_CD": 0.13203369789873615,
+    "CDC_CD": 0.09491898521214458,
+    "MaturityCD": 108.0,
+    "HIstartCD": 65.0,
+    "Kcb": 1.0101594720250848,
+    "Zmax": 0.5241770233364101,
+    "p_up2": 0.427514004288421
+   },
+   "status": "EXECUTED",
+   "reason": null,
+   "configuration_sha256": "f6edcc8410823964c569326b3254e59d80766b890a21d71826891919d6950b40",
+   "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "engine_name": "AquaCrop-OSPy",
+   "engine_version": "3.1.0",
+   "result_sha256": "d8f11315c8a421c12acc92391ef80a25fe25d19d7f06def93aa47e13dee0c05c",
+   "outputs": {
+    "dry_yield_t_ha": 6.3750144588774935,
+    "fresh_yield_t_ha": 7.0833493987527705,
+    "biomass_at_harvest_g_m2": 1627.1971081669337,
+    "season_length_days": 105,
+    "evapotranspiration_mm": 392.34684842807445,
+    "transpiration_mm": 308.0012839150535,
+    "peak_canopy_cover_fraction": 0.9728423661358185,
+    "harvest_index_at_harvest": 0.39177887097274033
+   },
+   "relative_change_vs_baseline": {
+    "dry_yield_t_ha": -0.12943238120999165,
+    "fresh_yield_t_ha": -0.12943238120999168,
+    "biomass_at_harvest_g_m2": -0.04450162115621029,
+    "season_length_days": 0.009615384615384616,
+    "evapotranspiration_mm": -0.05959011586489922,
+    "transpiration_mm": -0.05801536190309312,
+    "peak_canopy_cover_fraction": 0.02480658904757581,
+    "harvest_index_at_harvest": -0.0888863465750227
+   },
+   "normalized_sensitivity": null,
+   "executed_utc": "2026-11-09T03:53:46.279682+00:00",
+   "wall_seconds": 0.2063546999997925
+  }
+ ],
+ "ranking_by_abs_yield_sensitivity": [
+  "MaturityCD",
+  "WP",
+  "HI0",
+  "Kcb",
+  "HIstartCD",
+  "CCx",
+  "CDC_CD",
+  "CGC_CD",
+  "Zmax",
+  "p_up2"
+ ],
+ "statements": [
+  "SENSITIVITY EXPERIMENT, NOT A CALIBRATION: no parameter value from these runs is adopted; the baseline and its result are unchanged.",
+  "Ranges other than WP are exploratory windows, not literature ranges for Cambodian rice.",
+  "Results describe the model's response for ONE configuration (2021 weather, Prey Veng point, 15 June planting); they are not field evidence."
+ ],
+ "report_sha256": "aa90bed8429d800623eefe1cdf56d5e7252d74f8c21502afab622b279e176e73"
+}

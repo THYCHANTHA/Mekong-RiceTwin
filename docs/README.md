@@ -12,6 +12,7 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `evidence/dayNN/` | raw evidence (append-only) |
 | `api/simulation_api.md` | Day 7 simulation API: endpoints, data-source modes, provenance, errors, local execution, licensing |
 | `scenarios/` | Day 8 scenario laboratory: `SCENARIO_DESIGN.md`, `SCENARIO_METHODOLOGY.md`, `METRIC_DEFINITIONS.md`, `ECONOMIC_ASSUMPTIONS.md` |
-| `status/previous_milestone_audit.md` | Days 1-7 closure audit with the external limitations register; Day 9 pre-flight re-audit (section 6) |
+| `status/previous_milestone_audit.md` | Days 1-7 closure audit with the external limitations register; Day 9 and Day 10 pre-flight re-audits (sections 6, 7) |
 | `decision/irrigation_capabilities.md` | Day 9: what the installed AquaCrop-OSPy 3.1.0 supports for irrigation (methods, units, defaults, limitations) |
 | `irrigation/` | Day 9 decision lab: `IRRIGATION_STRATEGIES.md`, `OPTIMIZATION_METHOD.md`, `PARETO_ANALYSIS.md`, `DECISION_CHALLENGES.md` |
+| `calibration/` | Day 10: `DATA_SOURCE_REGISTER.md`, `DATA_COMPARABILITY.md`, `OBSERVATION_SCHEMA.md`, `CALIBRATION_PROTOCOL.md`, `VALIDATION_SPLIT.md`, `DATA_GAP_REGISTER.md` |

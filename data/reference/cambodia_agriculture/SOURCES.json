@@ -1,0 +1,218 @@
+{
+ "register_version": 1,
+ "generated_by": "backend/scripts/register_cambodia_sources.py",
+ "policy": "Originals are preserved in raw/ (git-ignored) and never overwritten or redistributed; this file holds metadata and SHA-256 only.",
+ "sources": [
+  {
+   "source_id": "nis_cas_2024",
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning; Ministry of Agriculture, Forestry and Fisheries (MAFF); FAO technical assistance",
+   "dataset_name": "Cambodia Agriculture Survey 2024 (CAS 2024) - Disseminated Data Tabulations and questionnaire",
+   "dataset_version": "Tabulation workbook as downloaded 2026-11-09 (no version in file); microdata catalogue KHM-NIS-CAS-2024-v1.0 (2025-10-06)",
+   "publication_date": "not stated in the workbook; microdata version date 2025-10-06",
+   "reference_period_start": "2023-07-01",
+   "reference_period_end": "2024-06-30",
+   "reference_period_note": "Survey reference period 1 July 2023 - 30 June 2024 (catalogue and all other tables). INCONSISTENCY: the title of Table 4.a (areas, production, yield) in the workbook says '1 July 2022 - 30 June 2023' (the CAS 2023 period); its values differ from CAS 2023, so this is probably a carried-over label, but it is UNRESOLVED.",
+   "geographic_coverage": "National, excluding eleven core-urban districts of Phnom Penh; published by zone and province",
+   "sampling_design": "Two-stage stratified sample: villages (systematic PPS, allocated by rural households) then 12 agricultural households per village; 15,622 holdings interviewed (CAPI, 11-25 Dec 2024)",
+   "unit_of_analysis": "Household agricultural holding (non-household/juridical holdings not covered)",
+   "rice_classification": "Non-aromatic paddy, aromatic paddy, sticky paddy (separate columns)",
+   "season_classification": "None in the tabulation: all harvests of the 12-month reference period are summed (wet and dry season together)",
+   "yield_definition": "'Yield' = quantity harvested (tonnes) / area harvested (ha), reported in 'kg per ha harvested'; quantity is self-reported per harvest",
+   "measurement_units": "Area: ha; quantity: tonnes; yield: kg per ha harvested; price: KHR per kg",
+   "moisture_basis": "NOT STATED. The questionnaire asks the quantity harvested in kilograms or tons only; no moisture, drying state or measurement method",
+   "access_conditions": "No licence or terms of use stated on the NIS pages; site footer: copyright NIS, Ministry of Planning, all rights reserved. Files are linked publicly without registration. Treated as: may be downloaded and cited; NOT redistributed (originals not committed). Microdata (PUF) is a separate product requiring registration and a confidentiality agreement; it was NOT requested or downloaded.",
+   "access": "public_download_no_licence_stated",
+   "attribution": "Source: National Institute of Statistics (NIS), Ministry of Planning, and Ministry of Agriculture, Forestry and Fisheries (MAFF), Cambodia Agriculture Survey 2024 (CAS 2024), Data Tabulations.",
+   "landing_page": "https://nis.gov.kh/en/cambodia-agriculture-survey/ ; https://nada.nis.gov.kh/index.php/catalog/47",
+   "files": [
+    {
+     "file_name": "CAS_2024_Data_Tabulations.xlsx",
+     "url": "https://nis.gov.kh/nis/CAS/2024/CAS_2024_Data_Tabulations.xlsx",
+     "sha256": "a287f817d8459769ba141574fc910d83d74c71bd159a6469e9bde9560a158cc6",
+     "size_bytes": 2463012,
+     "retrieved_utc": "2026-11-09T03:36:25Z",
+     "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "committed_to_repository": false
+    },
+    {
+     "file_name": "CAS2024_QUESTIONNAIRE_KH.pdf",
+     "url": "https://nis.gov.kh/nis/CAS/2024/CAS2024%20QUESTIONNAIRE_KH.pdf",
+     "sha256": "a986eb406fee57ae281fdf99dda1b9f583fa96c3295cebfe841ab2d20fb8d2e3",
+     "size_bytes": 1119416,
+     "retrieved_utc": "2026-11-09T03:36:26Z",
+     "media_type": "application/pdf",
+     "committed_to_repository": false
+    }
+   ],
+   "limitations": [
+    "Self-reported, 12-month recall, interviews 5-6 months after the reference period (stated CAS limitation).",
+    "The CAS 2024 narrative report is published in Khmer only and was not reviewed; the questionnaire is Khmer only and was hashed but not translated.",
+    "Table 4.a reference-period label inconsistent (see reference_period_note)."
+   ]
+  },
+  {
+   "source_id": "nis_cas_2023",
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning; Ministry of Agriculture, Forestry and Fisheries (MAFF)",
+   "dataset_name": "Cambodia Agriculture Survey 2023 (CAS 2023) - Report 1 Methodological Reference Document, Report 2 Crop Production, Statistical Brief, Tabulation workbook, Questionnaire",
+   "dataset_version": "Files as downloaded 2026-11-09 (no version stated)",
+   "publication_date": "not stated in the files",
+   "reference_period_start": "2022-07-01",
+   "reference_period_end": "2023-06-30",
+   "reference_period_note": "Report 1: 'The 12-month period prior to 1 July 2023 (i.e., from 1 July 2022 to 30 June 2023)'. The workbook's Table 4.a title reads '1 July 2023 - 30 June 2023' (an impossible period; label error).",
+   "geographic_coverage": "National except six districts of Phnom Penh, one in Preah Sihanouk and one in Siem Reap (core urban); reports at national and zone level, provinces in the workbook",
+   "sampling_design": "Two-stage stratified: EAs from the 2019 census frame, agricultural households as secondary units (CAS 2021 sample re-used); 15,323 households; interviews Nov-Dec 2023",
+   "unit_of_analysis": "Household agricultural holding (juridical holdings excluded in 2023)",
+   "rice_classification": "Non-aromatic, aromatic and glutinous (sticky) paddy, reported separately",
+   "season_classification": "None: harvests of the 12-month reference period summed (the questionnaire records planting and harvest month per harvest, but the tabulations do not split seasons)",
+   "yield_definition": "Average production per harvested hectare (kg/ha) = quantity harvested / area harvested; self-reported (questionnaire S4_Q15-S4_Q19)",
+   "measurement_units": "Area: hectares, ares or m2 as reported, standardised to ha; quantity: kilograms or tons as reported; yield: kg per ha harvested",
+   "moisture_basis": "NOT STATED anywhere in the methodology, report or questionnaire",
+   "access_conditions": "No licence or terms of use stated on the NIS pages; site footer: copyright NIS, Ministry of Planning, all rights reserved. Files are linked publicly without registration. Treated as: may be downloaded and cited; NOT redistributed (originals not committed).",
+   "access": "public_download_no_licence_stated",
+   "attribution": "Source: National Institute of Statistics (NIS), Ministry of Planning, and Ministry of Agriculture, Forestry and Fisheries (MAFF), Cambodia Agriculture Survey 2023 (CAS 2023).",
+   "landing_page": "https://nis.gov.kh/en/cambodia-agriculture-survey/",
+   "files": [
+    {
+     "file_name": "CAS2023_Report_1_Methodological_Reference_Document_ENG.pdf",
+     "url": "https://nis.gov.kh/nis/CAS/2023/CAS2023_Report_1_Methodological_Reference_Document_ENG.pdf",
+     "sha256": "a0246b44df376e947024ed99db98bcd4708e55c99570ed05b65956bc45cb3f91",
+     "size_bytes": 13342094,
+     "retrieved_utc": "2026-11-09T03:36:42Z",
+     "media_type": "application/pdf",
+     "committed_to_repository": false
+    },
+    {
+     "file_name": "CAS2023_Report_2_Crop_Production_ENG.pdf",
+     "url": "https://nis.gov.kh/nis/CAS/2023/CAS2023_Report_2_Crop_Production_ENG.pdf",
+     "sha256": "915b3e440f7d25b92dd9df5e1a34216b5cedbaa062930795a47864178696f395",
+     "size_bytes": 11781746,
+     "retrieved_utc": "2026-11-09T03:36:34Z",
+     "media_type": "application/pdf",
+     "committed_to_repository": false
+    },
+    {
+     "file_name": "CAS2023_Statistical_Brief_ENG.pdf",
+     "url": "https://nis.gov.kh/nis/CAS/2023/CAS2023_Statistical_Brief_ENG.pdf",
+     "sha256": "16eed5502976e91812f188e294abe8ea16799dafb6d3c532d061cf2b058279c3",
+     "size_bytes": 26761277,
+     "retrieved_utc": "2026-11-09T03:37:01Z",
+     "media_type": "application/pdf",
+     "committed_to_repository": false
+    },
+    {
+     "file_name": "CAS2023_TabPlan_Final_ENG.xlsx",
+     "url": "https://nis.gov.kh/nis/CAS/2023/CAS2023_TabPlan_Final_ENG.xlsx",
+     "sha256": "85439e6e9d0b2caba1ee5e82ae087f570e90e4d704245e4e2650861081071e24",
+     "size_bytes": 1464411,
+     "retrieved_utc": "2026-11-09T03:37:02Z",
+     "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "committed_to_repository": false
+    },
+    {
+     "file_name": "CAS2023_Questionnaire_ENG.xlsx",
+     "url": "https://nis.gov.kh/nis/CAS/2023/CAS2023_Questionnaire_ENG.xlsx",
+     "sha256": "b888631e3793802b0f5826e7846d28089d429cc6ab1b2b4b5e3e18a41eaa0512",
+     "size_bytes": 490693,
+     "retrieved_utc": "2026-11-09T03:37:02Z",
+     "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "committed_to_repository": false
+    }
+   ],
+   "limitations": [
+    "Report states household-sector coverage only, so totals and yields 'may differ from other data sources'.",
+    "Non-aromatic quantity: report text 6.18 million tonnes vs workbook 6,117,338 t (yield 3,140 kg/ha in both).",
+    "The Statistical Brief PDF is image-only (no extractable text); it was hashed but not text-searched."
+   ]
+  },
+  {
+   "source_id": "nis_cac_2023",
+   "publisher": "National Institute of Statistics (NIS), Ministry of Planning",
+   "dataset_name": "Census of Agriculture of Cambodia 2023 (CAC 2023) - Main Report (English)",
+   "dataset_version": "File as downloaded 2026-11-09 (uploaded 2025-09)",
+   "publication_date": "not stated in the extracted text; USDA GAIN CB2025-0006 cites 'released May 2025'",
+   "reference_period_start": "2022-04-01",
+   "reference_period_end": "2023-03-31",
+   "reference_period_note": "Section 9.5: 'the past twelve months before 01 April 2023 (from 01 April 2022 to 31 March 2023)'; enumeration 11 April - 15 May 2023",
+   "geographic_coverage": "National, complete enumeration of household and non-household holdings (crop tables reported for household holdings)",
+   "sampling_design": "Census (complete enumeration), direct interviews with an adult household member",
+   "unit_of_analysis": "Agricultural holding",
+   "rice_classification": "Non-aromatic, aromatic, sticky rice (Table 4.1)",
+   "season_classification": "None in Table 4.1 (12-month reference period)",
+   "yield_definition": "Production (metric tonne) / area harvested; Table 4.1 yield in metric tonne/ha with one decimal",
+   "measurement_units": "ha; metric tonne; t/ha (one decimal)",
+   "moisture_basis": "NOT STATED",
+   "access_conditions": "Public download from nis.gov.kh; no licence stated; footer 'all rights reserved'. Some links on the census page are mislabelled (EN statistical release points to an .xls tabulation plan).",
+   "access": "public_download_no_licence_stated",
+   "attribution": "Source: NIS-MoP, Census of Agriculture Cambodia, 2023.",
+   "landing_page": "https://nis.gov.kh/en/census-of-agriculture-of-cambodia/",
+   "files": [
+    {
+     "file_name": "CAC2023_Main_Report_EN.pdf",
+     "url": "https://nis.gov.kh/wp-content/uploads/2025/09/2-CAC2023-Main-Report_EN.pdf",
+     "sha256": "9bbbe40657a42abbadebc4e573ec2d56fe13c13be570e377600e695d97464367",
+     "size_bytes": 6670943,
+     "retrieved_utc": "2026-11-09T03:42:21Z",
+     "media_type": "application/pdf",
+     "committed_to_repository": false
+    }
+   ],
+   "limitations": [
+    "Province-level rice yield from the census was not extracted (the tabulation file was not processed on Day 10).",
+    "One-decimal yields (3.4, 3.0 t/ha) limit precision."
+   ]
+  },
+  {
+   "source_id": "usda_fas_gain_cb2025_0006",
+   "publisher": "USDA Foreign Agricultural Service, Post Phnom Penh",
+   "dataset_name": "Grain and Feed Update, Cambodia, report CB2025-0006",
+   "dataset_version": "December 17, 2025",
+   "publication_date": "2025-12-17",
+   "reference_period_start": null,
+   "reference_period_end": null,
+   "reference_period_note": "Marketing years 2023/24 - 2025/26 (MY 2024/25 = 2025 wet season + 2024-25 dry season)",
+   "geographic_coverage": "National",
+   "sampling_design": "Not a survey: MAFF figures and USDA Post estimates",
+   "unit_of_analysis": "Country",
+   "rice_classification": "All rice (non-fragrant / fragrant shares given separately, not their yields)",
+   "season_classification": "Wet season and dry season rows (Table 1)",
+   "yield_definition": "Yield (Rough) MT/HA; production also given milled-equivalent (milling rate 0.61)",
+   "measurement_units": "THA, MT/HA, TMT",
+   "moisture_basis": "NOT STATED (rough-rice basis)",
+   "access_conditions": "Public report ('Required Report: Public Distribution'); assessments of USDA staff, 'not necessarily statements of official U.S. government policy'. Not redistributed here.",
+   "access": "public_report_secondary_source",
+   "attribution": "USDA FAS GAIN report CB2025-0006, Grain and Feed Update, Cambodia (17 Dec 2025).",
+   "landing_page": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Phnom+Penh_Cambodia_CB2025-0006",
+   "files": [],
+   "limitations": [
+    "Secondary source (MAFF + Post estimates); internal inconsistency: text says wet-season yield 'expected to reach 4.4 tons per hectare' while Table 1 gives 3.40 (MY 2024/25).",
+    "PDF retrieved through the research fetch tool, SHA-256 6c0eaf28fdb6470d92564411b54dd40defe623a5872e07d3dfc0b2cfdc5b6ee0 (copy not preserved in raw/)."
+   ]
+  },
+  {
+   "source_id": "fao_aquacrop_manual_ch1_v73",
+   "publisher": "FAO (Raes, Steduto, Hsiao, Fereres)",
+   "dataset_name": "AquaCrop Version 7.3 Reference Manual, Chapter 1",
+   "dataset_version": "7.3 (file dated July 2026)",
+   "publication_date": "July 2026 (as printed)",
+   "reference_period_start": null,
+   "reference_period_end": null,
+   "reference_period_note": "n/a (method reference)",
+   "geographic_coverage": "n/a",
+   "sampling_design": "n/a",
+   "unit_of_analysis": "n/a",
+   "rice_classification": "n/a",
+   "season_classification": "n/a",
+   "yield_definition": "Y = B x HI; WP* normalised for ETo and CO2",
+   "measurement_units": "g/m2",
+   "moisture_basis": "n/a",
+   "access_conditions": "Public FAO document; cited only.",
+   "access": "public_report_secondary_source",
+   "attribution": "Raes D., Steduto P., Hsiao T.C., Fereres E. AquaCrop Version 7.3 Reference Manual, Chapter 1. FAO.",
+   "landing_page": "https://www.fao.org/docs/aquacroplibraries/default-document-library/chapter1aquacropv73.pdf",
+   "files": [],
+   "limitations": [
+    "Used only for the statement that C3 crops have WP* of about 15 to 20 g/m2 (SHA-256 of the copy read: 853746020b94dd490f1d38adc6da198f9dc2e74d3727711654379ad68938678c)."
+   ]
+  }
+ ]
+}

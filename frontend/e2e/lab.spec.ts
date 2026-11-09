@@ -381,7 +381,8 @@ test.describe('G7: the scenario laboratory', () => {
       measuredAtUtc: new Date().toISOString(),
       note: 'Wall-clock measurements driven by Playwright on one machine, headless. Scenario switch = click until the DOM shows the new scenario and at least two 3D frames were rendered after it. Not a benchmark.',
     }
-    const dir = resolve(process.cwd(), '..', 'docs', 'evidence', 'day09')
+    // Committed evidence is written ONLY when the gate names its folder (RICETWIN_PERF_EVIDENCE_DIR); otherwise into the git-ignored test-results, so no run can overwrite earlier days' evidence.
+    const dir = process.env.RICETWIN_PERF_EVIDENCE_DIR ? resolve(process.env.RICETWIN_PERF_EVIDENCE_DIR) : resolve(process.cwd(), 'test-results', 'perf')
     mkdirSync(dir, { recursive: true })
     writeFileSync(resolve(dir, `perf_lab_${testInfo.project.name}.json`), JSON.stringify(record, null, 2) + '\n')
     await testInfo.attach('performance', { body: JSON.stringify(record, null, 2), contentType: 'application/json' })

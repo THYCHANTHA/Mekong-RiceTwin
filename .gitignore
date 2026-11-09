@@ -1,5 +1,5 @@
 # --- Third-party / licensed reference material (FAO AquaCrop files must never be committed) ---
-reference/
+/reference/
 
 # --- Python ---
 .venv/
@@ -65,3 +65,7 @@ desktop.ini
 
 # --- Generated story media (video / images); regenerate with frontend/scripts/capture_story.mjs ---
 media/
+
+# --- Day 10: downloaded official source files (NIS: "all rights reserved", no licence stated) are NOT redistributed.
+#     Only their metadata, SHA-256 hashes and cited extracted figures are committed (docs/calibration/DATA_SOURCE_REGISTER.md).
+data/reference/cambodia_agriculture/raw/

@@ -415,3 +415,17 @@ but `docs/validation/permission/` still does not exist and no FAO text is in the
 * **Process:** dev servers for the visual check started and stopped by me; mutation runs, evidence generation and the gate never overlapped. In dev mode React StrictMode logs
   "synchronously unmount a root" (same on the untouched Day 8 lab); the production-build browser tests record no console errors.
 * **Not done / limits:** see VALIDATION_REPORT Day 9. G4 still blocked; OSPy licence unresolved; one machine.
+
+---
+
+## Day 10 - 2026-11-09 - Calibration and validation foundation (gate G9) - **IN PROGRESS (saved, gate not yet passed)**
+
+Saved at the user's request (CPU at 99 %); NOT a release. Done: Part A re-audit (`docs/status/previous_milestone_audit.md` section 7; G4 still BLOCKED BY PERMISSION,
+G8 PASSED); official sources researched, downloaded with TLS verification and hashed (`data/reference/cambodia_agriculture/SOURCES.json`, originals git-ignored);
+`backend/src/ricetwin/calibration/` (sources, xlsx, units, classify, geography, ingest, comparability, observations, split, metrics, sensitivity); processed CAS rice
+statistics + quality report + comparability assessment; blank observation template; sensitivity evidence (`docs/evidence/day10/`); 6 calibration documents;
+backend 722 passed; mutation 105/105 caught.
+Gate attempts: 1 failed (one SwiftShader cold-start timeout in a Day 6 test; 30/30 on re-run); 2 failed (Day 9 decision test on SwiftShader: diagnosed as the old
+headless shell issuing NO requestAnimationFrame callbacks without input; fixed in the test with a documented 1-pixel mouse nudge over the header, 8/8 on both renderers);
+3 interrupted by the user. **To finish:** run `scripts/test-all.ps1` (all 18 steps), add the VALIDATION_REPORT Day 10 section and the day10 evidence hash manifest, then
+commit "feat(science): add Cambodian crop calibration and validation foundation". Calibration status remains PROVISIONAL - NOT LOCALLY CALIBRATED.

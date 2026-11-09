@@ -1,0 +1,36 @@
+{
+  "project": "chromium-swiftshader",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "apiColdMsThreeScenarios": 500,
+  "apiCachedMs": 42,
+  "clickRunToFullDashboardMs": 523,
+  "scenarioSwitchMs": {
+    "samples": [
+      307.9,
+      364.4,
+      325.7,
+      379.6,
+      345.4,
+      343.3,
+      361.2,
+      338,
+      345.2,
+      340.6,
+      365.3,
+      337.8
+    ],
+    "median": 345.2,
+    "max": 379.6
+  },
+  "framesPerSecondWithLabPage": 5.44,
+  "labPageScene": {
+    "canvasCount": 1,
+    "drawCalls": 89,
+    "triangles": 114443
+  },
+  "measuredAtUtc": "2026-11-09T04:45:52.440Z",
+  "note": "Wall-clock measurements driven by Playwright on one machine, headless. Scenario switch = click until the DOM shows the new scenario and at least two 3D frames were rendered after it. Not a benchmark."
+}

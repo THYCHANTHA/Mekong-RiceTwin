@@ -1,0 +1,35 @@
+{
+  "project": "chromium-swiftshader",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "search": {
+    "candidates": 37,
+    "engineExecutionsCold": 39,
+    "serverWallSecondsCold": 7.178121699998883,
+    "cacheHitRateWarm": 1,
+    "engineExecutionsWarm": 0
+  },
+  "apiColdMs": 7240,
+  "apiCachedMs": 368,
+  "clickRunToResultsMs": 15047,
+  "strategySwitchMs": {
+    "samples": [
+      32.6,
+      136.6,
+      53,
+      29.7,
+      68.3,
+      38.6,
+      79,
+      36.6,
+      22.7
+    ],
+    "median": 38.6,
+    "max": 136.6
+  },
+  "framesPerSecondWithDecisionPage": 59.36,
+  "measuredAtUtc": "2026-11-09T05:11:11.831Z",
+  "note": "Wall-clock measurements driven by Playwright on one machine, headless. Cold = a planting date no earlier test used (every run executes); cached = the same request again. Not a benchmark."
+}

@@ -38,6 +38,9 @@ DC_SERVICE = BACKEND / "src/ricetwin/decision/service.py"
 DC_MODELS = BACKEND / "src/ricetwin/decision/models.py"
 DC_EXPORTS = BACKEND / "src/ricetwin/decision/exports.py"
 API_DECISIONS = BACKEND / "src/ricetwin/api/decisions.py"
+CB = BACKEND / "src/ricetwin/calibration"
+CB_UNITS, CB_CLASS, CB_INGEST, CB_COMP, CB_OBS, CB_SPLIT, CB_METRICS, CB_SENS, CB_SRC = (CB / f for f in (
+    "units.py", "classify.py", "ingest.py", "comparability.py", "observations.py", "split.py", "metrics.py", "sensitivity.py", "sources.py"))
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -125,6 +128,31 @@ MUTATIONS = [
     ("decision api: optimize no longer local-only", API_DECISIONS, "    require_local_client(request)\n    return decision_service_of(request).optimize(body)", "    return decision_service_of(request).optimize(body)"),
     ("decision path: wait limit removed for prepared runs", API_SERVICE, "result = fut.result(self._timeout_s)", "result = fut.result()"),
     ("economics: water cost ignored", SC_ECON, "irrigation_per_ha = inputs.irrigation_cost_per_ha_usd + (water_cost.cost_per_mm_per_ha_usd * irrigation_mm if water_cost is not None else 0.0)", "irrigation_per_ha = inputs.irrigation_cost_per_ha_usd"),
+    # ---- calibration foundation (Day 10, G9)
+    ("calibration units: moisture conversion inverted", CB_UNITS, "return y * (1.0 - moisture_fraction(from_moisture_pct)) / (1.0 - moisture_fraction(to_moisture_pct))", "return y * (1.0 - moisture_fraction(to_moisture_pct)) / (1.0 - moisture_fraction(from_moisture_pct))"),
+    ("calibration units: unknown unit accepted silently", CB_UNITS, "    if k not in table:\n", "    if False:\n"),
+    ("calibration units: unknown moisture basis treated as known", CB_UNITS, "if from_moisture_pct is None or to_moisture_pct is None:", "if False:"),
+    ("calibration classify: non-aromatic merged into aromatic", CB_CLASS, '(r"^non[\\s-]*aromatic\\s+(paddy|rice)", "non_aromatic_paddy"),', '(r"^non[\\s-]*aromatic\\s+(paddy|rice)", "aromatic_paddy"),'),
+    ("calibration ingest: missing value filled with zero", CB_INGEST, '    if v is None or str(v).strip() in ("", "-", "..", "n/a"):\n        return None', '    if v is None or str(v).strip() in ("", "-", "..", "n/a"):\n        return 0.0'),
+    ("calibration ingest: duplicate rows not detected", CB_INGEST, "            if key in seen:", "            if False:"),
+    ("calibration ingest: published-yield consistency check removed", CB_INGEST, "if y is not None and y_q is not None and abs(y_q * 1000.0 - y) > YIELD_ROUNDING_TOLERANCE_KG_HA / 2 + 1e-9:", "if False:"),
+    ("calibration ingest: reference-period mismatch hidden", CB_INGEST, "    elif stated != (source.reference_period_start, source.reference_period_end):", "    elif False:"),
+    ("calibration ingest: unknown geography accepted", CB_INGEST, "            level = geography.level_of(current)", "            level = \"province\""),
+    ("calibration comparability: aromatic rice not blocking", CB_COMP, 'd.append(Dimension(name="rice type", status="blocking"', 'd.append(Dimension(name="rice type", status="partial"'),
+    ("calibration comparability: dry season not blocking", CB_COMP, 'd.append(Dimension(name="season", status="blocking"', 'd.append(Dimension(name="season", status="partial"'),
+    ("calibration comparability: a number produced for NOT_COMPARABLE pairs", CB_COMP, 'if label != "NOT_COMPARABLE":', "if True:"),
+    ("calibration observations: harvest moisture optional", CB_OBS, "    moisture_pct: float = Field(gt=0, lt=40)", "    moisture_pct: float | None = Field(default=None)"),
+    ("calibration observations: observations outside the season accepted", CB_OBS, "            if e.date < start or (self.crop.harvest_date and e.date > end):", "            if False:"),
+    ("calibration split: leakage check removed", CB_SPLIT, "        if both:\n            raise SplitError", "        if False:\n            raise SplitError"),
+    ("calibration split: daily rows of one season accepted as units", CB_SPLIT, "if len({(u.field_id, u.season_id) for u in units}) != len(units):", "if False:"),
+    ("calibration metrics: NSE denominator uses the simulated values", CB_METRICS, "    den = math.fsum((o - mo) ** 2 for _, o in p)", "    den = math.fsum((s - mo) ** 2 for s, _ in p)"),
+    ("calibration metrics: relative error divides by zero silently", CB_METRICS, "    if any(o == 0 for _, o in p):", "    if False:"),
+    ("calibration sensitivity: baseline-hash guard removed", CB_SENS, "if expected_baseline_sha256 is not None and base_res.result_sha256 != expected_baseline_sha256:", "if False:"),
+    ("calibration sensitivity: configuration hash ignores the overrides", CB_SENS, '"overrides": {k: overrides[k] for k in sorted(overrides)}, ', ""),
+    ("calibration sensitivity: phenology constraint not enforced", CB_SENS, "            if why:", "            if False:"),
+    ("calibration sources: preserved original overwritten", CB_SRC, "        if sha256_file(dst) != sha256_file(src):", "        if False:"),
+    ("adapter: unknown crop-parameter override accepted (engine would ignore it)", ADAPTER, "        if unknown:\n", "        if False:\n"),
+    ("adapter: override not recorded in the result warnings", ADAPTER, "        if self._overrides:\n            warns.append", "        if False:\n            warns.append"),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]

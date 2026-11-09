@@ -29,6 +29,9 @@ $py       = Join-Path $backend '.venv\Scripts\python.exe'
 $results  = [System.Collections.Generic.List[object]]::new()
 # The browser tests start their own API on a port of their own, so a dev server left running on 8000 cannot block (or fake) a test run.
 $env:RICETWIN_API_PORT = '8765'
+# Browser performance records are committed evidence: the gate names the CURRENT day's folder explicitly (tests default to the git-ignored test-results),
+# so a gate run can never overwrite an earlier day's evidence. Update this line when a new day's gate is recorded.
+$env:RICETWIN_PERF_EVIDENCE_DIR = Join-Path $root 'docs\evidence\day10'
 
 function Invoke-Step {
     param([string]$Name, [string]$WorkDir, [scriptblock]$Action)
@@ -71,6 +74,8 @@ Invoke-Step 'backend: synthetic fixture, contract schemas and recorded API test 
 Invoke-Step 'backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety)' $backend { & $py -m pytest -q tests/integration/test_simulation_api.py }
 Invoke-Step 'backend: scenario laboratory (definitions, metrics, economics, series, orchestration, cache, exports, local-only)' $backend { & $py -m pytest -q tests/unit/test_scenarios_pure.py tests/integration/test_scenario_lab.py }
 Invoke-Step 'backend: decision lab (strategy contracts, engine-backed methods, budget, feasibility, selection, Pareto, cache, determinism, exports, local-only)' $backend { & $py -m pytest -q tests/unit/test_decision_pure.py tests/integration/test_decision_lab.py }
+Invoke-Step 'backend: calibration foundation (sources, units, rice classification, geography, ingestion, comparability, observation contract, split, metrics, sensitivity)' $backend { & $py -m pytest -q tests/unit/test_calibration_pure.py tests/integration/test_calibration_foundation.py }
+Invoke-Step 'data: source register vs preserved originals, processed reference data and blank observation template vs their generators (--check)' $backend { & $py scripts/register_cambodia_sources.py --check; $c1 = $LASTEXITCODE; & $py scripts/ingest_cambodia_agriculture.py --check; $c2 = $LASTEXITCODE; & $py scripts/export_observation_template.py --check; $c3 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0) -or ($c3 -ne 0)) }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

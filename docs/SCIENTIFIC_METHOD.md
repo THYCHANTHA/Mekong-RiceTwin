@@ -262,3 +262,23 @@ Detailed: `docs/scenarios/SCENARIO_METHODOLOGY.md`, `METRIC_DEFINITIONS.md`, `EC
 5. **Interpretation limits.** Differences between strategies are model differences under a provisional, uncalibrated model. The model cannot represent ponding targets or
    waterlogging damage, so strategies that keep the field flooded cannot be distinguished from those that only refill the root zone, and more water can never lower yield.
    No result is a real-world water saving, a validated recommendation or a farm income.
+
+## Day 10 - Calibration and validation foundation (gate G9)
+
+1. **What the simulated yield is.** Installed engine: `DryYield = biomass/100 x HI_adj` = grain dry matter (0 % moisture, t/ha); `FreshYield = DryYield / (YldWC/100)`,
+   `YldWC = 90` for PaddyRice, i.e. grain at 10 % moisture by the engine's own formula (despite the parameter name). Whether HI refers to husked (rough) grain is not stated
+   in the package (gap G-6).
+2. **What the official yields are.** CAS 2023/2024 and the 2023 census: self-reported quantity harvested / area harvested, per rice type (non-aromatic, aromatic, sticky),
+   all harvests of a 12-month period, moisture basis not stated (the questionnaire asks kilograms or tons only). USDA GAIN gives wet/dry-season rough-rice yields
+   (secondary estimates). Details: `docs/calibration/DATA_SOURCE_REGISTER.md`.
+3. **Comparability rules** (`calibration/comparability.py`, `docs/calibration/DATA_COMPARABILITY.md`): rice type, season, yield basis/moisture, geography, period, statistic
+   type and model status are assessed separately; any blocking dimension -> NOT COMPARABLE; all matching -> COMPARABLE (none does); else PARTIALLY COMPARABLE. No numeric
+   ratio is produced for a NOT COMPARABLE pair. Unknown moisture -> screening range only (assumed 12-14 %), never a conversion.
+4. **Result (screening, Level 1/2).** The unchanged baseline (7.323 t/ha dry matter; 8.32-8.51 t/ha at 12-14 % moisture) is 2.1-2.3x the Prey Veng non-aromatic CAS
+   averages (3.74, 3.92 t/ha) and 2.5-2.7x the national non-aromatic averages (3.14-3.40 t/ha). Consistent with a potential-level, uncalibrated model; not a calibration target.
+5. **Evidence levels and calibration protocol**: `docs/calibration/CALIBRATION_PROTOCOL.md` (statistics screen; only field observations calibrate and validate).
+6. **Validation design**: `docs/calibration/VALIDATION_SPLIT.md` (field-season units; field / farm / season / field-and-season designs; metrics with stated limitations;
+   no thresholds without measurement uncertainty).
+7. **Sensitivity** (one-at-a-time + Latin hypercube, 10 exposed crop parameters, baseline hash enforced): yield elasticity 1.00 for WP and HI0 (Y = B x HI), ~1.0 for Kcb,
+   ~0.6 for CCx, small for canopy-growth/decline coefficients and rooting depth, ~0 for the stomatal-stress threshold under ponding. WP ranges are literature-based (C3 class
+   15-20 g/m2); the others are exploratory windows. Evidence: `docs/evidence/day10/sensitivity_report.json`.

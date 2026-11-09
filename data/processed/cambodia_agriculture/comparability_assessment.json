@@ -1,0 +1,969 @@
+{
+ "model": {
+  "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+  "value_t_ha": 7.322825156003448,
+  "rice_type": "model_generic_paddy",
+  "season": "model_single_wet_season",
+  "yield_basis": "dry_matter_0pct_moisture",
+  "moisture_pct": 0.0,
+  "geography": "Prey Veng / Svay Antor / Angkor Tret",
+  "geography_level": "point",
+  "weather_year": 2021,
+  "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+ },
+ "model_result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+ "model_fresh_yield_engine_t_ha": 8.136472395559387,
+ "model_fresh_yield_note": "Engine FreshYield = DryYield / (YldWC/100) with YldWC = 90 for PaddyRice, i.e. grain at 10 % moisture by the engine's own formula.",
+ "screening_moisture_range_pct": [
+  12.0,
+  14.0
+ ],
+ "assessments": [
+  {
+   "reference": {
+    "reference_id": "nis_cas_2024_cambodia_non_aromatic_paddy",
+    "source_id": "nis_cas_2024",
+    "description": "CAS 2024 Cambodia non aromatic paddy, Table 4.a",
+    "value_t_ha": 3.2,
+    "rice_type": "non_aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2023-07..2024-06 (title says 2022-07..2023-06)",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "Non-aromatic paddy is the closest category to the engine's generic PaddyRice (104-day, Los Banos defaults), but the varieties behind the statistic are unknown and mixed."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2023-07..2024-06 (title says 2022-07..2023-06) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.6004350696034972,
+    2.6609103037803226
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2024_cambodia_aromatic_paddy",
+    "source_id": "nis_cas_2024",
+    "description": "CAS 2024 Cambodia aromatic paddy, Table 4.a",
+    "value_t_ha": 2.36,
+    "rice_type": "aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2023-07..2024-06 (title says 2022-07..2023-06)",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "blocking",
+     "reason": "aromatic paddy: traditional/aromatic or glutinous varieties with different duration and harvest index than the generic PaddyRice crop file."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2023-07..2024-06 (title says 2022-07..2023-06) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2024_prey_veng_non_aromatic_paddy",
+    "source_id": "nis_cas_2024",
+    "description": "CAS 2024 Prey Veng non aromatic paddy, Table 4.a",
+    "value_t_ha": 3.74,
+    "rice_type": "non_aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Prey Veng",
+    "geography_level": "province",
+    "period": "2023-07..2024-06 (title says 2022-07..2023-06)",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "Non-aromatic paddy is the closest category to the engine's generic PaddyRice (104-day, Los Banos defaults), but the varieties behind the statistic are unknown and mixed."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Province of the study site (Prey Veng); a province average over many fields, soils and water regimes vs one simulated point."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2023-07..2024-06 (title says 2022-07..2023-06) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.2249711825484466,
+    2.2767146984216664
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2024_prey_veng_aromatic_paddy",
+    "source_id": "nis_cas_2024",
+    "description": "CAS 2024 Prey Veng aromatic paddy, Table 4.a",
+    "value_t_ha": 2.91,
+    "rice_type": "aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Prey Veng",
+    "geography_level": "province",
+    "period": "2023-07..2024-06 (title says 2022-07..2023-06)",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "blocking",
+     "reason": "aromatic paddy: traditional/aromatic or glutinous varieties with different duration and harvest index than the generic PaddyRice crop file."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Province of the study site (Prey Veng); a province average over many fields, soils and water regimes vs one simulated point."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2023-07..2024-06 (title says 2022-07..2023-06) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2023_cambodia_non_aromatic_paddy",
+    "source_id": "nis_cas_2023",
+    "description": "CAS 2023 Cambodia non aromatic paddy, Table 4.a",
+    "value_t_ha": 3.14,
+    "rice_type": "non_aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2022-07..2023-06",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "Non-aromatic paddy is the closest category to the engine's generic PaddyRice (104-day, Los Banos defaults), but the varieties behind the statistic are unknown and mixed."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-07..2023-06 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.6501249116978314,
+    2.711755723597781
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2023_cambodia_aromatic_paddy",
+    "source_id": "nis_cas_2023",
+    "description": "CAS 2023 Cambodia aromatic paddy, Table 4.a",
+    "value_t_ha": 2.62,
+    "rice_type": "aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2022-07..2023-06",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "blocking",
+     "reason": "aromatic paddy: traditional/aromatic or glutinous varieties with different duration and harvest index than the generic PaddyRice crop file."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-07..2023-06 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2023_prey_veng_non_aromatic_paddy",
+    "source_id": "nis_cas_2023",
+    "description": "CAS 2023 Prey Veng non aromatic paddy, Table 4.a",
+    "value_t_ha": 3.92,
+    "rice_type": "non_aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Prey Veng",
+    "geography_level": "province",
+    "period": "2022-07..2023-06",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "Non-aromatic paddy is the closest category to the engine's generic PaddyRice (104-day, Los Banos defaults), but the varieties behind the statistic are unknown and mixed."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Province of the study site (Prey Veng); a province average over many fields, soils and water regimes vs one simulated point."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-07..2023-06 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.1228041384518344,
+    2.1721716765553656
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cas_2023_prey_veng_aromatic_paddy",
+    "source_id": "nis_cas_2023",
+    "description": "CAS 2023 Prey Veng aromatic paddy, Table 4.a",
+    "value_t_ha": 2.56,
+    "rice_type": "aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Prey Veng",
+    "geography_level": "province",
+    "period": "2022-07..2023-06",
+    "statistic_type": "official_survey_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "blocking",
+     "reason": "aromatic paddy: traditional/aromatic or glutinous varieties with different duration and harvest index than the generic PaddyRice crop file."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Province of the study site (Prey Veng); a province average over many fields, soils and water regimes vs one simulated point."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-07..2023-06 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Survey estimate from farmers' recall (no crop cuts); sampling error not published in the tabulation."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cac_2023_cambodia_non_aromatic",
+    "source_id": "nis_cac_2023",
+    "description": "Census of Agriculture 2023, Table 4.1, non-aromatic rice",
+    "value_t_ha": 3.4,
+    "rice_type": "non_aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2022-04..2023-03",
+    "statistic_type": "official_census_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "Non-aromatic paddy is the closest category to the engine's generic PaddyRice (104-day, Los Banos defaults), but the varieties behind the statistic are unknown and mixed."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-04..2023-03 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Census figures from farmers' recall; one decimal."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.4474683008032914,
+    2.5043861682638333
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "nis_cac_2023_cambodia_aromatic",
+    "source_id": "nis_cac_2023",
+    "description": "Census of Agriculture 2023, Table 4.1, aromatic rice",
+    "value_t_ha": 3.0,
+    "rice_type": "aromatic_paddy",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "paddy_as_reported",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2022-04..2023-03",
+    "statistic_type": "official_census_self_reported"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "blocking",
+     "reason": "aromatic paddy: traditional/aromatic or glutinous varieties with different duration and harvest index than the generic PaddyRice crop file."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2022-04..2023-03 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Census figures from farmers' recall; one decimal."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "usda_gain_wet_season_my2024_25",
+    "source_id": "usda_fas_gain_cb2025_0006",
+    "description": "USDA FAS GAIN CB2025-0006 Table 1, wet season, MY 2024/25, rough basis",
+    "value_t_ha": 3.4,
+    "rice_type": "all_rice",
+    "season": "wet_season",
+    "yield_basis": "paddy_rough_rice",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2025 wet season (MY 2024/25)",
+    "statistic_type": "secondary_estimate"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "PARTIALLY_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "All rice types together (about 80 % non-aromatic by production); mixes aromatic, photoperiod-sensitive varieties the model does not represent."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Wet season matches the simulated season, but the statistic covers all wet-season planting dates and varieties, the model one planting date (15 June)."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2025 wet season (MY 2024/25) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Secondary estimate (ministry figures and analyst estimates), internally inconsistent in places."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": [
+    8.321392222731191,
+    8.514912972097033
+   ],
+   "ratio_model_to_reference": [
+    2.4474683008032914,
+    2.5043861682638333
+   ],
+   "usable_for_calibration": false,
+   "use": "Plausibility screening only (Level 1/2 evidence). Not usable for calibration or validation."
+  },
+  {
+   "reference": {
+    "reference_id": "usda_gain_dry_season_my2024_25",
+    "source_id": "usda_fas_gain_cb2025_0006",
+    "description": "USDA FAS GAIN CB2025-0006 Table 1, dry season, MY 2024/25, rough basis",
+    "value_t_ha": 4.3,
+    "rice_type": "all_rice",
+    "season": "dry_season",
+    "yield_basis": "paddy_rough_rice",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "2024-25 dry season (MY 2024/25)",
+    "statistic_type": "secondary_estimate"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "All rice types together (about 80 % non-aromatic by production); mixes aromatic, photoperiod-sensitive varieties the model does not represent."
+    },
+    {
+     "name": "season",
+     "status": "blocking",
+     "reason": "Dry-season rice (irrigated, different weather) vs a simulated wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "partial",
+     "reason": "Paddy weight at an UNSTATED moisture vs model dry matter (0 %). Only a screening range is possible (assumed 12-14 % moisture); it is not a conversion."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period 2024-25 dry season (MY 2024/25) vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Secondary estimate (ministry figures and analyst estimates), internally inconsistent in places."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  },
+  {
+   "reference": {
+    "reference_id": "usda_gain_milled_production",
+    "source_id": "usda_fas_gain_cb2025_0006",
+    "description": "USDA PSD milled production (not a yield; milled basis)",
+    "value_t_ha": null,
+    "rice_type": "all_rice",
+    "season": "agricultural_year_all_seasons",
+    "yield_basis": "milled_rice",
+    "moisture_pct": null,
+    "geography": "Cambodia",
+    "geography_level": "country",
+    "period": "MY 2024/25",
+    "statistic_type": "secondary_estimate"
+   },
+   "model": {
+    "description": "RiceTwin baseline DryYield (AquaCrop-OSPy 3.1.0 PaddyRice, Prey Veng point, planting 2021-06-15, 2021 weather; result 034c84e04ac006ab...)",
+    "value_t_ha": 7.322825156003448,
+    "rice_type": "model_generic_paddy",
+    "season": "model_single_wet_season",
+    "yield_basis": "dry_matter_0pct_moisture",
+    "moisture_pct": 0.0,
+    "geography": "Prey Veng / Svay Antor / Angkor Tret",
+    "geography_level": "point",
+    "weather_year": 2021,
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+   },
+   "label": "NOT_COMPARABLE",
+   "dimensions": [
+    {
+     "name": "rice type",
+     "status": "partial",
+     "reason": "All rice types together (about 80 % non-aromatic by production); mixes aromatic, photoperiod-sensitive varieties the model does not represent."
+    },
+    {
+     "name": "season",
+     "status": "partial",
+     "reason": "Sum of all harvests of a 12-month period (wet AND dry season, which differ in yield); the model simulates one wet season."
+    },
+    {
+     "name": "yield basis",
+     "status": "blocking",
+     "reason": "Milled rice (husk and bran removed) vs grain dry matter: a milling factor would have to be assumed."
+    },
+    {
+     "name": "geography",
+     "status": "partial",
+     "reason": "Country average vs one simulated point in Prey Veng: national/zonal plausibility screening only."
+    },
+    {
+     "name": "period",
+     "status": "partial",
+     "reason": "Statistic period MY 2024/25 vs simulated weather of 2021; inter-annual variation is not represented."
+    },
+    {
+     "name": "statistic type",
+     "status": "partial",
+     "reason": "Secondary estimate (ministry figures and analyst estimates), internally inconsistent in places."
+    },
+    {
+     "name": "model status",
+     "status": "partial",
+     "reason": "Simulated potential-level yield (no pests, nutrients, lodging; no waterlogging response); uncalibrated."
+    }
+   ],
+   "model_at_reference_basis_t_ha": null,
+   "ratio_model_to_reference": null,
+   "usable_for_calibration": false,
+   "use": "Context only: do not compare numerically with the simulated yield."
+  }
+ ]
+}
