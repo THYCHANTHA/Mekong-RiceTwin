@@ -389,3 +389,29 @@ Request: record a video of the simulation and images of the daily change, to pos
 * **Performance:** scenario switch median 26.6 ms (hardware) / 344 ms (software) = about two frames; one canvas; no optimisation (`docs/visualization/lab_performance.md`). Note: the hardware run holds the display rate (60 fps this session); the earlier uncapped profile measured a median of 550 fps for the same scene.
 * **Defects found and fixed:** stale-hover chart click (only the real-browser test could see it), native constraint validation hiding the form's message, the farm performance test overwriting Day 7 evidence (Day 7 files restored from Git; the test now writes to `day08`).
 * **Not done / limits:** no comparison with observations; potential-level uncalibrated yields; no waterlogging response (excess water cannot lose yield; flood damage neither simulated nor claimed); economics are illustrative placeholders; FAO 7.3 cross-check blocked; OSPy licence unresolved; one machine, one GPU, Chromium only; the dev servers I started earlier (API 8000 and 8010, Vite 5173 and 5174) are still running and were not terminated (a request to stop a process was denied earlier); the gate uses its own API port 8765.
+
+
+---
+
+## Day 9 - 2026-11-09 - Smart Farm Decision Lab (gate G8)
+
+**Part A - previous-milestone re-audit** (`docs/status/previous_milestone_audit.md` section 6): tree clean at `ac18429`; Days 1-7 evidence 54/54 hashes OK; Day 8 evidence 15/15 OK,
+gate 15/15, mutation 58/58; a fresh backend run on the untouched HEAD gave 629 passed. **G4 remains BLOCKED BY EXTERNAL DEPENDENCY:** the user again reported FAO's agreement,
+but `docs/validation/permission/` still does not exist and no FAO text is in the repository, so the scope could not be read; nothing was downloaded or executed. G6 APPROVED/PASSED, G7 PASSED.
+
+**Part B - implementation.**
+* **Task 1:** installed AquaCrop-OSPy irrigation source read and probed (`docs/decision/irrigation_capabilities.md`). Supported in the lab: rainfed (0), threshold (1), schedule (3).
+  Key fact: threshold irrigation never maintains ponding.
+* **Backend `ricetwin/decision/`:** `models.py` (contracts), `strategies.py` (mapping, bounded grid), `optimizer.py` (budget accounting, feasibility, selection, Pareto),
+  `service.py` (orchestration through `SimulationService.run_prepared`, independent weather check, content cache), `exports.py` (5 downloads), `capabilities.py` (methods,
+  3 challenges); `api/decisions.py` (4 endpoints). Shared economics gained an optional per-mm water cost. `crop_engine/` unchanged.
+* **Front end `src/decision/`:** the nine requested components + `DecisionLab`, `DecisionExports`, `useDecisionRun`, `decisionData`; `api/decisions.ts`; `/?view=decision`.
+  The existing FarmScene shows the active strategy (inflow marker + HUD on irrigation days; timeline ticks).
+* **Results (`decision_summary.json`):** DROUGHT reference 7.403 t/ha with 198 mm. Challenge A -> threshold 30 %: 100 mm, 98.3 %. Challenge B (100 mm) -> threshold 50 %, 15 mm events:
+  100 mm, 99.7 %. Challenge C (85 %) -> threshold 10 %: 50 mm, 85.5 % (highest estimated profit: threshold 40 %, 120 mm). NORMAL weather -> rainfed (98.9 % of the reference).
+* **Tests:** gate 16/16 PASS on the second attempt (attempt 1 failed one SwiftShader test that read the water mesh one frame early - test fixed, evidence kept);
+  backend 683 (54 new), Vitest 351 (38 new), Playwright 64 (8 new). Mutation 81 mutants: run 1 80/81 (gap fixed), run 2 81/81.
+* **Changed earlier tests (not weakened):** the schema-export count 5 -> 8 (plus the three names asserted); Day 7/8 performance tests write to `day09/`.
+* **Process:** dev servers for the visual check started and stopped by me; mutation runs, evidence generation and the gate never overlapped. In dev mode React StrictMode logs
+  "synchronously unmount a root" (same on the untouched Day 8 lab); the production-build browser tests record no console errors.
+* **Not done / limits:** see VALIDATION_REPORT Day 9. G4 still blocked; OSPy licence unresolved; one machine.

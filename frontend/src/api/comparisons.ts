@@ -10,7 +10,8 @@ import { ApiRequestError, CLIENT_TIMEOUT_MS, type ApiOptions } from './simulatio
 /** The comparison runs three engine executions in sequence on the server; allow for them (the server's own per-run limit is 120 s each). */
 export const COMPARISON_TIMEOUT_MS = CLIENT_TIMEOUT_MS * 3
 
-async function post(path: string, body: unknown, opts: ApiOptions, wantText: boolean): Promise<{ status: number; ok: boolean; json: unknown; text: string; headers: Headers }> {
+/** Shared POST helper (also used by the decision-lab client). */
+export async function post(path: string, body: unknown, opts: ApiOptions, wantText: boolean): Promise<{ status: number; ok: boolean; json: unknown; text: string; headers: Headers }> {
   const f = opts.fetchImpl ?? fetch
   const ctl = new AbortController()
   let timedOut = false
@@ -43,7 +44,7 @@ async function post(path: string, body: unknown, opts: ApiOptions, wantText: boo
   }
 }
 
-function asError(status: number, json: unknown): ApiRequestError {
+export function asError(status: number, json: unknown): ApiRequestError {
   if (json && typeof json === 'object' && checkAgainstSchema(json, errorSchema as unknown as JsonSchema).length === 0) {
     const e = (json as ErrorResponse).error
     return new ApiRequestError(e.code, e.message, status, e.details)

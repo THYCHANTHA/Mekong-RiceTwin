@@ -107,3 +107,14 @@ Environment variables: `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1` (turn the scientifi
 | `POST /api/comparisons/export/{kind}` | `summary_csv`, `daily_csv`, `manifest_json` or `report_json` for the same request body (attachment; results come from the cache) |
 
 Request body (all optional): `planting_date`, `engine_crop`, `scenarios`, `economics`. Guards and error codes are those of section 5 (local-only, disable switch, timeout per run, provenance verification), plus `WEATHER_TRANSFORMATION_MISMATCH` and `SCENARIO_INPUT_MISMATCH` (500) when the independent checks fail. A failed scenario fails the whole request; no partial report is returned. Details: `docs/scenarios/SCENARIO_DESIGN.md`.
+
+## Day 9 - Decision lab endpoints (gate G8)
+
+| Method | Path | Body -> response | Notes |
+|---|---|---|---|
+| GET | `/api/decisions/capabilities` | - -> `DecisionCapabilities` | supported / unsupported irrigation methods with reasons, units, defaults, limits, default planting date, the three challenge configurations (no results) |
+| POST | `/api/decisions/optimize` | `OptimizationRequest` -> `OptimizationReport` | local-only; runs the NORMAL reference, the full-irrigation baseline and every candidate (<= 100) sequentially on the single engine worker; content-keyed run cache |
+| POST | `/api/decisions/evaluate` | `StrategyRequest` -> `StrategyEvaluation` | local-only; one strategy in full (the browser uses it to show any candidate in 3D and refuses a result whose hash differs from the search) |
+| POST | `/api/decisions/export/{kind}` | `OptimizationRequest` -> file | `strategy_json`, `candidates_csv`, `optimization_json`, `pareto_csv`, `comparison_report` (Markdown); served from the cache when the request was run before |
+
+Error codes are those of the simulation API plus `BUDGET_ACCOUNTING_MISMATCH` (500: daily irrigation does not add up or exceeds the engine cap) and `SCENARIO_INPUT_MISMATCH` (500: a candidate differs from the baseline in more than irrigation). An invalid strategy or search returns 422 before anything is executed. Methods: `docs/irrigation/`.

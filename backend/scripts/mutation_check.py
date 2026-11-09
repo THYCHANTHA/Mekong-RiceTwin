@@ -32,6 +32,12 @@ SC_SERIES = BACKEND / "src/ricetwin/scenarios/series.py"
 SC_SERVICE = BACKEND / "src/ricetwin/scenarios/service.py"
 SC_EXPORTS = BACKEND / "src/ricetwin/scenarios/exports.py"
 API_COMPARISONS = BACKEND / "src/ricetwin/api/comparisons.py"
+DC_OPT = BACKEND / "src/ricetwin/decision/optimizer.py"
+DC_STRAT = BACKEND / "src/ricetwin/decision/strategies.py"
+DC_SERVICE = BACKEND / "src/ricetwin/decision/service.py"
+DC_MODELS = BACKEND / "src/ricetwin/decision/models.py"
+DC_EXPORTS = BACKEND / "src/ricetwin/decision/exports.py"
+API_DECISIONS = BACKEND / "src/ricetwin/api/decisions.py"
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -95,6 +101,30 @@ MUTATIONS = [
     ("lab api: comparison endpoint no longer local-only", API_COMPARISONS, "    require_local_client(request)\n    return comparison_service_of(request).compare(body)", "    return comparison_service_of(request).compare(body)"),
     ("lab exports: statements missing from the CSV header", SC_EXPORTS, '    lines += [f"# STATEMENT: {s}" for s in h["statements"]]\n', ""),
     ("lab exports: weather hashes missing from the CSV header", SC_EXPORTS, 'f"transformed weather sha256 {s[\'transformed_weather_sha256\']}; input sha256', 'f"transformed weather {s[\'planting_date\']}; input sha256'),
+    # ---- decision lab (Day 9, G8)
+    ("decision: yield constraint ignored", DC_OPT, "meets = o.yield_t_ha >= alpha * baseline_yield", "meets = True"),
+    ("decision: water budget ignored", DC_OPT, "within = decision_mm(o.irrigation_gross_mm) <= budget_mm", "within = True"),
+    ("decision: selection maximises irrigation", DC_OPT, "return min(feasible, key=lambda p: (p.irrigation_mm, -p.yield_t_ha, p.index))", "return min(feasible, key=lambda p: (-p.irrigation_mm, -p.yield_t_ha, p.index))"),
+    ("decision: infeasible candidates may be selected (a result is manufactured)", DC_OPT, "feasible = [p for p in points if p.feasible]", "feasible = list(points)"),
+    ("decision: dominance without the strictly-better condition", DC_OPT, " and any(x > y for x, y in zip(va, vb))", ""),
+    ("decision: zero baseline yield not handled", DC_OPT, "    if baseline_yield <= 0.0:\n", "    if False:\n"),
+    ("decision: engine cap overrun accepted", DC_OPT, "if cap is not None and gross > cap + BUDGET_ACCOUNTING_TOLERANCE_MM:", "if False:"),
+    ("decision: daily irrigation not reconciled with the season total", DC_OPT, "if abs(gross - r.summary.irrigation_reported_mm) > BUDGET_ACCOUNTING_TOLERANCE_MM:", "if False:"),
+    ("decision: generated threshold candidates not capped by the budget", DC_STRAT, "threshold=ThresholdParameters(soil_moisture_targets_pct=(level,) * 4), max_depth_per_event_mm=depth, season_water_budget_mm=budget_mm,", "threshold=ThresholdParameters(soil_moisture_targets_pct=(level,) * 4), max_depth_per_event_mm=depth, season_water_budget_mm=None,"),
+    ("decision: schedule dates off by one day (planting not day 1)", DC_STRAT, "return tuple(planting + timedelta(days=d - 1) for d in range(first_dap, last_dap + 1, interval))", "return tuple(planting + timedelta(days=d) for d in range(first_dap, last_dap + 1, interval))"),
+    ("decision: threshold targets not passed to the engine", DC_STRAT, 'return IrrigationSpec(method="soil_moisture_threshold", soil_moisture_targets_pct=s.threshold.soil_moisture_targets_pct, **common)', 'return IrrigationSpec(method="soil_moisture_threshold", **common)'),
+    ("decision: candidate bound removed", DC_STRAT, "if len(out) > MAX_CANDIDATES:", "if False:"),
+    ("decision: cache key ignores the engine input", DC_SERVICE, '"input_sha256": sreq.input_sha256, ', ""),
+    ("decision: independent weather-transformation check removed", DC_SERVICE, "if sw.series_sha256 != transformed_weather(original, defn.rainfall, sreq.crop.planting_date).series_sha256:", "if False:"),
+    ("decision: invalid strategies executed without pre-validation", DC_SERVICE, "        for s in [baseline_strategy, *candidates]:\n            self._validate(ctx, s)\n", ""),
+    ("decision: integrity errors swallowed as failed candidates", DC_SERVICE, "if exc.code not in CANDIDATE_FAILURE_CODES:", "if False:"),
+    ("decision: economics ignore the irrigation volume", DC_SERVICE, "irrigation_mm=outcome.irrigation_gross_mm, water_cost=wc)", "irrigation_mm=0.0, water_cost=wc)"),
+    ("decision: unsupported settings silently ignored (extra fields allowed)", DC_MODELS, 'model_config = ConfigDict(frozen=True, extra="forbid")', 'model_config = ConfigDict(frozen=True, extra="ignore")'),
+    ("decision: schedule order and duplicates not validated", DC_MODELS, "if dates != sorted(dates) or len(set(dates)) != len(dates):", "if False:"),
+    ("decision exports: result hashes missing from the candidate CSV", DC_EXPORTS, 'c.input_sha256 or "", c.result_sha256 or "",', 'c.input_sha256 or "", "",'),
+    ("decision api: optimize no longer local-only", API_DECISIONS, "    require_local_client(request)\n    return decision_service_of(request).optimize(body)", "    return decision_service_of(request).optimize(body)"),
+    ("decision path: wait limit removed for prepared runs", API_SERVICE, "result = fut.result(self._timeout_s)", "result = fut.result()"),
+    ("economics: water cost ignored", SC_ECON, "irrigation_per_ha = inputs.irrigation_cost_per_ha_usd + (water_cost.cost_per_mm_per_ha_usd * irrigation_mm if water_cost is not None else 0.0)", "irrigation_per_ha = inputs.irrigation_cost_per_ha_usd"),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]

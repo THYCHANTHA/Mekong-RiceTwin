@@ -21,6 +21,8 @@ export function SimulationTimeline() {
   const { result, timeline, dispatch, scene } = useSimulation()
   const dates = result.daily.dates
   const segs = useMemo(() => stageSegments(result.daily.crop.days_after_planting, seasonReference(result).stages), [result])
+  // Days on which the ENGINE applied irrigation (none for rainfed results, so earlier views are unchanged).
+  const irrigationDays = useMemo(() => result.daily.water.irrigation_reported_mm.flatMap((mm, i) => (mm > 0 ? [i] : [])), [result])
   return (
     <div className="timeline" data-testid="timeline">
       <input
@@ -36,6 +38,9 @@ export function SimulationTimeline() {
       <div className="stage-bar" aria-hidden="true">
         {segs.map((s, i) => (
           <span key={i} className={`stage-seg stage-${s.stage}`} style={{ flexGrow: s.days }} title={`${STAGE_LABEL[s.stage]} (${s.days} days)`} />
+        ))}
+        {irrigationDays.map((i) => (
+          <span key={`irr-${i}`} className="irrigation-tick" data-testid="timeline-irrigation-tick" data-index={i} style={{ left: `${(dates.length > 1 ? i / (dates.length - 1) : 0) * 100}%` }} />
         ))}
       </div>
       <label className="date-pick">

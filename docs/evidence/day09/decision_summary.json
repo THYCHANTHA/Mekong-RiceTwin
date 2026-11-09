@@ -1,0 +1,2444 @@
+{
+ "generated_by": "backend/scripts/export_decision_evidence.py",
+ "note": "Real AquaCrop-OSPy 3.1.0 runs. SIMULATED EXPERIMENT, provisional, not calibrated, not agricultural advice.",
+ "configurations": {
+  "default_request": {
+   "optimization_id": "opt_081ebd8d6de6c2b977fc",
+   "report_sha256": "081ebd8d6de6c2b977fc46686180c8355f6e319d888c764728c127fc810ed8f8",
+   "status": "FEASIBLE_STRATEGY_FOUND",
+   "objective": "minimize I_total subject to Y_candidate >= 0.95 x Y_baseline and I_total <= 300 mm",
+   "engine": "AquaCrop-OSPy 3.1.0",
+   "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+   "baseline_yield_t_ha": 7.402707942525414,
+   "yield_threshold_t_ha": 7.032572545399143,
+   "baseline": {
+    "strategy_id": "reference_full_irrigation",
+    "name": "Full-irrigation reference (100 % TAW targets, no seasonal cap)",
+    "weather": "normal",
+    "yield_t_ha": 7.402707942525414,
+    "irrigation_gross_mm": 46.472043323299346,
+    "events": 9,
+    "water_productivity_kg_m3": 0.7837932308168295,
+    "mean_ponded_mm": 93.75750006194022,
+    "net_profit_usd": 1612.223565428304,
+    "input_sha256": "c1ece19d6159d0ad6f038362767e146a5c982524ea721f2b9c78d9633bb7d89a",
+    "result_sha256": "36f71733a1bbe7451590d07839b9a7b957ef70a1ffb8148e57757920c0e82262"
+   },
+   "normal_reference": {
+    "strategy_id": "rainfed",
+    "name": "Rainfed (no irrigation)",
+    "weather": "normal",
+    "yield_t_ha": 7.322825156003448,
+    "irrigation_gross_mm": 0.0,
+    "events": 0,
+    "water_productivity_kg_m3": 0.815459371492589,
+    "mean_ponded_mm": 79.48366956404683,
+    "net_profit_usd": 1606.8475468010347,
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+   },
+   "selected": {
+    "strategy_id": "rainfed",
+    "name": "Rainfed (no irrigation)",
+    "weather": "normal",
+    "yield_t_ha": 7.322825156003448,
+    "irrigation_gross_mm": 0.0,
+    "events": 0,
+    "water_productivity_kg_m3": 0.815459371492589,
+    "mean_ponded_mm": 79.48366956404683,
+    "net_profit_usd": 1606.8475468010347,
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+   },
+   "search": {
+    "candidate_count": 37,
+    "evaluated_count": 37,
+    "failed_count": 0,
+    "feasible_count": 37,
+    "max_candidates": 100,
+    "families": [
+     "rainfed: 1 candidate (no irrigation)",
+     "threshold_uniform: soil-moisture target 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 % TAW (same in all 4 growth stages) x max depth per event 15, 25 mm = 20 candidates; seasonal cap = budget",
+     "schedule_interval: one event every 5, 7, 10, 14 days from day 15 to day 95 after planting x depth 10, 15, 20, 25 mm = 16 candidates; seasonal cap = budget"
+    ],
+    "budget_applied_as_engine_cap": true,
+    "notes": [
+     "Generated candidates receive the budget as their engine seasonal cap (water availability). The visitor's strategy keeps its own cap; the budget constraint is checked for every candidate on the irrigation the engine actually applied."
+    ]
+   },
+   "pareto_frontier": [
+    "rainfed",
+    "threshold_smt10_d15",
+    "threshold_smt20_d15",
+    "threshold_smt30_d15",
+    "threshold_smt40_d15",
+    "threshold_smt50_d15",
+    "threshold_smt60_d15",
+    "threshold_smt10_d25",
+    "threshold_smt20_d25",
+    "threshold_smt30_d25",
+    "threshold_smt40_d25",
+    "threshold_smt50_d25",
+    "threshold_smt60_d25",
+    "threshold_smt70_d15",
+    "threshold_smt70_d25",
+    "threshold_smt80_d15",
+    "threshold_smt90_d15",
+    "threshold_smt90_d25",
+    "threshold_smt100_d15",
+    "threshold_smt100_d25"
+   ],
+   "explanation": [
+    "37 candidates were executed by the engine; 37 met both constraints (yield >= 95 % of the baseline, irrigation <= 300 mm). Baseline (full-irrigation reference): 7.403 t/ha with 46.5 mm.",
+    "Selected: Rainfed (no irrigation). It uses 0.0 mm, the least irrigation among the 37 feasible candidates.",
+    "Its simulated yield is 7.323 t/ha = 98.9 % of the baseline (target >= 95 %), and it stays within the 300 mm budget.",
+    "Compared with the full-irrigation reference it uses 46.5 mm less simulated irrigation, with a simulated yield difference of -0.080 t/ha (model differences, not measured savings).",
+    "On the Pareto frontier.",
+    "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy."
+   ],
+   "candidates": [
+    {
+     "id": "rainfed",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+    },
+    {
+     "id": "threshold_smt10_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "db5ad1cc715b872338b13f63808c02f229dd69ae0fa3a4f15964170f23898679"
+    },
+    {
+     "id": "threshold_smt20_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "7de9b513170d512a98216014ffbe595803905d2e33ec7d7319ecd03d7e92df28"
+    },
+    {
+     "id": "threshold_smt30_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "672963850c5e8e72c88e25ee06ba62f7d998e642b7bd74060cb694fdffe2ad65"
+    },
+    {
+     "id": "threshold_smt40_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "ac73c189930ed256cf4711291391142195ad23ef2a2276e2418f06fc5e8b2465"
+    },
+    {
+     "id": "threshold_smt50_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "7c450b858feeccd6d03c8ff48a0d32ecb12ffa466f24972bc2786e5dca211824"
+    },
+    {
+     "id": "threshold_smt60_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "23d45de5bbda336c78392f9a16bd34aab4414d4d2b035773042ba28412f604be"
+    },
+    {
+     "id": "threshold_smt70_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.362619574399801,
+     "irrigation_gross_mm": 15.0,
+     "cap_reached": false,
+     "ratio": 0.9945846346449355,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1612.7858723199402,
+     "result_sha256": "3bf7c565021a4bfc889d1e65a1257c9d29b53b03beaf423dbe05aed11a2178be"
+    },
+    {
+     "id": "threshold_smt80_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.393341024867563,
+     "irrigation_gross_mm": 30.0,
+     "cap_reached": false,
+     "ratio": 0.9987346633514957,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1616.0023074602686,
+     "result_sha256": "06a22144be661a579630cae33a4e3ad105511e5b2ff8c98b63732ed1fa5e1692"
+    },
+    {
+     "id": "threshold_smt90_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402344128867217,
+     "irrigation_gross_mm": 42.74996229281979,
+     "cap_reached": false,
+     "ratio": 0.9999508539765419,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1613.603253743037,
+     "result_sha256": "157f43aaf7143c2bcf2fa82040a03e908f89e32efaf10c9d57a39028faf2dbb9"
+    },
+    {
+     "id": "threshold_smt100_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402707942525414,
+     "irrigation_gross_mm": 46.472043323299346,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1612.223565428304,
+     "result_sha256": "e25a293465de2a25d8f93aa2c2a7c1b7b52a691ce4272232c194f1aa72ef18f8"
+    },
+    {
+     "id": "threshold_smt10_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "aa93e76af87ce03205eb2cc4b366df25f60db5fd8986bd7230bfc649035e721b"
+    },
+    {
+     "id": "threshold_smt20_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "d28c7ad09b83a67928d83e2944df77347a2e7e8166adfbfeb3a75d9d14819014"
+    },
+    {
+     "id": "threshold_smt30_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "5672c40bc95726ab47c0b63e145f86dff2f22b87491e3b0f0b66b6eb2c1a5ea9"
+    },
+    {
+     "id": "threshold_smt40_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "00b9b3c2f5da1b99b18961f047106a3c054d2d442a6a5f10008374366cde663d"
+    },
+    {
+     "id": "threshold_smt50_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "65f90f8c7737df9f3de7baec96727107bce41b5b1f37867fdf55f86672c8c6ce"
+    },
+    {
+     "id": "threshold_smt60_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.322825156003448,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.9892089776954359,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1606.8475468010347,
+     "result_sha256": "79eb480139b2509dc94ca913e752c2dbb558dd9ad970530dd246e6cacd9f2a9b"
+    },
+    {
+     "id": "threshold_smt70_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.368644469329901,
+     "irrigation_gross_mm": 25.0,
+     "cap_reached": false,
+     "ratio": 0.995398511806763,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1610.59334079897,
+     "result_sha256": "505c7bd4b2ae63d0306bdf3b6eea004a36767c7ca1dff725fb7061df6d7ee4c8"
+    },
+    {
+     "id": "threshold_smt80_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.392581027306459,
+     "irrigation_gross_mm": 38.51328600652093,
+     "cap_reached": false,
+     "ratio": 0.9986319985473451,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1612.3689937893291,
+     "result_sha256": "4642c724084bb73be28184ef01b4df3fb5c09e4ba330566a8d8ba95b0ed27d4f"
+    },
+    {
+     "id": "threshold_smt90_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402344128867217,
+     "irrigation_gross_mm": 42.74996229281979,
+     "cap_reached": false,
+     "ratio": 0.9999508539765419,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1613.603253743037,
+     "result_sha256": "bf2f0d9c245e194e631a355b7376f777d74f6e12725ab0983d0c594a7ad85b91"
+    },
+    {
+     "id": "threshold_smt100_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402707942525414,
+     "irrigation_gross_mm": 46.472043323299346,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1612.223565428304,
+     "result_sha256": "03f8ff0ad622d692b186c978e4a90ec8d873d664b9b0973a784a4fbdbc4dfd77"
+    },
+    {
+     "id": "schedule_every5d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.380790664626276,
+     "irrigation_gross_mm": 170.0,
+     "cap_reached": false,
+     "ratio": 0.9970392891264517,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.2371993878828,
+     "result_sha256": "8eef85060a781a1a9726debfe223111dbe10e11e37a8fee01a93c9ecf92ecbdb"
+    },
+    {
+     "id": "schedule_every5d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.391960481946871,
+     "irrigation_gross_mm": 255.0,
+     "cap_reached": false,
+     "ratio": 0.9985481717417483,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1525.5881445840614,
+     "result_sha256": "3e5d2afd3e2a1f4577bd213951c343a4017830d85b38fc1159c7e59a9b756069"
+    },
+    {
+     "id": "schedule_every5d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.397001728617921,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.9992291720878635,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1509.100518585376,
+     "result_sha256": "21c241ddd25c354aced648da20057ce78159d150ae84b9ec4601dc254faeddaf"
+    },
+    {
+     "id": "schedule_every5d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.399418347384254,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.9995556227306682,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1509.825504215276,
+     "result_sha256": "0debd21c8e8daaa7903a1c93a9c4ccb4d320d14ac8d00bf5efc497283c1ad67d"
+    },
+    {
+     "id": "schedule_every7d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.369470552351023,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.9955101038116801,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1572.8411657053066,
+     "result_sha256": "70c6f1a590b6e4e7ccd65d42c23435c8241f0c44eb2ffc89c870dabf7d0a29fa"
+    },
+    {
+     "id": "schedule_every7d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.382215126833417,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 0.9972317136038457,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1552.664538050025,
+     "result_sha256": "eb27f2f347111f5d42e1f5ff9949d70af81ff8c5854c3c4f47de7d5317db4039"
+    },
+    {
+     "id": "schedule_every7d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.390750299955813,
+     "irrigation_gross_mm": 240.0,
+     "cap_reached": false,
+     "ratio": 0.9983846934577941,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1531.2250899867436,
+     "result_sha256": "55ba9387500c0ec58f872805e4398961e98c06a15d8b65d41df73f1a7864dadb"
+    },
+    {
+     "id": "schedule_every7d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.39609791104378,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.999107079256273,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1508.829373313134,
+     "result_sha256": "b063be398882176ee042b666f97bb16875451a1db6b456e388ede4f1d8e326c6"
+    },
+    {
+     "id": "schedule_every10d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.369470552351023,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.9955101038116801,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1584.8411657053066,
+     "result_sha256": "681458900224262b50e2b7518341a56093bb0023844dcac0a76f4dfc25d69186"
+    },
+    {
+     "id": "schedule_every10d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.382215126833417,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 0.9972317136038457,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1570.664538050025,
+     "result_sha256": "6826bc871c396a034e4d8a70b8940f1b847125430cc85cfae18679c3d86b2710"
+    },
+    {
+     "id": "schedule_every10d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.390750299955813,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 0.9983846934577941,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1555.2250899867436,
+     "result_sha256": "f019c04c095791615bdef308ae56102dca8bac9cf5c93bdc73b9a235cdaac7a9"
+    },
+    {
+     "id": "schedule_every10d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.39609791104378,
+     "irrigation_gross_mm": 225.0,
+     "cap_reached": false,
+     "ratio": 0.999107079256273,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1538.829373313134,
+     "result_sha256": "bbc8d4e602a2889f6f66f40e408bdfa4823d4a118a1fa33d5dd4be6207eff6f8"
+    },
+    {
+     "id": "schedule_every14d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.369470552351023,
+     "irrigation_gross_mm": 60.0,
+     "cap_reached": false,
+     "ratio": 0.9955101038116801,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1596.8411657053066,
+     "result_sha256": "d24bfdb46806c1c5e2b19bfb554b69be7b14497be518c6355c4f58c546757ced"
+    },
+    {
+     "id": "schedule_every14d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.382215126833417,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.9972317136038457,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1588.664538050025,
+     "result_sha256": "5a89389543d0ca2a396ae577453d300915ce5f2de2d7a578de06ef0117b89731"
+    },
+    {
+     "id": "schedule_every14d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.390750299955813,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.9983846934577941,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1579.2250899867436,
+     "result_sha256": "8593dc85dee46090255f3f2c2f8470461f1f936d32e32255a41d7f85cda78f01"
+    },
+    {
+     "id": "schedule_every14d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.39609791104378,
+     "irrigation_gross_mm": 150.0,
+     "cap_reached": false,
+     "ratio": 0.999107079256273,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1568.829373313134,
+     "result_sha256": "b8ce3902faf4edad54bf06ee6865609eb3bcfe3127e7f259ca7132e8a994210f"
+    }
+   ],
+   "request": {
+    "context": {
+     "weather_scenario": "normal",
+     "engine_crop": "PaddyRice",
+     "planting_date": null,
+     "initial_conditions": {
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ],
+      "initial_ponding_mm": 40.0
+     }
+    },
+    "yield_retention_target": 0.95,
+    "season_water_budget_mm": 300.0,
+    "search": {
+     "include_rainfed": true,
+     "threshold": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     },
+     "schedule": {
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "last_day_after_planting": 95,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ]
+     }
+    },
+    "user_strategy": null,
+    "economics": null,
+    "water_cost": null
+   },
+   "performance": {
+    "first_call": {
+     "engine_executions": 38,
+     "cache_hits": 1,
+     "cache_misses": 38,
+     "cache_hit_rate": 0.02564102564102564,
+     "wall_seconds": 7.985823999999411
+    },
+    "first_call_wall_s": 8.414,
+    "repeat_call": {
+     "engine_executions": 0,
+     "cache_hits": 39,
+     "cache_misses": 0,
+     "cache_hit_rate": 1.0,
+     "wall_seconds": 0.16609729999981937
+    },
+    "repeat_call_wall_s": 0.189,
+    "repeat_identical_report": true
+   }
+  },
+  "challenge_A": {
+   "optimization_id": "opt_ada7807abc05e5f44061",
+   "report_sha256": "ada7807abc05e5f44061a5e5f7456749a281f7375a51430be278da5a01dc2e3c",
+   "status": "FEASIBLE_STRATEGY_FOUND",
+   "objective": "minimize I_total subject to Y_candidate >= 0.95 x Y_baseline and I_total <= 500 mm",
+   "engine": "AquaCrop-OSPy 3.1.0",
+   "weather_series_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+   "baseline_yield_t_ha": 7.402749149656611,
+   "yield_threshold_t_ha": 7.03261169217378,
+   "baseline": {
+    "strategy_id": "reference_full_irrigation",
+    "name": "Full-irrigation reference (100 % TAW targets, no seasonal cap)",
+    "weather": "drought",
+    "yield_t_ha": 7.402749149656611,
+    "irrigation_gross_mm": 197.95912393220308,
+    "events": 38,
+    "water_productivity_kg_m3": 1.0560584326863045,
+    "mean_ponded_mm": 29.3981284854975,
+    "net_profit_usd": 1551.641095324102,
+    "input_sha256": "f88e1c0020aef9930dc14ecd81777e29b490149c974473e822402820b96106f5",
+    "result_sha256": "ac40a103a7d94bd6e9c02c02f6f91878ed5730918b6ee47f63769650d924eed7"
+   },
+   "normal_reference": {
+    "strategy_id": "rainfed",
+    "name": "Rainfed (no irrigation)",
+    "weather": "normal",
+    "yield_t_ha": 7.322825156003448,
+    "irrigation_gross_mm": 0.0,
+    "events": 0,
+    "water_productivity_kg_m3": 0.815459371492589,
+    "mean_ponded_mm": 79.48366956404683,
+    "net_profit_usd": 1606.8475468010347,
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+   },
+   "selected": {
+    "strategy_id": "threshold_smt30_d25",
+    "name": "Threshold 30 % TAW (all stages), max 25 mm per event",
+    "weather": "drought",
+    "yield_t_ha": 7.278999615449597,
+    "irrigation_gross_mm": 100.0,
+    "events": 4,
+    "water_productivity_kg_m3": 1.2070909116529462,
+    "mean_ponded_mm": 19.093766349478145,
+    "net_profit_usd": 1553.6998846348788,
+    "input_sha256": "bc4ca0e016928fbdac08de1c39e62757e28c66f252108b788fa7ba040fd96a52",
+    "result_sha256": "806973419e95275c5a05aa7ba7d3df65c0ab9ac413c48a12ce53ab5162138366"
+   },
+   "search": {
+    "candidate_count": 37,
+    "evaluated_count": 37,
+    "failed_count": 0,
+    "feasible_count": 26,
+    "max_candidates": 100,
+    "families": [
+     "rainfed: 1 candidate (no irrigation)",
+     "threshold_uniform: soil-moisture target 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 % TAW (same in all 4 growth stages) x max depth per event 15, 25 mm = 20 candidates; seasonal cap = budget",
+     "schedule_interval: one event every 5, 7, 10, 14 days from day 15 to day 95 after planting x depth 10, 15, 20, 25 mm = 16 candidates; seasonal cap = budget"
+    ],
+    "budget_applied_as_engine_cap": true,
+    "notes": [
+     "Generated candidates receive the budget as their engine seasonal cap (water availability). The visitor's strategy keeps its own cap; the budget constraint is checked for every candidate on the irrigation the engine actually applied."
+    ]
+   },
+   "pareto_frontier": [
+    "rainfed",
+    "threshold_smt10_d15",
+    "threshold_smt10_d25",
+    "threshold_smt20_d15",
+    "threshold_smt30_d25",
+    "threshold_smt40_d15",
+    "threshold_smt50_d15",
+    "schedule_every7d_15mm",
+    "schedule_every10d_25mm"
+   ],
+   "explanation": [
+    "37 candidates were executed by the engine; 26 met both constraints (yield >= 95 % of the baseline, irrigation <= 500 mm). Baseline (full-irrigation reference): 7.403 t/ha with 198.0 mm.",
+    "Selected: Threshold 30 % TAW (all stages), max 25 mm per event. It uses 100.0 mm, the least irrigation among the 26 feasible candidates.",
+    "Its simulated yield is 7.279 t/ha = 98.3 % of the baseline (target >= 95 %), and it stays within the 500 mm budget.",
+    "Compared with the full-irrigation reference it uses 98.0 mm less simulated irrigation, with a simulated yield difference of -0.124 t/ha (model differences, not measured savings).",
+    "Why not less water: the next cheaper candidate, Fixed schedule: 15 mm every 14 days, days 15-95 after planting (90.0 mm), was rejected because yield 6.586 t/ha is 89.0 % of the baseline, below the 95 % target.",
+    "On the Pareto frontier.",
+    "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy."
+   ],
+   "candidates": [
+    {
+     "id": "rainfed",
+     "status": "EVALUATED",
+     "yield_t_ha": 3.4925714451403613,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.471793839630831,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 457.7714335421083,
+     "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd"
+    },
+    {
+     "id": "threshold_smt10_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.1427533740521785,
+     "irrigation_gross_mm": 45.0,
+     "cap_reached": false,
+     "ratio": 0.8297935334384687,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1234.8260122156535,
+     "result_sha256": "2ce1d2d84bba136a502421d14d9e87e18c5d2df475602a4cf2f40c5c7a26adaf"
+    },
+    {
+     "id": "threshold_smt20_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.795829731060099,
+     "irrigation_gross_mm": 75.0,
+     "cap_reached": false,
+     "ratio": 0.9180143205818794,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1418.7489193180297,
+     "result_sha256": "2c0b80358d6ebdc259c445bc50f2d18c7753dc3c6c7efa5ab46a8fd781d6b1fc"
+    },
+    {
+     "id": "threshold_smt30_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.239793387208626,
+     "irrigation_gross_mm": 105.0,
+     "cap_reached": false,
+     "ratio": 0.9779871289498518,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1539.9380161625877,
+     "result_sha256": "e1279a6854d120f3032a6448007e3d5334b16abd7965a5e4fa6f99d3aaf42029"
+    },
+    {
+     "id": "threshold_smt40_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4426303291258025,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 1.0053873471413037,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1594.789098737741,
+     "result_sha256": "61c3f1df5d7e23fd93321b6356946484b213e1a8f86779359ad416fa1a45fcc4"
+    },
+    {
+     "id": "threshold_smt50_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.447237793361843,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 1.006009746218038,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1590.171338008553,
+     "result_sha256": "bfa44a51ae1e4902c92558f4e97a271e8d46c6b12781783cc5ffd770dcbb2b82"
+    },
+    {
+     "id": "threshold_smt60_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.387051686362124,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 0.9978795089530739,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1572.1155059086373,
+     "result_sha256": "835429786d0be167ba5f06d2c158e61da3b7a12fd9b15046de3519b8d3b2d2ce"
+    },
+    {
+     "id": "threshold_smt70_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.395851261700696,
+     "irrigation_gross_mm": 165.0,
+     "cap_reached": false,
+     "ratio": 0.9990681991491993,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1562.7553785102086,
+     "result_sha256": "5470a4b8c61953d356feecc4739f37f8642070dae908055375fcf84f9088fda5"
+    },
+    {
+     "id": "threshold_smt80_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.403770373367946,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 1.0001379519541578,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1559.1311120103837,
+     "result_sha256": "ce75a3c743678abc765102f8650c2db49956a9f5a1c912875233ae0701900e1e"
+    },
+    {
+     "id": "threshold_smt90_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.404364845325147,
+     "irrigation_gross_mm": 186.078357681812,
+     "cap_reached": false,
+     "ratio": 1.0002182561688735,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.8781105248195,
+     "result_sha256": "a9c595c430e4e9331d1ea029b50343e0a641f5684be6aedec4a8ba3755ffd294"
+    },
+    {
+     "id": "threshold_smt100_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402749149656611,
+     "irrigation_gross_mm": 197.95912393220308,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1551.641095324102,
+     "result_sha256": "c14d9846fed113697ece59e3a80867d6bd8ad85026a3f72c15794a6aab87d779"
+    },
+    {
+     "id": "threshold_smt10_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.328628444568492,
+     "irrigation_gross_mm": 50.0,
+     "cap_reached": false,
+     "ratio": 0.8549024580769506,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1288.5885333705476,
+     "result_sha256": "3cbebe56f5c04ae8bf646a0283aa01b90631065362c97c7ff2451ebbe9599e55"
+    },
+    {
+     "id": "threshold_smt20_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.942520641888839,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": false,
+     "ratio": 0.9378300549615246,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1452.7561925666519,
+     "result_sha256": "b1d065458bb6a1ab0a33113cd84ee1b5564d4954d8ff2e9d9bc5d5d85cba1e06"
+    },
+    {
+     "id": "threshold_smt30_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.278999615449597,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": false,
+     "ratio": 0.9832833003381245,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1553.6998846348788,
+     "result_sha256": "806973419e95275c5a05aa7ba7d3df65c0ab9ac413c48a12ce53ab5162138366"
+    },
+    {
+     "id": "threshold_smt40_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.40086934816524,
+     "irrigation_gross_mm": 125.0,
+     "cap_reached": false,
+     "ratio": 0.9997460671092093,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1580.2608044495719,
+     "result_sha256": "64f2f33750a27bd11aca0450e5b6ca78d9cf3ec4a9ce6676dcc1486e15399dbe"
+    },
+    {
+     "id": "threshold_smt50_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.429640222726699,
+     "irrigation_gross_mm": 125.0,
+     "cap_reached": false,
+     "ratio": 1.0036325792656822,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1588.8920668180094,
+     "result_sha256": "da141762737ae1bea4974603f6ee8f5c225ff1d3cfb122da65a19fb880e6678e"
+    },
+    {
+     "id": "threshold_smt60_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.372084295725513,
+     "irrigation_gross_mm": 150.0,
+     "cap_reached": false,
+     "ratio": 0.9958576397347572,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1561.6252887176538,
+     "result_sha256": "6380fda64c79a9936a2a504109383bd95294dbdbaca40ded98e4c6409c2f5565"
+    },
+    {
+     "id": "threshold_smt70_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.395386293852455,
+     "irrigation_gross_mm": 175.0,
+     "cap_reached": false,
+     "ratio": 0.999005388990589,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1558.6158881557362,
+     "result_sha256": "6889b566a5ccde44a5d306b06c73f557a359ad13767ce66db6cd3f86bf071872"
+    },
+    {
+     "id": "threshold_smt80_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4003683495662775,
+     "irrigation_gross_mm": 183.94593976855148,
+     "cap_reached": false,
+     "ratio": 0.9996783897384334,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.5321289624626,
+     "result_sha256": "c10e77d10b25b3548d2e35ddc1ba0698c7add9165fd3693fe40f17b5f81b39e1"
+    },
+    {
+     "id": "threshold_smt90_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.404364845325147,
+     "irrigation_gross_mm": 186.078357681812,
+     "cap_reached": false,
+     "ratio": 1.0002182561688735,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.8781105248195,
+     "result_sha256": "8c4f9d0da3b2efd51981a7cf6b350cb5a0e12e7698fee73d35dd22e87914b677"
+    },
+    {
+     "id": "threshold_smt100_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402749149656611,
+     "irrigation_gross_mm": 197.95912393220308,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1551.641095324102,
+     "result_sha256": "7c102df6393efb4df7024dfed6050d31bd55f57d390cb0a924fd31dc54cbf8ba"
+    },
+    {
+     "id": "schedule_every5d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.393925292661987,
+     "irrigation_gross_mm": 170.0,
+     "cap_reached": false,
+     "ratio": 0.998808029717577,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1560.177587798596,
+     "result_sha256": "4e63e6d9e0266d7ab6eb601017cb72745607641a65cd471e136b84633b57d90b"
+    },
+    {
+     "id": "schedule_every5d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.429473721788254,
+     "irrigation_gross_mm": 255.0,
+     "cap_reached": false,
+     "ratio": 1.003610087494709,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1536.8421165364762,
+     "result_sha256": "824962df8d2e1d7c87437107dd853df13fd4c445c277fc011c0666ae408bc135"
+    },
+    {
+     "id": "schedule_every5d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.397001731666979,
+     "irrigation_gross_mm": 340.0,
+     "cap_reached": false,
+     "ratio": 0.9992236103272663,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1493.1005195000935,
+     "result_sha256": "9193a5e11534c7b0c1be484ad02d97293e9ff2b425afc53c6e911805ef5cf75b"
+    },
+    {
+     "id": "schedule_every5d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.399418347384254,
+     "irrigation_gross_mm": 425.0,
+     "cap_reached": false,
+     "ratio": 0.9995500587410135,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1459.825504215276,
+     "result_sha256": "34cab5b29ef33a346175fc92e173dd332e4439c2f2f517030cce135e2b722985"
+    },
+    {
+     "id": "schedule_every7d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.92285897786234,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.935174060056252,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1438.857693358702,
+     "result_sha256": "29c91c7e0d87562f2abdbb1e91fe286bbbc448b050f02feb6554dfb749ed3733"
+    },
+    {
+     "id": "schedule_every7d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4729863506253364,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 1.009487988792918,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1579.8959051876009,
+     "result_sha256": "41696d7b92e93b540d55b0674fa86a3420d027906ff8964deadae121f5173dcd"
+    },
+    {
+     "id": "schedule_every7d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.443468512802293,
+     "irrigation_gross_mm": 240.0,
+     "cap_reached": false,
+     "ratio": 1.0055005731414757,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1547.0405538406876,
+     "result_sha256": "4a204abd571967a3fca84c82803071a9f70781d3efccf04fb9a7fb25677741c7"
+    },
+    {
+     "id": "schedule_every7d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.396156598532602,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": false,
+     "ratio": 0.9991094455599222,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1508.8469795597803,
+     "result_sha256": "b754db4dea3121843fc7a724049701d2914bf716d7f11c6a99dba01162ea876b"
+    },
+    {
+     "id": "schedule_every10d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.473184956393567,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8744298672735434,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1315.95548691807,
+     "result_sha256": "2dbe022eab15843b8ca05687cc81728eae011a4b6c1c9f4473f31e2b8330353f"
+    },
+    {
+     "id": "schedule_every10d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.980607301648888,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 0.9429749894973404,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1450.1821904946664,
+     "result_sha256": "bf05118f49d20509a71dc79c392acbe805a27a0b012259b3abdaf23d2bda3d6e"
+    },
+    {
+     "id": "schedule_every10d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.354049166143964,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 0.99342136515393,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1544.214749843189,
+     "result_sha256": "f8a1da9083b63424773307bb028dda82db6cd781028c7b1a45762bbf0f290542"
+    },
+    {
+     "id": "schedule_every10d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.510914381301819,
+     "irrigation_gross_mm": 225.0,
+     "cap_reached": false,
+     "ratio": 1.0146114949268847,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1573.2743143905454,
+     "result_sha256": "4d5fc0737bdf085292be22c5729bf06bc6c77ab8416943bc7e4e53c38bedc9fa"
+    },
+    {
+     "id": "schedule_every14d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 5.914481853489416,
+     "irrigation_gross_mm": 60.0,
+     "cap_reached": false,
+     "ratio": 0.7989574864580911,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1160.344556046825,
+     "result_sha256": "fe0289d1f979816d818ccec2c6382418d5965301068dca83e2ae1d294d8323ff"
+    },
+    {
+     "id": "schedule_every14d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.586476841862836,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8897338959767886,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1349.9430525588505,
+     "result_sha256": "ca4be5469aa6051e761614072da961d136c9f7632e51c059f9d1f73923b84f05"
+    },
+    {
+     "id": "schedule_every14d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.975684289010443,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.9423099645803914,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1454.705286703133,
+     "result_sha256": "cb097690341f4d491d4cfd153693d6a39f843af617a13184b2777d6c1b8a2a37"
+    },
+    {
+     "id": "schedule_every14d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.307365462129582,
+     "irrigation_gross_mm": 150.0,
+     "cap_reached": false,
+     "ratio": 0.987115099323411,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1542.2096386388744,
+     "result_sha256": "c3b1540e59b3a06d479086f9467f20c5074d49c5568bcfdaed5763b972692fff"
+    }
+   ],
+   "request": {
+    "context": {
+     "weather_scenario": "drought",
+     "engine_crop": "PaddyRice",
+     "planting_date": null,
+     "initial_conditions": {
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ],
+      "initial_ponding_mm": 40.0
+     }
+    },
+    "yield_retention_target": 0.95,
+    "season_water_budget_mm": 500.0,
+    "search": {
+     "include_rainfed": true,
+     "threshold": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     },
+     "schedule": {
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "last_day_after_planting": 95,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ]
+     }
+    },
+    "user_strategy": null,
+    "economics": null,
+    "water_cost": null
+   },
+   "performance": {
+    "first_call": {
+     "engine_executions": 38,
+     "cache_hits": 1,
+     "cache_misses": 38,
+     "cache_hit_rate": 0.02564102564102564,
+     "wall_seconds": 6.5027484000002005
+    },
+    "first_call_wall_s": 6.528,
+    "repeat_call": {
+     "engine_executions": 0,
+     "cache_hits": 39,
+     "cache_misses": 0,
+     "cache_hit_rate": 1.0,
+     "wall_seconds": 0.1940162999999302
+    },
+    "repeat_call_wall_s": 0.221,
+    "repeat_identical_report": true
+   }
+  },
+  "challenge_B": {
+   "optimization_id": "opt_95e4ea920393877ea85b",
+   "report_sha256": "95e4ea920393877ea85bf77c2ca6cae57461ab5b5042d391a193fae0d901b972",
+   "status": "FEASIBLE_STRATEGY_FOUND",
+   "objective": "minimize I_total subject to Y_candidate >= 0.95 x Y_baseline and I_total <= 100 mm",
+   "engine": "AquaCrop-OSPy 3.1.0",
+   "weather_series_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+   "baseline_yield_t_ha": 7.402749149656611,
+   "yield_threshold_t_ha": 7.03261169217378,
+   "baseline": {
+    "strategy_id": "reference_full_irrigation",
+    "name": "Full-irrigation reference (100 % TAW targets, no seasonal cap)",
+    "weather": "drought",
+    "yield_t_ha": 7.402749149656611,
+    "irrigation_gross_mm": 197.95912393220308,
+    "events": 38,
+    "water_productivity_kg_m3": 1.0560584326863045,
+    "mean_ponded_mm": 29.3981284854975,
+    "net_profit_usd": 1551.641095324102,
+    "input_sha256": "f88e1c0020aef9930dc14ecd81777e29b490149c974473e822402820b96106f5",
+    "result_sha256": "ac40a103a7d94bd6e9c02c02f6f91878ed5730918b6ee47f63769650d924eed7"
+   },
+   "normal_reference": {
+    "strategy_id": "rainfed",
+    "name": "Rainfed (no irrigation)",
+    "weather": "normal",
+    "yield_t_ha": 7.322825156003448,
+    "irrigation_gross_mm": 0.0,
+    "events": 0,
+    "water_productivity_kg_m3": 0.815459371492589,
+    "mean_ponded_mm": 79.48366956404683,
+    "net_profit_usd": 1606.8475468010347,
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+   },
+   "selected": {
+    "strategy_id": "threshold_smt50_d15",
+    "name": "Threshold 50 % TAW (all stages), max 15 mm per event",
+    "weather": "drought",
+    "yield_t_ha": 7.383010964213867,
+    "irrigation_gross_mm": 100.0,
+    "events": 7,
+    "water_productivity_kg_m3": 1.224339319461024,
+    "mean_ponded_mm": 18.621755507039463,
+    "net_profit_usd": 1584.9032892641599,
+    "input_sha256": "514f98a9de34d1021d5246f84347ea32a3ad5a27fa94e5091fd066d7799bc639",
+    "result_sha256": "787ef32c007de1c3446a91b57aa47c11bf6dd8609fe69112972409f03ee9f983"
+   },
+   "search": {
+    "candidate_count": 37,
+    "evaluated_count": 37,
+    "failed_count": 0,
+    "feasible_count": 12,
+    "max_candidates": 100,
+    "families": [
+     "rainfed: 1 candidate (no irrigation)",
+     "threshold_uniform: soil-moisture target 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 % TAW (same in all 4 growth stages) x max depth per event 15, 25 mm = 20 candidates; seasonal cap = budget",
+     "schedule_interval: one event every 5, 7, 10, 14 days from day 15 to day 95 after planting x depth 10, 15, 20, 25 mm = 16 candidates; seasonal cap = budget"
+    ],
+    "budget_applied_as_engine_cap": true,
+    "notes": [
+     "Generated candidates receive the budget as their engine seasonal cap (water availability). The visitor's strategy keeps its own cap; the budget constraint is checked for every candidate on the irrigation the engine actually applied."
+    ]
+   },
+   "pareto_frontier": [
+    "rainfed",
+    "threshold_smt10_d15",
+    "threshold_smt10_d25",
+    "threshold_smt20_d15",
+    "threshold_smt50_d15"
+   ],
+   "explanation": [
+    "37 candidates were executed by the engine; 12 met both constraints (yield >= 95 % of the baseline, irrigation <= 100 mm). Baseline (full-irrigation reference): 7.403 t/ha with 198.0 mm.",
+    "Selected: Threshold 50 % TAW (all stages), max 15 mm per event. It uses 100.0 mm, the least irrigation among the 12 feasible candidates.",
+    "Its simulated yield is 7.383 t/ha = 99.7 % of the baseline (target >= 95 %), and it stays within the 100 mm budget.",
+    "Compared with the full-irrigation reference it uses 98.0 mm less simulated irrigation, with a simulated yield difference of -0.020 t/ha (model differences, not measured savings).",
+    "Why not less water: the next cheaper candidate, Fixed schedule: 15 mm every 14 days, days 15-95 after planting (90.0 mm), was rejected because yield 6.586 t/ha is 89.0 % of the baseline, below the 95 % target.",
+    "On the Pareto frontier.",
+    "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy."
+   ],
+   "candidates": [
+    {
+     "id": "rainfed",
+     "status": "EVALUATED",
+     "yield_t_ha": 3.4925714451403613,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.471793839630831,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 457.7714335421083,
+     "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd"
+    },
+    {
+     "id": "threshold_smt10_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.1427533740521785,
+     "irrigation_gross_mm": 45.0,
+     "cap_reached": false,
+     "ratio": 0.8297935334384687,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1234.8260122156535,
+     "result_sha256": "2ca68bf8cc8e61fe7a50e942cb28ada48a6eaaeb44e745117a18d3031cf65262"
+    },
+    {
+     "id": "threshold_smt20_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.795829731060099,
+     "irrigation_gross_mm": 75.0,
+     "cap_reached": false,
+     "ratio": 0.9180143205818794,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1418.7489193180297,
+     "result_sha256": "d18c06e9adc4abbbbd5981a54e4023ec5382616ce0a88ba26773d0d27922d13c"
+    },
+    {
+     "id": "threshold_smt30_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.236898663746074,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.977596095375158,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1541.0695991238222,
+     "result_sha256": "1a8870e99aec70112da3d958dd3f717fa34c9365cc991ac7316c391e5794c41f"
+    },
+    {
+     "id": "threshold_smt40_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.361930338214974,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9944859928904211,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1578.5791014644924,
+     "result_sha256": "3d3d83d0df5a7c6dd967489afbfb321cc07d7937865fdcc53d540ce7e9afbf60"
+    },
+    {
+     "id": "threshold_smt50_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.383010964213867,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.997333668203027,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1584.9032892641599,
+     "result_sha256": "787ef32c007de1c3446a91b57aa47c11bf6dd8609fe69112972409f03ee9f983"
+    },
+    {
+     "id": "threshold_smt60_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.365547203628638,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9949745769745961,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1579.6641610885913,
+     "result_sha256": "d390d920f8a7621eefad644ffc3bb83d3f41f416b7a3b06836b77103e3e1f92f"
+    },
+    {
+     "id": "threshold_smt70_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.296009900717989,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9855811338759772,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1558.8029702153967,
+     "result_sha256": "e5d01c3447fe787ad846d5076afb704905c7e721e5e4ccae8073d574d9211823"
+    },
+    {
+     "id": "threshold_smt80_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.143094218425184,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9649245265532912,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1512.9282655275551,
+     "result_sha256": "bd7a8416b4e4db69dea0326ced58edebc483f34bfe12cc6da81f6c8c9e6553a6"
+    },
+    {
+     "id": "threshold_smt90_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.979822900680988,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9428690287316785,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1463.9468702042964,
+     "result_sha256": "d4e05c9e42ddd8d1b7aa60134ed3f9efc66d3ccb9ebadc4c6f93d554f9d8b3e8"
+    },
+    {
+     "id": "threshold_smt100_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.906816044905421,
+     "irrigation_gross_mm": 99.99999999999999,
+     "cap_reached": true,
+     "ratio": 0.9330069012571911,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1442.0448134716262,
+     "result_sha256": "957c6dc750a012955459ad018a42f1f9229a1bec21a5edc98171973202729426"
+    },
+    {
+     "id": "threshold_smt10_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.328628444568492,
+     "irrigation_gross_mm": 50.0,
+     "cap_reached": false,
+     "ratio": 0.8549024580769506,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1288.5885333705476,
+     "result_sha256": "c33c28b84bd2068f46b9bebdc8d5653b1a43c68eaa79351d9cff092085441285"
+    },
+    {
+     "id": "threshold_smt20_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.942520641888839,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9378300549615246,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1452.7561925666519,
+     "result_sha256": "f10ceb099e173cb538f35aff2d50647434ad10aa4291f7d9cbc76aae94cdd026"
+    },
+    {
+     "id": "threshold_smt30_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.278999615449597,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9832833003381245,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1553.6998846348788,
+     "result_sha256": "f09827232af5f0e2d27569282a88ecf201df0d7c3ba34bf14bda948b68678b57"
+    },
+    {
+     "id": "threshold_smt40_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.343095110326111,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9919416370696194,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1572.9285330978332,
+     "result_sha256": "74b93bc1f1042e20d02abbc60250d9143494da367b535c950da801a7d33fe5d3"
+    },
+    {
+     "id": "threshold_smt50_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.3751778463385245,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9962755318651632,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1582.5533539015573,
+     "result_sha256": "f2d150b83d87e269a14afd513831b8072fa2e965a9f41002ce63b4f9d6451505"
+    },
+    {
+     "id": "threshold_smt60_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.36565026426469,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9949884989154817,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1579.6950792794069,
+     "result_sha256": "7400e5aa4a3ca68a6edd47872ef470e6eab55c6faed975e59c57e24088509de8"
+    },
+    {
+     "id": "threshold_smt70_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.245661458938814,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9787798171271165,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1543.6984376816445,
+     "result_sha256": "c99fde935902a62580f16685754c328dbbc0a740ee74379fde274d716829705c"
+    },
+    {
+     "id": "threshold_smt80_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.097776007604203,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.95880271830276,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1499.3328022812607,
+     "result_sha256": "16a6795cc4de25c7cc0171fdafff6326d7e195e2485a669fc089696e851ecb20"
+    },
+    {
+     "id": "threshold_smt90_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.979822900680988,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9428690287316785,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1463.9468702042964,
+     "result_sha256": "ca13b4d41b0c4d47168c2575279d51e37b3a0ee21a3ac4e477019047b52e01d3"
+    },
+    {
+     "id": "threshold_smt100_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.906816044905421,
+     "irrigation_gross_mm": 99.99999999999999,
+     "cap_reached": true,
+     "ratio": 0.9330069012571911,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1442.0448134716262,
+     "result_sha256": "c57f4f5c9827f59f3193bd2e10cc553e7169aadb310b41bbfbac2ebc34e97737"
+    },
+    {
+     "id": "schedule_every5d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.900728155132882,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9321845189706292,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1440.2184465398645,
+     "result_sha256": "44b376985e77f4440f13f3a54ca1fcee1462b45d75b79dc6555672e2361edcae"
+    },
+    {
+     "id": "schedule_every5d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.73980235360041,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9104458650895996,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1391.940706080123,
+     "result_sha256": "4dbcd82542c5b2c7160aa0b997d3ca396380d7bfe6a1eb6ddc0d3c1f9599d00a"
+    },
+    {
+     "id": "schedule_every5d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.691895338209543,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9039743483027461,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1377.5686014628627,
+     "result_sha256": "4283563eb76283faac153e90b08ae0418f1ede93d157c12588362c8102793861"
+    },
+    {
+     "id": "schedule_every5d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.642828314608623,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.8973461318646414,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1362.848494382587,
+     "result_sha256": "c79b09a0bcd7acf3d537e6bc7455e343af86bfda606e9d3f9979d31eacf52fd1"
+    },
+    {
+     "id": "schedule_every7d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.922858978776073,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9351740601796836,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1446.8576936328218,
+     "result_sha256": "c4b7a2e0d855e1c099b0bd8195c0d3cb24de4b54f0766760fa75d3a7ad77590a"
+    },
+    {
+     "id": "schedule_every7d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.858194834418702,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9264389074614032,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1427.4584503256106,
+     "result_sha256": "8adee545fe3ec3290f3319b0f4d61a0c98805f2b62805d1b287758fa5978c40a"
+    },
+    {
+     "id": "schedule_every7d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.738586700999993,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9102816487186485,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1391.5760102999977,
+     "result_sha256": "817e488c781ef4ed0039c81dd6d0ca052f4bc7640a9f95781d440281b7151edc"
+    },
+    {
+     "id": "schedule_every7d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.727448984842862,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9087771108865584,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1388.2346954528584,
+     "result_sha256": "7c58112d1ec20daa7d411009d14f9259eb7eba9e6ff8bfe92bb915e789746566"
+    },
+    {
+     "id": "schedule_every10d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.473184956393567,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8744298672735434,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1315.95548691807,
+     "result_sha256": "99c8a2dff24566463b48681ca02d0a37a77c0362e06fd5ba69aa5ac992f26b05"
+    },
+    {
+     "id": "schedule_every10d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.975844855813003,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9423316547389141,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1462.7534567439006,
+     "result_sha256": "f3c36143128be88bf1c74f11e4ff8c92fb898b3377a734219247612c7ca08306"
+    },
+    {
+     "id": "schedule_every10d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.8253109312225275,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9219967870367635,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1417.5932793667582,
+     "result_sha256": "85e843561133ddd80994d5309bdd05b055202b5137cc49a998b01ba526534209"
+    },
+    {
+     "id": "schedule_every10d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.727448984842862,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9087771108865584,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1388.2346954528584,
+     "result_sha256": "1e0fb034869fc0833b2b0d14fb954a69f5b197aeba680686970b861bfcd3baf1"
+    },
+    {
+     "id": "schedule_every14d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 5.914481853489416,
+     "irrigation_gross_mm": 60.0,
+     "cap_reached": false,
+     "ratio": 0.7989574864580911,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1160.344556046825,
+     "result_sha256": "241bc13df4d6e8389000c85cf0230796403fc6d813002a4bd04dc84cdbdfe665"
+    },
+    {
+     "id": "schedule_every14d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.586476841862836,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8897338959767886,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1349.9430525588505,
+     "result_sha256": "5860aa01ac0d3ef5a5c8c79e52d705b5fd4919904c8c3dc07eabd0af26d7bfe8"
+    },
+    {
+     "id": "schedule_every14d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.975684290563086,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9423099647901301,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1462.7052871689257,
+     "result_sha256": "7b3ec7df700791427469e472ba11dfe64db3d81ec59d26e995272d3f39506335"
+    },
+    {
+     "id": "schedule_every14d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.846276359553046,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": true,
+     "ratio": 0.9248289008780775,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1423.8829078659137,
+     "result_sha256": "7224d921b23bfe4e224291b9214899e958b94fd0497cdf1d76c12866dc34d191"
+    }
+   ],
+   "request": {
+    "context": {
+     "weather_scenario": "drought",
+     "engine_crop": "PaddyRice",
+     "planting_date": null,
+     "initial_conditions": {
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ],
+      "initial_ponding_mm": 40.0
+     }
+    },
+    "yield_retention_target": 0.95,
+    "season_water_budget_mm": 100.0,
+    "search": {
+     "include_rainfed": true,
+     "threshold": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     },
+     "schedule": {
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "last_day_after_planting": 95,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ]
+     }
+    },
+    "user_strategy": null,
+    "economics": null,
+    "water_cost": null
+   },
+   "performance": {
+    "first_call": {
+     "engine_executions": 36,
+     "cache_hits": 3,
+     "cache_misses": 36,
+     "cache_hit_rate": 0.07692307692307693,
+     "wall_seconds": 5.614734900000258
+    },
+    "first_call_wall_s": 5.64,
+    "repeat_call": {
+     "engine_executions": 0,
+     "cache_hits": 39,
+     "cache_misses": 0,
+     "cache_hit_rate": 1.0,
+     "wall_seconds": 0.1996205999994345
+    },
+    "repeat_call_wall_s": 0.227,
+    "repeat_identical_report": true
+   }
+  },
+  "challenge_C": {
+   "optimization_id": "opt_71c06ffd66285b48ac7f",
+   "report_sha256": "71c06ffd66285b48ac7fd4230b0ca860019b2494678e8ca494ea00bcb22d6788",
+   "status": "FEASIBLE_STRATEGY_FOUND",
+   "objective": "minimize I_total subject to Y_candidate >= 0.85 x Y_baseline and I_total <= 300 mm",
+   "engine": "AquaCrop-OSPy 3.1.0",
+   "weather_series_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+   "baseline_yield_t_ha": 7.402749149656611,
+   "yield_threshold_t_ha": 6.292336777208119,
+   "baseline": {
+    "strategy_id": "reference_full_irrigation",
+    "name": "Full-irrigation reference (100 % TAW targets, no seasonal cap)",
+    "weather": "drought",
+    "yield_t_ha": 7.402749149656611,
+    "irrigation_gross_mm": 197.95912393220308,
+    "events": 38,
+    "water_productivity_kg_m3": 1.0560584326863045,
+    "mean_ponded_mm": 29.3981284854975,
+    "net_profit_usd": 1551.641095324102,
+    "input_sha256": "f88e1c0020aef9930dc14ecd81777e29b490149c974473e822402820b96106f5",
+    "result_sha256": "ac40a103a7d94bd6e9c02c02f6f91878ed5730918b6ee47f63769650d924eed7"
+   },
+   "normal_reference": {
+    "strategy_id": "rainfed",
+    "name": "Rainfed (no irrigation)",
+    "weather": "normal",
+    "yield_t_ha": 7.322825156003448,
+    "irrigation_gross_mm": 0.0,
+    "events": 0,
+    "water_productivity_kg_m3": 0.815459371492589,
+    "mean_ponded_mm": 79.48366956404683,
+    "net_profit_usd": 1606.8475468010347,
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+   },
+   "selected": {
+    "strategy_id": "threshold_smt10_d25",
+    "name": "Threshold 10 % TAW (all stages), max 25 mm per event",
+    "weather": "drought",
+    "yield_t_ha": 6.328628444568492,
+    "irrigation_gross_mm": 50.0,
+    "events": 2,
+    "water_productivity_kg_m3": 1.1443760523251405,
+    "mean_ponded_mm": 17.83804081811417,
+    "net_profit_usd": 1288.5885333705476,
+    "input_sha256": "a83577891011eff75b1fdcb63437412498422a587caf756f663ad359ad20fb39",
+    "result_sha256": "95a4f4f0850f5ef997e1fc44317997994c988cfabc221cf437bc163d31bb6108"
+   },
+   "search": {
+    "candidate_count": 37,
+    "evaluated_count": 37,
+    "failed_count": 0,
+    "feasible_count": 34,
+    "max_candidates": 100,
+    "families": [
+     "rainfed: 1 candidate (no irrigation)",
+     "threshold_uniform: soil-moisture target 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 % TAW (same in all 4 growth stages) x max depth per event 15, 25 mm = 20 candidates; seasonal cap = budget",
+     "schedule_interval: one event every 5, 7, 10, 14 days from day 15 to day 95 after planting x depth 10, 15, 20, 25 mm = 16 candidates; seasonal cap = budget"
+    ],
+    "budget_applied_as_engine_cap": true,
+    "notes": [
+     "Generated candidates receive the budget as their engine seasonal cap (water availability). The visitor's strategy keeps its own cap; the budget constraint is checked for every candidate on the irrigation the engine actually applied."
+    ]
+   },
+   "pareto_frontier": [
+    "rainfed",
+    "threshold_smt10_d15",
+    "threshold_smt10_d25",
+    "threshold_smt20_d15",
+    "threshold_smt30_d25",
+    "threshold_smt40_d15",
+    "threshold_smt50_d15",
+    "schedule_every7d_15mm",
+    "schedule_every10d_25mm"
+   ],
+   "explanation": [
+    "37 candidates were executed by the engine; 34 met both constraints (yield >= 85 % of the baseline, irrigation <= 300 mm). Baseline (full-irrigation reference): 7.403 t/ha with 198.0 mm.",
+    "Selected: Threshold 10 % TAW (all stages), max 25 mm per event. It uses 50.0 mm, the least irrigation among the 34 feasible candidates.",
+    "Its simulated yield is 6.329 t/ha = 85.5 % of the baseline (target >= 85 %), and it stays within the 300 mm budget.",
+    "Compared with the full-irrigation reference it uses 148.0 mm less simulated irrigation, with a simulated yield difference of -1.074 t/ha (model differences, not measured savings).",
+    "Why not less water: the next cheaper candidate, Threshold 10 % TAW (all stages), max 15 mm per event (45.0 mm), was rejected because yield 6.143 t/ha is 83.0 % of the baseline, below the 85 % target.",
+    "On the Pareto frontier.",
+    "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy."
+   ],
+   "candidates": [
+    {
+     "id": "rainfed",
+     "status": "EVALUATED",
+     "yield_t_ha": 3.4925714451403613,
+     "irrigation_gross_mm": 0.0,
+     "cap_reached": false,
+     "ratio": 0.471793839630831,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 457.7714335421083,
+     "result_sha256": "b096bcfed4c52e119c5f2ef49618b62293b01615901870e8425041d4d4736dcd"
+    },
+    {
+     "id": "threshold_smt10_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.1427533740521785,
+     "irrigation_gross_mm": 45.0,
+     "cap_reached": false,
+     "ratio": 0.8297935334384687,
+     "feasible": false,
+     "pareto": true,
+     "profit_usd": 1234.8260122156535,
+     "result_sha256": "93ee8f8e8b849e080e4f41181b5e572ed3abdcba25123d3eff85de0144f3859c"
+    },
+    {
+     "id": "threshold_smt20_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.795829731060099,
+     "irrigation_gross_mm": 75.0,
+     "cap_reached": false,
+     "ratio": 0.9180143205818794,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1418.7489193180297,
+     "result_sha256": "62d0d5835f9c2b9f9cd29ba20fe8914e104fafabf1617247d766acf337eb0b3b"
+    },
+    {
+     "id": "threshold_smt30_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.239793387208626,
+     "irrigation_gross_mm": 105.0,
+     "cap_reached": false,
+     "ratio": 0.9779871289498518,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1539.9380161625877,
+     "result_sha256": "57fa0d8fb05c96ea8e286b51f6be586b559d8caa1e368d151a613b1475e635b9"
+    },
+    {
+     "id": "threshold_smt40_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4426303291258025,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 1.0053873471413037,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1594.789098737741,
+     "result_sha256": "1261277aba9abb2112f7c89a66913ac88b132eb0f96390c257dff827ef7dbdca"
+    },
+    {
+     "id": "threshold_smt50_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.447237793361843,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 1.006009746218038,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1590.171338008553,
+     "result_sha256": "61387be3e0375afaa00cfc760654503cea373435b5173a9cdfbb0203a8f59879"
+    },
+    {
+     "id": "threshold_smt60_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.387051686362124,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 0.9978795089530739,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1572.1155059086373,
+     "result_sha256": "2de0dc3071a032ddbd2e20de8eb63827cdbf9a006b52a30d9ca2d05ed29a25e9"
+    },
+    {
+     "id": "threshold_smt70_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.395851261700696,
+     "irrigation_gross_mm": 165.0,
+     "cap_reached": false,
+     "ratio": 0.9990681991491993,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1562.7553785102086,
+     "result_sha256": "760abbd6b0bd778f2c314edec96e1d0dc7ddb7a47a7b44b7608dca17da605a9e"
+    },
+    {
+     "id": "threshold_smt80_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.403770373367946,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 1.0001379519541578,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1559.1311120103837,
+     "result_sha256": "65869902a2f778c9d3ab3ab4bf613b5a9430f016a27dde5ed38b6345ebf61523"
+    },
+    {
+     "id": "threshold_smt90_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.404364845325147,
+     "irrigation_gross_mm": 186.078357681812,
+     "cap_reached": false,
+     "ratio": 1.0002182561688735,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.8781105248195,
+     "result_sha256": "288ae9ee3e045faf645eb8051dfb5fe46cd1ea8f79bf05c61d0b19a37035fef1"
+    },
+    {
+     "id": "threshold_smt100_d15",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402749149656611,
+     "irrigation_gross_mm": 197.95912393220308,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1551.641095324102,
+     "result_sha256": "41e86722d49b2077023106dc53511828aca5d05bf5d2af3d6fe1907193505d66"
+    },
+    {
+     "id": "threshold_smt10_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.328628444568492,
+     "irrigation_gross_mm": 50.0,
+     "cap_reached": false,
+     "ratio": 0.8549024580769506,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1288.5885333705476,
+     "result_sha256": "95a4f4f0850f5ef997e1fc44317997994c988cfabc221cf437bc163d31bb6108"
+    },
+    {
+     "id": "threshold_smt20_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.942520641888839,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": false,
+     "ratio": 0.9378300549615246,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1452.7561925666519,
+     "result_sha256": "09868e4b213df82298d7d212ca81b290b14f440d3b9866cfdedc534ac1d90308"
+    },
+    {
+     "id": "threshold_smt30_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.278999615449597,
+     "irrigation_gross_mm": 100.0,
+     "cap_reached": false,
+     "ratio": 0.9832833003381245,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1553.6998846348788,
+     "result_sha256": "28059bb1bc55d836fde786d2d67bf7ef0d15153a469930165c7942d4a31b051b"
+    },
+    {
+     "id": "threshold_smt40_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.40086934816524,
+     "irrigation_gross_mm": 125.0,
+     "cap_reached": false,
+     "ratio": 0.9997460671092093,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1580.2608044495719,
+     "result_sha256": "9b51468be86d0b819105df41aa595a3fc3108b77b1bd3f87d59c6b1cb2d838c7"
+    },
+    {
+     "id": "threshold_smt50_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.429640222726699,
+     "irrigation_gross_mm": 125.0,
+     "cap_reached": false,
+     "ratio": 1.0036325792656822,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1588.8920668180094,
+     "result_sha256": "3d3fec4f6cd1d4cb3cdebdbf6a00ae44f22094989a8a765dd4314e46e69b9db6"
+    },
+    {
+     "id": "threshold_smt60_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.372084295725513,
+     "irrigation_gross_mm": 150.0,
+     "cap_reached": false,
+     "ratio": 0.9958576397347572,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1561.6252887176538,
+     "result_sha256": "1579c196085b0065c8d4ec5cd6ed1009dc06eebe5d6fa1e4cb3c8a0cdfe4e7f5"
+    },
+    {
+     "id": "threshold_smt70_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.395386293852455,
+     "irrigation_gross_mm": 175.0,
+     "cap_reached": false,
+     "ratio": 0.999005388990589,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1558.6158881557362,
+     "result_sha256": "f189d798c87afc887b79ce148385b88f446acf2edd785a26cdcc3211a85a09ef"
+    },
+    {
+     "id": "threshold_smt80_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4003683495662775,
+     "irrigation_gross_mm": 183.94593976855148,
+     "cap_reached": false,
+     "ratio": 0.9996783897384334,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.5321289624626,
+     "result_sha256": "be699375c42357a62b395a23dac58bf31a2c4e88e2727868024c55a37b69d81c"
+    },
+    {
+     "id": "threshold_smt90_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.404364845325147,
+     "irrigation_gross_mm": 186.078357681812,
+     "cap_reached": false,
+     "ratio": 1.0002182561688735,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1556.8781105248195,
+     "result_sha256": "4ac747837fff580959c97f575db1cff8267251b4a2de7c9880bfe5f499466a3a"
+    },
+    {
+     "id": "threshold_smt100_d25",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.402749149656611,
+     "irrigation_gross_mm": 197.95912393220308,
+     "cap_reached": false,
+     "ratio": 1.0,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1551.641095324102,
+     "result_sha256": "8f658ab75b05734b907807e2104085f95d2244c72f2c56f95bda5f568b489f59"
+    },
+    {
+     "id": "schedule_every5d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.393925292661987,
+     "irrigation_gross_mm": 170.0,
+     "cap_reached": false,
+     "ratio": 0.998808029717577,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1560.177587798596,
+     "result_sha256": "21938c6cb4acbf593531217597c8d5162d66cd7831b6304a2af277255d59b4ae"
+    },
+    {
+     "id": "schedule_every5d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.429473721788254,
+     "irrigation_gross_mm": 255.0,
+     "cap_reached": false,
+     "ratio": 1.003610087494709,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1536.8421165364762,
+     "result_sha256": "8102ce103beae348d0368d0073ec33dc0cb8e9561f7337c52531bb6299c74c8e"
+    },
+    {
+     "id": "schedule_every5d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.397001731666979,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.9992236103272663,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1509.1005195000935,
+     "result_sha256": "9a2771a18767c07894f128e7d6ec6093370bb7a1fb3a2bd1eb0306b41faa8111"
+    },
+    {
+     "id": "schedule_every5d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.399418347384254,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.9995500587410135,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1509.825504215276,
+     "result_sha256": "0dccb917f32a94b2b3ff67dc78977e13e5e6598346598553d5e15e10b075c6e8"
+    },
+    {
+     "id": "schedule_every7d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.92285897786234,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.935174060056252,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1438.857693358702,
+     "result_sha256": "5505c6c42659b3a4cfae801453f56d590821f814e86ee9382ea45c1c7d00a7b0"
+    },
+    {
+     "id": "schedule_every7d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.4729863506253364,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 1.009487988792918,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1579.8959051876009,
+     "result_sha256": "acfe8f1978bbd5852f7dcac20d7343cbc1cd3e041175dbe65b8ef33d3db2d88d"
+    },
+    {
+     "id": "schedule_every7d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.443468512802293,
+     "irrigation_gross_mm": 240.0,
+     "cap_reached": false,
+     "ratio": 1.0055005731414757,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1547.0405538406876,
+     "result_sha256": "e4880897775b2bb0306ba8bbc87d240a7005825ac33d34dc8d395f8bf1510d3d"
+    },
+    {
+     "id": "schedule_every7d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.396156598532602,
+     "irrigation_gross_mm": 300.0,
+     "cap_reached": true,
+     "ratio": 0.9991094455599222,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1508.8469795597803,
+     "result_sha256": "055cd3638a5ef6735764afa7fa1985bd61fd0175d9bd94d360f8bc248ace5ac0"
+    },
+    {
+     "id": "schedule_every10d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.473184956393567,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8744298672735434,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1315.95548691807,
+     "result_sha256": "e29aea8689de3fb71e4eb29c4bd2077ee5eb8f14c388ed406e3d1727f2d6196d"
+    },
+    {
+     "id": "schedule_every10d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.980607301648888,
+     "irrigation_gross_mm": 135.0,
+     "cap_reached": false,
+     "ratio": 0.9429749894973404,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1450.1821904946664,
+     "result_sha256": "1c468a701b4306803e63b9a16f15f6277412f6fc95fa3f9b0d6df9e077ae4ba7"
+    },
+    {
+     "id": "schedule_every10d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.354049166143964,
+     "irrigation_gross_mm": 180.0,
+     "cap_reached": false,
+     "ratio": 0.99342136515393,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1544.214749843189,
+     "result_sha256": "709d20e168b7c0d4158ca7b5306e8974cd88244bf96fbae86a6df8aeb9ef5edd"
+    },
+    {
+     "id": "schedule_every10d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.510914381301819,
+     "irrigation_gross_mm": 225.0,
+     "cap_reached": false,
+     "ratio": 1.0146114949268847,
+     "feasible": true,
+     "pareto": true,
+     "profit_usd": 1573.2743143905454,
+     "result_sha256": "48adbbd5482fffc68d2b5a2200e355f4c5c7e68f048b235d4d677bc65ceef2c0"
+    },
+    {
+     "id": "schedule_every14d_10mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 5.914481853489416,
+     "irrigation_gross_mm": 60.0,
+     "cap_reached": false,
+     "ratio": 0.7989574864580911,
+     "feasible": false,
+     "pareto": false,
+     "profit_usd": 1160.344556046825,
+     "result_sha256": "a1f7d1e0a42122a5bb8cbf3dac7d4d7b7f6452bd4c26784d69db732458607d6c"
+    },
+    {
+     "id": "schedule_every14d_15mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.586476841862836,
+     "irrigation_gross_mm": 90.0,
+     "cap_reached": false,
+     "ratio": 0.8897338959767886,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1349.9430525588505,
+     "result_sha256": "117979f8a2dfd2bd83512f31608fb0f2279800cb95905e82b99a6b6da3dbcd22"
+    },
+    {
+     "id": "schedule_every14d_20mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 6.975684289010443,
+     "irrigation_gross_mm": 120.0,
+     "cap_reached": false,
+     "ratio": 0.9423099645803914,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1454.705286703133,
+     "result_sha256": "c0ed68653dd7e033414f23b854428769019a2063e891b9a993f70e36c4761993"
+    },
+    {
+     "id": "schedule_every14d_25mm",
+     "status": "EVALUATED",
+     "yield_t_ha": 7.307365462129582,
+     "irrigation_gross_mm": 150.0,
+     "cap_reached": false,
+     "ratio": 0.987115099323411,
+     "feasible": true,
+     "pareto": false,
+     "profit_usd": 1542.2096386388744,
+     "result_sha256": "6066f4180327b39b29430fc37fc57e1def0e9f7d458299faab97833f6cc36ec3"
+    }
+   ],
+   "request": {
+    "context": {
+     "weather_scenario": "drought",
+     "engine_crop": "PaddyRice",
+     "planting_date": null,
+     "initial_conditions": {
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ],
+      "initial_ponding_mm": 40.0
+     }
+    },
+    "yield_retention_target": 0.85,
+    "season_water_budget_mm": 300.0,
+    "search": {
+     "include_rainfed": true,
+     "threshold": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     },
+     "schedule": {
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "last_day_after_planting": 95,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ]
+     }
+    },
+    "user_strategy": null,
+    "economics": null,
+    "water_cost": null
+   },
+   "performance": {
+    "first_call": {
+     "engine_executions": 36,
+     "cache_hits": 3,
+     "cache_misses": 36,
+     "cache_hit_rate": 0.07692307692307693,
+     "wall_seconds": 5.694278099999792
+    },
+    "first_call_wall_s": 5.723,
+    "repeat_call": {
+     "engine_executions": 0,
+     "cache_hits": 39,
+     "cache_misses": 0,
+     "cache_hit_rate": 1.0,
+     "wall_seconds": 0.177870399999847
+    },
+    "repeat_call_wall_s": 0.2,
+    "repeat_identical_report": true
+   }
+  }
+ }
+}

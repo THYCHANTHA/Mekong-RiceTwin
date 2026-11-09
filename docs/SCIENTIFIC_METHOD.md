@@ -247,3 +247,18 @@ Detailed: `docs/scenarios/SCENARIO_METHODOLOGY.md`, `METRIC_DEFINITIONS.md`, `EC
 4. **Time series joined on calendar date** (never by array position); missing records are null, never zero; cumulative water use are running sums.
 5. **Findings (model behaviour, PROVISIONAL):** DROUGHT lowers dry yield by 52.3 % (3.493 vs 7.323 t/ha); EXCESS WATER changes it by +0.9 % because the engine has no validated waterlogging response, so surplus water shows up only as runoff (1,070 vs 188 mm), percolation and ponding. These reproduce the Day 4 results exactly (same hashes).
 6. **Limits unchanged:** potential-level uncalibrated yields, one field-average result, OSPy mirrors FAO 7.1 (cross-check with 7.3 blocked), no flood damage simulated or claimed.
+
+## Day 9 - Irrigation strategies and constrained search (gate G8)
+
+1. **Engine facts used** (source-verified, `docs/decision/irrigation_capabilities.md`): threshold irrigation triggers on root-zone depletion `Dr/TAW > 1 - SMT/100` and refills
+   to field capacity (x `(200 - AppEff)/100`, capped by `MaxIrr`); the seasonal cap truncates the day that would exceed it; scheduled depths are applied only in the growing
+   season; irrigation x `AppEff/100` enters infiltration and, in a bunded field, the excess above `Ksat` is ponded up to the bund height.
+2. **Experiment design.** Weather = the Day 8 definitions (only rainfall differs between NORMAL / DROUGHT / EXCESS WATER); within a search ONLY the irrigation differs
+   between candidates (checked after each run). The baseline and the NORMAL reference use the same crop, planting, soil and initial conditions.
+3. **Objective, feasibility, selection, Pareto:** `docs/irrigation/OPTIMIZATION_METHOD.md`, `docs/irrigation/PARETO_ANALYSIS.md`. Exhaustive evaluation of a bounded grid;
+   no stochastic element; deterministic report hash (timings excluded).
+4. **Independent checks.** Candidate results reproduced by adapter runs built without the decision service (identical hashes); budget accounting from the daily arrays
+   against the engine season total and the cap; selection against a brute-force rule; the frontier against brute-force dominance; economics against the shared calculator.
+5. **Interpretation limits.** Differences between strategies are model differences under a provisional, uncalibrated model. The model cannot represent ponding targets or
+   waterlogging damage, so strategies that keep the field flooded cannot be distinguished from those that only refill the root zone, and more water can never lower yield.
+   No result is a real-world water saving, a validated recommendation or a farm income.

@@ -159,3 +159,19 @@ connected twin and **relative** scenario behaviour, labelled "uncalibrated"; nev
 AquaCrop-OSPy 3.1.0: wheel metadata says MIT, the wheel's LICENSE file is Apache-2.0. Used as an unmodified pip dependency; **no AquaCrop-OSPy source is copied or redistributed**. The bundled
 Windows AquaCrop 6.1 reference output and climate file are read from the installed package at test time and are not copied; only derived comparison numbers appear in docs/evidence. FAO AquaCrop
 7.3 was not used on Day 4 (oracle comparison is Day 5; nothing from `reference/` is committed).
+
+## Day 9 update (2026-11-09) - irrigation decisions (gate G8)
+
+| Id | Assumption / rule | Type | Where |
+|---|---|---|---|
+| D9-1 | Supported strategies = engine methods that apply water to the field and that `OspyAdapter` exposes: rainfed (0), threshold (1), schedule (3). Net (4) and constant depth (5) excluded; fixed interval (2) not exposed (covered by interval schedules) | design decision from source inspection | `docs/decision/irrigation_capabilities.md` |
+| D9-2 | Decision variable = seasonal GROSS irrigation (sum of `IrrDay`); the budget and the engine caps count gross | definition | `docs/irrigation/OPTIMIZATION_METHOD.md` |
+| D9-3 | Y_baseline = full-irrigation reference (SMT 100 % in all 4 stages, 25 mm per event, no cap) under the same weather | definition (engine defaults, not tuned) | idem |
+| D9-4 | I_budget is passed to generated candidates as the engine seasonal cap (water availability); the visitor's strategy keeps its own cap and is checked afterwards | design decision: the budget becomes part of the strategy | idem |
+| D9-5 | Irrigation compared at 1e-6 mm resolution (engine floating-point noise at the cap) | numerical rule | `decision/optimizer.py` |
+| D9-6 | Default search grid: thresholds 10-100 % step 10 x {15, 25} mm; schedules every {5, 7, 10, 14} days on days 15-95 x {10, 15, 20, 25} mm; at most 100 candidates | bounded grid, not a claim of completeness | idem |
+| D9-7 | Water cost 0.40 USD per mm per ha (= 0.04 USD/m3) | **ILLUSTRATIVE PLACEHOLDER**, not market data; editable | `scenarios/economics.py` |
+| D9-8 | Initial conditions of every candidate = the context's (default: both layers saturated, 40 mm ponding, the Day 4 synthetic baseline) | synthetic assumption (unchanged) | Day 4 |
+| D9-9 | Challenge configurations (A: DROUGHT, 95 %, 500 mm; B: DROUGHT, 95 %, 100 mm; C: DROUGHT, 85 %, 300 mm) | experiment settings, not advice | `decision/capabilities.py` |
+
+Unchanged, and decisive for every Day 9 number: PROVISIONAL calibration status (ADR-002), potential-level yields, no waterlogging response, no ponding-depth irrigation rule.

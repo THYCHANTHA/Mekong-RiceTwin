@@ -302,3 +302,33 @@ Full design: `docs/scenarios/SCENARIO_DESIGN.md`. Methodology, metrics and econo
 * **Front end `frontend/src/lab/`:** `ScenarioLab` owns ONE `SimulationProvider` for the active scenario; the `ScenarioSelector` swaps its `result` in place, the selected calendar date is kept (`sim/retarget.ts`), and the charts, KPIs, the single 3D farm, the date display and the plot inspector read the same selected state. No second scene or geometry is created. Charts are small SVG components (no chart library); all geometry comes from pure, tested functions (`chartMath.ts`).
 * **Contracts:** a fifth exported JSON Schema (`simulation_comparison.schema.json`) is checked against `contracts/comparisonApi.ts` by tests and by the gate.
 * **Safety unchanged:** scientific execution is local-only and can be disabled; a failed scenario fails the comparison with a stable error code and no data; nothing synthetic is ever substituted.
+
+## Day 9 - Smart Farm Decision Lab (gate G8)
+
+```
+browser /?view=decision  (frontend/src/decision/*)                      server (backend/src/ricetwin)
+  DecisionLab -- controls (strategy, schedule, budget, target, challenges)
+      |  POST /api/decisions/optimize  ------------------------------->  api/decisions.py (local-only) -> decision/service.py DecisionService
+      |  POST /api/decisions/evaluate  (inspect one candidate in full)        |  strategies.py   strategy -> IrrigationSpec, bounded candidate grid
+      |  POST /api/decisions/export/{kind}                                    |  optimizer.py    outcome/budget accounting, feasibility, selection, Pareto
+      |  GET  /api/decisions/capabilities                                     |  exports.py      5 downloads;  capabilities.py  methods + 3 challenges
+      v                                                                       v
+  api/decisions.ts (schema + consistency + provenance checks;      SimulationService.scenario_inputs(irrigation=..., initial_ponding_mm=..., initial_water=...)
+  a re-evaluated candidate must reproduce its recorded hash)        SimulationService.run_prepared (same single engine worker, 120 s limit, verify_provenance)
+      v                                                                       v
+  ONE SimulationProvider(active strategy's SimulationResult)        OspyAdapter (unchanged since Day 4) -> AquaCrop-OSPy 3.1.0
+   |- FarmScene (existing) + IrrigationInflow marker                scenarios/definitions.py (Day 8 weather, re-checked by hash)
+   |- SimulationTimeline (+ irrigation-day ticks)                   scenarios/metrics.py (deltas vs NORMAL); scenarios/economics.py (ONE calculator,
+   |- StrategyInspector, ParetoChart, OptimizationResults             + optional per-mm water cost; Day 8 output unchanged)
+   `- IrrigationComparison (vs NORMAL, editable shared economics), DecisionExports
+```
+
+* **Contracts:** Pydantic `decision/models.py` is the single source; JSON Schemas exported to `frontend/src/contracts/decision_{report,evaluation,capabilities}.schema.json`
+  by `backend/scripts/export_contract_schema.py`; TypeScript `decisionApi.ts` is checked by `decisionContractParity.test.ts` (field names, and every shared definition
+  identical in every schema). Every executed strategy carries the existing `SimulationResult`; metrics and economics reuse the Day 8 types.
+* **Changes to earlier layers (backward compatible; earlier tests and recorded hashes unchanged):** `SimulationService.scenario_inputs` gained optional keyword arguments;
+  new `validate_prepared` / `run_prepared`; `_compute` accepts a prepared engine request. `economics.evaluate` gained optional `irrigation_mm` and `water_cost`
+  (without them the Day 8 output is identical). Scene state gained `irrigationGrossMm`, `irrigationToFieldMm`, `irrigationActive`; the farm test hook gained
+  `irrigationInflowVisible`, `irrigationMm`; the timeline marks irrigation days (none for rainfed results). `crop_engine/` and `OspyAdapter` unchanged.
+* **Evidence redirection:** the Day 7/8 browser performance tests now write to `docs/evidence/day09/` so the gate cannot overwrite committed Day 8 evidence.
+* Gate `scripts/test-all.ps1`: 16 steps (new: the decision-lab backend step).

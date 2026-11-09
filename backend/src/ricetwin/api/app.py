@@ -1,4 +1,5 @@
-"""FastAPI application factory. Day 2: health. Day 7: the simulation API (synthetic demonstration + local scientific simulation)."""
+"""FastAPI application factory. Day 2: health. Day 7: the simulation API (synthetic demonstration + local scientific simulation).
+Day 8: scenario comparisons. Day 9: the smart irrigation decision lab."""
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -6,7 +7,9 @@ from pydantic import BaseModel
 
 from ricetwin.api.simulation_service import ApiError, SimulationService
 from ricetwin.api.comparisons import router as comparisons_router
+from ricetwin.api.decisions import router as decisions_router
 from ricetwin.api.simulations import router as simulations_router
+from ricetwin.decision.service import DecisionService
 from ricetwin.scenarios.service import ComparisonService
 
 SERVICE_NAME = "mekong-rice-twin-api"
@@ -25,6 +28,7 @@ def create_app(service: SimulationService | None = None) -> FastAPI:
     app = FastAPI(title="Mekong RiceTwin API", version="0.7.0")
     app.state.simulation_service = service or SimulationService()
     app.state.comparison_service = ComparisonService(app.state.simulation_service)
+    app.state.decision_service = DecisionService(app.state.simulation_service)
 
     @app.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
@@ -41,6 +45,7 @@ def create_app(service: SimulationService | None = None) -> FastAPI:
 
     app.include_router(simulations_router)
     app.include_router(comparisons_router)
+    app.include_router(decisions_router)
     return app
 
 

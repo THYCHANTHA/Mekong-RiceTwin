@@ -346,3 +346,34 @@ Everything below was executed. Evidence: `docs/evidence/day08/` (`test-all_final
 Defects found by the Day 8 tests and fixed: (a) a fast click on a chart read stale hover state (found only by the real-browser test; the date is now computed from the click's own position); (b) the browser's built-in constraint validation blocked the economics form before its own message could show (`noValidate`); (c) the gate's farm performance test overwrote the committed Day 7 evidence again (now writes to `day08`, Day 7 files restored from Git).
 
 **What this does NOT show:** no comparison with observations; potential-level yields (about twice the national mean); no waterlogging response (so EXCESS WATER cannot lose yield: this is stated on screen and in every export); FAO 7.3 cross-check still blocked pending written permission (not in the repository); OSPy licensing unresolved (local execution only); economics are illustrative placeholders; one field-average result per scenario; measurements from one machine and one GPU.
+
+## Day 9 - Smart Farm Decision Lab (gate G8)
+
+Everything below was executed. Evidence: `docs/evidence/day09/` (`test-all_final.txt`, `test-all_gate1_failed_swiftshader_race.txt`, `mutation_checks.txt`, `mutation_checks_run1.txt`,
+`decision_summary.json`, `exports/`, `perf_*.json`, source-hash snapshots, `evidence_hashes.txt`); documents `docs/decision/`, `docs/irrigation/`. Model status unchanged: **PROVISIONAL**.
+
+| # | Check | Result |
+|---|---|---|
+| D9-1 | Installed engine inspected (source + probe runs): methods 0/1/3 supported in the lab; 2 not exposed by the adapter; 4/5 excluded with reasons; no ponding-target rule | documented (`irrigation_capabilities.md`) |
+| D9-2 | Rainfed, threshold and fixed-schedule strategies executed by the REAL AquaCrop-OSPy 3.1.0 adapter; candidate results equal independent adapter runs built without the decision service (identical input and result hashes) | PASS |
+| D9-3 | NORMAL reference of the lab = the Day 8 NORMAL result (hash `034c84e04ac0...`) | PASS |
+| D9-4 | Contracts: unsupported methods and unknown settings rejected (`extra="forbid"`); schedule order, duplicates, depth limit, pre-planting dates; threshold ranges; rainfed with irrigation settings rejected; search ranges canonical and bounded; > 100 candidates refused (117 tested); invalid configurations execute NOTHING | PASS |
+| D9-5 | Budget: every generated irrigated candidate carries the budget as engine cap; applied gross irrigation <= budget (1e-6 mm); daily sum = engine season total; over-cap and inconsistent results refused; a visitor schedule above the budget reported infeasible; budget 0 -> rainfed only | PASS |
+| D9-6 | Feasibility boundaries (>= and <=), selection vs brute force (200 random sets + real report), tie-breaks, NO_FEASIBLE_STRATEGY (nothing selected, nothing relaxed), BASELINE_YIELD_ZERO (provoked self-consistent zero-yield results), FAILED candidates recorded, integrity failures abort | PASS |
+| D9-7 | Determinism and cache: a fresh service reproduces `report_sha256`; a repeat request executes 0 runs (hit rate 1.0); every distinct input executed exactly once; cache key changes with engine version, input and weather | PASS |
+| D9-8 | Pareto: flags equal brute-force dominance; listed dominators really dominate; ties kept and named; 3-objective frontier = 2-objective frontier (randomised test, stated in the report); selected always on the frontier | PASS |
+| D9-9 | Economics: the Day 8 calculator, extended with an optional per-mm water cost (Day 8 output unchanged, recorded Day 8 hashes still match); same assumptions for all strategies; editable; economics-only change re-uses all runs | PASS |
+| D9-10 | Front end: 351 Vitest tests (38 new: contract parity over three schemas, client consistency checks incl. 9 tamper cases, controls -> request, loading, errors, NO_FEASIBLE display, run switching keeps the date and updates water/irrigation from the new result, candidate re-evaluation must reproduce its hash, economics refresh, exports, irrigation scene mapping) | PASS |
+| D9-11 | Browser (both renderers, real engine): open, choose a fixed schedule, budget 150 mm, target 95 %, run; the page's request replayed independently gives the same report; candidate flags and frontier match; the real water mesh height equals the engine's ponding x3 before and after switching to NORMAL and changes; inflow marker and HUD follow the engine's irrigation; the calendar date is kept; an inspected candidate reproduces its recorded hash; the downloaded report and CSV carry hashes and limitations; an impossible target gives NO_FEASIBLE_STRATEGY; API failure shows no data; invalid schedule explained | PASS |
+| D9-12 | Final gate `scripts/test-all.ps1`: 16 steps, exit 0; backend 683, Vitest 351, Playwright 64 | PASS |
+| D9-13 | Mutation: 81 mutants (58 earlier + 23 for the decision lab). Run 1: 80/81; the survivor (integrity errors of a CANDIDATE swallowed as failed candidates) was a real test gap; a test was added and verified to kill it; source restored byte-identical. Run 2 (full suite, final tree): **81/81 caught**, 0 survivors; baseline 670 passed; 26 mutated files byte-identical afterwards | see sentence |
+| D9-14 | Performance (one machine): default search 37 candidates + 2 references = 39 engine runs, 5.5-8.4 s cold on the server, 0.19-0.23 s cached (100 % hits); through the browser API 5.6 s cold / 0.2-0.3 s cached; strategy switch median 22.9 ms (Iris Xe) / 32.4 ms (SwiftShader); one canvas | MEASURED |
+
+Defects found by the Day 9 tests and fixed: (a) floating-point noise at the engine seasonal cap decided selections and frontier membership (irrigation now compared at 1e-6 mm);
+(b) the Markdown report truncated result hashes; (c) the candidate bound could never trigger (raised to a real limit of 100); (d) a duplicated wait-limit line made a Day 7
+mutant ambiguous (made distinct, own mutant added); (e) the mutation survivor above; (f) a browser test read the water mesh one frame early on the software renderer
+(gate attempt 1 failed; the test now waits for the rendered frame; the app was correct). The Day 7/8 performance tests now write to `day09/`, so Day 8 evidence is untouched.
+
+**What this does NOT show:** no comparison with observations or measured irrigation; the selection is the best in a bounded grid, not a global optimum; simulated water
+differences are not real-world savings; no ponding-depth irrigation and no waterlogging response in the engine; economics are illustrative placeholders; FAO 7.3 still blocked
+(written permission not in the repository); OSPy licence unresolved (local only); one machine, one GPU, Chromium only.

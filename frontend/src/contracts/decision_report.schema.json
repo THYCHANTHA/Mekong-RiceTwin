@@ -1,0 +1,3560 @@
+{
+ "$defs": {
+  "AppliedIrrigationEvent": {
+   "additionalProperties": false,
+   "description": "A day on which the ENGINE applied irrigation (from the daily arrays; field average, no spatial detail).",
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "day_after_planting": {
+     "title": "Day After Planting",
+     "type": "integer"
+    },
+    "gross_mm": {
+     "title": "Gross Mm",
+     "type": "number"
+    },
+    "to_field_mm": {
+     "title": "To Field Mm",
+     "type": "number"
+    }
+   },
+   "required": [
+    "date",
+    "day_after_planting",
+    "gross_mm",
+    "to_field_mm"
+   ],
+   "title": "AppliedIrrigationEvent",
+   "type": "object"
+  },
+  "CandidateEvaluation": {
+   "additionalProperties": false,
+   "properties": {
+    "cached": {
+     "title": "Cached",
+     "type": "boolean"
+    },
+    "candidate_id": {
+     "title": "Candidate Id",
+     "type": "string"
+    },
+    "dominated_by": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Dominated By",
+     "type": "array"
+    },
+    "economics": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/EconomicsResult"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "economics_summary": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/EconomicsSummary"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "error_code": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error Code"
+    },
+    "error_message": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error Message"
+    },
+    "feasible": {
+     "title": "Feasible",
+     "type": "boolean"
+    },
+    "index": {
+     "title": "Index",
+     "type": "integer"
+    },
+    "infeasibility_reasons": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Infeasibility Reasons",
+     "type": "array"
+    },
+    "input_sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Input Sha256"
+    },
+    "meets_yield_target": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Meets Yield Target"
+    },
+    "outcome": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/StrategyOutcome"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "pareto_optimal": {
+     "title": "Pareto Optimal",
+     "type": "boolean"
+    },
+    "result_sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Result Sha256"
+    },
+    "simulation_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Simulation Id"
+    },
+    "status": {
+     "enum": [
+      "EVALUATED",
+      "FAILED"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "strategy": {
+     "$ref": "#/$defs/IrrigationStrategy"
+    },
+    "weather_series_sha256": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Weather Series Sha256"
+    },
+    "within_budget": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Within Budget"
+    },
+    "yield_ratio_vs_baseline": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Yield Ratio Vs Baseline"
+    }
+   },
+   "required": [
+    "candidate_id",
+    "index",
+    "strategy",
+    "status",
+    "simulation_id",
+    "input_sha256",
+    "result_sha256",
+    "weather_series_sha256",
+    "cached",
+    "outcome",
+    "yield_ratio_vs_baseline",
+    "meets_yield_target",
+    "within_budget",
+    "feasible",
+    "infeasibility_reasons",
+    "pareto_optimal",
+    "dominated_by",
+    "economics",
+    "economics_summary"
+   ],
+   "title": "CandidateEvaluation",
+   "type": "object"
+  },
+  "Co2Spec": {
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "const": "package_default_mauna_loa",
+     "default": "package_default_mauna_loa",
+     "title": "Source",
+     "type": "string"
+    }
+   },
+   "title": "Co2Spec",
+   "type": "object"
+  },
+  "CostLine": {
+   "additionalProperties": false,
+   "properties": {
+    "item": {
+     "title": "Item",
+     "type": "string"
+    },
+    "usd_per_ha": {
+     "title": "Usd Per Ha",
+     "type": "number"
+    },
+    "usd_total": {
+     "title": "Usd Total",
+     "type": "number"
+    }
+   },
+   "required": [
+    "item",
+    "usd_per_ha",
+    "usd_total"
+   ],
+   "title": "CostLine",
+   "type": "object"
+  },
+  "CropSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "engine_crop": {
+     "default": "PaddyRice",
+     "enum": [
+      "PaddyRice",
+      "PaddyRiceGDD"
+     ],
+     "title": "Engine Crop",
+     "type": "string"
+    },
+    "harvest_date_latest": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Harvest Date Latest"
+    },
+    "planting_date": {
+     "format": "date",
+     "title": "Planting Date",
+     "type": "string"
+    }
+   },
+   "required": [
+    "planting_date"
+   ],
+   "title": "CropSpec",
+   "type": "object"
+  },
+  "DailyCrop": {
+   "additionalProperties": false,
+   "properties": {
+    "biomass_g_m2": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Biomass G M2",
+     "type": "array"
+    },
+    "biomass_no_stress_g_m2": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Biomass No Stress G M2",
+     "type": "array"
+    },
+    "canopy_cover_fraction": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Canopy Cover Fraction",
+     "type": "array"
+    },
+    "canopy_cover_no_stress_fraction": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Canopy Cover No Stress Fraction",
+     "type": "array"
+    },
+    "days_after_planting": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Days After Planting",
+     "type": "array"
+    },
+    "dry_yield_t_ha": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Dry Yield T Ha",
+     "type": "array"
+    },
+    "fresh_yield_t_ha": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Fresh Yield T Ha",
+     "type": "array"
+    },
+    "gdd_c_day": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Gdd C Day",
+     "type": "array"
+    },
+    "gdd_cumulative_c_day": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Gdd Cumulative C Day",
+     "type": "array"
+    },
+    "growing_season": {
+     "items": {
+      "type": "boolean"
+     },
+     "title": "Growing Season",
+     "type": "array"
+    },
+    "harvest_index": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Harvest Index",
+     "type": "array"
+    },
+    "harvest_index_adjusted": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Harvest Index Adjusted",
+     "type": "array"
+    },
+    "root_depth_m": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Root Depth M",
+     "type": "array"
+    },
+    "yield_potential_t_ha": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Yield Potential T Ha",
+     "type": "array"
+    }
+   },
+   "required": [
+    "growing_season",
+    "days_after_planting",
+    "gdd_c_day",
+    "gdd_cumulative_c_day",
+    "root_depth_m",
+    "canopy_cover_fraction",
+    "canopy_cover_no_stress_fraction",
+    "biomass_g_m2",
+    "biomass_no_stress_g_m2",
+    "harvest_index",
+    "harvest_index_adjusted",
+    "dry_yield_t_ha",
+    "fresh_yield_t_ha",
+    "yield_potential_t_ha"
+   ],
+   "title": "DailyCrop",
+   "type": "object"
+  },
+  "DailySeries": {
+   "additionalProperties": false,
+   "properties": {
+    "crop": {
+     "$ref": "#/$defs/DailyCrop"
+    },
+    "dates": {
+     "items": {
+      "format": "date",
+      "type": "string"
+     },
+     "title": "Dates",
+     "type": "array"
+    },
+    "water": {
+     "$ref": "#/$defs/DailyWater"
+    },
+    "weather": {
+     "$ref": "#/$defs/DailyWeatherUsed"
+    }
+   },
+   "required": [
+    "dates",
+    "weather",
+    "crop",
+    "water"
+   ],
+   "title": "DailySeries",
+   "type": "object"
+  },
+  "DailyWater": {
+   "additionalProperties": false,
+   "properties": {
+    "capillary_rise_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Capillary Rise Mm",
+     "type": "array"
+    },
+    "deep_percolation_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Deep Percolation Mm",
+     "type": "array"
+    },
+    "external_input_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "External Input Mm",
+     "type": "array"
+    },
+    "external_output_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "External Output Mm",
+     "type": "array"
+    },
+    "groundwater_inflow_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Groundwater Inflow Mm",
+     "type": "array"
+    },
+    "infiltration_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Infiltration Mm",
+     "type": "array"
+    },
+    "irrigation_reported_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Irrigation Reported Mm",
+     "type": "array"
+    },
+    "irrigation_to_field_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Irrigation To Field Mm",
+     "type": "array"
+    },
+    "ponded_water_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Ponded Water Mm",
+     "type": "array"
+    },
+    "root_zone_water_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Root Zone Water Mm",
+     "type": "array"
+    },
+    "runoff_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Runoff Mm",
+     "type": "array"
+    },
+    "soil_evaporation_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Soil Evaporation Mm",
+     "type": "array"
+    },
+    "soil_evaporation_potential_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Soil Evaporation Potential Mm",
+     "type": "array"
+    },
+    "soil_water_content_m3_m3": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "title": "Soil Water Content M3 M3",
+     "type": "array"
+    },
+    "soil_water_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Soil Water Mm",
+     "type": "array"
+    },
+    "storage_change_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Storage Change Mm",
+     "type": "array"
+    },
+    "tile_drainage_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Tile Drainage Mm",
+     "type": "array"
+    },
+    "total_storage_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Total Storage Mm",
+     "type": "array"
+    },
+    "transpiration_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Transpiration Mm",
+     "type": "array"
+    },
+    "transpiration_potential_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Transpiration Potential Mm",
+     "type": "array"
+    },
+    "water_balance_residual_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Water Balance Residual Mm",
+     "type": "array"
+    }
+   },
+   "required": [
+    "ponded_water_mm",
+    "root_zone_water_mm",
+    "irrigation_reported_mm",
+    "irrigation_to_field_mm",
+    "infiltration_mm",
+    "runoff_mm",
+    "deep_percolation_mm",
+    "tile_drainage_mm",
+    "capillary_rise_mm",
+    "groundwater_inflow_mm",
+    "soil_evaporation_mm",
+    "soil_evaporation_potential_mm",
+    "transpiration_mm",
+    "transpiration_potential_mm",
+    "soil_water_content_m3_m3",
+    "soil_water_mm",
+    "total_storage_mm",
+    "storage_change_mm",
+    "external_input_mm",
+    "external_output_mm",
+    "water_balance_residual_mm"
+   ],
+   "title": "DailyWater",
+   "type": "object"
+  },
+  "DailyWeatherUsed": {
+   "additionalProperties": false,
+   "properties": {
+    "eto_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Eto Mm",
+     "type": "array"
+    },
+    "rain_mm": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Rain Mm",
+     "type": "array"
+    },
+    "tmax_c": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Tmax C",
+     "type": "array"
+    },
+    "tmin_c": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Tmin C",
+     "type": "array"
+    }
+   },
+   "required": [
+    "tmin_c",
+    "tmax_c",
+    "rain_mm",
+    "eto_mm"
+   ],
+   "title": "DailyWeatherUsed",
+   "type": "object"
+  },
+  "DecisionContext": {
+   "additionalProperties": false,
+   "description": "What every strategy in one comparison shares. Only the irrigation differs between candidates (checked after execution).",
+   "properties": {
+    "engine_crop": {
+     "default": "PaddyRice",
+     "enum": [
+      "PaddyRice",
+      "PaddyRiceGDD"
+     ],
+     "title": "Engine Crop",
+     "type": "string"
+    },
+    "initial_conditions": {
+     "$ref": "#/$defs/InitialConditions",
+     "default": {
+      "initial_ponding_mm": 40.0,
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ]
+     }
+    },
+    "planting_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Planting Date"
+    },
+    "weather_scenario": {
+     "default": "normal",
+     "enum": [
+      "normal",
+      "drought",
+      "excess_water"
+     ],
+     "title": "Weather Scenario",
+     "type": "string"
+    }
+   },
+   "title": "DecisionContext",
+   "type": "object"
+  },
+  "EconomicsInputs": {
+   "additionalProperties": false,
+   "description": "Every assumption is an input. Currency: USD. Costs are per hectare and applied equally to every scenario (management is not changed between them).",
+   "properties": {
+    "area_ha": {
+     "default": 1.0,
+     "exclusiveMinimum": 0.0,
+     "maximum": 10000.0,
+     "title": "Area Ha",
+     "type": "number"
+    },
+    "currency": {
+     "const": "USD",
+     "default": "USD",
+     "title": "Currency",
+     "type": "string"
+    },
+    "fertilizer_cost_per_ha_usd": {
+     "default": 150.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Fertilizer Cost Per Ha Usd",
+     "type": "number"
+    },
+    "irrigation_cost_per_ha_usd": {
+     "default": 0.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Irrigation Cost Per Ha Usd",
+     "type": "number"
+    },
+    "labor_cost_per_ha_usd": {
+     "default": 300.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Labor Cost Per Ha Usd",
+     "type": "number"
+    },
+    "other_cost_per_ha_usd": {
+     "default": 80.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Other Cost Per Ha Usd",
+     "type": "number"
+    },
+    "price_per_kg_usd": {
+     "default": 0.3,
+     "maximum": 100.0,
+     "minimum": 0.0,
+     "title": "Price Per Kg Usd",
+     "type": "number"
+    },
+    "seed_cost_per_ha_usd": {
+     "default": 60.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Seed Cost Per Ha Usd",
+     "type": "number"
+    },
+    "yield_basis": {
+     "default": "dry",
+     "enum": [
+      "dry",
+      "fresh"
+     ],
+     "title": "Yield Basis",
+     "type": "string"
+    }
+   },
+   "title": "EconomicsInputs",
+   "type": "object"
+  },
+  "EconomicsResult": {
+   "additionalProperties": false,
+   "properties": {
+    "area_ha": {
+     "title": "Area Ha",
+     "type": "number"
+    },
+    "break_even_price_per_kg_usd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Break Even Price Per Kg Usd"
+    },
+    "cost_lines": {
+     "items": {
+      "$ref": "#/$defs/CostLine"
+     },
+     "title": "Cost Lines",
+     "type": "array"
+    },
+    "cost_per_ha_usd": {
+     "title": "Cost Per Ha Usd",
+     "type": "number"
+    },
+    "currency": {
+     "const": "USD",
+     "title": "Currency",
+     "type": "string"
+    },
+    "formulas": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Formulas",
+     "type": "array"
+    },
+    "gross_revenue_usd": {
+     "title": "Gross Revenue Usd",
+     "type": "number"
+    },
+    "harvest_quantity_kg": {
+     "title": "Harvest Quantity Kg",
+     "type": "number"
+    },
+    "price_per_kg_usd": {
+     "title": "Price Per Kg Usd",
+     "type": "number"
+    },
+    "profit_per_ha_usd": {
+     "title": "Profit Per Ha Usd",
+     "type": "number"
+    },
+    "profit_usd": {
+     "title": "Profit Usd",
+     "type": "number"
+    },
+    "revenue_per_ha_usd": {
+     "title": "Revenue Per Ha Usd",
+     "type": "number"
+    },
+    "statement": {
+     "title": "Statement",
+     "type": "string"
+    },
+    "status": {
+     "const": "ILLUSTRATIVE_ESTIMATE",
+     "title": "Status",
+     "type": "string"
+    },
+    "total_cost_usd": {
+     "title": "Total Cost Usd",
+     "type": "number"
+    },
+    "yield_basis": {
+     "enum": [
+      "dry",
+      "fresh"
+     ],
+     "title": "Yield Basis",
+     "type": "string"
+    },
+    "yield_t_ha": {
+     "title": "Yield T Ha",
+     "type": "number"
+    }
+   },
+   "required": [
+    "status",
+    "statement",
+    "currency",
+    "yield_basis",
+    "yield_t_ha",
+    "area_ha",
+    "harvest_quantity_kg",
+    "price_per_kg_usd",
+    "gross_revenue_usd",
+    "revenue_per_ha_usd",
+    "cost_lines",
+    "total_cost_usd",
+    "cost_per_ha_usd",
+    "profit_usd",
+    "profit_per_ha_usd",
+    "break_even_price_per_kg_usd",
+    "formulas"
+   ],
+   "title": "EconomicsResult",
+   "type": "object"
+  },
+  "EconomicsSummary": {
+   "additionalProperties": false,
+   "description": "The five figures asked for, taken from the shared calculator's cost lines (ILLUSTRATIVE ESTIMATES, USD, for the whole area).",
+   "properties": {
+    "estimated_net_profit_usd": {
+     "title": "Estimated Net Profit Usd",
+     "type": "number"
+    },
+    "estimated_revenue_usd": {
+     "title": "Estimated Revenue Usd",
+     "type": "number"
+    },
+    "estimated_total_cost_usd": {
+     "title": "Estimated Total Cost Usd",
+     "type": "number"
+    },
+    "irrigation_cost_usd": {
+     "title": "Irrigation Cost Usd",
+     "type": "number"
+    },
+    "other_farming_costs_usd": {
+     "title": "Other Farming Costs Usd",
+     "type": "number"
+    }
+   },
+   "required": [
+    "estimated_revenue_usd",
+    "irrigation_cost_usd",
+    "other_farming_costs_usd",
+    "estimated_total_cost_usd",
+    "estimated_net_profit_usd"
+   ],
+   "title": "EconomicsSummary",
+   "type": "object"
+  },
+  "EngineMetadata": {
+   "additionalProperties": false,
+   "properties": {
+    "basis": {
+     "title": "Basis",
+     "type": "string"
+    },
+    "contract_version": {
+     "default": "1.0.0",
+     "title": "Contract Version",
+     "type": "string"
+    },
+    "license_note": {
+     "title": "License Note",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "numpy_version": {
+     "title": "Numpy Version",
+     "type": "string"
+    },
+    "official_fao": {
+     "title": "Official Fao",
+     "type": "boolean"
+    },
+    "pandas_version": {
+     "title": "Pandas Version",
+     "type": "string"
+    },
+    "python_version": {
+     "title": "Python Version",
+     "type": "string"
+    },
+    "version": {
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "version",
+    "basis",
+    "official_fao",
+    "python_version",
+    "numpy_version",
+    "pandas_version",
+    "license_note"
+   ],
+   "title": "EngineMetadata",
+   "type": "object"
+  },
+  "ExcessWaterIndicators": {
+   "additionalProperties": false,
+   "description": "Reported SEPARATELY from yield: the source crop file has no waterlogging yield response.",
+   "properties": {
+    "bund_height_mm": {
+     "title": "Bund Height Mm",
+     "type": "number"
+    },
+    "days_ponding_at_bund_capacity": {
+     "title": "Days Ponding At Bund Capacity",
+     "type": "integer"
+    },
+    "days_with_ponding": {
+     "title": "Days With Ponding",
+     "type": "integer"
+    },
+    "deep_percolation_mm": {
+     "title": "Deep Percolation Mm",
+     "type": "number"
+    },
+    "interpretation": {
+     "title": "Interpretation",
+     "type": "string"
+    },
+    "max_ponded_depth_mm": {
+     "title": "Max Ponded Depth Mm",
+     "type": "number"
+    },
+    "mean_ponded_depth_mm": {
+     "title": "Mean Ponded Depth Mm",
+     "type": "number"
+    },
+    "overtopping_runoff_mm": {
+     "title": "Overtopping Runoff Mm",
+     "type": "number"
+    },
+    "ponded_depth_mm_days": {
+     "title": "Ponded Depth Mm Days",
+     "type": "number"
+    },
+    "rain_lost_to_runoff_and_percolation_fraction": {
+     "title": "Rain Lost To Runoff And Percolation Fraction",
+     "type": "number"
+    }
+   },
+   "required": [
+    "days_with_ponding",
+    "days_ponding_at_bund_capacity",
+    "max_ponded_depth_mm",
+    "mean_ponded_depth_mm",
+    "ponded_depth_mm_days",
+    "overtopping_runoff_mm",
+    "deep_percolation_mm",
+    "rain_lost_to_runoff_and_percolation_fraction",
+    "bund_height_mm",
+    "interpretation"
+   ],
+   "title": "ExcessWaterIndicators",
+   "type": "object"
+  },
+  "Execution": {
+   "additionalProperties": false,
+   "description": "Run-specific facts that are NOT part of the reproducibility hash.",
+   "properties": {
+    "executed_utc": {
+     "title": "Executed Utc",
+     "type": "string"
+    },
+    "wall_seconds": {
+     "title": "Wall Seconds",
+     "type": "number"
+    }
+   },
+   "required": [
+    "executed_utc",
+    "wall_seconds"
+   ],
+   "title": "Execution",
+   "type": "object"
+  },
+  "FieldSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "bund_height_mm": {
+     "default": 150.0,
+     "maximum": 1000,
+     "minimum": 0,
+     "title": "Bund Height Mm",
+     "type": "number"
+    },
+    "bunds": {
+     "default": true,
+     "title": "Bunds",
+     "type": "boolean"
+    },
+    "initial_ponding_mm": {
+     "default": 0.0,
+     "minimum": 0,
+     "title": "Initial Ponding Mm",
+     "type": "number"
+    }
+   },
+   "title": "FieldSpec",
+   "type": "object"
+  },
+  "InitialConditions": {
+   "additionalProperties": false,
+   "description": "Initial soil water of BOTH preset layers (a missing layer would start at 0 m3/m3 in the engine) and the standing water on the planting day.",
+   "properties": {
+    "initial_ponding_mm": {
+     "default": 40.0,
+     "maximum": 150.0,
+     "minimum": 0.0,
+     "title": "Initial Ponding Mm",
+     "type": "number"
+    },
+    "soil_water_per_layer": {
+     "default": [
+      "SAT",
+      "SAT"
+     ],
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "enum": [
+        "SAT",
+        "FC",
+        "WP"
+       ],
+       "type": "string"
+      },
+      {
+       "enum": [
+        "SAT",
+        "FC",
+        "WP"
+       ],
+       "type": "string"
+      }
+     ],
+     "title": "Soil Water Per Layer",
+     "type": "array"
+    }
+   },
+   "title": "InitialConditions",
+   "type": "object"
+  },
+  "InitialWaterSpec": {
+   "additionalProperties": false,
+   "description": "Initial volumetric water content of EVERY soil layer (a missing layer would silently start at 0 m3/m3).",
+   "properties": {
+    "per_layer": {
+     "default": [
+      "SAT",
+      "SAT"
+     ],
+     "items": {
+      "enum": [
+       "SAT",
+       "FC",
+       "WP"
+      ],
+      "type": "string"
+     },
+     "title": "Per Layer",
+     "type": "array"
+    }
+   },
+   "title": "InitialWaterSpec",
+   "type": "object"
+  },
+  "IrrigationEvent": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "depth_mm": {
+     "exclusiveMinimum": 0,
+     "title": "Depth Mm",
+     "type": "number"
+    }
+   },
+   "required": [
+    "date",
+    "depth_mm"
+   ],
+   "title": "IrrigationEvent",
+   "type": "object"
+  },
+  "IrrigationSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "application_efficiency_pct": {
+     "default": 100.0,
+     "exclusiveMinimum": 0,
+     "maximum": 100,
+     "title": "Application Efficiency Pct",
+     "type": "number"
+    },
+    "constant_depth_mm": {
+     "default": 0.0,
+     "minimum": 0,
+     "title": "Constant Depth Mm",
+     "type": "number"
+    },
+    "max_irrigation_mm_per_day": {
+     "default": 25.0,
+     "exclusiveMinimum": 0,
+     "title": "Max Irrigation Mm Per Day",
+     "type": "number"
+    },
+    "max_season_irrigation_mm": {
+     "default": 10000.0,
+     "exclusiveMinimum": 0,
+     "title": "Max Season Irrigation Mm",
+     "type": "number"
+    },
+    "method": {
+     "default": "none",
+     "enum": [
+      "none",
+      "schedule",
+      "constant_depth",
+      "soil_moisture_threshold",
+      "net"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "net_target_pct_taw": {
+     "default": 80.0,
+     "exclusiveMinimum": 0,
+     "maximum": 100,
+     "title": "Net Target Pct Taw",
+     "type": "number"
+    },
+    "schedule": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/IrrigationEvent"
+     },
+     "title": "Schedule",
+     "type": "array"
+    },
+    "soil_moisture_targets_pct": {
+     "default": [
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ],
+     "maxItems": 4,
+     "minItems": 4,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Soil Moisture Targets Pct",
+     "type": "array"
+    }
+   },
+   "title": "IrrigationSpec",
+   "type": "object"
+  },
+  "IrrigationStrategy": {
+   "additionalProperties": false,
+   "properties": {
+    "application_efficiency_pct": {
+     "default": 100.0,
+     "maximum": 100.0,
+     "minimum": 1.0,
+     "title": "Application Efficiency Pct",
+     "type": "number"
+    },
+    "initial_conditions": {
+     "$ref": "#/$defs/InitialConditions",
+     "default": {
+      "initial_ponding_mm": 40.0,
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ]
+     }
+    },
+    "max_depth_per_event_mm": {
+     "default": 25.0,
+     "exclusiveMinimum": 0.0,
+     "maximum": 100.0,
+     "title": "Max Depth Per Event Mm",
+     "type": "number"
+    },
+    "method": {
+     "enum": [
+      "rainfed",
+      "fixed_schedule",
+      "threshold"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "name": {
+     "maxLength": 120,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "planting_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Planting Date"
+    },
+    "provenance": {
+     "$ref": "#/$defs/StrategyProvenance"
+    },
+    "schedule": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/IrrigationEvent"
+     },
+     "title": "Schedule",
+     "type": "array"
+    },
+    "season_water_budget_mm": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0.0,
+       "maximum": 2000.0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Season Water Budget Mm"
+    },
+    "strategy_id": {
+     "pattern": "^[a-z0-9][a-z0-9_.-]{0,79}$",
+     "title": "Strategy Id",
+     "type": "string"
+    },
+    "threshold": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ThresholdParameters"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "strategy_id",
+    "name",
+    "method",
+    "provenance"
+   ],
+   "title": "IrrigationStrategy",
+   "type": "object"
+  },
+  "IrrigationWaterCost": {
+   "additionalProperties": false,
+   "description": "Day 9: a VARIABLE irrigation cost proportional to the gross irrigation applied (pumping, fuel, water fee). Same illustrative status as every other default:\n0.40 USD per mm per hectare (= 0.04 USD per m3, since 1 mm on 1 ha = 10 m3) is a round placeholder, not a surveyed Cambodian price.",
+   "properties": {
+    "cost_per_mm_per_ha_usd": {
+     "default": 0.4,
+     "maximum": 1000.0,
+     "minimum": 0.0,
+     "title": "Cost Per Mm Per Ha Usd",
+     "type": "number"
+    }
+   },
+   "title": "IrrigationWaterCost",
+   "type": "object"
+  },
+  "MetricDelta": {
+   "additionalProperties": false,
+   "properties": {
+    "absolute": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Absolute"
+    },
+    "absolute_unavailable_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Absolute Unavailable Reason"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "percent": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Percent"
+    },
+    "percent_unavailable_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Percent Unavailable Reason"
+    }
+   },
+   "required": [
+    "id",
+    "absolute",
+    "percent"
+   ],
+   "title": "MetricDelta",
+   "type": "object"
+  },
+  "MetricValue": {
+   "additionalProperties": false,
+   "properties": {
+    "available": {
+     "title": "Available",
+     "type": "boolean"
+    },
+    "definition": {
+     "title": "Definition",
+     "type": "string"
+    },
+    "group": {
+     "enum": [
+      "crop",
+      "canopy",
+      "water",
+      "productivity"
+     ],
+     "title": "Group",
+     "type": "string"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "unavailable_reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Unavailable Reason"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Value"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "group",
+    "unit",
+    "value",
+    "available",
+    "definition"
+   ],
+   "title": "MetricValue",
+   "type": "object"
+  },
+  "ModelWarning": {
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    },
+    "message": {
+     "title": "Message",
+     "type": "string"
+    }
+   },
+   "required": [
+    "code",
+    "message"
+   ],
+   "title": "ModelWarning",
+   "type": "object"
+  },
+  "ObjectiveStatement": {
+   "additionalProperties": false,
+   "properties": {
+    "baseline_definition": {
+     "title": "Baseline Definition",
+     "type": "string"
+    },
+    "budget_rule": {
+     "title": "Budget Rule",
+     "type": "string"
+    },
+    "decision_variable": {
+     "title": "Decision Variable",
+     "type": "string"
+    },
+    "formula": {
+     "title": "Formula",
+     "type": "string"
+    },
+    "scope": {
+     "title": "Scope",
+     "type": "string"
+    },
+    "tie_break": {
+     "title": "Tie Break",
+     "type": "string"
+    },
+    "yield_measure": {
+     "title": "Yield Measure",
+     "type": "string"
+    }
+   },
+   "required": [
+    "formula",
+    "decision_variable",
+    "yield_measure",
+    "baseline_definition",
+    "budget_rule",
+    "tie_break",
+    "scope"
+   ],
+   "title": "ObjectiveStatement",
+   "type": "object"
+  },
+  "OptimizationRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "context": {
+     "$ref": "#/$defs/DecisionContext",
+     "default": {
+      "engine_crop": "PaddyRice",
+      "initial_conditions": {
+       "initial_ponding_mm": 40.0,
+       "soil_water_per_layer": [
+        "SAT",
+        "SAT"
+       ]
+      },
+      "planting_date": null,
+      "weather_scenario": "normal"
+     }
+    },
+    "economics": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/EconomicsInputs"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "search": {
+     "$ref": "#/$defs/SearchSpace",
+     "default": {
+      "include_rainfed": true,
+      "schedule": {
+       "depths_mm": [
+        10.0,
+        15.0,
+        20.0,
+        25.0
+       ],
+       "enabled": true,
+       "first_day_after_planting": 15,
+       "intervals_days": [
+        5,
+        7,
+        10,
+        14
+       ],
+       "last_day_after_planting": 95
+      },
+      "threshold": {
+       "enabled": true,
+       "levels_pct": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0
+       ],
+       "max_depths_per_event_mm": [
+        15.0,
+        25.0
+       ]
+      }
+     }
+    },
+    "season_water_budget_mm": {
+     "default": 300.0,
+     "maximum": 2000.0,
+     "minimum": 0.0,
+     "title": "Season Water Budget Mm",
+     "type": "number"
+    },
+    "user_strategy": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IrrigationStrategy"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "water_cost": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IrrigationWaterCost"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "yield_retention_target": {
+     "default": 0.95,
+     "exclusiveMinimum": 0.0,
+     "maximum": 1.0,
+     "title": "Yield Retention Target",
+     "type": "number"
+    }
+   },
+   "title": "OptimizationRequest",
+   "type": "object"
+  },
+  "ParameterProvenance": {
+   "additionalProperties": false,
+   "properties": {
+    "calibrated": {
+     "title": "Calibrated",
+     "type": "boolean"
+    },
+    "category": {
+     "enum": [
+      "source_model_default",
+      "synthetic_assumption",
+      "cambodia_specific",
+      "calibrated",
+      "measured_observation",
+      "external_gridded_data",
+      "engine_internal"
+     ],
+     "title": "Category",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "value",
+    "category",
+    "calibrated",
+    "note"
+   ],
+   "title": "ParameterProvenance",
+   "type": "object"
+  },
+  "ParetoAnalysis": {
+   "additionalProperties": false,
+   "properties": {
+    "dominance_definition": {
+     "title": "Dominance Definition",
+     "type": "string"
+    },
+    "excluded_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Excluded Ids",
+     "type": "array"
+    },
+    "frontier_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Frontier Ids",
+     "type": "array"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    },
+    "objectives": {
+     "items": {
+      "$ref": "#/$defs/ParetoObjective"
+     },
+     "title": "Objectives",
+     "type": "array"
+    },
+    "population": {
+     "title": "Population",
+     "type": "string"
+    }
+   },
+   "required": [
+    "objectives",
+    "dominance_definition",
+    "population",
+    "frontier_ids",
+    "excluded_ids",
+    "notes"
+   ],
+   "title": "ParetoAnalysis",
+   "type": "object"
+  },
+  "ParetoObjective": {
+   "additionalProperties": false,
+   "properties": {
+    "definition": {
+     "title": "Definition",
+     "type": "string"
+    },
+    "direction": {
+     "enum": [
+      "maximize",
+      "minimize"
+     ],
+     "title": "Direction",
+     "type": "string"
+    },
+    "id": {
+     "enum": [
+      "yield_t_ha",
+      "irrigation_gross_mm",
+      "water_productivity_kg_m3"
+     ],
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "unit": {
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "direction",
+    "unit",
+    "definition"
+   ],
+   "title": "ParetoObjective",
+   "type": "object"
+  },
+  "Performance": {
+   "additionalProperties": false,
+   "description": "Run-specific (excluded from the report hash).",
+   "properties": {
+    "cache_hit_rate": {
+     "title": "Cache Hit Rate",
+     "type": "number"
+    },
+    "cache_hits": {
+     "title": "Cache Hits",
+     "type": "integer"
+    },
+    "cache_misses": {
+     "title": "Cache Misses",
+     "type": "integer"
+    },
+    "engine_executions": {
+     "title": "Engine Executions",
+     "type": "integer"
+    },
+    "wall_seconds": {
+     "title": "Wall Seconds",
+     "type": "number"
+    }
+   },
+   "required": [
+    "engine_executions",
+    "cache_hits",
+    "cache_misses",
+    "cache_hit_rate",
+    "wall_seconds"
+   ],
+   "title": "Performance",
+   "type": "object"
+  },
+  "Phenology": {
+   "additionalProperties": false,
+   "description": "Milestones DERIVED from the daily outputs (definitions in docs/SCIENTIFIC_METHOD.md); not engine fields.",
+   "properties": {
+    "first_green_canopy_dap": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "First Green Canopy Dap"
+    },
+    "harvest_index_build_start_dap": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Harvest Index Build Start Dap"
+    },
+    "maturity_dap": {
+     "title": "Maturity Dap",
+     "type": "integer"
+    },
+    "max_root_depth_m": {
+     "title": "Max Root Depth M",
+     "type": "number"
+    },
+    "max_root_depth_reached_dap": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Max Root Depth Reached Dap"
+    },
+    "peak_canopy_cover_fraction": {
+     "title": "Peak Canopy Cover Fraction",
+     "type": "number"
+    },
+    "peak_canopy_dap": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Peak Canopy Dap"
+    },
+    "senescence_start_dap": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Senescence Start Dap"
+    }
+   },
+   "required": [
+    "first_green_canopy_dap",
+    "max_root_depth_reached_dap",
+    "peak_canopy_dap",
+    "senescence_start_dap",
+    "harvest_index_build_start_dap",
+    "maturity_dap",
+    "peak_canopy_cover_fraction",
+    "max_root_depth_m"
+   ],
+   "title": "Phenology",
+   "type": "object"
+  },
+  "ResolvedConfig": {
+   "additionalProperties": false,
+   "description": "Everything the engine was actually given (selected + engine defaults that matter).",
+   "properties": {
+    "bund_height_mm": {
+     "title": "Bund Height Mm",
+     "type": "number"
+    },
+    "bunds": {
+     "title": "Bunds",
+     "type": "boolean"
+    },
+    "co2_ppm_for_simulation_year": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Co2 Ppm For Simulation Year"
+    },
+    "co2_reference_ppm": {
+     "title": "Co2 Reference Ppm",
+     "type": "number"
+    },
+    "crop_name": {
+     "title": "Crop Name",
+     "type": "string"
+    },
+    "crop_parameters": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ]
+     },
+     "title": "Crop Parameters",
+     "type": "object"
+    },
+    "initial_ponding_mm": {
+     "title": "Initial Ponding Mm",
+     "type": "number"
+    },
+    "initial_theta_m3_m3": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Initial Theta M3 M3",
+     "type": "array"
+    },
+    "initial_water": {
+     "$ref": "#/$defs/InitialWaterSpec"
+    },
+    "irrigation": {
+     "$ref": "#/$defs/IrrigationSpec"
+    },
+    "irrigation_method_code": {
+     "title": "Irrigation Method Code",
+     "type": "integer"
+    },
+    "planting_mm_dd": {
+     "title": "Planting Mm Dd",
+     "type": "string"
+    },
+    "soil": {
+     "$ref": "#/$defs/SoilResolved"
+    },
+    "weather_column_order": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Weather Column Order",
+     "type": "array"
+    }
+   },
+   "required": [
+    "crop_name",
+    "crop_parameters",
+    "planting_mm_dd",
+    "soil",
+    "bunds",
+    "bund_height_mm",
+    "initial_ponding_mm",
+    "irrigation_method_code",
+    "irrigation",
+    "initial_water",
+    "initial_theta_m3_m3",
+    "co2_reference_ppm",
+    "co2_ppm_for_simulation_year",
+    "weather_column_order"
+   ],
+   "title": "ResolvedConfig",
+   "type": "object"
+  },
+  "ScheduleSearch": {
+   "additionalProperties": false,
+   "description": "Fixed schedules: one event every `interval` days from `first_day_after_planting` to `last_day_after_planting` (planting day = day 1), each of `depth` mm.",
+   "properties": {
+    "depths_mm": {
+     "default": [
+      10.0,
+      15.0,
+      20.0,
+      25.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Depths Mm",
+     "type": "array"
+    },
+    "enabled": {
+     "default": true,
+     "title": "Enabled",
+     "type": "boolean"
+    },
+    "first_day_after_planting": {
+     "default": 15,
+     "maximum": 150,
+     "minimum": 1,
+     "title": "First Day After Planting",
+     "type": "integer"
+    },
+    "intervals_days": {
+     "default": [
+      5,
+      7,
+      10,
+      14
+     ],
+     "items": {
+      "type": "integer"
+     },
+     "title": "Intervals Days",
+     "type": "array"
+    },
+    "last_day_after_planting": {
+     "default": 95,
+     "maximum": 150,
+     "minimum": 1,
+     "title": "Last Day After Planting",
+     "type": "integer"
+    }
+   },
+   "title": "ScheduleSearch",
+   "type": "object"
+  },
+  "SearchSpace": {
+   "additionalProperties": false,
+   "properties": {
+    "include_rainfed": {
+     "default": true,
+     "title": "Include Rainfed",
+     "type": "boolean"
+    },
+    "schedule": {
+     "$ref": "#/$defs/ScheduleSearch",
+     "default": {
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ],
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "last_day_after_planting": 95
+     }
+    },
+    "threshold": {
+     "$ref": "#/$defs/ThresholdSearch",
+     "default": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     }
+    }
+   },
+   "title": "SearchSpace",
+   "type": "object"
+  },
+  "SearchSummary": {
+   "additionalProperties": false,
+   "properties": {
+    "budget_applied_as_engine_cap": {
+     "title": "Budget Applied As Engine Cap",
+     "type": "boolean"
+    },
+    "candidate_count": {
+     "title": "Candidate Count",
+     "type": "integer"
+    },
+    "evaluated_count": {
+     "title": "Evaluated Count",
+     "type": "integer"
+    },
+    "failed_count": {
+     "title": "Failed Count",
+     "type": "integer"
+    },
+    "families": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Families",
+     "type": "array"
+    },
+    "feasible_count": {
+     "title": "Feasible Count",
+     "type": "integer"
+    },
+    "max_candidates": {
+     "title": "Max Candidates",
+     "type": "integer"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    }
+   },
+   "required": [
+    "candidate_count",
+    "evaluated_count",
+    "failed_count",
+    "feasible_count",
+    "max_candidates",
+    "families",
+    "budget_applied_as_engine_cap",
+    "notes"
+   ],
+   "title": "SearchSummary",
+   "type": "object"
+  },
+  "SeasonSummary": {
+   "additionalProperties": false,
+   "properties": {
+    "capillary_rise_mm": {
+     "title": "Capillary Rise Mm",
+     "type": "number"
+    },
+    "deep_percolation_mm": {
+     "title": "Deep Percolation Mm",
+     "type": "number"
+    },
+    "dry_yield_t_ha": {
+     "title": "Dry Yield T Ha",
+     "type": "number"
+    },
+    "evapotranspiration_mm": {
+     "title": "Evapotranspiration Mm",
+     "type": "number"
+    },
+    "final_storage_mm": {
+     "title": "Final Storage Mm",
+     "type": "number"
+    },
+    "fresh_yield_t_ha": {
+     "title": "Fresh Yield T Ha",
+     "type": "number"
+    },
+    "groundwater_inflow_mm": {
+     "title": "Groundwater Inflow Mm",
+     "type": "number"
+    },
+    "harvest_date": {
+     "format": "date",
+     "title": "Harvest Date",
+     "type": "string"
+    },
+    "harvest_step": {
+     "title": "Harvest Step",
+     "type": "integer"
+    },
+    "initial_storage_mm": {
+     "title": "Initial Storage Mm",
+     "type": "number"
+    },
+    "irrigation_reported_mm": {
+     "title": "Irrigation Reported Mm",
+     "type": "number"
+    },
+    "irrigation_to_field_mm": {
+     "title": "Irrigation To Field Mm",
+     "type": "number"
+    },
+    "last_simulated_date": {
+     "format": "date",
+     "title": "Last Simulated Date",
+     "type": "string"
+    },
+    "peak_biomass_g_m2": {
+     "title": "Peak Biomass G M2",
+     "type": "number"
+    },
+    "phenology": {
+     "$ref": "#/$defs/Phenology"
+    },
+    "planting_date": {
+     "format": "date",
+     "title": "Planting Date",
+     "type": "string"
+    },
+    "rain_mm": {
+     "title": "Rain Mm",
+     "type": "number"
+    },
+    "runoff_mm": {
+     "title": "Runoff Mm",
+     "type": "number"
+    },
+    "season_length_days": {
+     "title": "Season Length Days",
+     "type": "integer"
+    },
+    "soil_evaporation_mm": {
+     "title": "Soil Evaporation Mm",
+     "type": "number"
+    },
+    "tile_drainage_mm": {
+     "title": "Tile Drainage Mm",
+     "type": "number"
+    },
+    "transpiration_mm": {
+     "title": "Transpiration Mm",
+     "type": "number"
+    },
+    "water_productivity_kg_m3_evapotranspiration": {
+     "title": "Water Productivity Kg M3 Evapotranspiration",
+     "type": "number"
+    },
+    "water_productivity_kg_m3_rain_plus_irrigation": {
+     "title": "Water Productivity Kg M3 Rain Plus Irrigation",
+     "type": "number"
+    },
+    "yield_potential_t_ha": {
+     "title": "Yield Potential T Ha",
+     "type": "number"
+    }
+   },
+   "required": [
+    "planting_date",
+    "last_simulated_date",
+    "harvest_date",
+    "season_length_days",
+    "harvest_step",
+    "dry_yield_t_ha",
+    "fresh_yield_t_ha",
+    "yield_potential_t_ha",
+    "peak_biomass_g_m2",
+    "rain_mm",
+    "irrigation_reported_mm",
+    "irrigation_to_field_mm",
+    "soil_evaporation_mm",
+    "transpiration_mm",
+    "evapotranspiration_mm",
+    "runoff_mm",
+    "deep_percolation_mm",
+    "tile_drainage_mm",
+    "capillary_rise_mm",
+    "groundwater_inflow_mm",
+    "initial_storage_mm",
+    "final_storage_mm",
+    "water_productivity_kg_m3_rain_plus_irrigation",
+    "water_productivity_kg_m3_evapotranspiration",
+    "phenology"
+   ],
+   "title": "SeasonSummary",
+   "type": "object"
+  },
+  "SimulationProvenance": {
+   "additionalProperties": false,
+   "description": "A readable summary of where the numbers came from. Every field is derived from the result or the request; the service verifies it.",
+   "properties": {
+    "calibration_status": {
+     "const": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+     "title": "Calibration Status",
+     "type": "string"
+    },
+    "contract_version": {
+     "title": "Contract Version",
+     "type": "string"
+    },
+    "engine_basis": {
+     "title": "Engine Basis",
+     "type": "string"
+    },
+    "engine_name": {
+     "title": "Engine Name",
+     "type": "string"
+    },
+    "engine_version": {
+     "title": "Engine Version",
+     "type": "string"
+    },
+    "executed_utc": {
+     "title": "Executed Utc",
+     "type": "string"
+    },
+    "input_sha256": {
+     "title": "Input Sha256",
+     "type": "string"
+    },
+    "is_crop_model_output": {
+     "title": "Is Crop Model Output",
+     "type": "boolean"
+    },
+    "is_synthetic": {
+     "title": "Is Synthetic",
+     "type": "boolean"
+    },
+    "license_note": {
+     "title": "License Note",
+     "type": "string"
+    },
+    "limitations": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Limitations",
+     "type": "array"
+    },
+    "model_status": {
+     "enum": [
+      "PROVISIONAL",
+      "NOT_APPLICABLE_SYNTHETIC"
+     ],
+     "title": "Model Status",
+     "type": "string"
+    },
+    "official_fao": {
+     "title": "Official Fao",
+     "type": "boolean"
+    },
+    "result_sha256": {
+     "title": "Result Sha256",
+     "type": "string"
+    },
+    "scenario_id": {
+     "title": "Scenario Id",
+     "type": "string"
+    },
+    "simulation_end": {
+     "format": "date",
+     "title": "Simulation End",
+     "type": "string"
+    },
+    "simulation_start": {
+     "format": "date",
+     "title": "Simulation Start",
+     "type": "string"
+    },
+    "source": {
+     "enum": [
+      "synthetic_demonstration",
+      "local_scientific"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "source_label": {
+     "title": "Source Label",
+     "type": "string"
+    },
+    "weather_dataset_id": {
+     "title": "Weather Dataset Id",
+     "type": "string"
+    },
+    "weather_series_sha256": {
+     "title": "Weather Series Sha256",
+     "type": "string"
+    },
+    "weather_source_raw_sha256": {
+     "title": "Weather Source Raw Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "source_label",
+    "is_synthetic",
+    "is_crop_model_output",
+    "engine_name",
+    "engine_version",
+    "engine_basis",
+    "official_fao",
+    "model_status",
+    "calibration_status",
+    "scenario_id",
+    "weather_dataset_id",
+    "weather_series_sha256",
+    "weather_source_raw_sha256",
+    "simulation_start",
+    "simulation_end",
+    "input_sha256",
+    "result_sha256",
+    "contract_version",
+    "executed_utc",
+    "license_note",
+    "limitations"
+   ],
+   "title": "SimulationProvenance",
+   "type": "object"
+  },
+  "SimulationRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "co2": {
+     "$ref": "#/$defs/Co2Spec",
+     "default": {
+      "source": "package_default_mauna_loa"
+     }
+    },
+    "crop": {
+     "$ref": "#/$defs/CropSpec"
+    },
+    "field": {
+     "$ref": "#/$defs/FieldSpec",
+     "default": {
+      "bund_height_mm": 150.0,
+      "bunds": true,
+      "initial_ponding_mm": 0.0
+     }
+    },
+    "initial_water": {
+     "$ref": "#/$defs/InitialWaterSpec",
+     "default": {
+      "per_layer": [
+       "SAT",
+       "SAT"
+      ]
+     }
+    },
+    "irrigation": {
+     "$ref": "#/$defs/IrrigationSpec",
+     "default": {
+      "application_efficiency_pct": 100.0,
+      "constant_depth_mm": 0.0,
+      "max_irrigation_mm_per_day": 25.0,
+      "max_season_irrigation_mm": 10000.0,
+      "method": "none",
+      "net_target_pct_taw": 80.0,
+      "schedule": [],
+      "soil_moisture_targets_pct": [
+       100.0,
+       100.0,
+       100.0,
+       100.0
+      ]
+     }
+    },
+    "label": {
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "scenario_id": {
+     "default": "custom",
+     "enum": [
+      "normal",
+      "drought",
+      "excess_water",
+      "custom"
+     ],
+     "title": "Scenario Id",
+     "type": "string"
+    },
+    "schema_version": {
+     "default": "1.0.0",
+     "title": "Schema Version",
+     "type": "string"
+    },
+    "simulation_end": {
+     "format": "date",
+     "title": "Simulation End",
+     "type": "string"
+    },
+    "simulation_start": {
+     "format": "date",
+     "title": "Simulation Start",
+     "type": "string"
+    },
+    "soil": {
+     "$ref": "#/$defs/SoilSpec",
+     "default": {
+      "compartment_thickness_m": [
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "preset": "Paddy",
+      "tile_drainage": {
+       "drain_coeff": 1.0,
+       "drain_depth_m": null,
+       "drain_target_m3_m3": null,
+       "enabled": false
+      }
+     }
+    },
+    "weather": {
+     "$ref": "#/$defs/WeatherBinding"
+    }
+   },
+   "required": [
+    "label",
+    "simulation_start",
+    "simulation_end",
+    "crop",
+    "weather"
+   ],
+   "title": "SimulationRequest",
+   "type": "object"
+  },
+  "SimulationResult": {
+   "additionalProperties": false,
+   "properties": {
+    "calibration_status": {
+     "const": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+     "default": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+     "title": "Calibration Status",
+     "type": "string"
+    },
+    "contract_version": {
+     "default": "1.0.0",
+     "title": "Contract Version",
+     "type": "string"
+    },
+    "daily": {
+     "$ref": "#/$defs/DailySeries"
+    },
+    "engine": {
+     "$ref": "#/$defs/EngineMetadata"
+    },
+    "excess_water": {
+     "$ref": "#/$defs/ExcessWaterIndicators"
+    },
+    "execution": {
+     "$ref": "#/$defs/Execution"
+    },
+    "input_sha256": {
+     "title": "Input Sha256",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "parameter_provenance": {
+     "items": {
+      "$ref": "#/$defs/ParameterProvenance"
+     },
+     "title": "Parameter Provenance",
+     "type": "array"
+    },
+    "request": {
+     "$ref": "#/$defs/SimulationRequest"
+    },
+    "resolved": {
+     "$ref": "#/$defs/ResolvedConfig"
+    },
+    "result_sha256": {
+     "default": "",
+     "title": "Result Sha256",
+     "type": "string"
+    },
+    "scenario_id": {
+     "title": "Scenario Id",
+     "type": "string"
+    },
+    "summary": {
+     "$ref": "#/$defs/SeasonSummary"
+    },
+    "warnings": {
+     "items": {
+      "$ref": "#/$defs/ModelWarning"
+     },
+     "title": "Warnings",
+     "type": "array"
+    },
+    "water_balance": {
+     "$ref": "#/$defs/WaterBalanceCheck"
+    },
+    "weather_series_sha256": {
+     "title": "Weather Series Sha256",
+     "type": "string"
+    },
+    "weather_source_raw_sha256": {
+     "title": "Weather Source Raw Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "engine",
+    "scenario_id",
+    "label",
+    "request",
+    "resolved",
+    "input_sha256",
+    "weather_series_sha256",
+    "weather_source_raw_sha256",
+    "daily",
+    "summary",
+    "water_balance",
+    "excess_water",
+    "parameter_provenance",
+    "warnings",
+    "execution"
+   ],
+   "title": "SimulationResult",
+   "type": "object"
+  },
+  "SoilLayerResolved": {
+   "additionalProperties": false,
+   "properties": {
+    "ksat_mm_day": {
+     "title": "Ksat Mm Day",
+     "type": "number"
+    },
+    "layer": {
+     "title": "Layer",
+     "type": "integer"
+    },
+    "modelled_thickness_m": {
+     "title": "Modelled Thickness M",
+     "type": "number"
+    },
+    "theta_fc_m3_m3": {
+     "title": "Theta Fc M3 M3",
+     "type": "number"
+    },
+    "theta_sat_m3_m3": {
+     "title": "Theta Sat M3 M3",
+     "type": "number"
+    },
+    "theta_wp_m3_m3": {
+     "title": "Theta Wp M3 M3",
+     "type": "number"
+    }
+   },
+   "required": [
+    "layer",
+    "modelled_thickness_m",
+    "theta_wp_m3_m3",
+    "theta_fc_m3_m3",
+    "theta_sat_m3_m3",
+    "ksat_mm_day"
+   ],
+   "title": "SoilLayerResolved",
+   "type": "object"
+  },
+  "SoilResolved": {
+   "additionalProperties": false,
+   "properties": {
+    "compartment_thickness_m": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Compartment Thickness M",
+     "type": "array"
+    },
+    "curve_number": {
+     "title": "Curve Number",
+     "type": "number"
+    },
+    "layers": {
+     "items": {
+      "$ref": "#/$defs/SoilLayerResolved"
+     },
+     "title": "Layers",
+     "type": "array"
+    },
+    "modelled_depth_m": {
+     "title": "Modelled Depth M",
+     "type": "number"
+    },
+    "note": {
+     "title": "Note",
+     "type": "string"
+    },
+    "preset": {
+     "title": "Preset",
+     "type": "string"
+    },
+    "readily_evaporable_water_mm": {
+     "title": "Readily Evaporable Water Mm",
+     "type": "number"
+    },
+    "tile_drainage": {
+     "$ref": "#/$defs/TileDrainageSpec"
+    }
+   },
+   "required": [
+    "preset",
+    "curve_number",
+    "readily_evaporable_water_mm",
+    "compartment_thickness_m",
+    "modelled_depth_m",
+    "layers",
+    "tile_drainage",
+    "note"
+   ],
+   "title": "SoilResolved",
+   "type": "object"
+  },
+  "SoilSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "compartment_thickness_m": {
+     "default": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Compartment Thickness M",
+     "type": "array"
+    },
+    "preset": {
+     "const": "Paddy",
+     "default": "Paddy",
+     "title": "Preset",
+     "type": "string"
+    },
+    "tile_drainage": {
+     "$ref": "#/$defs/TileDrainageSpec",
+     "default": {
+      "drain_coeff": 1.0,
+      "drain_depth_m": null,
+      "drain_target_m3_m3": null,
+      "enabled": false
+     }
+    }
+   },
+   "title": "SoilSpec",
+   "type": "object"
+  },
+  "StrategyOutcome": {
+   "additionalProperties": false,
+   "description": "Season figures of one executed strategy, read from its SimulationResult.",
+   "properties": {
+    "deep_percolation_mm": {
+     "title": "Deep Percolation Mm",
+     "type": "number"
+    },
+    "evapotranspiration_mm": {
+     "title": "Evapotranspiration Mm",
+     "type": "number"
+    },
+    "fresh_yield_t_ha": {
+     "title": "Fresh Yield T Ha",
+     "type": "number"
+    },
+    "irrigation_event_count": {
+     "title": "Irrigation Event Count",
+     "type": "integer"
+    },
+    "irrigation_gross_mm": {
+     "title": "Irrigation Gross Mm",
+     "type": "number"
+    },
+    "irrigation_to_field_mm": {
+     "title": "Irrigation To Field Mm",
+     "type": "number"
+    },
+    "max_ponded_depth_mm": {
+     "title": "Max Ponded Depth Mm",
+     "type": "number"
+    },
+    "mean_ponded_depth_mm": {
+     "title": "Mean Ponded Depth Mm",
+     "type": "number"
+    },
+    "planned_irrigation_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Planned Irrigation Mm"
+    },
+    "rain_mm": {
+     "title": "Rain Mm",
+     "type": "number"
+    },
+    "runoff_mm": {
+     "title": "Runoff Mm",
+     "type": "number"
+    },
+    "season_cap_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Season Cap Mm"
+    },
+    "season_cap_reached": {
+     "title": "Season Cap Reached",
+     "type": "boolean"
+    },
+    "season_length_days": {
+     "title": "Season Length Days",
+     "type": "integer"
+    },
+    "water_productivity_kg_m3": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Water Productivity Kg M3"
+    },
+    "yield_t_ha": {
+     "title": "Yield T Ha",
+     "type": "number"
+    }
+   },
+   "required": [
+    "yield_t_ha",
+    "fresh_yield_t_ha",
+    "irrigation_gross_mm",
+    "irrigation_to_field_mm",
+    "planned_irrigation_mm",
+    "irrigation_event_count",
+    "season_cap_mm",
+    "season_cap_reached",
+    "rain_mm",
+    "evapotranspiration_mm",
+    "runoff_mm",
+    "deep_percolation_mm",
+    "mean_ponded_depth_mm",
+    "max_ponded_depth_mm",
+    "water_productivity_kg_m3",
+    "season_length_days"
+   ],
+   "title": "StrategyOutcome",
+   "type": "object"
+  },
+  "StrategyProvenance": {
+   "additionalProperties": false,
+   "properties": {
+    "family": {
+     "enum": [
+      "rainfed",
+      "threshold_uniform",
+      "schedule_interval",
+      "user",
+      "full_irrigation_reference"
+     ],
+     "title": "Family",
+     "type": "string"
+    },
+    "generator": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     "title": "Generator",
+     "type": "object"
+    },
+    "note": {
+     "minLength": 1,
+     "title": "Note",
+     "type": "string"
+    },
+    "origin": {
+     "enum": [
+      "user_defined",
+      "reference",
+      "candidate_search"
+     ],
+     "title": "Origin",
+     "type": "string"
+    }
+   },
+   "required": [
+    "origin",
+    "family",
+    "note"
+   ],
+   "title": "StrategyProvenance",
+   "type": "object"
+  },
+  "StrategyRun": {
+   "additionalProperties": false,
+   "description": "A strategy executed in full: everything needed to drive the 3D farm, the timeline and the inspector.",
+   "properties": {
+    "deltas_vs_normal": {
+     "items": {
+      "$ref": "#/$defs/MetricDelta"
+     },
+     "title": "Deltas Vs Normal",
+     "type": "array"
+    },
+    "economics": {
+     "$ref": "#/$defs/EconomicsResult"
+    },
+    "economics_summary": {
+     "$ref": "#/$defs/EconomicsSummary"
+    },
+    "irrigation_events": {
+     "items": {
+      "$ref": "#/$defs/AppliedIrrigationEvent"
+     },
+     "title": "Irrigation Events",
+     "type": "array"
+    },
+    "metrics": {
+     "items": {
+      "$ref": "#/$defs/MetricValue"
+     },
+     "title": "Metrics",
+     "type": "array"
+    },
+    "outcome": {
+     "$ref": "#/$defs/StrategyOutcome"
+    },
+    "provenance": {
+     "$ref": "#/$defs/SimulationProvenance"
+    },
+    "result": {
+     "$ref": "#/$defs/SimulationResult"
+    },
+    "role": {
+     "enum": [
+      "baseline",
+      "normal_reference",
+      "selected",
+      "user",
+      "inspected"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "simulation_id": {
+     "title": "Simulation Id",
+     "type": "string"
+    },
+    "strategy": {
+     "$ref": "#/$defs/IrrigationStrategy"
+    },
+    "weather_scenario": {
+     "enum": [
+      "normal",
+      "drought",
+      "excess_water"
+     ],
+     "title": "Weather Scenario",
+     "type": "string"
+    }
+   },
+   "required": [
+    "role",
+    "strategy",
+    "weather_scenario",
+    "simulation_id",
+    "provenance",
+    "result",
+    "outcome",
+    "irrigation_events",
+    "metrics",
+    "deltas_vs_normal",
+    "economics",
+    "economics_summary"
+   ],
+   "title": "StrategyRun",
+   "type": "object"
+  },
+  "ThresholdParameters": {
+   "additionalProperties": false,
+   "description": "Engine method 1. One target per AquaCrop growth stage (1 initial, 2 canopy development, 3 mid-season, 4 late season), in % of total available water (TAW)\nof the root zone. The engine irrigates on a day when root-zone depletion exceeds (100 - target) % of TAW, with the depth needed to refill to field\ncapacity (adjusted for efficiency) and at most `max_depth_per_event_mm`.",
+   "properties": {
+    "soil_moisture_targets_pct": {
+     "description": "% TAW per growth stage; each in (0, 100]",
+     "maxItems": 4,
+     "minItems": 4,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Soil Moisture Targets Pct",
+     "type": "array"
+    }
+   },
+   "required": [
+    "soil_moisture_targets_pct"
+   ],
+   "title": "ThresholdParameters",
+   "type": "object"
+  },
+  "ThresholdSearch": {
+   "additionalProperties": false,
+   "properties": {
+    "enabled": {
+     "default": true,
+     "title": "Enabled",
+     "type": "boolean"
+    },
+    "levels_pct": {
+     "default": [
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Levels Pct",
+     "type": "array"
+    },
+    "max_depths_per_event_mm": {
+     "default": [
+      15.0,
+      25.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Max Depths Per Event Mm",
+     "type": "array"
+    }
+   },
+   "title": "ThresholdSearch",
+   "type": "object"
+  },
+  "TileDrainageSpec": {
+   "additionalProperties": false,
+   "properties": {
+    "drain_coeff": {
+     "default": 1.0,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Drain Coeff",
+     "type": "number"
+    },
+    "drain_depth_m": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Drain Depth M"
+    },
+    "drain_target_m3_m3": {
+     "anyOf": [
+      {
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Drain Target M3 M3"
+    },
+    "enabled": {
+     "default": false,
+     "title": "Enabled",
+     "type": "boolean"
+    }
+   },
+   "title": "TileDrainageSpec",
+   "type": "object"
+  },
+  "WaterBalanceCheck": {
+   "additionalProperties": false,
+   "properties": {
+    "closes_within_tolerance": {
+     "title": "Closes Within Tolerance",
+     "type": "boolean"
+    },
+    "cumulative_input_mm": {
+     "title": "Cumulative Input Mm",
+     "type": "number"
+    },
+    "cumulative_output_mm": {
+     "title": "Cumulative Output Mm",
+     "type": "number"
+    },
+    "equation": {
+     "title": "Equation",
+     "type": "string"
+    },
+    "max_abs_daily_residual_mm": {
+     "title": "Max Abs Daily Residual Mm",
+     "type": "number"
+    },
+    "notes": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Notes",
+     "type": "array"
+    },
+    "storage_change_season_mm": {
+     "title": "Storage Change Season Mm",
+     "type": "number"
+    },
+    "sum_residual_mm": {
+     "title": "Sum Residual Mm",
+     "type": "number"
+    },
+    "terms_included": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Terms Included",
+     "type": "array"
+    },
+    "terms_not_available": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Terms Not Available",
+     "type": "array"
+    },
+    "tolerance_mm": {
+     "title": "Tolerance Mm",
+     "type": "number"
+    }
+   },
+   "required": [
+    "equation",
+    "tolerance_mm",
+    "max_abs_daily_residual_mm",
+    "sum_residual_mm",
+    "cumulative_input_mm",
+    "cumulative_output_mm",
+    "storage_change_season_mm",
+    "closes_within_tolerance",
+    "terms_included",
+    "terms_not_available",
+    "notes"
+   ],
+   "title": "WaterBalanceCheck",
+   "type": "object"
+  },
+  "WeatherBinding": {
+   "additionalProperties": false,
+   "description": "How a request refers to its weather (the numbers themselves travel as a WeatherSeries).",
+   "properties": {
+    "dataset_id": {
+     "title": "Dataset Id",
+     "type": "string"
+    },
+    "modifications": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/WeatherModification"
+     },
+     "title": "Modifications",
+     "type": "array"
+    },
+    "series_sha256": {
+     "title": "Series Sha256",
+     "type": "string"
+    },
+    "source_raw_sha256": {
+     "title": "Source Raw Sha256",
+     "type": "string"
+    },
+    "source_table_sha256": {
+     "title": "Source Table Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "dataset_id",
+    "source_raw_sha256",
+    "source_table_sha256",
+    "series_sha256"
+   ],
+   "title": "WeatherBinding",
+   "type": "object"
+  },
+  "WeatherModification": {
+   "additionalProperties": false,
+   "description": "A documented, reversible change applied to the real weather series (never hidden).",
+   "properties": {
+    "end": {
+     "format": "date",
+     "title": "End",
+     "type": "string"
+    },
+    "factor": {
+     "maximum": 10.0,
+     "minimum": 0.0,
+     "title": "Factor",
+     "type": "number"
+    },
+    "kind": {
+     "const": "rain_multiplier",
+     "title": "Kind",
+     "type": "string"
+    },
+    "reason": {
+     "minLength": 3,
+     "title": "Reason",
+     "type": "string"
+    },
+    "start": {
+     "format": "date",
+     "title": "Start",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "start",
+    "end",
+    "factor",
+    "reason"
+   ],
+   "title": "WeatherModification",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "api_version": {
+   "default": "1",
+   "title": "Api Version",
+   "type": "string"
+  },
+  "baseline": {
+   "$ref": "#/$defs/StrategyRun"
+  },
+  "baseline_yield_t_ha": {
+   "title": "Baseline Yield T Ha",
+   "type": "number"
+  },
+  "candidates": {
+   "items": {
+    "$ref": "#/$defs/CandidateEvaluation"
+   },
+   "title": "Candidates",
+   "type": "array"
+  },
+  "economics_inputs": {
+   "$ref": "#/$defs/EconomicsInputs"
+  },
+  "economics_inputs_are_defaults": {
+   "title": "Economics Inputs Are Defaults",
+   "type": "boolean"
+  },
+  "engine_name": {
+   "title": "Engine Name",
+   "type": "string"
+  },
+  "engine_version": {
+   "title": "Engine Version",
+   "type": "string"
+  },
+  "explanation": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Explanation",
+   "type": "array"
+  },
+  "limitations": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Limitations",
+   "type": "array"
+  },
+  "normal_reference": {
+   "$ref": "#/$defs/StrategyRun"
+  },
+  "objective": {
+   "$ref": "#/$defs/ObjectiveStatement"
+  },
+  "optimization_id": {
+   "title": "Optimization Id",
+   "type": "string"
+  },
+  "pareto": {
+   "$ref": "#/$defs/ParetoAnalysis"
+  },
+  "performance": {
+   "$ref": "#/$defs/Performance"
+  },
+  "report_sha256": {
+   "title": "Report Sha256",
+   "type": "string"
+  },
+  "request": {
+   "$ref": "#/$defs/OptimizationRequest"
+  },
+  "search": {
+   "$ref": "#/$defs/SearchSummary"
+  },
+  "selected": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/StrategyRun"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "selected_candidate_id": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Selected Candidate Id"
+  },
+  "statements": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Statements",
+   "type": "array"
+  },
+  "status": {
+   "enum": [
+    "FEASIBLE_STRATEGY_FOUND",
+    "NO_FEASIBLE_STRATEGY",
+    "BASELINE_YIELD_ZERO"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "user": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/StrategyRun"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "water_cost": {
+   "$ref": "#/$defs/IrrigationWaterCost"
+  },
+  "weather_dataset_id": {
+   "title": "Weather Dataset Id",
+   "type": "string"
+  },
+  "weather_series_sha256": {
+   "title": "Weather Series Sha256",
+   "type": "string"
+  },
+  "weather_source_raw_sha256": {
+   "title": "Weather Source Raw Sha256",
+   "type": "string"
+  },
+  "yield_threshold_t_ha": {
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Yield Threshold T Ha"
+  }
+ },
+ "required": [
+  "optimization_id",
+  "status",
+  "objective",
+  "request",
+  "economics_inputs",
+  "water_cost",
+  "economics_inputs_are_defaults",
+  "engine_name",
+  "engine_version",
+  "weather_dataset_id",
+  "weather_source_raw_sha256",
+  "weather_series_sha256",
+  "baseline",
+  "baseline_yield_t_ha",
+  "yield_threshold_t_ha",
+  "normal_reference",
+  "user",
+  "selected",
+  "selected_candidate_id",
+  "candidates",
+  "pareto",
+  "search",
+  "explanation",
+  "statements",
+  "limitations",
+  "performance",
+  "report_sha256"
+ ],
+ "title": "OptimizationReport",
+ "type": "object"
+}

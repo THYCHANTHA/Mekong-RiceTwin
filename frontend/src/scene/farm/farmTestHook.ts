@@ -37,6 +37,9 @@ export interface FarmTestState {
   controlsEnabled: boolean
   selectedPlot: string | null
   plots: Record<string, FarmPlotProbe>
+  /** Day 9: the irrigation inflow marker as the REAL mesh holds it (visible on days the engine irrigated) and the depth it was given. */
+  irrigationInflowVisible: boolean
+  irrigationMm: number
   /** Decorative scenery actually built in the scene (not data). */
   scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
 }
@@ -72,6 +75,8 @@ export function farmState(): FarmTestState {
       controlsEnabled: false,
       selectedPlot: null,
       plots: {},
+      irrigationInflowVisible: false,
+      irrigationMm: 0,
       scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false, mistLayers: 0 },
     }
   }

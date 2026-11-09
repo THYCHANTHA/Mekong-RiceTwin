@@ -38,3 +38,20 @@ Hash manifest of all committed evidence and the frozen dataset: `docs/status/evi
 
 ## 5. Processes
 Running at audit time: dev servers I started at the user's request (an older API on port 8000 with its Vite on 5173, and a newer API on 8010 with Vite on 5174). No mutation or profiling process was running. Nothing was terminated.
+
+---
+
+## 6. Day 9 pre-flight re-audit (performed 2026-11-09, before any G8 work)
+
+Method: Git inspection, re-verification of every committed evidence hash, a fresh backend run on the untouched HEAD, re-reading of the Day 8 gate and mutation outputs. Nothing was overwritten; the tree was clean at `ac18429` before this section was written.
+
+| Item | What was checked (today) | Result | Disposition |
+|---|---|---|---|
+| Git | `git status` clean; HEAD `ac18429 feat(agriculture): add scenario comparison intelligence lab`; `89796b8` (audit), `80d3ced` (G6) are ancestors | clean | n/a |
+| Days 1-7 evidence | `sha256sum -c docs/status/evidence_hashes_days01-07.txt` | 54/54 OK | unchanged from section 1 |
+| Day 5 / **G4** | `docs/validation/permission/` **still does not exist**; no `reference/`; no FAO correspondence anywhere in the repository (searched by name `*permission*`, `*fao*`). The user again reports that FAO agreed; the written text was not provided, so its scope (local execution, publication of derived results, public demonstration, attribution, version) cannot be read. No binary was downloaded, verified or executed; no oracle comparison exists to review. | not verifiable | **BLOCKED BY EXTERNAL DEPENDENCY** (unchanged). Unblock action: section 2. G4 is not claimed passed or failed. |
+| Day 7 / **G6** | approval recorded (section 1); `80d3ced`; final gate 14/14 (`docs/evidence/day07/test-all_final.txt`); mutation 38/39 + targeted fix; superseded by the Day 8 full mutation run (58/58, which contains all 39 Day 7 mutants) | consistent | **APPROVED** and **PASSED** |
+| Day 8 / **G7** | `docs/evidence/day08/evidence_hashes.txt` 15/15 OK; gate `test-all_final.txt` **15/15 PASS, exit 0** (backend 629, Vitest 313, Playwright 56 on SwiftShader + Iris Xe); mutation run 2 **58/58 caught**, 20 mutated files byte-identical afterwards; NORMAL 7.323 / DROUGHT 3.493 / EXCESS 7.389 t/ha (`scenario_summary.json`, result hashes equal to Day 4); exports (4 files) present and hash-verified; docs (`docs/scenarios/*`, VALIDATION_REPORT Day 8) present; commit `ac18429`; tree clean | **fresh check today: backend `pytest -q` on the untouched HEAD = 629 passed, 1 deselected** (same count as the gate) | **PASSED** (model status PROVISIONAL; economics ILLUSTRATIVE) |
+| Licence L2 | unchanged (metadata MIT vs bundled Apache-2.0 text) | open | local execution only |
+
+**Verdict:** every previous mandatory item has a verified disposition. The only open item is G4, which is blocked by an external dependency (the written FAO authorization), not by unfinished engineering work. G8 does not depend on the FAO oracle; its outputs stay labelled PROVISIONAL. G8 work may begin.

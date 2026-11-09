@@ -1,0 +1,15 @@
+{
+  "kind": "RECORDED_API_RESPONSE_FOR_TESTS",
+  "note": "Real AquaCrop-OSPy 3.1.0 decision-lab optimization (Challenge A configuration: DROUGHT stress test, yield retention 0.95, budget 500 mm, default candidate grid). TEST DATA ONLY: not imported by the app. Simulated experiment, provisional, not calibrated, not agricultural advice.",
+  "request": {
+    "context": {
+      "weather_scenario": "drought"
+    },
+    "yield_retention_target": 0.95,
+    "season_water_budget_mm": 500.0
+  },
+  "optimization_id": "opt_ada7807abc05e5f44061",
+  "report_sha256": "ada7807abc05e5f44061a5e5f7456749a281f7375a51430be278da5a01dc2e3c",
+  "engine": "AquaCrop-OSPy 3.1.0",
+  "generated_by": "backend/scripts/generate_recorded_result.py"
+}

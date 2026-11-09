@@ -30,6 +30,9 @@ export interface DayScientific {
   etoMm: number
   rootZoneWaterMm: number
   dryYieldTHa: number
+  /** Day 9: engine irrigation of the day (gross IrrDay, and the part entering the field). Field average; 0 for rainfed. */
+  irrigationGrossMm: number
+  irrigationToFieldMm: number
 }
 
 /** VISUAL part: scene quantities derived from the scientific part by documented, deterministic rules (see visualization_mapping.md). */
@@ -46,6 +49,8 @@ export interface DayVisual {
   vapourIntensity: number
   /** 0..1: runoff relative to the season's largest daily value; 0 = no overtopping that day. */
   drainageFlow: number
+  /** Day 9: true on a day the engine applied irrigation (> 0 mm gross). Drives the inflow marker only; the water level is always the simulated ponding. */
+  irrigationActive: boolean
 }
 
 export interface PlotView {
@@ -117,6 +122,8 @@ export function buildSceneState(r: SimulationResult, dayIndex: number): SceneSta
     etoMm: wx.eto_mm[dayIndex],
     rootZoneWaterMm: w.root_zone_water_mm[dayIndex],
     dryYieldTHa: c.dry_yield_t_ha[dayIndex],
+    irrigationGrossMm: w.irrigation_reported_mm[dayIndex],
+    irrigationToFieldMm: w.irrigation_to_field_mm[dayIndex],
   }
   const bunds = r.request.field.bunds
   const bundMm = bunds ? r.request.field.bund_height_mm : 0
@@ -132,6 +139,7 @@ export function buildSceneState(r: SimulationResult, dayIndex: number): SceneSta
     biomassFraction: clamp(sci.biomassGm2 / ref.peakBiomassGm2, 0, 1),
     vapourIntensity: ref.maxEtMm > 0 ? clamp(et / ref.maxEtMm, 0, 1) : 0,
     drainageFlow: ref.maxRunoffMm > 0 ? clamp(sci.runoffMm / ref.maxRunoffMm, 0, 1) : 0,
+    irrigationActive: sci.irrigationGrossMm > 0,
   }
   const plots: PlotView[] = PLOT_IDS.map((id) => ({
     id,

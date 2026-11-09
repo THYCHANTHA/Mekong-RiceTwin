@@ -26,7 +26,7 @@ from ricetwin.crop_engine.adapter import OspyAdapter
 from ricetwin.crop_engine.exceptions import (
     EngineError, FieldError, IncompleteOutputError, InvalidConfigurationError, UnsupportedEngineVersionError, WeatherDataError,
 )
-from ricetwin.crop_engine.models import SimulationRequest, SimulationResult, WeatherSeries
+from ricetwin.crop_engine.models import InitialWaterSpec, IrrigationSpec, SimulationRequest, SimulationResult, WeatherSeries
 from ricetwin.crop_engine.protocol import CropEngine
 from ricetwin.crop_engine.scenarios import BASELINE_END, BASELINE_PLANTING, baseline_request, make_scenario
 from ricetwin.crop_engine.weather import load_weather_series
@@ -217,10 +217,12 @@ class SimulationService:
                 self._weather = load_weather_series(self._data_dir)  # verifies site correspondence and hashes; raises WeatherDataError
             return self._weather
 
-    def _compute(self, request: SimulationRunRequest) -> SimulationResult:
+    def _compute(self, request: SimulationRunRequest, prepared: tuple[SimulationRequest, WeatherSeries] | None = None) -> SimulationResult:
         try:
             if request.source == "synthetic_demonstration":
                 result = demo_season.build()
+            elif prepared is not None:  # Day 9: an engine request prepared by the caller (irrigation strategy); same worker, errors and checks as any run
+                result = self._engine_factory().run(*prepared)
             else:
                 result = self._compute_scientific(request)
         except ApiError:
@@ -244,9 +246,11 @@ class SimulationService:
         verify_provenance(request, result)
         return result
 
-    def scenario_inputs(self, request: SimulationRunRequest) -> tuple[SimulationRequest, WeatherSeries, WeatherSeries]:
+    def scenario_inputs(self, request: SimulationRunRequest, *, irrigation: IrrigationSpec | None = None, initial_ponding_mm: float | None = None,
+                        initial_water: InitialWaterSpec | None = None) -> tuple[SimulationRequest, WeatherSeries, WeatherSeries]:
         """What the engine will be given for a scientific request: (engine request, weather it receives, ORIGINAL untransformed weather slice).
-        No engine is run. Raises ApiError / WeatherDataError exactly as a run would."""
+        No engine is run. Raises ApiError / WeatherDataError exactly as a run would.
+        Day 9: `irrigation`, `initial_ponding_mm` and `initial_water` replace the documented baseline values (None keeps them, so every earlier caller is unchanged)."""
         try:
             weather = self._load_weather()
         except (OSError, KeyError, ValueError, WeatherError) as exc:  # missing / unreadable / tampered / malformed dataset (WeatherDataError is a ValueError)
@@ -262,9 +266,37 @@ class SimulationService:
                 422, "INVALID_CONFIGURATION", "planting_date leaves too little weather data for a full season",
                 ({"field": "planting_date", "message": f"needs at least {MIN_WINDOW_DAYS} days of weather from planting; the frozen dataset covers {weather.dates[0]} to {weather.dates[-1]}, so the latest accepted date is {weather.dates[-1] - timedelta(days=MIN_WINDOW_DAYS - 1)}"},),
             )
-        base, w = baseline_request(weather, request.engine_crop, planting=planting, end=end)
+        extra = {} if initial_ponding_mm is None else {"initial_ponding_mm": initial_ponding_mm}
+        base, w = baseline_request(weather, request.engine_crop, planting=planting, end=end, irrigation=irrigation, **extra)
+        if initial_water is not None:
+            base = base.model_copy(update={"initial_water": initial_water})
         sreq, sw = make_scenario(request.scenario, base, w)
         return sreq, sw, w
+
+    def validate_prepared(self, sreq: SimulationRequest, sw: WeatherSeries) -> None:
+        """Engine-side validation of a prepared request (nothing is executed). Raises ApiError(422/503) with field details."""
+        try:
+            self._engine_factory().validate(sreq, sw)
+        except InvalidConfigurationError as exc:
+            raise ApiError(422, "INVALID_CONFIGURATION", "the simulation configuration was rejected; nothing was executed", _field_details(exc.errors)) from exc
+        except WeatherDataError as exc:
+            raise ApiError(503, "WEATHER_DATA_UNAVAILABLE", "the weather data cannot be used; nothing was executed", _field_details(exc.errors)) from exc
+
+    def run_prepared(self, request: SimulationRunRequest, sreq: SimulationRequest, sw: WeatherSeries) -> SimulationResult:
+        """Execute a request prepared with `scenario_inputs` on the SAME single engine worker, with the same wait limit, error codes, provenance
+        verification and disabled-source guard as `run`. No result cache here: callers key their own cache by content (input and weather hashes)."""
+        if request.source != "local_scientific":
+            raise ApiError(422, "INVALID_REQUEST", "only the local scientific source executes prepared engine requests")
+        if not self._scientific_enabled:
+            raise ApiError(403, "LOCAL_SCIENTIFIC_DISABLED", f"local scientific simulation is disabled on this server ({ENV_DISABLE}=1)")
+        fut = self._executor.submit(self._compute, request, (sreq, sw))
+        try:
+            result = fut.result(self._timeout_s)  # same limit as run(); written positionally so each wait has its own mutation check
+        except FutureTimeoutError:
+            raise ApiError(504, "SIMULATION_TIMEOUT", f"the simulation did not finish within {self._timeout_s:g} s") from None
+        if result.input_sha256 != sreq.input_sha256 or result.weather_series_sha256 != sw.series_sha256:
+            raise ApiError(500, "PROVENANCE_MISMATCH", "the engine result does not belong to the prepared request; it was refused")
+        return result
 
     def _compute_scientific(self, request: SimulationRunRequest) -> SimulationResult:
         sreq, sw, _original = self.scenario_inputs(request)

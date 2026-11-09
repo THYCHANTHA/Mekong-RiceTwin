@@ -1,0 +1,167 @@
+BASELINE (no mutation): exit=0  670 passed, 1 deselected in 39.44s
+[CAUGHT (tests failed)] PM denominator wind coefficient 0.34 -> 0.35
+      -> 1 failed, 105 passed, 1 deselected in 2.39s
+[CAUGHT (tests failed)] grass albedo 0.23 -> 0.25
+      -> 1 failed, 441 passed, 1 deselected in 12.87s
+[CAUGHT (tests failed)] es from e0(Tmean) instead of mean of e0(Tmax), e0(Tmin)
+      -> 1 failed, 111 passed, 1 deselected in 2.47s
+[CAUGHT (tests failed)] solar constant 0.0820 -> 0.0830
+      -> 1 failed, 69 passed, 1 deselected in 2.10s
+[CAUGHT (tests failed)] Rso elevation term 2e-5 -> 0
+      -> 1 failed, 460 passed, 1 deselected in 12.81s
+[CAUGHT (tests failed)] psychrometric coefficient 0.665e-3 -> 0.655e-3
+      -> 1 failed, 107 passed, 1 deselected in 2.40s
+[CAUGHT (tests failed)] Rnl uses 273.16 -> 273.16+5
+      -> 1 failed, 442 passed, 1 deselected in 12.77s
+[CAUGHT (tests failed)] remove Rs/Rso <= 1 limit
+      -> 1 failed, 119 passed, 1 deselected in 2.41s
+[CAUGHT (tests failed)] remove 0.5 m/s wind floor
+      -> 1 failed, 116 passed, 1 deselected in 2.38s
+[CAUGHT (tests failed)] G ignored in Rn-G term
+      -> 1 failed, 175 passed, 1 deselected in 2.49s
+[CAUGHT (tests failed)] declination phase 1.39 -> 1.30
+      -> 1 failed, 69 passed, 1 deselected in 2.19s
+[CAUGHT (tests failed)] double wind-height conversion applied to WS2M in the pipeline
+      -> 1 failed, 367 passed, 1 deselected in 5.48s
+[CAUGHT (tests failed)] QA ignores the -999 fill value
+      -> 1 failed, 330 passed, 1 deselected in 5.38s
+[CAUGHT (tests failed)] cache skips SHA-256 verification
+      -> 1 failed, 255 passed, 1 deselected in 5.08s
+[CAUGHT (tests failed)] client retries permanent 4xx errors
+      -> 1 failed, 208 passed, 1 deselected in 2.59s
+[CAUGHT (tests failed)] client drops time-standard from the query
+      -> 1 failed, 183 passed, 1 deselected in 2.44s
+[CAUGHT (tests failed)] water balance: transpiration left out of the outputs
+      -> 1 failed, 53 passed, 1 deselected in 2.23s
+[CAUGHT (tests failed)] water balance: ponded water left out of storage
+      -> 1 failed, 53 passed, 1 deselected in 2.24s
+[CAUGHT (tests failed)] adapter: irrigation efficiency ignored
+      -> 1 failed, 398 passed, 1 deselected in 9.97s
+[CAUGHT (tests failed)] adapter: rain and ET0 columns swapped (positional input contract)
+      -> 21 passed, 1 deselected, 2 warnings, 1 error in 1.45s
+[CAUGHT (tests failed)] adapter: output cut one row too long (includes a zero row after harvest)
+      -> 21 passed, 1 deselected, 1 error in 1.36s
+[CAUGHT (tests failed)] adapter: simulation may start before the planting day (engine reset ignored)
+      -> 1 failed, 32 passed, 1 deselected in 2.19s
+[CAUGHT (tests failed)] adapter: unspecified soil layer accepted
+      -> 1 failed, 43 passed, 1 deselected in 2.13s
+[CAUGHT (tests failed)] adapter: initial ponding left out of the initial storage
+      -> 1 failed, 373 passed, 1 deselected in 6.64s
+[CAUGHT (tests failed)] weather: engine ET0 floor removed
+      -> 1 failed, 49 passed, 1 deselected in 2.15s
+[CAUGHT (tests failed)] derive: bund-capacity threshold 0.99 -> 0.5
+      -> 1 failed, 60 passed, 1 deselected in 2.15s
+[CAUGHT (tests failed)] derive: senescence threshold 0.001 -> 0.5
+      -> 1 failed, 58 passed, 1 deselected in 2.37s
+[CAUGHT (tests failed)] scenarios: drought window starts one day late
+      -> 1 failed, 281 passed, 1 deselected in 5.21s
+[CAUGHT (tests failed)] scenarios: excess-water factor 2.0 -> 1.5
+      -> 1 failed, 281 passed, 1 deselected in 5.38s
+[CAUGHT (tests failed)] scenarios: baseline initial ponding 40 -> 0
+      -> 1 failed, 27 passed, 1 deselected in 2.18s
+[CAUGHT (tests failed)] api: provenance accepts any engine name for the scientific source
+      -> 1 failed, 637 passed, 1 deselected in 36.38s
+[CAUGHT (tests failed)] api: synthetic result accepted without its SYNTHETIC warnings
+      -> 1 failed, 639 passed, 1 deselected in 37.08s
+[CAUGHT (tests failed)] api: result hash not verified before returning
+      -> 1 failed, 492 passed, 1 deselected in 25.19s
+[CAUGHT (tests failed)] api: an engine failure is silently answered with the synthetic season
+      -> 1 failed, 491 passed, 1 deselected in 22.60s
+[CAUGHT (tests failed)] api: cache key ignores the scenario
+      -> 558 passed, 1 deselected, 1 error in 27.20s
+[CAUGHT (tests failed)] api: local-only guard removed
+      -> 1 failed, 499 passed, 1 deselected in 28.89s
+[CAUGHT (tests failed)] api: wait limit removed (timeout never raised)
+      -> 1 failed, 664 passed, 1 deselected in 40.75s
+[CAUGHT (tests failed)] api: planting-date window rule removed
+      -> 1 failed, 592 passed, 1 deselected in 35.05s
+[CAUGHT (tests failed)] api: disabled scientific source still runs
+      -> 1 failed, 596 passed, 1 deselected in 35.28s
+[CAUGHT (tests failed)] lab metrics: ET left as transpiration only (Es dropped)
+      -> 1 failed, 297 passed, 1 deselected in 5.39s
+[CAUGHT (tests failed)] lab metrics: harvest yield read from the first season row instead of the harvest day
+      -> 1 failed, 297 passed, 1 deselected in 5.29s
+[CAUGHT (tests failed)] lab metrics: inactive post-harvest rows admitted into the season
+      -> 1 failed, 308 passed, 1 deselected in 5.43s
+[CAUGHT (tests failed)] lab metrics: zero NORMAL value still produces a percentage
+      -> 1 failed, 311 passed, 1 deselected in 6.01s
+[CAUGHT (tests failed)] lab metrics: irrigation productivity defined even without irrigation
+      -> 1 failed, 297 passed, 1 deselected in 5.68s
+[CAUGHT (tests failed)] lab metrics: ET productivity unit conversion off by 10x
+      -> 1 failed, 297 passed, 1 deselected in 5.73s
+[CAUGHT (tests failed)] lab definitions: drought window excludes its first day
+      -> 1 failed, 283 passed, 1 deselected in 5.73s
+[CAUGHT (tests failed)] lab definitions: transformation changes all days regardless of the window
+      -> 1 failed, 283 passed, 1 deselected in 5.63s
+[CAUGHT (tests failed)] lab economics: profit adds the costs instead of subtracting
+      -> 1 failed, 23 passed, 1 deselected in 2.26s
+[CAUGHT (tests failed)] lab economics: revenue ignores the price
+      -> 1 failed, 23 passed, 1 deselected in 2.22s
+[CAUGHT (tests failed)] lab series: a missing date is zero-filled instead of null
+      -> 1 failed, 317 passed, 1 deselected in 5.59s
+[CAUGHT (tests failed)] lab series: calendar mismatch between scenarios not refused
+      -> 1 failed, 318 passed, 1 deselected in 5.48s
+[CAUGHT (tests failed)] lab service: independent weather-transformation check removed
+      -> 1 failed, 582 passed, 1 deselected in 37.30s
+[CAUGHT (tests failed)] lab service: cache key ignores the engine version
+      -> 1 failed, 576 passed, 1 deselected in 31.79s
+[CAUGHT (tests failed)] lab service: input-identity check between scenarios removed
+      -> 1 failed, 581 passed, 1 deselected in 33.67s
+[CAUGHT (tests failed)] lab service: result-to-scenario consistency check removed
+      -> 1 failed, 580 passed, 1 deselected in 33.65s
+[CAUGHT (tests failed)] lab api: comparison endpoint no longer local-only
+      -> 1 failed, 595 passed, 1 deselected in 34.21s
+[CAUGHT (tests failed)] lab exports: statements missing from the CSV header
+      -> 1 failed, 599 passed, 1 deselected in 33.85s
+[CAUGHT (tests failed)] lab exports: weather hashes missing from the CSV header
+      -> 1 failed, 599 passed, 1 deselected in 35.04s
+[CAUGHT (tests failed)] decision: yield constraint ignored
+      -> 1 failed, 14 passed, 1 deselected in 1.21s
+[CAUGHT (tests failed)] decision: water budget ignored
+      -> 1 failed, 14 passed, 1 deselected in 1.13s
+[CAUGHT (tests failed)] decision: selection maximises irrigation
+      -> 1 failed, 16 passed, 1 deselected in 1.16s
+[CAUGHT (tests failed)] decision: infeasible candidates may be selected (a result is manufactured)
+      -> 1 failed, 16 passed, 1 deselected in 1.15s
+[CAUGHT (tests failed)] decision: dominance without the strictly-better condition
+      -> 1 failed, 18 passed, 1 deselected in 1.08s
+[CAUGHT (tests failed)] decision: zero baseline yield not handled
+      -> 1 failed, 15 passed, 1 deselected in 1.12s
+[CAUGHT (tests failed)] decision: engine cap overrun accepted
+      -> 1 failed, 22 passed, 1 deselected in 2.04s
+[CAUGHT (tests failed)] decision: daily irrigation not reconciled with the season total
+      -> 1 failed, 22 passed, 1 deselected in 2.37s
+[CAUGHT (tests failed)] decision: generated threshold candidates not capped by the budget
+      -> 1 failed, 11 passed, 1 deselected in 1.10s
+[CAUGHT (tests failed)] decision: schedule dates off by one day (planting not day 1)
+      -> 1 failed, 12 passed, 1 deselected in 1.14s
+[CAUGHT (tests failed)] decision: threshold targets not passed to the engine
+      -> 1 failed, 10 passed, 1 deselected in 1.13s
+[CAUGHT (tests failed)] decision: candidate bound removed
+      -> 1 failed, 13 passed, 1 deselected in 1.14s
+[CAUGHT (tests failed)] decision: cache key ignores the engine input
+      -> 475 passed, 1 deselected, 1 error in 13.35s
+[CAUGHT (tests failed)] decision: independent weather-transformation check removed
+      -> 1 failed, 493 passed, 1 deselected in 23.00s
+[CAUGHT (tests failed)] decision: invalid strategies executed without pre-validation
+      -> 1 failed, 490 passed, 1 deselected in 23.45s
+[CAUGHT (tests failed)] decision: integrity errors swallowed as failed candidates
+      -> 1 failed, 503 passed, 1 deselected in 29.45s
+[CAUGHT (tests failed)] decision: economics ignore the irrigation volume
+      -> 1 failed, 494 passed, 1 deselected in 27.91s
+[CAUGHT (tests failed)] decision: unsupported settings silently ignored (extra fields allowed)
+      -> 1 failed, 1 passed, 1 deselected in 1.43s
+[CAUGHT (tests failed)] decision: schedule order and duplicates not validated
+      -> 1 failed, 6 passed, 1 deselected in 1.35s
+[CAUGHT (tests failed)] decision exports: result hashes missing from the candidate CSV
+      -> 1 failed, 496 passed, 1 deselected in 26.59s
+[CAUGHT (tests failed)] decision api: optimize no longer local-only
+      -> 1 failed, 499 passed, 1 deselected in 29.21s
+[CAUGHT (tests failed)] decision path: wait limit removed for prepared runs
+      -> 1 failed, 502 passed, 1 deselected in 25.74s
+[CAUGHT (tests failed)] economics: water cost ignored
+      -> 1 failed, 23 passed, 1 deselected in 2.22s
+AFTER RESTORE: exit=0  670 passed, 1 deselected in 44.52s
+SUMMARY: 81/81 mutations caught; survivors/skipped: 0
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (26 files)
+EXIT 0

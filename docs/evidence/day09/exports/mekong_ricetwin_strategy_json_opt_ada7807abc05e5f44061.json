@@ -1,0 +1,570 @@
+{
+  "export_header": {
+    "title": "Mekong RiceTwin smart irrigation decision lab (SIMULATED EXPERIMENT - not agricultural advice)",
+    "optimization_id": "opt_ada7807abc05e5f44061",
+    "report_sha256": "ada7807abc05e5f44061a5e5f7456749a281f7375a51430be278da5a01dc2e3c",
+    "status": "FEASIBLE_STRATEGY_FOUND",
+    "model_status": "PROVISIONAL",
+    "calibration_status": "NOT_CALIBRATED_NOT_LOCALLY_VALIDATED",
+    "engine": {
+      "name": "AquaCrop-OSPy",
+      "version": "3.1.0"
+    },
+    "weather": {
+      "dataset_id": "prey_veng_angkor_tret_2019_2023",
+      "scenario": "drought",
+      "source_raw_sha256": "71d9db898c8bc5a22bd0867395c4d41ae8d6b7eb9e284c5e103668b047ba7cc0",
+      "series_sha256_used_by_all_candidates": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641"
+    },
+    "objective": {
+      "formula": "minimize I_total subject to Y_candidate >= 0.95 x Y_baseline and I_total <= 500 mm",
+      "decision_variable": "I_total: seasonal GROSS irrigation in mm, the sum of the engine's daily IrrDay over the simulated season (1 mm on 1 ha = 10 m3)",
+      "yield_measure": "Y: simulated dry grain yield on the harvest day, t/ha (AquaCrop-OSPy, provisional, uncalibrated)",
+      "baseline_definition": "Y_baseline: yield of the full-irrigation reference (soil-moisture targets 100 % TAW in every growth stage, max 25 mm per event, no seasonal cap) under the SAME weather, crop, planting date and initial conditions",
+      "budget_rule": "I_budget is passed to generated candidates as the engine seasonal cap (MaxIrrSeason) and checked for every candidate on the applied irrigation",
+      "tie_break": "equal I_total (compared at 1e-6 mm resolution, below which differences are engine floating-point arithmetic) -> higher yield -> lower candidate index (generation order)",
+      "scope": "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy."
+    },
+    "constraints": {
+      "yield_retention_target": 0.95,
+      "season_water_budget_mm": 500.0,
+      "baseline_yield_t_ha": 7.402749149656611,
+      "yield_threshold_t_ha": 7.03261169217378
+    },
+    "search_parameters": {
+      "include_rainfed": true,
+      "threshold": {
+        "enabled": true,
+        "levels_pct": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0,
+          90.0,
+          100.0
+        ],
+        "max_depths_per_event_mm": [
+          15.0,
+          25.0
+        ]
+      },
+      "schedule": {
+        "enabled": true,
+        "first_day_after_planting": 15,
+        "last_day_after_planting": 95,
+        "intervals_days": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "depths_mm": [
+          10.0,
+          15.0,
+          20.0,
+          25.0
+        ]
+      }
+    },
+    "search_families": [
+      "rainfed: 1 candidate (no irrigation)",
+      "threshold_uniform: soil-moisture target 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 % TAW (same in all 4 growth stages) x max depth per event 15, 25 mm = 20 candidates; seasonal cap = budget",
+      "schedule_interval: one event every 5, 7, 10, 14 days from day 15 to day 95 after planting x depth 10, 15, 20, 25 mm = 16 candidates; seasonal cap = budget"
+    ],
+    "baseline": {
+      "strategy_id": "reference_full_irrigation",
+      "input_sha256": "f88e1c0020aef9930dc14ecd81777e29b490149c974473e822402820b96106f5",
+      "result_sha256": "ac40a103a7d94bd6e9c02c02f6f91878ed5730918b6ee47f63769650d924eed7"
+    },
+    "normal_reference": {
+      "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+      "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+    },
+    "selected_candidate_id": "threshold_smt30_d25",
+    "economics_inputs": {
+      "currency": "USD",
+      "price_per_kg_usd": 0.3,
+      "seed_cost_per_ha_usd": 60.0,
+      "fertilizer_cost_per_ha_usd": 150.0,
+      "labor_cost_per_ha_usd": 300.0,
+      "irrigation_cost_per_ha_usd": 0.0,
+      "other_cost_per_ha_usd": 80.0,
+      "area_ha": 1.0,
+      "yield_basis": "dry"
+    },
+    "water_cost": {
+      "cost_per_mm_per_ha_usd": 0.4
+    },
+    "economics_inputs_are_defaults": true,
+    "units": {
+      "yield": "t/ha dry grain (simulated)",
+      "irrigation": "mm per season, GROSS applied (1 mm on 1 ha = 10 m3)",
+      "water_productivity": "kg/m3",
+      "ponded_depth": "mm",
+      "money": "USD (illustrative estimates)",
+      "dates": "ISO 8601, planting day = day 1 after planting"
+    },
+    "statements": [
+      "SIMULATED EXPERIMENT, NOT AGRICULTURAL ADVICE. Every number comes from the provisional, uncalibrated AquaCrop-OSPy model run on this computer; irrigation 'savings' are differences between simulations, not real-world water savings.",
+      "The selected strategy is the best candidate WITHIN THE EVALUATED, BOUNDED SET under this objective. It is not a global optimum and not a guarantee of the best real-world farming strategy.",
+      "DROUGHT and EXCESS WATER are controlled synthetic perturbations of the real 2021 weather record (rainfall multiplied by a documented factor). They are stress-test scenarios: not weather forecasts and not observed weather.",
+      "The selected engine has no validated paddy waterlogging yield response: excess water cannot reduce simulated yield here. Flood damage is NOT simulated and NOT claimed; surplus water appears only as runoff, deep percolation and ponding.",
+      "ILLUSTRATIVE ESTIMATE from user-configured or synthetic placeholder prices. Not real Cambodian farm profit and not measured farmer income."
+    ],
+    "limitations": [
+      "AquaCrop-OSPy mirrors FAO AquaCrop 7.1 and is not the official FAO 7.3 software. The cross-check against FAO 7.3 is BLOCKED BY PERMISSION and has not been run.",
+      "Not calibrated and not validated for Cambodia: no field observations exist.",
+      "Yields are potential-level (about twice the national paddy average, secondary source). They are not forecasts.",
+      "The crop file has no waterlogging response: excess water cannot reduce yield in this engine (surplus is reported separately).",
+      "Initial ponding (40 mm) and bund height (150 mm) are synthetic project assumptions; one field-average result, no spatial detail.",
+      "AquaCrop-OSPy licensing is unresolved: it is executed locally only and is not redistributed or deployed publicly.",
+      "Threshold irrigation (engine method 1) is triggered by ROOT-ZONE DEPLETION. While water stands on the field the root zone is saturated, so it never maintains a ponding depth: AquaCrop-OSPy has no ponding-depth irrigation rule.",
+      "Irrigation is one field-average depth per day: no canal hydraulics, no water source, no conveyance or plot-to-plot differences. The 3D plots show the same field-average value.",
+      "Per-event and seasonal caps are enforced by the engine (MaxIrr, MaxIrrSeason, both on GROSS depth); with an application efficiency below 100 % the lost fraction never enters the field and is not tracked anywhere.",
+      "The candidate search is a finite grid with documented ranges and resolution; strategies between grid points were not evaluated.",
+      "No measured irrigation, yield or water-use observations exist for the study site; nothing here is validated."
+    ]
+  },
+  "context": {
+    "weather_scenario": "drought",
+    "engine_crop": "PaddyRice",
+    "planting_date": null,
+    "initial_conditions": {
+      "soil_water_per_layer": [
+        "SAT",
+        "SAT"
+      ],
+      "initial_ponding_mm": 40.0
+    }
+  },
+  "selected": {
+    "role": "selected",
+    "strategy": {
+      "strategy_id": "threshold_smt30_d25",
+      "name": "Threshold 30 % TAW (all stages), max 25 mm per event",
+      "method": "threshold",
+      "planting_date": null,
+      "initial_conditions": {
+        "soil_water_per_layer": [
+          "SAT",
+          "SAT"
+        ],
+        "initial_ponding_mm": 40.0
+      },
+      "schedule": [],
+      "threshold": {
+        "soil_moisture_targets_pct": [
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ]
+      },
+      "max_depth_per_event_mm": 25.0,
+      "season_water_budget_mm": 500.0,
+      "application_efficiency_pct": 100.0,
+      "provenance": {
+        "origin": "candidate_search",
+        "family": "threshold_uniform",
+        "generator": {
+          "level_pct": 30.0,
+          "max_depth_per_event_mm": 25.0,
+          "season_cap_mm": 500.0
+        },
+        "note": "Generated by the bounded candidate search (uniform soil-moisture target)."
+      }
+    },
+    "weather_scenario": "drought",
+    "simulation_id": "sim_806973419e95275c5a05",
+    "input_sha256": "bc4ca0e016928fbdac08de1c39e62757e28c66f252108b788fa7ba040fd96a52",
+    "result_sha256": "806973419e95275c5a05aa7ba7d3df65c0ab9ac413c48a12ce53ab5162138366",
+    "weather_series_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+    "outcome": {
+      "yield_t_ha": 7.278999615449597,
+      "fresh_yield_t_ha": 8.087777350499552,
+      "irrigation_gross_mm": 100.0,
+      "irrigation_to_field_mm": 100.0,
+      "planned_irrigation_mm": null,
+      "irrigation_event_count": 4,
+      "season_cap_mm": 500.0,
+      "season_cap_reached": false,
+      "rain_mm": 503.02,
+      "evapotranspiration_mm": 410.3355425369439,
+      "runoff_mm": 0.0,
+      "deep_percolation_mm": 93.3505311455072,
+      "mean_ponded_depth_mm": 19.093766349478145,
+      "max_ponded_depth_mm": 142.4367116031611,
+      "water_productivity_kg_m3": 1.2070909116529462,
+      "season_length_days": 104
+    },
+    "irrigation_events_applied": [
+      {
+        "date": "2021-08-06",
+        "day_after_planting": 53,
+        "gross_mm": 25.0,
+        "to_field_mm": 25.0
+      },
+      {
+        "date": "2021-08-11",
+        "day_after_planting": 58,
+        "gross_mm": 25.0,
+        "to_field_mm": 25.0
+      },
+      {
+        "date": "2021-08-17",
+        "day_after_planting": 64,
+        "gross_mm": 25.0,
+        "to_field_mm": 25.0
+      },
+      {
+        "date": "2021-08-22",
+        "day_after_planting": 69,
+        "gross_mm": 25.0,
+        "to_field_mm": 25.0
+      }
+    ]
+  },
+  "user": null,
+  "baseline": {
+    "role": "baseline",
+    "strategy": {
+      "strategy_id": "reference_full_irrigation",
+      "name": "Full-irrigation reference (100 % TAW targets, no seasonal cap)",
+      "method": "threshold",
+      "planting_date": null,
+      "initial_conditions": {
+        "soil_water_per_layer": [
+          "SAT",
+          "SAT"
+        ],
+        "initial_ponding_mm": 40.0
+      },
+      "schedule": [],
+      "threshold": {
+        "soil_moisture_targets_pct": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "max_depth_per_event_mm": 25.0,
+      "season_water_budget_mm": null,
+      "application_efficiency_pct": 100.0,
+      "provenance": {
+        "origin": "reference",
+        "family": "full_irrigation_reference",
+        "generator": {},
+        "note": "Baseline for the yield constraint: well-watered reference, water not limited. Not a recommendation."
+      }
+    },
+    "weather_scenario": "drought",
+    "simulation_id": "sim_ac40a103a7d94bd6e9c0",
+    "input_sha256": "f88e1c0020aef9930dc14ecd81777e29b490149c974473e822402820b96106f5",
+    "result_sha256": "ac40a103a7d94bd6e9c02c02f6f91878ed5730918b6ee47f63769650d924eed7",
+    "weather_series_sha256": "d7fac7e6d74791f74c43ea2b2d5f440e87a70756cb37527a72882addc83d7641",
+    "outcome": {
+      "yield_t_ha": 7.402749149656611,
+      "fresh_yield_t_ha": 8.22527683295179,
+      "irrigation_gross_mm": 197.95912393220308,
+      "irrigation_to_field_mm": 197.95912393220308,
+      "planned_irrigation_mm": null,
+      "irrigation_event_count": 38,
+      "season_cap_mm": null,
+      "season_cap_reached": false,
+      "rain_mm": 503.02,
+      "evapotranspiration_mm": 430.0285699032279,
+      "runoff_mm": 29.813037884860847,
+      "deep_percolation_mm": 135.759968024973,
+      "mean_ponded_depth_mm": 29.3981284854975,
+      "max_ponded_depth_mm": 148.58207368450678,
+      "water_productivity_kg_m3": 1.0560584326863045,
+      "season_length_days": 104
+    },
+    "irrigation_events_applied": [
+      {
+        "date": "2021-06-27",
+        "day_after_planting": 13,
+        "gross_mm": 6.220844049373629,
+        "to_field_mm": 6.220844049373629
+      },
+      {
+        "date": "2021-06-28",
+        "day_after_planting": 14,
+        "gross_mm": 5.973267687487735,
+        "to_field_mm": 5.973267687487735
+      },
+      {
+        "date": "2021-06-29",
+        "day_after_planting": 15,
+        "gross_mm": 5.633060075806057,
+        "to_field_mm": 5.633060075806057
+      },
+      {
+        "date": "2021-06-30",
+        "day_after_planting": 16,
+        "gross_mm": 4.723327712040747,
+        "to_field_mm": 4.723327712040747
+      },
+      {
+        "date": "2021-07-01",
+        "day_after_planting": 17,
+        "gross_mm": 4.612527050015732,
+        "to_field_mm": 4.612527050015732
+      },
+      {
+        "date": "2021-07-02",
+        "day_after_planting": 18,
+        "gross_mm": 6.034619185797228,
+        "to_field_mm": 6.034619185797228
+      },
+      {
+        "date": "2021-07-03",
+        "day_after_planting": 19,
+        "gross_mm": 6.124313520689839,
+        "to_field_mm": 6.124313520689839
+      },
+      {
+        "date": "2021-07-04",
+        "day_after_planting": 20,
+        "gross_mm": 5.748670307759108,
+        "to_field_mm": 5.748670307759108
+      },
+      {
+        "date": "2021-07-05",
+        "day_after_planting": 21,
+        "gross_mm": 1.4014137343292683,
+        "to_field_mm": 1.4014137343292683
+      },
+      {
+        "date": "2021-07-30",
+        "day_after_planting": 46,
+        "gross_mm": 5.061229305727685,
+        "to_field_mm": 5.061229305727685
+      },
+      {
+        "date": "2021-07-31",
+        "day_after_planting": 47,
+        "gross_mm": 5.3641947569966515,
+        "to_field_mm": 5.3641947569966515
+      },
+      {
+        "date": "2021-08-01",
+        "day_after_planting": 48,
+        "gross_mm": 6.5119218352695984,
+        "to_field_mm": 6.5119218352695984
+      },
+      {
+        "date": "2021-08-02",
+        "day_after_planting": 49,
+        "gross_mm": 6.08848143383371,
+        "to_field_mm": 6.08848143383371
+      },
+      {
+        "date": "2021-08-03",
+        "day_after_planting": 50,
+        "gross_mm": 4.768373246639849,
+        "to_field_mm": 4.768373246639849
+      },
+      {
+        "date": "2021-08-04",
+        "day_after_planting": 51,
+        "gross_mm": 5.454907423766807,
+        "to_field_mm": 5.454907423766807
+      },
+      {
+        "date": "2021-08-05",
+        "day_after_planting": 52,
+        "gross_mm": 4.474897169992373,
+        "to_field_mm": 4.474897169992373
+      },
+      {
+        "date": "2021-08-06",
+        "day_after_planting": 53,
+        "gross_mm": 5.484026866566264,
+        "to_field_mm": 5.484026866566264
+      },
+      {
+        "date": "2021-08-07",
+        "day_after_planting": 54,
+        "gross_mm": 5.101505963201883,
+        "to_field_mm": 5.101505963201883
+      },
+      {
+        "date": "2021-08-08",
+        "day_after_planting": 55,
+        "gross_mm": 5.950108966143338,
+        "to_field_mm": 5.950108966143338
+      },
+      {
+        "date": "2021-08-09",
+        "day_after_planting": 56,
+        "gross_mm": 5.152809498348966,
+        "to_field_mm": 5.152809498348966
+      },
+      {
+        "date": "2021-08-10",
+        "day_after_planting": 57,
+        "gross_mm": 5.951671160311425,
+        "to_field_mm": 5.951671160311425
+      },
+      {
+        "date": "2021-08-11",
+        "day_after_planting": 58,
+        "gross_mm": 5.246618668822122,
+        "to_field_mm": 5.246618668822122
+      },
+      {
+        "date": "2021-08-12",
+        "day_after_planting": 59,
+        "gross_mm": 5.329788383270577,
+        "to_field_mm": 5.329788383270577
+      },
+      {
+        "date": "2021-08-13",
+        "day_after_planting": 60,
+        "gross_mm": 5.480212805804875,
+        "to_field_mm": 5.480212805804875
+      },
+      {
+        "date": "2021-08-14",
+        "day_after_planting": 61,
+        "gross_mm": 4.112705350718366,
+        "to_field_mm": 4.112705350718366
+      },
+      {
+        "date": "2021-08-15",
+        "day_after_planting": 62,
+        "gross_mm": 4.857736686242728,
+        "to_field_mm": 4.857736686242728
+      },
+      {
+        "date": "2021-08-17",
+        "day_after_planting": 64,
+        "gross_mm": 9.421438855069368,
+        "to_field_mm": 9.421438855069368
+      },
+      {
+        "date": "2021-08-18",
+        "day_after_planting": 65,
+        "gross_mm": 4.412747744887073,
+        "to_field_mm": 4.412747744887073
+      },
+      {
+        "date": "2021-08-19",
+        "day_after_planting": 66,
+        "gross_mm": 5.271228435743272,
+        "to_field_mm": 5.271228435743272
+      },
+      {
+        "date": "2021-08-20",
+        "day_after_planting": 67,
+        "gross_mm": 5.576026845155701,
+        "to_field_mm": 5.576026845155701
+      },
+      {
+        "date": "2021-08-21",
+        "day_after_planting": 68,
+        "gross_mm": 4.796756302568857,
+        "to_field_mm": 4.796756302568857
+      },
+      {
+        "date": "2021-08-22",
+        "day_after_planting": 69,
+        "gross_mm": 5.909743334629056,
+        "to_field_mm": 5.909743334629056
+      },
+      {
+        "date": "2021-08-23",
+        "day_after_planting": 70,
+        "gross_mm": 4.454085096703987,
+        "to_field_mm": 4.454085096703987
+      },
+      {
+        "date": "2021-08-24",
+        "day_after_planting": 71,
+        "gross_mm": 2.4030237771043783,
+        "to_field_mm": 2.4030237771043783
+      },
+      {
+        "date": "2021-08-25",
+        "day_after_planting": 72,
+        "gross_mm": 6.4753830064873075,
+        "to_field_mm": 6.4753830064873075
+      },
+      {
+        "date": "2021-08-26",
+        "day_after_planting": 73,
+        "gross_mm": 3.219002357299548,
+        "to_field_mm": 3.219002357299548
+      },
+      {
+        "date": "2021-08-27",
+        "day_after_planting": 74,
+        "gross_mm": 4.12032137309861,
+        "to_field_mm": 4.12032137309861
+      },
+      {
+        "date": "2021-08-28",
+        "day_after_planting": 75,
+        "gross_mm": 5.036133958499375,
+        "to_field_mm": 5.036133958499375
+      }
+    ]
+  },
+  "normal_reference": {
+    "role": "normal_reference",
+    "strategy": {
+      "strategy_id": "rainfed",
+      "name": "Rainfed (no irrigation)",
+      "method": "rainfed",
+      "planting_date": null,
+      "initial_conditions": {
+        "soil_water_per_layer": [
+          "SAT",
+          "SAT"
+        ],
+        "initial_ponding_mm": 40.0
+      },
+      "schedule": [],
+      "threshold": null,
+      "max_depth_per_event_mm": 25.0,
+      "season_water_budget_mm": null,
+      "application_efficiency_pct": 100.0,
+      "provenance": {
+        "origin": "reference",
+        "family": "rainfed",
+        "generator": {},
+        "note": "No irrigation: rainfall and the initial ponding only (engine method 0)."
+      }
+    },
+    "weather_scenario": "normal",
+    "simulation_id": "sim_034c84e04ac006ab8c20",
+    "input_sha256": "83caa0de2c3b4320edf2aaccdcc58ca26b89ceef30861f3a3b42f9e1df6fc61b",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+    "weather_series_sha256": "9bfdee450f2fa61a7d2239cd7ffcb4f83a724df10bf632543eccc9eb71fa1b04",
+    "outcome": {
+      "yield_t_ha": 7.322825156003448,
+      "fresh_yield_t_ha": 8.136472395559387,
+      "irrigation_gross_mm": 0.0,
+      "irrigation_to_field_mm": 0.0,
+      "planned_irrigation_mm": null,
+      "irrigation_event_count": 0,
+      "season_cap_mm": null,
+      "season_cap_reached": false,
+      "rain_mm": 898.0,
+      "evapotranspiration_mm": 417.2083418592709,
+      "runoff_mm": 187.514110021033,
+      "deep_percolation_mm": 187.90000000000006,
+      "mean_ponded_depth_mm": 79.48366956404683,
+      "max_ponded_depth_mm": 148.62404909433204,
+      "water_productivity_kg_m3": 0.815459371492589,
+      "season_length_days": 104
+    },
+    "irrigation_events_applied": []
+  }
+}

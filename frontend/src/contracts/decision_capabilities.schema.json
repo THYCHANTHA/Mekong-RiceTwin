@@ -1,0 +1,817 @@
+{
+ "$defs": {
+  "ChallengeDefinition": {
+   "additionalProperties": false,
+   "properties": {
+    "challenge_id": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Challenge Id",
+     "type": "string"
+    },
+    "goal": {
+     "title": "Goal",
+     "type": "string"
+    },
+    "label": {
+     "const": "EXPERIMENT - NOT AGRICULTURAL ADVICE",
+     "default": "EXPERIMENT - NOT AGRICULTURAL ADVICE",
+     "title": "Label",
+     "type": "string"
+    },
+    "request": {
+     "$ref": "#/$defs/OptimizationRequest"
+    },
+    "title": {
+     "title": "Title",
+     "type": "string"
+    }
+   },
+   "required": [
+    "challenge_id",
+    "title",
+    "goal",
+    "request"
+   ],
+   "title": "ChallengeDefinition",
+   "type": "object"
+  },
+  "DecisionContext": {
+   "additionalProperties": false,
+   "description": "What every strategy in one comparison shares. Only the irrigation differs between candidates (checked after execution).",
+   "properties": {
+    "engine_crop": {
+     "default": "PaddyRice",
+     "enum": [
+      "PaddyRice",
+      "PaddyRiceGDD"
+     ],
+     "title": "Engine Crop",
+     "type": "string"
+    },
+    "initial_conditions": {
+     "$ref": "#/$defs/InitialConditions",
+     "default": {
+      "initial_ponding_mm": 40.0,
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ]
+     }
+    },
+    "planting_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Planting Date"
+    },
+    "weather_scenario": {
+     "default": "normal",
+     "enum": [
+      "normal",
+      "drought",
+      "excess_water"
+     ],
+     "title": "Weather Scenario",
+     "type": "string"
+    }
+   },
+   "title": "DecisionContext",
+   "type": "object"
+  },
+  "EconomicsInputs": {
+   "additionalProperties": false,
+   "description": "Every assumption is an input. Currency: USD. Costs are per hectare and applied equally to every scenario (management is not changed between them).",
+   "properties": {
+    "area_ha": {
+     "default": 1.0,
+     "exclusiveMinimum": 0.0,
+     "maximum": 10000.0,
+     "title": "Area Ha",
+     "type": "number"
+    },
+    "currency": {
+     "const": "USD",
+     "default": "USD",
+     "title": "Currency",
+     "type": "string"
+    },
+    "fertilizer_cost_per_ha_usd": {
+     "default": 150.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Fertilizer Cost Per Ha Usd",
+     "type": "number"
+    },
+    "irrigation_cost_per_ha_usd": {
+     "default": 0.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Irrigation Cost Per Ha Usd",
+     "type": "number"
+    },
+    "labor_cost_per_ha_usd": {
+     "default": 300.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Labor Cost Per Ha Usd",
+     "type": "number"
+    },
+    "other_cost_per_ha_usd": {
+     "default": 80.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Other Cost Per Ha Usd",
+     "type": "number"
+    },
+    "price_per_kg_usd": {
+     "default": 0.3,
+     "maximum": 100.0,
+     "minimum": 0.0,
+     "title": "Price Per Kg Usd",
+     "type": "number"
+    },
+    "seed_cost_per_ha_usd": {
+     "default": 60.0,
+     "maximum": 1000000.0,
+     "minimum": 0.0,
+     "title": "Seed Cost Per Ha Usd",
+     "type": "number"
+    },
+    "yield_basis": {
+     "default": "dry",
+     "enum": [
+      "dry",
+      "fresh"
+     ],
+     "title": "Yield Basis",
+     "type": "string"
+    }
+   },
+   "title": "EconomicsInputs",
+   "type": "object"
+  },
+  "InitialConditions": {
+   "additionalProperties": false,
+   "description": "Initial soil water of BOTH preset layers (a missing layer would start at 0 m3/m3 in the engine) and the standing water on the planting day.",
+   "properties": {
+    "initial_ponding_mm": {
+     "default": 40.0,
+     "maximum": 150.0,
+     "minimum": 0.0,
+     "title": "Initial Ponding Mm",
+     "type": "number"
+    },
+    "soil_water_per_layer": {
+     "default": [
+      "SAT",
+      "SAT"
+     ],
+     "maxItems": 2,
+     "minItems": 2,
+     "prefixItems": [
+      {
+       "enum": [
+        "SAT",
+        "FC",
+        "WP"
+       ],
+       "type": "string"
+      },
+      {
+       "enum": [
+        "SAT",
+        "FC",
+        "WP"
+       ],
+       "type": "string"
+      }
+     ],
+     "title": "Soil Water Per Layer",
+     "type": "array"
+    }
+   },
+   "title": "InitialConditions",
+   "type": "object"
+  },
+  "IrrigationEvent": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "format": "date",
+     "title": "Date",
+     "type": "string"
+    },
+    "depth_mm": {
+     "exclusiveMinimum": 0,
+     "title": "Depth Mm",
+     "type": "number"
+    }
+   },
+   "required": [
+    "date",
+    "depth_mm"
+   ],
+   "title": "IrrigationEvent",
+   "type": "object"
+  },
+  "IrrigationStrategy": {
+   "additionalProperties": false,
+   "properties": {
+    "application_efficiency_pct": {
+     "default": 100.0,
+     "maximum": 100.0,
+     "minimum": 1.0,
+     "title": "Application Efficiency Pct",
+     "type": "number"
+    },
+    "initial_conditions": {
+     "$ref": "#/$defs/InitialConditions",
+     "default": {
+      "initial_ponding_mm": 40.0,
+      "soil_water_per_layer": [
+       "SAT",
+       "SAT"
+      ]
+     }
+    },
+    "max_depth_per_event_mm": {
+     "default": 25.0,
+     "exclusiveMinimum": 0.0,
+     "maximum": 100.0,
+     "title": "Max Depth Per Event Mm",
+     "type": "number"
+    },
+    "method": {
+     "enum": [
+      "rainfed",
+      "fixed_schedule",
+      "threshold"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "name": {
+     "maxLength": 120,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "planting_date": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Planting Date"
+    },
+    "provenance": {
+     "$ref": "#/$defs/StrategyProvenance"
+    },
+    "schedule": {
+     "default": [],
+     "items": {
+      "$ref": "#/$defs/IrrigationEvent"
+     },
+     "title": "Schedule",
+     "type": "array"
+    },
+    "season_water_budget_mm": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0.0,
+       "maximum": 2000.0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Season Water Budget Mm"
+    },
+    "strategy_id": {
+     "pattern": "^[a-z0-9][a-z0-9_.-]{0,79}$",
+     "title": "Strategy Id",
+     "type": "string"
+    },
+    "threshold": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ThresholdParameters"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "strategy_id",
+    "name",
+    "method",
+    "provenance"
+   ],
+   "title": "IrrigationStrategy",
+   "type": "object"
+  },
+  "IrrigationWaterCost": {
+   "additionalProperties": false,
+   "description": "Day 9: a VARIABLE irrigation cost proportional to the gross irrigation applied (pumping, fuel, water fee). Same illustrative status as every other default:\n0.40 USD per mm per hectare (= 0.04 USD per m3, since 1 mm on 1 ha = 10 m3) is a round placeholder, not a surveyed Cambodian price.",
+   "properties": {
+    "cost_per_mm_per_ha_usd": {
+     "default": 0.4,
+     "maximum": 1000.0,
+     "minimum": 0.0,
+     "title": "Cost Per Mm Per Ha Usd",
+     "type": "number"
+    }
+   },
+   "title": "IrrigationWaterCost",
+   "type": "object"
+  },
+  "MethodCapability": {
+   "additionalProperties": false,
+   "properties": {
+    "engine_method_code": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Engine Method Code"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "parameters": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Parameters",
+     "type": "array"
+    },
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "supported_in_lab": {
+     "title": "Supported In Lab",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id",
+    "engine_method_code",
+    "supported_in_lab",
+    "label",
+    "parameters",
+    "reason"
+   ],
+   "title": "MethodCapability",
+   "type": "object"
+  },
+  "OptimizationRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "context": {
+     "$ref": "#/$defs/DecisionContext",
+     "default": {
+      "engine_crop": "PaddyRice",
+      "initial_conditions": {
+       "initial_ponding_mm": 40.0,
+       "soil_water_per_layer": [
+        "SAT",
+        "SAT"
+       ]
+      },
+      "planting_date": null,
+      "weather_scenario": "normal"
+     }
+    },
+    "economics": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/EconomicsInputs"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "search": {
+     "$ref": "#/$defs/SearchSpace",
+     "default": {
+      "include_rainfed": true,
+      "schedule": {
+       "depths_mm": [
+        10.0,
+        15.0,
+        20.0,
+        25.0
+       ],
+       "enabled": true,
+       "first_day_after_planting": 15,
+       "intervals_days": [
+        5,
+        7,
+        10,
+        14
+       ],
+       "last_day_after_planting": 95
+      },
+      "threshold": {
+       "enabled": true,
+       "levels_pct": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0
+       ],
+       "max_depths_per_event_mm": [
+        15.0,
+        25.0
+       ]
+      }
+     }
+    },
+    "season_water_budget_mm": {
+     "default": 300.0,
+     "maximum": 2000.0,
+     "minimum": 0.0,
+     "title": "Season Water Budget Mm",
+     "type": "number"
+    },
+    "user_strategy": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IrrigationStrategy"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "water_cost": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/IrrigationWaterCost"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "yield_retention_target": {
+     "default": 0.95,
+     "exclusiveMinimum": 0.0,
+     "maximum": 1.0,
+     "title": "Yield Retention Target",
+     "type": "number"
+    }
+   },
+   "title": "OptimizationRequest",
+   "type": "object"
+  },
+  "ScheduleSearch": {
+   "additionalProperties": false,
+   "description": "Fixed schedules: one event every `interval` days from `first_day_after_planting` to `last_day_after_planting` (planting day = day 1), each of `depth` mm.",
+   "properties": {
+    "depths_mm": {
+     "default": [
+      10.0,
+      15.0,
+      20.0,
+      25.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Depths Mm",
+     "type": "array"
+    },
+    "enabled": {
+     "default": true,
+     "title": "Enabled",
+     "type": "boolean"
+    },
+    "first_day_after_planting": {
+     "default": 15,
+     "maximum": 150,
+     "minimum": 1,
+     "title": "First Day After Planting",
+     "type": "integer"
+    },
+    "intervals_days": {
+     "default": [
+      5,
+      7,
+      10,
+      14
+     ],
+     "items": {
+      "type": "integer"
+     },
+     "title": "Intervals Days",
+     "type": "array"
+    },
+    "last_day_after_planting": {
+     "default": 95,
+     "maximum": 150,
+     "minimum": 1,
+     "title": "Last Day After Planting",
+     "type": "integer"
+    }
+   },
+   "title": "ScheduleSearch",
+   "type": "object"
+  },
+  "SearchSpace": {
+   "additionalProperties": false,
+   "properties": {
+    "include_rainfed": {
+     "default": true,
+     "title": "Include Rainfed",
+     "type": "boolean"
+    },
+    "schedule": {
+     "$ref": "#/$defs/ScheduleSearch",
+     "default": {
+      "depths_mm": [
+       10.0,
+       15.0,
+       20.0,
+       25.0
+      ],
+      "enabled": true,
+      "first_day_after_planting": 15,
+      "intervals_days": [
+       5,
+       7,
+       10,
+       14
+      ],
+      "last_day_after_planting": 95
+     }
+    },
+    "threshold": {
+     "$ref": "#/$defs/ThresholdSearch",
+     "default": {
+      "enabled": true,
+      "levels_pct": [
+       10.0,
+       20.0,
+       30.0,
+       40.0,
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       100.0
+      ],
+      "max_depths_per_event_mm": [
+       15.0,
+       25.0
+      ]
+     }
+    }
+   },
+   "title": "SearchSpace",
+   "type": "object"
+  },
+  "StrategyProvenance": {
+   "additionalProperties": false,
+   "properties": {
+    "family": {
+     "enum": [
+      "rainfed",
+      "threshold_uniform",
+      "schedule_interval",
+      "user",
+      "full_irrigation_reference"
+     ],
+     "title": "Family",
+     "type": "string"
+    },
+    "generator": {
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     "title": "Generator",
+     "type": "object"
+    },
+    "note": {
+     "minLength": 1,
+     "title": "Note",
+     "type": "string"
+    },
+    "origin": {
+     "enum": [
+      "user_defined",
+      "reference",
+      "candidate_search"
+     ],
+     "title": "Origin",
+     "type": "string"
+    }
+   },
+   "required": [
+    "origin",
+    "family",
+    "note"
+   ],
+   "title": "StrategyProvenance",
+   "type": "object"
+  },
+  "ThresholdParameters": {
+   "additionalProperties": false,
+   "description": "Engine method 1. One target per AquaCrop growth stage (1 initial, 2 canopy development, 3 mid-season, 4 late season), in % of total available water (TAW)\nof the root zone. The engine irrigates on a day when root-zone depletion exceeds (100 - target) % of TAW, with the depth needed to refill to field\ncapacity (adjusted for efficiency) and at most `max_depth_per_event_mm`.",
+   "properties": {
+    "soil_moisture_targets_pct": {
+     "description": "% TAW per growth stage; each in (0, 100]",
+     "maxItems": 4,
+     "minItems": 4,
+     "prefixItems": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "title": "Soil Moisture Targets Pct",
+     "type": "array"
+    }
+   },
+   "required": [
+    "soil_moisture_targets_pct"
+   ],
+   "title": "ThresholdParameters",
+   "type": "object"
+  },
+  "ThresholdSearch": {
+   "additionalProperties": false,
+   "properties": {
+    "enabled": {
+     "default": true,
+     "title": "Enabled",
+     "type": "boolean"
+    },
+    "levels_pct": {
+     "default": [
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Levels Pct",
+     "type": "array"
+    },
+    "max_depths_per_event_mm": {
+     "default": [
+      15.0,
+      25.0
+     ],
+     "items": {
+      "type": "number"
+     },
+     "title": "Max Depths Per Event Mm",
+     "type": "array"
+    }
+   },
+   "title": "ThresholdSearch",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "api_version": {
+   "default": "1",
+   "title": "Api Version",
+   "type": "string"
+  },
+  "challenges": {
+   "items": {
+    "$ref": "#/$defs/ChallengeDefinition"
+   },
+   "title": "Challenges",
+   "type": "array"
+  },
+  "default_planting_date": {
+   "format": "date",
+   "title": "Default Planting Date",
+   "type": "string"
+  },
+  "defaults": {
+   "$ref": "#/$defs/OptimizationRequest"
+  },
+  "engine_name": {
+   "title": "Engine Name",
+   "type": "string"
+  },
+  "engine_version": {
+   "title": "Engine Version",
+   "type": "string"
+  },
+  "limits": {
+   "additionalProperties": {
+    "type": "number"
+   },
+   "title": "Limits",
+   "type": "object"
+  },
+  "methods": {
+   "items": {
+    "$ref": "#/$defs/MethodCapability"
+   },
+   "title": "Methods",
+   "type": "array"
+  },
+  "statements": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Statements",
+   "type": "array"
+  },
+  "units": {
+   "additionalProperties": {
+    "type": "string"
+   },
+   "title": "Units",
+   "type": "object"
+  }
+ },
+ "required": [
+  "engine_name",
+  "engine_version",
+  "default_planting_date",
+  "methods",
+  "units",
+  "defaults",
+  "limits",
+  "challenges",
+  "statements"
+ ],
+ "title": "DecisionCapabilities",
+ "type": "object"
+}

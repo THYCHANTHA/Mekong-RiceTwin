@@ -1,0 +1,9 @@
+{
+  "kind": "RECORDED_API_RESPONSE_FOR_TESTS",
+  "note": "The decision-lab capabilities as served by the API (methods, limits, challenge configurations; no results). TEST DATA ONLY.",
+  "request": null,
+  "content": "capabilities",
+  "content_sha256": "55a547eb892410dada71c2bab7474846745c48d9b31da018a99df48ff1c4a44c",
+  "engine": "AquaCrop-OSPy 3.1.0",
+  "generated_by": "backend/scripts/generate_recorded_result.py"
+}

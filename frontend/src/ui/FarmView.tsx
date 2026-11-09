@@ -37,6 +37,9 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
         <span className="hud-value" data-testid="water-depth-readout" data-mm={scene.scientific.pondedWaterMm}>
           {scene.scientific.pondedWaterMm > 0 ? fmtMm(scene.scientific.pondedWaterMm) : '0.0 mm - no standing water'}
         </span>
+        <span className="hud-irrigation" data-testid="irrigation-hud" data-mm={scene.scientific.irrigationGrossMm} hidden={!scene.visual.irrigationActive}>
+          Irrigation today (engine, field average): {fmtMm(scene.scientific.irrigationGrossMm)} gross
+        </span>
         <span className="hud-note">Water and bunds are drawn {VISUAL.WATER_VERTICAL_EXAGGERATION}&times; taller than real scale (display only).</span>
         <span className="hud-note" data-testid="scenery-note">Sky, people, palms and houses are decorative scenery, not simulated.</span>
       </div>
