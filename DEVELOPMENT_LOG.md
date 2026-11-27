@@ -502,3 +502,13 @@ line was not edited.
 * **Tests:** backend `pytest -q` 738 passed, 1 deselected; compileall; `run_robustness.py --check` True; schema/recorded-data checks True; scoped mutation 6/6.
   **Not run:** the full browser gate (would rewrite committed Day 10 browser evidence; its software-renderer step is still intermittent), the full 111-mutant suite.
 * **G9 remains NOT PASSED** (Day 10); this work does not depend on it.
+
+### Day 11 addendum - engine review and data gap G-8 (Mission C)
+
+* **Review (read, not changed):** `crop_engine/water_balance.py` (combined soil + ponded storage; infiltration internal, not double-counted; irrigation entering the field
+  net of efficiency; tolerance 1e-9 mm justified against observed 3e-13 mm), `crop_engine/derive.py` (phenology milestones, excess-water indicators kept out of yield),
+  the engine's season termination (`check_if_model_is_finished`, `run_single_timestep`, `canopy_cover`). No defect found; closure holds in all 108 robustness cells.
+* **G-8 resolved (DATA_GAP_REGISTER):** with MaturityCD 110 and SenescenceCD unchanged the canopy declines to zero on day 105, the engine declares `crop_dead` and
+  harvests; the harvest index was already HI0 at day 101, so the yield is unchanged. MaturityCD 101 truncates yield formation (HI 0.416, 7.08 t/ha). 3 tests in
+  `tests/scientific/test_engine_season_termination.py`; CALIBRATION_PROTOCOL now says maturity must be calibrated jointly with senescence / canopy decline.
+* No engine parameter, contract or code changed. Backend `pytest -q`: 741 passed, 1 deselected.

@@ -23,7 +23,7 @@ not simulate; their moisture basis is unknown; they are self-reported. Fitting c
 | CCx | 0.95 | PaddyRice default | maximum canopy cover | -10 % / 0.99 exploratory | canopy cover series | yield ~0.6 |
 | CGC_CD | 0.12257 /day | PaddyRice default | canopy growth coefficient | +/-10 % exploratory | early canopy cover | yield ~0.15-0.19 |
 | CDC_CD | 0.0933 /day | PaddyRice default | canopy decline coefficient | +/-10 % exploratory | late canopy cover | yield ~-0.25 |
-| MaturityCD | 104 days | PaddyRice default | days to maturity | 101-110 exploratory (phenology-consistent) | transplanting and harvest dates | -3 days: yield -3.4 %; +6 days: no change (season ended at day 105, see gap G-8) |
+| MaturityCD | 104 days | PaddyRice default | days to maturity | 101-110 exploratory (phenology-consistent) | transplanting and harvest dates | -3 days: yield -3.4 %; +6 days: no change: the canopy dies on day 105 (senescence unchanged) and the harvest index was already complete (gap G-8, resolved). **Calibrate only together with SenescenceCD / CDC_CD**, never alone |
 | HIstartCD | 65 days | PaddyRice default | days to flowering / yield formation | 62-68 exploratory | heading dates | +3 days: yield -3.0 % |
 | Zmax | 0.5 m | PaddyRice default | maximum rooting depth | +/-20 % exploratory | root sampling, soil moisture profiles | yield 0.02-0.10 (ponded) |
 | p_up2 | 0.5 | PaddyRice default | stomatal-stress threshold | +/-20 % exploratory | soil moisture under drought | ~0 (no stress under ponding) |
