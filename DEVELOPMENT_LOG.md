@@ -429,3 +429,57 @@ Gate attempts: 1 failed (one SwiftShader cold-start timeout in a Day 6 test; 30/
 headless shell issuing NO requestAnimationFrame callbacks without input; fixed in the test with a documented 1-pixel mouse nudge over the header, 8/8 on both renderers);
 3 interrupted by the user. **To finish:** run `scripts/test-all.ps1` (all 18 steps), add the VALIDATION_REPORT Day 10 section and the day10 evidence hash manifest, then
 commit "feat(science): add Cambodian crop calibration and validation foundation". Calibration status remains PROVISIONAL - NOT LOCALLY CALIBRATED.
+
+### Day 10 continuation - 2026-11-28 - project recovery and the G9 gate (G9 NOT PASSED)
+
+**Recovery.** The local project folder had been deleted. The repository was cloned from `https://github.com/THYCHANTHA/Mekong-RiceTwin.git` into `D:\Mekong-RiceTwin`
+(an empty folder, nothing overwritten). The remote holds a single branch, `wip/day10-g9-calibration-foundation` (HEAD `5839ac0`, parent `08bf740` = G8); no `main`, no tags.
+`backend/.venv` was recreated from `requirements.lock` (pip check OK, lock equals the environment) and `frontend/node_modules` with `npm ci` (0 vulnerabilities).
+Fresh baseline on the untouched clone: backend 722 passed, Vitest 351, typecheck and build OK; the two source/ingestion `--check` steps failed because the git-ignored
+originals were lost with the folder.
+
+**Source restoration.** The 8 NIS originals listed in `SOURCES.json` were downloaded from their recorded URLs (`curl --proto =https`, certificate verification on) into a
+staging folder outside the repository, hashed there, and copied into `data/reference/cambodia_agriculture/raw/` only after all 8 matched the registered SHA-256 and size
+(8/8, byte-identical publications). No expected hash or register entry was changed. `raw/` remains git-ignored (`git check-ignore` verified); no original is committed.
+`register_cambodia_sources.py --check` and `ingest_cambodia_agriculture.py --check`: True.
+
+**Browser.** Playwright 1.65.0 requires Chromium and Chrome Headless Shell revision 1254 (158.0.8127.18); installed with `npx playwright install chromium` (exit 0),
+both executables present. No browser version changed.
+
+**Gate attempts after recovery** (all logs in `docs/evidence/day10/`):
+* attempt 4: 17/18 steps passed; Playwright 62 passed / 2 failed: (a) `[chromium-gpu]` the first launch of the new Chromium was blocked by Windows Application
+  Control (exit 0xC0E90002), later launches fine; (b) `[chromium-swiftshader]` farm page unresponsive for 15 s.
+* attempt 5: 17/18; Playwright 63 passed / 1 failed: `[chromium-swiftshader]` decision test, water mesh still at the previous run's height after 15 s.
+* diagnosis (`docs/evidence/day10/swiftshader_stall_diagnosis.md`): the page was not wrong but frozen for 31-46 s; CPU profiles showed no JavaScript; Chrome traces
+  showed a 36 s GPU-process task (`BeginAccessImages` in `FinishPaintRenderPass`) and the renderer blocked in a synchronous command-buffer wait; the console showed
+  "GPU stall due to ReadPixels" although the application never reads pixels. Controlled runs (3 each): default trace 2 failed; screencast off 3 failed; **DOM
+  snapshots off 3 passed**; tracing off 3 passed. Cause: the Playwright trace snapshotter reading the WebGL canvas back on the software renderer.
+  Two hypotheses were tested and refuted on the way ("old headless shell only"; "trace screencast").
+* fix: `frontend/playwright.config.ts` `trace: { mode: 'retain-on-failure', snapshots: false }`. No assertion, timeout, retry count, browser or application code changed.
+* attempt 6: **PASS (all 18 steps, exit 0)** - backend 722 passed (1 deselected: the live network test, by design), Vitest 351, Playwright 64 passed / 0 failed / 0 skipped on both renderers (`test-all_gate6_passed_after_trace_fix.txt`).
+* attempt 7 (final verification after the documentation): **FAIL** - 17/18; Playwright 63 passed / 1 failed: `[chromium-swiftshader]` first farm test. This disproved my
+  earlier assumption that the farm-test stalls were the same mechanism. Second diagnosis: the failure needs the decision PERFORMANCE test immediately before it
+  (perf test then farm test fails; light decision test then farm test passes) and persists with `--trace=off`; a traced probe showed the new page blocked 23.6 s in
+  `EstablishGpuChannelSync` while the GPU process's main thread was still busy with work left from the previous test. Not fixed: the remedies change what the gate
+  tests and need the owner's decision (`swiftshader_stall_diagnosis.md` section 5).
+
+**Mutation suite:** not re-run (no source file it mutates changed since its 105/105 run on 2026-11-09; the only changes are the Playwright trace setting and documents).
+
+**G9 verdict: NOT PASSED.** All G9-specific checks pass (source register and ingestion reproducible from verified originals, comparability, observation contract, split,
+metrics, sensitivity, 105/105 mutation) and the full 18-step gate passed once (attempt 6), but the required final verification run failed in the software-renderer browser
+step (mechanism B above). The `feat(science): add Cambodian crop calibration and validation foundation` commit was therefore NOT made. G9 is in any case a calibration and
+validation FOUNDATION: even when passed it does not calibrate or validate the model.
+
+**Scientific status unchanged:** PROVISIONAL - NOT LOCALLY CALIBRATED. No field observation exists; CAS/census/USDA figures are aggregate all-season statistics used only for
+plausibility screening (the simulated baseline is 2.1-2.7x the official non-aromatic yields); no crop parameter was changed; fertilizer (nutrient) stress and waterlogging
+are not modelled; synthetic data stay labelled; G4 (FAO 7.3) remains BLOCKED (no written permission in `docs/validation/permission/`); OSPy licence unresolved.
+
+**Open items:** Chromium's ~36 s readback stall itself was not investigated further; whether a person using a software-rendered browser (without Playwright tracing) sees
+similar stalls is untested; Application Control may block other newly downloaded executables on first launch.
+
+**Evidence-manifest check after the recovery (2026-11-28):** `docs/status/evidence_hashes_days01-07.txt` 53/54 OK; Day 8 and Day 9 manifests OK; frozen weather `MANIFEST.sha256` OK;
+new `docs/evidence/day10/evidence_hashes.txt` (18 files) verifies. The one mismatch is `docs/evidence/day01/fao_repo_inspection.txt`: the fresh checkout equals the committed
+blob, which has not changed since its only commit `be9f7a4` (`git log` shows one commit), but differs from the hash recorded on Day 8 (`74653f7c...`). LF, CRLF and
+byte-order-mark variants of the committed bytes do not reproduce the recorded hash, so the Day 8 manifest hashed the old machine's working copy, which evidently differed in
+bytes from what was committed (probably line endings: the file was committed before `.gitattributes` existed). The recorded content is what Git holds; the old manifest
+line was not edited.

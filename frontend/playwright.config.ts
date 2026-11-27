@@ -20,7 +20,13 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/e2e-results.json' }]],
   use: {
     baseURL: `http://127.0.0.1:${FRONTEND_PORT}`,
-    trace: 'retain-on-failure',
+    // Traces are kept for failed tests, but WITHOUT DOM snapshots. Day 11 diagnosis (docs/evidence/day10/swiftshader_stall_diagnosis.md): on the software
+    // renderer (SwiftShader) the trace snapshotter reads the WebGL canvas back ("GPU stall due to ReadPixels"); these readbacks stalled Chromium's GPU
+    // process for 31-36 s (Chrome trace: BeginAccessImages inside FinishPaintRenderPass) and froze the page past the tests' 15 s polls. Controlled runs of
+    // the affected decision test (3 each): default trace 2 failed; screencast off but snapshots on 3 failed; snapshots off 3 passed; tracing off 3 passed.
+    // Actions, network, console and the screencast are still recorded, and a screenshot is still taken on failure.
+    // No assertion, timeout, retry count or browser version was changed.
+    trace: { mode: 'retain-on-failure', snapshots: false },
     screenshot: 'only-on-failure',
   },
   projects: [

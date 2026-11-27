@@ -377,3 +377,50 @@ mutant ambiguous (made distinct, own mutant added); (e) the mutation survivor ab
 **What this does NOT show:** no comparison with observations or measured irrigation; the selection is the best in a bounded grid, not a global optimum; simulated water
 differences are not real-world savings; no ponding-depth irrigation and no waterlogging response in the engine; economics are illustrative placeholders; FAO 7.3 still blocked
 (written permission not in the repository); OSPy licence unresolved (local only); one machine, one GPU, Chromium only.
+
+## Day 10 - Cambodian crop calibration and validation foundation (gate G9)
+
+Everything below was executed. Evidence: `docs/evidence/day10/` (logs of all gate attempts, `swiftshader_stall_diagnosis.md`, `mutation_checks.txt`, `sensitivity_report.json`, `sensitivity_summary.csv`,
+`perf_*.json`, `source_hashes_before_mutation.txt`, `evidence_hashes.txt`); data `data/reference/cambodia_agriculture/SOURCES.json`, `data/processed/cambodia_agriculture/`,
+`data/templates/field_observations/`; documents `docs/calibration/`. Status: **PROVISIONAL - NOT LOCALLY CALIBRATED** (ADR-002 unchanged). No crop parameter of the
+baseline was changed; no field observation exists; nothing here is a calibration or a field validation.
+
+| # | Check | Result |
+|---|---|---|
+| D10-1 | Pre-flight re-audit (`docs/status/previous_milestone_audit.md` section 7): HEAD `08bf740`, clean tree, Days 1-9 evidence hashes OK, fresh backend run 683 passed; G4 still blocked (no `docs/validation/permission/`) | PASS / G4 BLOCKED |
+| D10-2 | Source register: 5 sources (NIS CAS 2024, CAS 2023, Census of Agriculture 2023, USDA FAS GAIN CB2025-0006, FAO AquaCrop 7.3 Reference Manual Ch. 1) with publisher, period, sampling design, unit, rice and season classification, yield definition, units, moisture basis, access conditions, attribution and limitations; 8 NIS originals preserved in the git-ignored `raw/` with SHA-256 and size (`register_cambodia_sources.py --check`) | PASS |
+| D10-3 | **Restoration after the loss of the local folder (2026-11-28):** the 8 originals were re-downloaded from the URLs recorded in `SOURCES.json` (`https://nis.gov.kh/...`, TLS verification on) into a staging folder outside the repository, hashed there, and copied into `raw/` only after **8/8 SHA-256 and size matches** (byte-identical publications; no expected hash was edited). `raw/` is still git-ignored (`git check-ignore` verified); no original is committed | PASS (8/8) |
+| D10-4 | Ingestion: 180 records = 2 surveys x 30 geographies (Cambodia, 4 zones, 25 provinces) x 3 paddy types from Table 4.a of the CAS 2023 and CAS 2024 workbooks, every value with its cell reference and the source-file hash; missing values reported, never filled (CAS 2023: 120 info + 87 warning MISSING_VALUE; CAS 2024: 118 + 68); both reference-period label inconsistencies reported (DATA_GAP_REGISTER G-4); `ingest_cambodia_agriculture.py --check` rebuilds the committed files from the originals byte-identically | PASS |
+| D10-5 | Published-versus-recomputed yields agree (e.g. CAS 2023 national non-aromatic 3.14 published vs 3.136 t/ha from quantity/area; CAS 2024 Prey Veng 3.74 vs 3.740) | PASS |
+| D10-6 | Comparability (13 assessments): the simulated baseline (dry 7.32 t/ha; 8.32-8.51 t/ha at a 12-14 % screening moisture) is **2.1-2.7x** the official non-aromatic paddy yields (national 2.45-2.71x, Prey Veng 2.12-2.28x) - PARTIALLY_COMPARABLE (all seasons combined, moisture basis unknown, self-reported); aromatic paddy and mixed totals NOT_COMPARABLE. **0 of 13 usable for calibration** | DOCUMENTED (screening only) |
+| D10-7 | Observation contract (`FieldSeasonObservation`, JSON Schema, blank template and harvest sheet; `export_observation_template.py --check`): units, moisture-corrected yield, dated phenology, provenance and data status required; synthetic or estimated values cannot be labelled measured | PASS |
+| D10-8 | Validation split by field-season (never by daily rows), designs `field`, `farm`, `season`, `field_and_season`; deterministic salted assignment; isolation check; metrics (MAE, RMSE, bias, relative error, NSE) with explicit refusal of degenerate inputs. No data exist to split | PASS (framework only) |
+| D10-9 | Sensitivity (NOT calibration): baseline reproduced the registered hash `034c84e0...`; 10 parameters one-at-a-time (20 runs) + 8-sample Latin hypercube (seed 20261109; 1 sample REJECTED_CONSTRAINT by the phenology check, not executed); ranking by |normalised yield sensitivity| MaturityCD, WP, HI0, Kcb, HIstartCD, CCx, CDC_CD, CGC_CD, Zmax, p_up2; WP has a literature range (15-20 g/m2), the others are exploratory windows; no value adopted | PASS |
+| D10-10 | Crop-parameter overrides exist only for experiments: allow-list verified against the installed engine (which silently ignores unknown names), recorded in the result as `CROP_PARAMETERS_OVERRIDDEN`; the default path and its hashes are unchanged | PASS |
+| D10-11 | Tests: backend 722 passed (39 calibration tests in the dedicated gate step: 19 + 7 test functions, several parametrised), Vitest 351, Playwright 64 | see D10-13 |
+| D10-12 | Mutation: 105 mutants (81 earlier + 24 for calibration and the adapter overrides): **105/105 caught**, 0 survivors; baseline 709 passed; 35 mutated files byte-identical afterwards | PASS |
+| D10-13 | Gate `scripts/test-all.ps1` (18 steps): attempts 1-3 on 2026-11-09 failed / failed / interrupted (logs kept); attempt 4 on 2026-11-28 after restoration failed at Playwright (2 of 64) and attempt 5 failed at Playwright (1 of 64), both below; attempt 6, after the trace-setting fix, **PASS (all 18 steps, exit 0)**: backend 722, Vitest 351, Playwright 64 passed / 0 failed / 0 skipped (`test-all_gate6_passed_after_trace_fix.txt`); **final verification run after the documentation (attempt 7): FAIL** - 17/18 steps; Playwright 63 passed / 1 failed: `[chromium-swiftshader]` first farm test, page blocked 15 s (`test-all_gate7_failed_final_verification_swiftshader_gpu_channel_stall.txt`) | **FAIL** (passed once in attempt 6; the required final run failed) |
+
+Gate attempts 4 and 5 (logs `test-all_gate4_failed_swiftshader_stall_and_appcontrol_first_launch.txt`, `test-all_gate5_failed_swiftshader_trace_snapshot_stall.txt`):
+(a) `[chromium-gpu]` decision test: the browser did not start - `chrome.exe` exited with 0xC0E90002 (`STATUS_SYSTEM_INTEGRITY_POLICY_VIOLATION`, Windows Application Control)
+on the very first launch of the freshly downloaded Chromium 1254; the 31 later launches of the same executable in that run succeeded. Environment, not application.
+(b) `[chromium-swiftshader]` first farm test: the page stayed on "Loading the synthetic demonstration..." for 15 s although the API answered in 245 ms (trace network log).
+Attempt 5: the same SwiftShader-only symptom in the decision test (water mesh still at the previous run's height after 15 s, value 0.22627616390835545).
+**Diagnosis** (`swiftshader_stall_diagnosis.md`): the page was not wrong but frozen for 31-46 s; CPU profiles showed no JavaScript on the stack; Chrome traces showed one
+36 s GPU-process task (`BeginAccessImages` inside `FinishPaintRenderPass`) and the renderer blocked in a synchronous command-buffer wait; the console reported
+"GPU stall due to ReadPixels" although the application never reads pixels. Controlled runs of the decision test (3 each): default trace 2 failed; screencast off 3 failed;
+**DOM snapshots off 3 passed**; tracing off 3 passed. Cause: Playwright's trace snapshotter reading the WebGL canvas back on the software renderer. Hypotheses tested and
+refuted on the way: "old headless shell only", "trace screencast". **Fix:** `frontend/playwright.config.ts` `trace: { mode: 'retain-on-failure', snapshots: false }`.
+No assertion, timeout, retry count, browser version or application code was changed; the hardware renderer never showed the symptom.
+**Attempt 7 (final verification) - a second mechanism, NOT fixed:** the first farm test after the decision PERFORMANCE test fails also with tracing off; a traced probe
+showed the new page's renderer blocked 23.6 s in `EstablishGpuChannelSync` while the GPU process's main thread was still occupied by work left from the previous test
+(`swiftshader_stall_diagnosis.md` section 5). Remedies change what the gate tests (software compositing flag, `preserveDrawingBuffer`, browser per test, longer first
+load on the software renderer) and are left to the project owner.
+
+**G9 verdict: NOT PASSED.** Every G9-specific check passes (D10-2 to D10-12, and all 17 non-browser gate steps in every attempt since the restoration), but the gate's
+Playwright step on the software renderer is not reliably green; the full gate passed in 1 of 4 attempts since the restoration (attempts 4-7).
+
+**What this does NOT show:** no calibration and no validation against Cambodian field measurements (none exist); CAS / census / USDA figures are aggregate, self-reported,
+all-season statistics with unknown moisture basis, not daily field observations; the model is not shown to be correct for Cambodia; fertilizer (nutrient) stress, waterlogging,
+pests and lodging are not modelled; the FAO 7.3 cross-check (G4) is still blocked by the missing written permission; the OSPy licence question is unresolved (local only);
+one machine, Chromium only.

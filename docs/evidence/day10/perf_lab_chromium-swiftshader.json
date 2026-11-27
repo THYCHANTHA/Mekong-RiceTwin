@@ -4,33 +4,33 @@
     "width": 1280,
     "height": 720
   },
-  "apiColdMsThreeScenarios": 500,
-  "apiCachedMs": 42,
-  "clickRunToFullDashboardMs": 523,
+  "apiColdMsThreeScenarios": 467,
+  "apiCachedMs": 38,
+  "clickRunToFullDashboardMs": 504,
   "scenarioSwitchMs": {
     "samples": [
-      307.9,
-      364.4,
-      325.7,
-      379.6,
-      345.4,
-      343.3,
+      191.8,
+      398.6,
       361.2,
-      338,
-      345.2,
-      340.6,
-      365.3,
-      337.8
+      350.7,
+      346.6,
+      363.6,
+      374.5,
+      364.9,
+      304.6,
+      372.1,
+      374.2,
+      367.4
     ],
-    "median": 345.2,
-    "max": 379.6
+    "median": 364.9,
+    "max": 398.6
   },
-  "framesPerSecondWithLabPage": 5.44,
+  "framesPerSecondWithLabPage": 5.26,
   "labPageScene": {
     "canvasCount": 1,
     "drawCalls": 89,
     "triangles": 114443
   },
-  "measuredAtUtc": "2026-11-09T04:45:52.440Z",
+  "measuredAtUtc": "2026-11-27T18:29:11.888Z",
   "note": "Wall-clock measurements driven by Playwright on one machine, headless. Scenario switch = click until the DOM shows the new scenario and at least two 3D frames were rendered after it. Not a benchmark."
 }
