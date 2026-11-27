@@ -41,6 +41,7 @@ API_DECISIONS = BACKEND / "src/ricetwin/api/decisions.py"
 CB = BACKEND / "src/ricetwin/calibration"
 CB_UNITS, CB_CLASS, CB_INGEST, CB_COMP, CB_OBS, CB_SPLIT, CB_METRICS, CB_SENS, CB_SRC = (CB / f for f in (
     "units.py", "classify.py", "ingest.py", "comparability.py", "observations.py", "split.py", "metrics.py", "sensitivity.py", "sources.py"))
+RB_SWEEP = BACKEND / "src/ricetwin/robustness/sweep.py"
 
 MUTATIONS = [
     ("PM denominator wind coefficient 0.34 -> 0.35", FAO, "den = d + gm * (1.0 + 0.34 * u)", "den = d + gm * (1.0 + 0.35 * u)"),
@@ -153,6 +154,13 @@ MUTATIONS = [
     ("calibration sources: preserved original overwritten", CB_SRC, "        if sha256_file(dst) != sha256_file(src):", "        if False:"),
     ("adapter: unknown crop-parameter override accepted (engine would ignore it)", ADAPTER, "        if unknown:\n", "        if False:\n"),
     ("adapter: override not recorded in the result warnings", ADAPTER, "        if self._overrides:\n            warns.append", "        if False:\n            warns.append"),
+    # Day 11: multi-year / planting-date robustness sweep
+    ("robustness: insufficient-weather cell reported as FAILED instead of NOT_RUN", RB_SWEEP, 'return Cell(**common, status="NOT_RUN_INSUFFICIENT_WEATHER", reason=exc.details[0]["message"]), None', 'return Cell(**common, status="FAILED", reason=exc.details[0]["message"]), None'),
+    ("robustness: QA flag ignores the end of the season", RB_SWEEP, "if season[0] <= d <= season[1]", "if season[0] <= d"),
+    ("robustness: synthetic drought weather labelled as NASA POWER", RB_SWEEP, '"drought": "synthetic_transformation"}', '"drought": "nasa_power_daily"}'),
+    ("robustness: population instead of sample standard deviation", RB_SWEEP, "sd = statistics.stdev(vals) if n >= 2 else None", "sd = statistics.pstdev(vals) if n >= 2 else None"),
+    ("robustness: drought effect sign inverted", RB_SWEEP, "change_pct=((dr - n) / n * 100.0)", "change_pct=((n - dr) / n * 100.0)"),
+    ("robustness: report hash does not cover the cells", RB_SWEEP, '"report_sha256": content_hash(draft, {"report_sha256"})', '"report_sha256": content_hash(draft, {"report_sha256", "cells"})'),
 ]
 
 TESTS = ["tests/unit", "tests/scientific", "tests/integration"]

@@ -483,3 +483,22 @@ blob, which has not changed since its only commit `be9f7a4` (`git log` shows one
 byte-order-mark variants of the committed bytes do not reproduce the recorded hash, so the Day 8 manifest hashed the old machine's working copy, which evidently differed in
 bytes from what was committed (probably line endings: the file was committed before `.gitattributes` existed). The recorded content is what Git holds; the old manifest
 line was not edited.
+
+---
+
+## Day 11 - 2026-11-28 - Multi-year and planting-date robustness (SCI-9, SCI-10)
+
+* **Inspection:** `POST /api/simulations` already accepted any planting date inside the frozen 2019-2023 POWER dataset (300-day window, >= 200 days required), and the
+  engine offers PaddyRice (calendar) and PaddyRiceGDD (thermal time); but no multi-year or planting-date sweep existed and SCI-9 / SCI-10 were open.
+* **Implemented (smallest useful change, backend only):** `backend/src/ricetwin/robustness/sweep.py` (cells run through the existing API service path; NOT_RUN instead of
+  extrapolation; QA flags from the dataset's own quality report; statistics; paired drought effects; reproducible report hash), `backend/scripts/run_robustness.py
+  [--check]`, 16 tests, 6 mutants, gate step 19, `docs/robustness/ROBUSTNESS_METHOD.md`, generated `ROBUSTNESS_RESULTS.md`, evidence `docs/evidence/day11/`.
+  No engine, contract, API or frontend code changed; no parameter changed; no new dependency.
+* **Results:** 120 cells, 108 executed, 12 not run, 12 QA-flagged (VALIDATION_REPORT D11-1..D11-9).
+* **Hypotheses checked on the way:** (1) "the 2021-06-15 baseline differs from other 2021 dates because of its shorter weather window" - **refuted** (five window ends give
+  identical daily results; the difference is water stress: 91 of 104 days ponded); (2) "the year-to-year rise is CO2" - **confirmed** on the raw engine with constant CO2.
+* **Important limitation found:** with ponding, weather affects yield only through water stress; real weather variability (radiation, temperature) is not expressed in
+  unstressed yields of this engine configuration. Documented in ROBUSTNESS_METHOD.md section 3 and as a report statement; worth recording in the UI limitations later.
+* **Tests:** backend `pytest -q` 738 passed, 1 deselected; compileall; `run_robustness.py --check` True; schema/recorded-data checks True; scoped mutation 6/6.
+  **Not run:** the full browser gate (would rewrite committed Day 10 browser evidence; its software-renderer step is still intermittent), the full 111-mutant suite.
+* **G9 remains NOT PASSED** (Day 10); this work does not depend on it.

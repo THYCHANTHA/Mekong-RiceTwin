@@ -76,6 +76,7 @@ Invoke-Step 'backend: scenario laboratory (definitions, metrics, economics, seri
 Invoke-Step 'backend: decision lab (strategy contracts, engine-backed methods, budget, feasibility, selection, Pareto, cache, determinism, exports, local-only)' $backend { & $py -m pytest -q tests/unit/test_decision_pure.py tests/integration/test_decision_lab.py }
 Invoke-Step 'backend: calibration foundation (sources, units, rice classification, geography, ingestion, comparability, observation contract, split, metrics, sensitivity)' $backend { & $py -m pytest -q tests/unit/test_calibration_pure.py tests/integration/test_calibration_foundation.py }
 Invoke-Step 'data: source register vs preserved originals, processed reference data and blank observation template vs their generators (--check)' $backend { & $py scripts/register_cambodia_sources.py --check; $c1 = $LASTEXITCODE; & $py scripts/ingest_cambodia_agriculture.py --check; $c2 = $LASTEXITCODE; & $py scripts/export_observation_template.py --check; $c3 = $LASTEXITCODE; $global:LASTEXITCODE = [int](($c1 -ne 0) -or ($c2 -ne 0) -or ($c3 -ne 0)) }
+Invoke-Step 'backend: robustness sweep (SCI-9/SCI-10: 5 POWER years x 6 planting dates x NORMAL/DROUGHT x 2 crops) evidence matches a fresh sweep (--check)' $backend { & $py scripts/run_robustness.py --check }
 Invoke-Step 'backend: pip check'       $backend { & $py -m pip check }
 Invoke-Step 'backend: compileall'      $backend { & $py -m compileall -q src tests }
 Invoke-Step 'backend: lock matches env' $backend {

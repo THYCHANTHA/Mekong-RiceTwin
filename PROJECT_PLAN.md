@@ -16,7 +16,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 8 | Scenario comparison laboratory (**G7**) | ✅ passed on its own criteria (final gate 15/15; see DEVELOPMENT_LOG Day 8 and `docs/scenarios/`). Model status stays PROVISIONAL; G4 still blocked by the missing written FAO authorization (`docs/status/previous_milestone_audit.md`) |
 | 9 | Smart Farm Decision Lab (**G8**) | ✅ passed (gate 16/16, mutation 81/81; commit `08bf740`; see DEVELOPMENT_LOG Day 9). Model PROVISIONAL |
 | 10 | Cambodian crop calibration and validation **foundation** (**G9**) | ⛔ **NOT PASSED**: all G9-specific checks and mutation 105/105 pass; the full gate passed once (attempt 6) but the final verification failed on an intermittent software-renderer (SwiftShader) browser stall that needs an owner decision (`docs/evidence/day10/swiftshader_stall_diagnosis.md`). **Not a calibration** in any case: status stays PROVISIONAL - NOT LOCALLY CALIBRATED (no field observations exist) |
-| 11-21 | see below (original plan items still open: SCI-9/SCI-10 robustness, accessibility, WebGL fallback polish, code-splitting, README/user guide, fresh-clone release gate) | 🟡 not started |
+| 11 | Multi-year and planting-date robustness (SCI-9, SCI-10; no gate of its own) | ✅ backend sweep, tests (16) and report done (`docs/robustness/`, DEVELOPMENT_LOG Day 11). Not a validation; full browser gate not re-run (Day 10 software-renderer issue open) |
+| 12-21 | see below (original plan items still open: accessibility, WebGL fallback polish, code-splitting, README/user guide, fresh-clone release gate) | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

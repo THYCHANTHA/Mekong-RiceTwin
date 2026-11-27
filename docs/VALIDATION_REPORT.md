@@ -424,3 +424,24 @@ Playwright step on the software renderer is not reliably green; the full gate pa
 all-season statistics with unknown moisture basis, not daily field observations; the model is not shown to be correct for Cambodia; fertilizer (nutrient) stress, waterlogging,
 pests and lodging are not modelled; the FAO 7.3 cross-check (G4) is still blocked by the missing written permission; the OSPy licence question is unresolved (local only);
 one machine, Chromium only.
+
+## Day 11 - Multi-year and planting-date robustness (SCI-9, SCI-10)
+
+Not a validation: the PROVISIONAL engine's response to weather year, planting date, rainfall scenario and crop-duration representation. Method, findings and limits:
+`docs/robustness/ROBUSTNESS_METHOD.md`; tables `docs/robustness/ROBUSTNESS_RESULTS.md` (generated); evidence `docs/evidence/day11/`.
+
+| # | Check | Result |
+|---|---|---|
+| D11-1 | Grid: 5 POWER years (2019-2023) x 6 planting dates (15 May - 1 Aug) x NORMAL / DROUGHT (synthetic) x PaddyRice / PaddyRiceGDD = 120 cells; 108 executed, 12 NOT_RUN (plantings after 15 June 2023: less than 200 days of weather left; never extrapolated); 12 QA-flagged (2020 seasons containing the 2020-06-14/15 warning days) | PASS |
+| D11-2 | Every cell runs the API path (`scenario_inputs` + `run_prepared`); cells equal independent `SimulationService.run` results (input and result hashes); the 2021-06-15 NORMAL PaddyRice cell reproduces the registered baseline `034c84e0...` (the runner refuses to write otherwise) | PASS |
+| D11-3 | Weather kinds labelled per cell (`nasa_power_daily` / `synthetic_transformation`); DROUGHT weather hash and rainfall differ from NORMAL; water balance closes in all 108 executed cells; all cells rainfed (0 mm irrigation) | PASS |
+| D11-4 | Statistics on executed cells only (sample sd, CV, min, max); pure-function tests incl. empty, single value, zero mean, non-finite input; report hash covers every cell and is reproducible; `run_robustness.py --check` rebuilds all committed files byte-identically | PASS |
+| D11-5 | **Finding (measured):** without water stress the simulated yield does not depend on weather: fully ponded NORMAL PaddyRice seasons of one year have identical yields (1e-9 t/ha) despite transpiration differences up to 17 mm; the year-to-year rise (7.33 -> 7.47 t/ha) is the CO2 adjustment of the planting year: on the raw engine with CO2 fixed at 415 ppm, 2019 and 2022 give the identical yield 7.32868 t/ha | DOCUMENTED + TESTED |
+| D11-6 | Spread: NORMAL PaddyRice mean 7.39 t/ha, CV 0.7 % (n 27); PaddyRiceGDD 7.01, CV 1.1 %; DROUGHT CV 40 % / 49 %; paired DROUGHT - NORMAL change PaddyRice mean -29 % (-2 % to -99 %), PaddyRiceGDD -32 % | MEASURED |
+| D11-7 | Tests: 16 new (`tests/integration/test_robustness.py`); backend 738 passed, 1 deselected (live) | PASS |
+| D11-8 | Mutation: 6 new mutants (NOT_RUN reported as FAILED, QA window end ignored, synthetic weather labelled as POWER, population sd, drought sign, report hash without cells) added to `mutation_check.py` (now 111); scoped run against the robustness tests: **6/6 caught**, source byte-identical (`mutation_checks_robustness_subset.txt`). The full 111-mutant suite was NOT re-run | PASS (scoped) |
+| D11-9 | Gate: a 19th step runs `run_robustness.py --check`. The full browser gate was NOT re-run for this backend-only change (it would rewrite the committed Day 10 browser evidence, and its software-renderer step is still intermittently failing, see Day 10) | NOT RUN (stated) |
+
+**What this does NOT show:** no observation is involved; the insensitivity of unstressed yield to weather is a property of this engine configuration (normalised water
+productivity, no nutrient, pest, disease, lodging or waterlogging response), not a statement about Cambodian farms; one grid point, one soil, five years; yields remain
+uncalibrated potential-level values.

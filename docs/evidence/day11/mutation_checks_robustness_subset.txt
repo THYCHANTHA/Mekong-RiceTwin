@@ -1,0 +1,15 @@
+BASELINE: exit=0  16 passed in 5.15s
+[CAUGHT] robustness: insufficient-weather cell reported as FAILED instead of NOT_RUN
+      -> 1 failed, 3 passed in 2.53s
+[CAUGHT] robustness: QA flag ignores the end of the season
+      -> 1 failed, 8 passed in 2.68s
+[CAUGHT] robustness: synthetic drought weather labelled as NASA POWER
+      -> 1 failed, 6 passed in 2.84s
+[CAUGHT] robustness: population instead of sample standard deviation
+      -> 1 failed in 0.38s
+[CAUGHT] robustness: drought effect sign inverted
+      -> 1 failed, 9 passed in 2.78s
+[CAUGHT] robustness: report hash does not cover the cells
+      -> 1 failed, 10 passed in 4.18s
+AFTER RESTORE: exit=0  16 passed in 5.36s
+SUMMARY: 6/6 caught; SOURCE BYTE-IDENTICAL: True
