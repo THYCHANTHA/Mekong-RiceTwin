@@ -1,0 +1,151 @@
+# Mekong RiceTwin
+
+A Cambodian rice-paddy digital twin that couples a daily crop-and-water simulation with an interactive 3D farm. It runs a real crop model
+(AquaCrop-OSPy) on real gridded weather (NASA POWER) for a verified point in Prey Veng province. You can scrub through the season, compare
+weather scenarios and test irrigation strategies, and every number on screen traces back to a hashed input.
+
+> **Scientific status: PROVISIONAL - NOT LOCALLY CALIBRATED.** The crop model uses its default paddy-rice parameters (from Los Baños, Philippines). It has not
+> been calibrated or validated against Cambodian field measurements, because none exist in this project. Simulated yields are potential-level values, about
+> 2x the official national averages. Read [Scientific limitations](docs/LIMITATIONS.md) before using any number.
+
+## What it does
+
+| Capability | Where | Status |
+|---|---|---|
+| Daily rice growth (canopy, biomass, harvest index, phenology) and paddy water balance (rain, ponding, runoff, percolation, evaporation, transpiration) | backend `crop_engine/` | engine output; the water balance closes independently to < 1e-9 mm per day |
+| Weather pipeline: NASA POWER client, cache, quality checks, FAO-56 Penman-Monteith ETo | backend `weather/`, `eto/` | tested against the FAO-56 worked examples (within 0.05 mm/day) |
+| Interactive 3D farm: 6 bunded plots, about 1,500 instanced rice plants by growth stage, ponded water height from the model, canals, timeline, plot inspector | `/` | the visuals follow the selected day's simulated values; the scenery (palms, houses, people) is decorative and labelled as such |
+| Two data sources: a deterministic **synthetic demonstration** season, and the **local scientific** simulation | `/` | synthetic data are always labelled `SYNTHETIC DEMONSTRATION DATA - NOT MEASURED FARM OBSERVATIONS` |
+| Scenario Lab: NORMAL vs DROUGHT vs EXCESS WATER (controlled weather transformations), 17 metrics, charts, illustrative economics, 4 exports | `/?view=lab` | stress tests, not forecasts |
+| Decision Lab: rainfed, soil-moisture-threshold and fixed-schedule irrigation evaluated by the real engine; water budget, yield-retention target, Pareto frontier, 5 exports | `/?view=decision` | best candidate within a bounded grid, not agricultural advice |
+| Cambodian reference statistics (NIS CAS 2023/2024, Census of Agriculture 2023) with comparability screening; field-observation template; calibration and validation-split framework; parameter sensitivity | backend `calibration/`, `docs/calibration/` | framework only: no field data exist |
+| Multi-year (2019-2023) and planting-date robustness sweep | backend `robustness/`, `docs/robustness/` | model behaviour, not validation |
+
+There are no screenshots in the repository. `frontend/scripts/capture_story.mjs` and `scripts/make_story_media.py` generate a video and images from the running
+app into the git-ignored `media/` folder ([docs/visualization/story_media.md](docs/visualization/story_media.md)).
+
+## Architecture
+
+```
+NASA POWER (frozen, hashed) ──> weather QA + FAO-56 ETo ──> CropEngine interface ──> OspyAdapter (AquaCrop-OSPy 3.1.0)
+                                                                     │
+                                       SimulationResult (Pydantic contract, SHA-256 of inputs and outputs, provenance)
+                                                                     │
+         FastAPI: /api/simulations · /api/comparisons · /api/decisions   (local execution only; results cached by content)
+                                                                     │
+         React 19 + three.js / React Three Fiber: 3D farm, timeline, Scenario Lab, Decision Lab (TypeScript contracts checked against exported JSON Schemas)
+```
+
+The engine runs a whole season in one batch, and the browser plays it back day by day (no streaming). Every result carries its input hash, weather hash, engine
+version and limitations. Details: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/visualization/3d_scene_architecture.md](docs/visualization/3d_scene_architecture.md),
+[docs/api/simulation_api.md](docs/api/simulation_api.md).
+
+| Path | Contents |
+|---|---|
+| `backend/src/ricetwin/` | `weather/`, `eto/`, `geo/`, `crop_engine/`, `synthetic/`, `api/`, `scenarios/`, `decision/`, `calibration/`, `robustness/` |
+| `backend/tests/` | unit, scientific and integration tests (network blocked by `conftest.py`) |
+| `backend/scripts/` | dataset freezing, evidence generators (`--check` modes), mutation checks |
+| `frontend/src/` | `scene/` (3D), `ui/`, `lab/`, `decision/`, `sim/` (timeline state), `viz/` (pure data-to-visual mapping), `contracts/`, `api/` |
+| `frontend/e2e/` | Playwright browser tests on a software renderer (SwiftShader) and a hardware GPU |
+| `data/weather/` | frozen NASA POWER dataset 2019-2023 with `MANIFEST.sha256` |
+| `data/reference/`, `data/processed/` | Cambodian source register (metadata and hashes only) and derived reference statistics |
+| `docs/` | method, validation, decisions (ADRs), evidence per day; index in [docs/README.md](docs/README.md) |
+
+## Installation (tested on Windows 11 only)
+
+Requirements: **Python 3.12** (tested 3.12.5), **Node.js 24.11+** (tested 24.11.1, npm 11.6.2), Git. Commands are for PowerShell from the repository root.
+
+```powershell
+# backend: exact versions from the lock file (pandas is pinned to 2.3.3: pandas 3.x was blocked by Windows Application Control on the development machine)
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+cd ..
+
+# frontend
+cd frontend
+npm ci
+npx playwright install chromium      # only needed for the browser tests (Chromium 158, Playwright build 1254)
+cd ..
+```
+
+The Cambodian source originals (NIS workbooks and reports) are **not** in the repository, because NIS states no licence. The app does not need them; without
+them, only the source-register and ingestion `--check` step of the test gate fails. To restore them, download each file listed in
+`data/reference/cambodia_agriculture/SOURCES.json` from its `url` into `data/reference/cambodia_agriculture/raw/`, then run
+`backend\.venv\Scripts\python.exe backend\scripts\register_cambodia_sources.py --check` (it verifies SHA-256 and size).
+
+## Running
+
+```powershell
+# terminal 1 - API on http://127.0.0.1:8000
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn ricetwin.api.app:app --app-dir src --host 127.0.0.1 --port 8000
+
+# terminal 2 - web app on http://127.0.0.1:5173 (Vite proxies /api to port 8000; set RICETWIN_API_PORT for another port)
+cd frontend
+npm run dev
+```
+
+Open `http://127.0.0.1:5173/` (3D farm), `/?view=lab` (Scenario Lab) or `/?view=decision` (Decision Lab). The scientific source answers only clients on the same
+computer (loopback), and setting `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1` turns it off. FastAPI's default interactive docs at `/docs` are not disabled; they are
+not part of the tested contract. User guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+
+## Testing
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-all.ps1
+```
+
+The gate runs 19 steps and never stops early:
+- backend pytest, overall and per area
+- generator `--check` steps (fixtures, schemas, recorded API data, the source register, processed statistics, the observation template, the robustness sweep)
+- pip check, compileall, and a check that `requirements.lock` matches the installed environment
+- frontend typecheck, Vitest and the production build
+- Playwright on SwiftShader (software) and on the hardware GPU
+
+It exits non-zero if any step fails. The latest recorded counts are backend 741 passed (1 deselected: the live NASA POWER test), Vitest 351 and Playwright 64.
+
+The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
+not part of the default run.
+
+**Known issue (open):** on the software renderer, the first farm test after the Decision Lab performance test sometimes fails, because Chromium's GPU process stalls.
+The hardware renderer is not affected. Diagnosis: [docs/evidence/day10/swiftshader_stall_diagnosis.md](docs/evidence/day10/swiftshader_stall_diagnosis.md).
+
+## Reproducibility
+
+- The weather is frozen (`data/weather/prey_veng_angkor_tret_2019_2023/`, `MANIFEST.sha256`); nothing in the app downloads data.
+- Results are deterministic: the same request gives the same `result_sha256` (the documented baseline is `034c84e0...`, 7.323 t/ha dry yield).
+- Every committed evidence file is hash-listed (`docs/status/evidence_hashes_days01-07.txt`, `docs/evidence/dayNN/evidence_hashes.txt`).
+- Generated files are checked against their generators by the `--check` steps.
+
+## Scientific limitations (summary)
+
+Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
+- **No local calibration or field validation:** default crop parameters, no Cambodian field observations, yields about 2x the national CAS means.
+- **Not modelled:** fertilizer (nutrient stress), waterlogging, flood damage, pests, diseases, weeds, lodging and salinity. EXCESS WATER therefore cannot reduce yield.
+- **Weather acts on simulated yield only through water stress:** fully ponded seasons give the same yield whatever the weather; the year-to-year difference is the
+  engine's CO2 adjustment ([docs/robustness/ROBUSTNESS_METHOD.md](docs/robustness/ROBUSTNESS_METHOD.md)).
+- **One verified point** (11.55 N, 105.47 E), gridded weather estimates rather than station or farm measurements, and one generic paddy soil.
+- **Economics are illustrative placeholders,** not Cambodian market data. The Decision Lab result is the best candidate within a bounded grid, not advice.
+- **FAO AquaCrop 7.3 cross-validation (G4) is blocked:** written permission from FAO is not in the repository, and nothing from FAO 7.3 was downloaded or run.
+
+## Data sources and attribution
+
+- **Weather:** "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources
+  (POWER) project funded through the NASA Earth Science Division." POWER Daily API 2.10.3, retrieved 2026-11-08 ([docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)).
+- **Crop model:** [AquaCrop-OSPy](https://github.com/aquacropos/aquacrop) 3.1.0, an independent Python implementation of AquaCrop (not the official FAO software),
+  used as a pip dependency. Its licence metadata is inconsistent (MIT classifier, Apache-2.0 licence file) and is unresolved, so it is used for local execution only
+  ([docs/licenses/third-party-notes.md](docs/licenses/third-party-notes.md)).
+- **Location checks:** Open Development Cambodia administrative boundaries (CC BY), the MEF village list, and Copernicus DEM GLO-30 for elevation (the required
+  acknowledgement wording has not been verified yet).
+- **Cambodian statistics:** National Institute of Statistics (NIS), Ministry of Planning, and Ministry of Agriculture, Forestry and Fisheries (MAFF), Cambodia
+  Agriculture Survey 2023 and 2024 and Census of Agriculture 2023, plus USDA FAS GAIN report CB2025-0006. Only metadata, hashes and cited figures are committed
+  ([docs/calibration/DATA_SOURCE_REGISTER.md](docs/calibration/DATA_SOURCE_REGISTER.md)).
+
+## Project status and licence
+
+Development follows a 21-day plan with gates ([PROJECT_PLAN.md](PROJECT_PLAN.md)); the day-by-day record is in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+
+This repository has **no licence file yet**, so no reuse rights are granted. Choosing a licence is the owner's decision; it also depends on the unresolved
+AquaCrop-OSPy licence question.

@@ -1,5 +1,7 @@
 # docs/ index
 
+Start here: `../README.md` (overview, installation, running, testing), `USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab), `LIMITATIONS.md` (all scientific limitations on one page).
+
 Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENTS.md`, `../ARCHITECTURE.md`, `../MODEL_ASSUMPTIONS.md`, `../DEVELOPMENT_LOG.md`.
 
 | File | Topic |

@@ -1,0 +1,70 @@
+# Release-readiness checklist (audit of 2026-11-28, branch `wip/day10-g9-calibration-foundation`)
+
+Verdict: **NOT READY for a public release or a `v1.0.0` tag.** It is fine as a private, locally run portfolio project. Four items block a release: G9 is not
+passed, the FAO permission for G4 is missing, the software licences are unresolved and the repository has no licence, and the fresh-clone release gate has not been
+run on a second machine. Every line below was checked on this date with the stated command or file; nothing is assumed.
+
+## 1. Gates and tests
+
+| Item | Status | Evidence / action |
+|---|---|---|
+| G1-G3, G5-G8 | PASSED | `docs/status/previous_milestone_audit.md`, `PROJECT_PLAN.md` |
+| G4 FAO 7.3 cross-check | **BLOCKED** (external) | written FAO permission not in `docs/validation/permission/`; owner action |
+| G9 calibration foundation | **NOT PASSED** | full gate passed in 1 of 4 attempts since the recovery; open software-renderer stall (`docs/evidence/day10/swiftshader_stall_diagnosis.md` section 5) - owner decision on the remedy |
+| Backend tests | 741 passed, 1 deselected (live NASA test by design) | `pytest -q`, 2026-11-28 |
+| Frontend typecheck / Vitest / build | pass / 351 passed / pass | gate attempts 6 and 7 |
+| Browser tests (Playwright) | 64/64 in attempt 6; 63/64 in attempt 7 (SwiftShader only) | `docs/evidence/day10/` |
+| Mutation checks | 105/105 (2026-11-09) + 6/6 scoped for the robustness sweep; full 111 not re-run | `docs/evidence/day10/mutation_checks.txt`, `day11/mutation_checks_robustness_subset.txt` |
+| Fresh-clone install and test (original release gate) | **partly done**: this machine re-cloned and rebuilt everything from the lock files on 2026-11-28 | still to do: a second, clean machine; Linux/macOS never tested (the scripts and Playwright config assume Windows paths) |
+| Continuous integration | **none** | add CI (it also needs a decision about the SwiftShader project and the NIS originals, which CI cannot download without terms) |
+| Accessibility (axe) check | **none**; landmark and control labels exist (`aria-label` on regions, sliders, inputs) but no automated audit | adding `@axe-core/playwright` is a new dependency: owner decision |
+| Tablet viewport | not tested (desktop 1280x720 only) | original plan Day 17 |
+
+## 2. Dependencies and build
+
+| Item | Status | Evidence |
+|---|---|---|
+| Python lock reproduces the environment | yes; `pip check` clean; lock is exact but **not hash-pinned** | `requirements.lock`; gate "lock matches env" |
+| npm lock | `npm ci` reports 0 vulnerabilities (2026-11-28) | `npm ci` output |
+| Native binaries blocked by Windows Application Control | pandas 3.x (avoided by the pin), two optional fontTools extensions, and the first launch of a newly downloaded Chromium (2026-11-28) | `DEVELOPMENT_LOG` Day 1, 2, 10 |
+| Bundle size | one JavaScript chunk of **1.50 MB** (three.js and all three views); Vite warns about chunks over 500 kB | `frontend/dist/assets/`; code-splitting is open (plan Day 18) |
+| Deprecation warnings | Starlette's TestClient with httpx; THREE.Clock deprecated | test output |
+
+## 3. Security and data protection
+
+| Item | Status | Evidence |
+|---|---|---|
+| Credentials in tracked files | none found (patterns: api/secret keys, passwords, private keys, AWS/GitHub/Slack tokens) | `git grep` over all tracked files except evidence logs and lock files |
+| `.env`, keys, credentials | git-ignored | `.gitignore` |
+| Restricted NIS originals | git-ignored, not tracked | `git check-ignore`, `git ls-files` |
+| Scientific API exposure | loopback clients only, and can be disabled (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`); the dev commands bind 127.0.0.1; no CORS configuration, no authentication | `api/simulations.py`; **do not deploy publicly as is** |
+| Personal paths in committed evidence | gate logs contain the local Windows user path (`C:\Users\<user>\...`), as in 15 earlier evidence files | owner decision before making the repository public |
+| Named contact addresses | FAO's public contact addresses (from FAO's own notice) appear in planning documents | review before publishing |
+
+## 4. Contracts and consistency
+
+| Item | Status | Evidence |
+|---|---|---|
+| API contracts | exported JSON Schemas match the Pydantic models; TypeScript parity tests pass | `export_contract_schema.py --check`, Vitest contract tests |
+| Recorded API test data | match fresh runs (5 files) | `generate_recorded_result.py --check` |
+| Versions | `pyproject.toml` 0.0.1, `package.json` 0.0.1, FastAPI app 0.7.0, contract 1.0.0, API version "1" | not aligned; decide a versioning scheme before tagging |
+| Stale metadata | `backend/pyproject.toml` description still says "Day 2 toolchain skeleton; no agricultural logic yet"; the `scripts/test-all.ps1` header comment lists 12 steps (the script runs 19) | cosmetic; fix with the next change to those files |
+| Evidence manifests | Days 1-7 53/54, Day 8, Day 9, Day 10, Day 11 and the frozen weather verify; one Day 1 hash was recorded from a working copy whose bytes differed from the committed file | `DEVELOPMENT_LOG` Day 10 continuation |
+
+## 5. Licensing (blocks publication)
+
+| Item | Status |
+|---|---|
+| Project licence | **no `LICENSE` file**: no reuse rights granted; owner decision |
+| AquaCrop-OSPy 3.1.0 | metadata says MIT, the bundled licence file is Apache-2.0; unresolved; local execution only |
+| FAO AquaCrop 7.3 | not used, not vendored; FAO terms are non-commercial "upon request" |
+| NIS statistics | originals not redistributed; derived figures committed with attribution; terms not stated by NIS |
+| NASA POWER, Copernicus DEM, ODC boundaries | attribution recorded; the Copernicus acknowledgement wording is still unverified |
+
+## 6. Owner decisions needed (in order)
+
+1. Choose the remedy for the SwiftShader GPU-process stall (diagnosis section 5), so that G9 can pass.
+2. Store FAO's written reply in `docs/validation/permission/` (unblocks G4), or accept G4 as permanently out of scope.
+3. Choose a project licence, and ask the AquaCrop-OSPy maintainers about theirs.
+4. Decide whether to create `main`, push and tag (not done; no branch, tag or push was created during this audit).
+5. Approve new dev dependencies (axe accessibility testing) and CI.

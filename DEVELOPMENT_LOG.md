@@ -512,3 +512,15 @@ line was not edited.
   harvests; the harvest index was already HI0 at day 101, so the yield is unchanged. MaturityCD 101 truncates yield formation (HI 0.416, 7.08 t/ha). 3 tests in
   `tests/scientific/test_engine_season_termination.py`; CALIBRATION_PROTOCOL now says maturity must be calibrated jointly with senescence / canopy decline.
 * No engine parameter, contract or code changed. Backend `pytest -q`: 741 passed, 1 deselected.
+
+### Day 11 addendum - documentation and release-readiness audit (Missions G and H)
+
+* New: root `README.md` (purpose, capabilities with status, architecture, layout, installation, running, testing, reproducibility, limitations, attribution, licence
+  status), `docs/USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab: what each control does and what each visual element means), `docs/LIMITATIONS.md` (all scientific
+  limitations on one page with the evidence for each), `docs/status/RELEASE_READINESS.md` (checklist; verdict NOT READY for public release), docs index updated.
+* Verified before documenting: `npm run dev` with the Vite proxy (never tested since Day 2): API on 8000 and Vite on 5173 started, `/api/health` 200 and a synthetic
+  `POST /api/simulations` 200 through the proxy, `index.html` served; both servers (and their child processes) stopped afterwards, ports free.
+  Links and file references in the new documents resolved by a script (only the `dayNN` placeholder pattern is not a file).
+* Audit commands: `git grep` for credential patterns (none), `git status --ignored` (NIS originals, venv, caches ignored; nothing generated is tracked by mistake),
+  largest tracked files (<= 616 kB), version strings (not aligned), bundle size (1.50 MB single chunk). No screenshots exist in the repository and none were made.
+* No code changed.
