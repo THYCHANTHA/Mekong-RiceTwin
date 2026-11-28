@@ -1,5 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { HealthIndicator } from './components/HealthIndicator'
+import { GuidedTour } from './tour/GuidedTour'
+import { TOUR_START_URL, viewOf } from './tour/tourSteps'
 
 // Day 16: each view is its own chunk, loaded when it is opened; three.js is loaded only by the 3D scene (scene/farm/FarmCanvas.tsx) and the toolchain shell.
 const ToolchainScene = lazy(() => import('./scene/ToolchainScene').then((m) => ({ default: m.ToolchainScene })))
@@ -22,6 +24,7 @@ function ViewLoading() {
  * `/?view=decision`      -> the Smart Farm Decision Lab (Day 9, gate G8): irrigation strategies and a bounded candidate search on the real engine.
  * `/?view=overview`      -> the agricultural overview dashboard (Day 13): crop, weather, water, production and illustrative economics of one season.
  * `/?view=toolchain`     -> the Day 2 toolchain shell (spinning test cube) that the G1 Playwright tests exercise.
+ * `&tour=<n>`            -> the guided product tour (Day 17) at step n, on top of the real view of that step.
  */
 export default function App() {
   const view = new URLSearchParams(window.location.search).get('view')
@@ -29,6 +32,7 @@ export default function App() {
   const lab = view === 'lab'
   const decision = view === 'decision'
   const overview = view === 'overview'
+  const tourView = viewOf(window.location.search)
   return (
     <div className="app">
       <a className="skip-link" href="#main-content" data-testid="skip-link">
@@ -51,6 +55,9 @@ export default function App() {
             <a href="/?view=decision" aria-current={decision ? 'page' : undefined} data-testid="nav-decision">
               Decision lab
             </a>
+            <a href={TOUR_START_URL} className="tour-start" data-testid="tour-start">
+              Guided tour
+            </a>
           </nav>
         )}
         <HealthIndicator />
@@ -58,6 +65,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className={`app-main${lab || decision || overview ? ' app-main-scroll' : ''}`}>
         <Suspense fallback={<ViewLoading />}>{toolchain ? <ToolchainScene /> : lab ? <ScenarioLab /> : decision ? <DecisionLab /> : overview ? <OverviewDashboard /> : <SimulationWorkspace />}</Suspense>
       </main>
+      {tourView && <GuidedTour view={tourView} />}
     </div>
   )
 }
