@@ -1,7 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { HealthIndicator } from './components/HealthIndicator'
-import { GuidedTour } from './tour/GuidedTour'
-import { TOUR_START_URL, viewOf } from './tour/tourSteps'
+import { TOUR_START_URL, requestedStep, viewOf } from './tour/tourAddress'
 
 // Day 16: each view is its own chunk, loaded when it is opened; three.js is loaded only by the 3D scene (scene/farm/FarmCanvas.tsx) and the toolchain shell.
 const ToolchainScene = lazy(() => import('./scene/ToolchainScene').then((m) => ({ default: m.ToolchainScene })))
@@ -9,6 +8,8 @@ const ScenarioLab = lazy(() => import('./lab/ScenarioLab').then((m) => ({ defaul
 const DecisionLab = lazy(() => import('./decision/DecisionLab').then((m) => ({ default: m.DecisionLab })))
 const SimulationWorkspace = lazy(() => import('./ui/SimulationWorkspace').then((m) => ({ default: m.SimulationWorkspace })))
 const OverviewDashboard = lazy(() => import('./overview/OverviewDashboard').then((m) => ({ default: m.OverviewDashboard })))
+// Day 17: the guided tour is downloaded only when the address asks for it (`tour=<n>`).
+const GuidedTour = lazy(() => import('./tour/GuidedTour').then((m) => ({ default: m.GuidedTour })))
 
 function ViewLoading() {
   return (
@@ -32,7 +33,7 @@ export default function App() {
   const lab = view === 'lab'
   const decision = view === 'decision'
   const overview = view === 'overview'
-  const tourView = viewOf(window.location.search)
+  const tourView = requestedStep(window.location.search) === null ? null : viewOf(window.location.search)
   return (
     <div className="app">
       <a className="skip-link" href="#main-content" data-testid="skip-link">
@@ -65,7 +66,11 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className={`app-main${lab || decision || overview ? ' app-main-scroll' : ''}`}>
         <Suspense fallback={<ViewLoading />}>{toolchain ? <ToolchainScene /> : lab ? <ScenarioLab /> : decision ? <DecisionLab /> : overview ? <OverviewDashboard /> : <SimulationWorkspace />}</Suspense>
       </main>
-      {tourView && <GuidedTour view={tourView} />}
+      {tourView && (
+        <Suspense fallback={null}>
+          <GuidedTour view={tourView} />
+        </Suspense>
+      )}
     </div>
   )
 }

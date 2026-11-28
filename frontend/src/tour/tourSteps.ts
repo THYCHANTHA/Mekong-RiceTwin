@@ -3,7 +3,10 @@
  * The tour never shows numbers of its own: the values the visitor reads are the ones the application received from the server. An action only operates the
  * real controls (chooses an option, types a date, presses a button), exactly as the visitor could.
  */
-export type TourView = 'overview' | 'farm' | 'lab' | 'decision'
+import { TOUR_PARAM, requestedStep, type TourView } from './tourAddress'
+
+export type { TourView } from './tourAddress'
+export { TOUR_PARAM, TOUR_START_URL, viewOf, withoutTour } from './tourAddress'
 
 /** What kind of information a step is about. Shown as a tag in the tour card so nothing provisional or invented reads as measured. */
 export type TourBadge = 'synthetic' | 'provisional' | 'illustrative' | 'real-weather' | 'decorative'
@@ -307,37 +310,15 @@ export const TOUR_STEPS: TourStep[] = [
   },
 ]
 
-export const TOUR_PARAM = 'tour'
-
-/** The view of a page from its query string (`null` for the toolchain shell, which has no tour). */
-export function viewOf(search: string): TourView | null {
-  const v = new URLSearchParams(search).get('view')
-  if (v === 'toolchain') return null
-  return v === 'overview' || v === 'lab' || v === 'decision' ? v : 'farm'
-}
-
-/** The tour step requested by the URL, or null when no tour is running (or the value is not a valid step). */
-export function stepFromSearch(search: string, count = TOUR_STEPS.length): number | null {
-  const raw = new URLSearchParams(search).get(TOUR_PARAM)
-  if (raw === null || !/^\d+$/.test(raw)) return null
-  const i = Number(raw)
-  return i < count ? i : null
-}
-
 /** The address of a tour step: its view plus `tour=<index>`. */
 export function tourUrl(index: number, steps: TourStep[] = TOUR_STEPS): string {
   const view = steps[index].view
   return view === 'farm' ? `/?${TOUR_PARAM}=${index}` : `/?view=${view}&${TOUR_PARAM}=${index}`
 }
 
-/** The current address without the tour parameter (used when the tour ends). */
-export function withoutTour(search: string): string {
-  const p = new URLSearchParams(search)
-  p.delete(TOUR_PARAM)
-  const s = p.toString()
-  return s ? `?${s}` : ''
+/** The tour step requested by the address, or null when no tour is running (or the value is not a step of this tour). */
+export function stepFromSearch(search: string, count = TOUR_STEPS.length): number | null {
+  return requestedStep(search, count)
 }
-
-export const TOUR_START_URL = tourUrl(0)
 
 export const VIEW_NAME: Record<TourView, string> = { overview: 'Overview', farm: '3D farm', lab: 'Scenario Lab', decision: 'Decision Lab' }

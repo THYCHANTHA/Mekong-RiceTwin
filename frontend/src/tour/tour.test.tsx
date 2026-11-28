@@ -52,6 +52,7 @@ describe('tour steps', () => {
 
   it('addresses: a step URL names its view and step; the tour parameter is validated', () => {
     expect(TOUR_START_URL).toBe('/?view=overview&tour=0')
+    expect(TOUR_START_URL).toBe(tourUrl(0)) // the shell's link, defined apart from the steps, starts at step 0
     const farm = TOUR_STEPS.findIndex((s) => s.view === 'farm')
     expect(tourUrl(farm)).toBe(`/?tour=${farm}`)
     expect(viewOf(tourUrl(farm).slice(1))).toBe('farm')
