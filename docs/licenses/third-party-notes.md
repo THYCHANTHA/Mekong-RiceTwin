@@ -27,3 +27,7 @@
 - The CI workflow uses GitHub's own actions (`actions/checkout`, `setup-python`, `setup-node`, `upload-artifact`, `cache`) at major-version tags; nothing
   is vendored.
 - The engine access policy (`backend/src/ricetwin/api/access.py`) keeps AquaCrop-OSPy runs local while the licence question above is open; `RICETWIN_DEPLOYMENT_MODE=server` switches them off on any shared machine.
+
+## Day 20: the project's own licence
+- The owner chose the **MIT** licence for the project's own code and documentation (`LICENSE`). It does not change the terms of any
+  third-party component or data source; the AquaCrop-OSPy question above stays open.

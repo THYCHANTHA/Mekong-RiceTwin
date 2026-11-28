@@ -198,5 +198,6 @@ Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 Development follows a 21-day plan with gates ([PROJECT_PLAN.md](PROJECT_PLAN.md)); the day-by-day record is in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
-This repository has **no licence file yet**, so no reuse rights are granted. Choosing a licence is the owner's decision; it also depends on the unresolved
-AquaCrop-OSPy licence question.
+Licence: **MIT** ([LICENSE](LICENSE)), chosen by the owner on Day 20. The MIT licence covers the code and documentation written for this project. It does not cover third-party components (their own licences:
+`THIRD_PARTY_NOTICES.md`), the data sources (NASA POWER, Copernicus DEM, OpenDevelopment Cambodia, NIS: their own terms), or AquaCrop-OSPy, whose
+licence question is still open (`docs/licenses/third-party-notes.md`).

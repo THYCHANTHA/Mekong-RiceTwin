@@ -34,7 +34,7 @@ KNOWN_MISMATCHES = {
     # recorded on Day 1 from a working copy whose bytes differed from the committed file; documented in DEVELOPMENT_LOG (Day 10 continuation)
     "docs/evidence/day01/fao_repo_inspection.txt": "Day 1 hash recorded from a working copy that differed from the committed file (DEVELOPMENT_LOG, Day 10 continuation)",
 }
-REQUIRED_DOCS = ["README.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "VERSION", "docs/USER_GUIDE.md", "docs/LIMITATIONS.md", "docs/SETUP_WINDOWS.md",
+REQUIRED_DOCS = ["README.md", "LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "VERSION", "docs/USER_GUIDE.md", "docs/LIMITATIONS.md", "docs/SETUP_WINDOWS.md",
                  "docs/deployment/DEPLOYMENT_READINESS.md", "docs/release/RELEASE_CHECKLIST.md", "docs/release/VERSIONING.md", "docs/ci/CI.md",
                  "docs/status/RELEASE_READINESS.md", ".env.example"]
 

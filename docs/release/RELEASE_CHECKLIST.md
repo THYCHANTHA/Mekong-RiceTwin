@@ -28,7 +28,7 @@ Also required before tagging, run by hand (not part of the script because they t
 
 | # | Item | Status | Evidence / next step |
 |---|---|---|---|
-| 1 | Project licence (`LICENSE` file) | open: owner decision | without a licence nobody may reuse the code; choose one and add `LICENSE` |
+| 1 | Project licence (`LICENSE` file) | resolved on Day 20: MIT, chosen by the owner | `LICENSE`; covers the project's own code and documentation |
 | 2 | AquaCrop-OSPy licence (metadata MIT vs bundled Apache-2.0) | open: ask the maintainers | `docs/licenses/third-party-notes.md`; engine runs stay local until resolved |
 | 3 | G9 calibration foundation gate | open: owner chooses the remedy for the SwiftShader stall | `docs/evidence/day10/swiftshader_stall_diagnosis.md` section 5 |
 | 4 | G4 FAO AquaCrop 7.3 cross-check | open: waits for FAO's written permission (or owner accepts G4 as out of scope) | `docs/validation/permission/` |

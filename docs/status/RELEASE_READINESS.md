@@ -57,7 +57,7 @@ run on a second machine. Every line below was checked on this date with the stat
 
 | Item | Status |
 |---|---|
-| Project licence | **no `LICENSE` file**: no reuse rights granted; owner decision |
+| Project licence | **resolved Day 20: MIT** (`LICENSE`), owner's choice; covers the project's own code and documentation only |
 | AquaCrop-OSPy 3.1.0 | metadata says MIT, the bundled licence file is Apache-2.0; unresolved; local execution only |
 | FAO AquaCrop 7.3 | not used, not vendored; FAO terms are non-commercial "upon request" |
 | NIS statistics | originals not redistributed; derived figures committed with attribution; terms not stated by NIS |

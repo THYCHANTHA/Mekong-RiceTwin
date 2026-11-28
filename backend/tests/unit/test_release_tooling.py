@@ -72,9 +72,11 @@ def test_owner_blockers_are_read_from_the_checklist_and_resolved_rows_are_droppe
     assert release_check.owner_blockers() == [("Licence", "open: owner")]
 
 
-def test_the_real_checklist_still_lists_the_licence_and_g9_as_open():
+def test_the_real_checklist_is_parsed_and_lists_the_open_aquacrop_licence_question():
+    # Day 20: the project licence (MIT) and possibly G9 were resolved; the AquaCrop-OSPy licence question stays open until its maintainers answer
     items = [i for i, _ in release_check.owner_blockers()]
-    assert any("licence" in i.lower() for i in items) and any("G9" in i for i in items)
+    assert any("AquaCrop-OSPy" in i for i in items)
+    assert not any(i.startswith("Project licence") for i in items)
 
 
 def test_machine_only_mode_never_claims_ready(monkeypatch, capsys):

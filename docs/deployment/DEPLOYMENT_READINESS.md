@@ -88,7 +88,7 @@ cd backend
 ## 7. Licences and attribution (blocks publication)
 
 Unchanged from `docs/status/RELEASE_READINESS.md` section 5 and `docs/licenses/third-party-notes.md`:
-* **no project licence** (`LICENSE` file) yet: owner decision;
+* project licence: **MIT** since Day 20 (`LICENSE`; the project's own code only);
 * **AquaCrop-OSPy 3.1.0**: package metadata says MIT, the bundled licence file is Apache-2.0; unresolved. The project currently runs it only locally, and a
   public service would run it for others;
 * NASA POWER, Copernicus DEM and ODC boundary attributions are recorded (the Copernicus acknowledgement wording is still unverified); NIS figures are
