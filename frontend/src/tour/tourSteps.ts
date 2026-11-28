@@ -3,10 +3,10 @@
  * The tour never shows numbers of its own: the values the visitor reads are the ones the application received from the server. An action only operates the
  * real controls (chooses an option, types a date, presses a button), exactly as the visitor could.
  */
-import { TOUR_PARAM, requestedStep, type TourView } from './tourAddress'
+import { SCRIPT_PARAM, TOUR_PARAM, requestedStep, type ScriptId, type TourView } from './tourAddress'
 
 export type { TourView } from './tourAddress'
-export { TOUR_PARAM, TOUR_START_URL, viewOf, withoutTour } from './tourAddress'
+export { PRESENT_10_URL, PRESENT_5_URL, SCRIPT_PARAM, TOUR_PARAM, TOUR_START_URL, scriptOf, viewOf, withoutTour, type ScriptId } from './tourAddress'
 
 /** What kind of information a step is about. Shown as a tag in the tour card so nothing provisional or invented reads as measured. */
 export type TourBadge = 'synthetic' | 'provisional' | 'illustrative' | 'real-weather' | 'decorative'
@@ -42,6 +42,10 @@ export interface TourStep {
   action?: TourAction
   /** Shown when the target is not on the page yet (for example, results that appear after a run). */
   waitHint?: string
+  /** Day 18, presenter mode only: section number (1-10, see SECTIONS in presentation.ts), suggested speaking time and speaker notes. */
+  section?: number
+  seconds?: number
+  notes?: { everyone: string[]; technical?: string[] }
 }
 
 export const TOUR_STEPS: TourStep[] = [
@@ -310,10 +314,11 @@ export const TOUR_STEPS: TourStep[] = [
   },
 ]
 
-/** The address of a tour step: its view plus `tour=<index>`. */
-export function tourUrl(index: number, steps: TourStep[] = TOUR_STEPS): string {
+/** The address of a tour step: its view plus `tour=<index>` (plus `script=<id>` in presenter mode). */
+export function tourUrl(index: number, steps: TourStep[] = TOUR_STEPS, script: ScriptId = 'tour'): string {
   const view = steps[index].view
-  return view === 'farm' ? `/?${TOUR_PARAM}=${index}` : `/?view=${view}&${TOUR_PARAM}=${index}`
+  const extra = script === 'tour' ? '' : `&${SCRIPT_PARAM}=${script}`
+  return view === 'farm' ? `/?${TOUR_PARAM}=${index}${extra}` : `/?view=${view}&${TOUR_PARAM}=${index}${extra}`
 }
 
 /** The tour step requested by the address, or null when no tour is running (or the value is not a step of this tour). */

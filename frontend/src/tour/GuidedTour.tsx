@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../a11y/motion'
 import { TourActionError, byTestId, runTourAction } from './tourActions'
-import { BADGE_TEXT, TOUR_STEPS, VIEW_NAME, stepFromSearch, tourUrl, withoutTour, type TourStep, type TourView } from './tourSteps'
+import { SECTIONS as TALK_SECTIONS, SCRIPTS } from './presentation'
+import { PRESENT_10_URL, PRESENT_5_URL, scriptOf, type ScriptId } from './tourAddress'
+import { BADGE_TEXT, VIEW_NAME, stepFromSearch, tourUrl, withoutTour, type TourStep, type TourView } from './tourSteps'
 
 type ActionState = { phase: 'idle' } | { phase: 'running' } | { phase: 'done' } | { phase: 'error'; message: string }
 
 interface Props {
   view: TourView
+  /** Defaults to the step list of the script named in the address (guided tour, or a presenter script). */
   steps?: TourStep[]
+  script?: ScriptId
   /** Injected in tests; the application changes page with a normal navigation (each view is its own page). */
   navigate?: (url: string) => void
   search?: string
@@ -21,8 +25,14 @@ const SECTIONS: TourView[] = ['overview', 'farm', 'lab', 'decision']
  * survives the page change between views and can be linked to. It highlights the real element of each step and never shows numbers of its own.
  * Keyboard: the card's buttons are ordinary Tab stops, focus moves to the step title on every step, Escape leaves the tour.
  */
-export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => window.location.assign(url), search = window.location.search }: Props) {
+const fmtTime = (secs: number) => `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, '0')}`
+const startKey = (script: ScriptId) => `ricetwin-present-start-${script}`
+
+export function GuidedTour({ view, search = window.location.search, script = scriptOf(search), steps = SCRIPTS[script].steps, navigate = (url) => window.location.assign(url) }: Props) {
+  const presenting = script !== 'tour'
   const [index, setIndex] = useState<number | null>(() => stepFromSearch(search, steps.length))
+  const [showNotes, setShowNotes] = useState(() => sessionStorage.getItem('ricetwin-present-notes') !== 'hidden')
+  const [now, setNow] = useState(() => Date.now())
   const [found, setFound] = useState(false)
   const [action, setAction] = useState<ActionState>({ phase: 'idle' })
   const [side, setSide] = useState<'left' | 'right'>('right')
@@ -32,8 +42,19 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
 
   // a step of another view (for example an edited address): open that view
   useEffect(() => {
-    if (index !== null && wrongView) navigate(tourUrl(index, steps))
-  }, [index, wrongView, navigate, steps])
+    if (index !== null && wrongView) navigate(tourUrl(index, steps, script))
+  }, [index, wrongView, navigate, steps, script])
+
+  // presenter mode: the clock starts at the first step and survives the page changes between views (sessionStorage)
+  const active = index !== null
+  useEffect(() => {
+    if (!presenting || !active) return
+    if (index === 0 || !sessionStorage.getItem(startKey(script))) sessionStorage.setItem(startKey(script), String(Date.now()))
+    setNow(Date.now())
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the clock (re)starts only when presenting starts
+  }, [presenting, script, active])
 
   // highlight the real element of the step as soon as it exists (results appear only after a run), and keep the card on the other side of the screen
   useEffect(() => {
@@ -76,13 +97,13 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
   const goTo = useCallback(
     (i: number) => {
       if (steps[i].view !== view) {
-        navigate(tourUrl(i, steps))
+        navigate(tourUrl(i, steps, script))
         return
       }
       setIndex(i)
-      window.history.replaceState(null, '', tourUrl(i, steps))
+      window.history.replaceState(null, '', tourUrl(i, steps, script))
     },
-    [steps, view, navigate],
+    [steps, view, navigate, script],
   )
 
   const exit = useCallback(() => {
@@ -95,10 +116,20 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
     if (index === null) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !e.defaultPrevented) exit()
+      // presenter mode: a presentation clicker sends Page Down / Page Up. Only when the focus is on the tour card or nowhere in particular, so a focused
+      // chart (which uses Page Up / Page Down to move a week) or a form field keeps its keys.
+      if (presenting && (e.key === 'PageDown' || e.key === 'PageUp') && !e.defaultPrevented) {
+        const a = document.activeElement
+        const card = document.querySelector('[data-testid="tour"]')
+        if (a === document.body || a === null || (card && card.contains(a))) {
+          e.preventDefault()
+          document.querySelector<HTMLButtonElement>(`[data-testid="${e.key === 'PageDown' ? 'tour-next' : 'tour-prev'}"]`)?.click()
+        }
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [index, exit])
+  }, [index, exit, presenting])
 
   // stop an action that is still running when the visitor moves on
   const abortRef = useRef<AbortController | null>(null)
@@ -128,8 +159,11 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
     <section className={`tour-card tour-${side}`} role="dialog" aria-modal="false" aria-labelledby="tour-title" aria-describedby="tour-body" data-testid="tour" data-step={step.id} data-index={index}>
       <div className="tour-head">
         <p className="tour-progress" data-testid="tour-progress">
-          Guided tour · step {index + 1} of {steps.length} · {VIEW_NAME[step.view]}
+          {SCRIPTS[script].title} · step {index + 1} of {steps.length} · {VIEW_NAME[step.view]}
         </p>
+        {presenting && step.section && (
+          <PresenterBar steps={steps} index={index} elapsed={(now - Number(sessionStorage.getItem(startKey(script)) ?? now)) / 1000} minutes={SCRIPTS[script].minutes ?? 0} />
+        )}
         <ol className="tour-sections" aria-label="Tour parts">
           {SECTIONS.map((s) => (
             <li key={s} aria-current={s === step.view ? 'step' : undefined} className={s === step.view ? 'tour-section-current' : undefined}>
@@ -155,6 +189,32 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
           <p key={p.slice(0, 40)}>{p}</p>
         ))}
       </div>
+      {presenting && step.notes && (
+        <div className="tour-notes" data-testid="tour-notes">
+          <button type="button" className="tour-notes-toggle" aria-expanded={showNotes} data-testid="tour-notes-toggle"
+            onClick={() => { const v = !showNotes; setShowNotes(v); sessionStorage.setItem('ricetwin-present-notes', v ? 'shown' : 'hidden') }}>
+            {showNotes ? 'Hide speaker notes' : 'Show speaker notes'}
+          </button>
+          {showNotes && (
+            <>
+              <p className="tour-notes-head">Say (everyone)</p>
+              <ul>{step.notes.everyone.map((n) => <li key={n.slice(0, 40)}>{n}</li>)}</ul>
+              {step.notes.technical && (
+                <>
+                  <p className="tour-notes-head">Technical audience</p>
+                  <ul>{step.notes.technical.map((n) => <li key={n.slice(0, 40)}>{n}</li>)}</ul>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      )}
+      {!presenting && index === 0 && (
+        <p className="tour-present-links" data-testid="tour-present-links">
+          Presenting to an audience? Use presenter mode, with speaker notes and a timer: <a href={PRESENT_5_URL}>5-minute demonstration</a> or{' '}
+          <a href={PRESENT_10_URL}>10-minute presentation</a>.
+        </p>
+      )}
       {step.target && !found && step.waitHint && (
         <p className="tour-wait" role="status" data-testid="tour-wait">
           {step.waitHint}
@@ -183,7 +243,25 @@ export function GuidedTour({ view, steps = TOUR_STEPS, navigate = (url) => windo
           Exit tour
         </button>
       </div>
-      <p className="tour-keys">Tab moves between the buttons · Escape leaves the tour</p>
+      <p className="tour-keys">Tab moves between the buttons · Escape leaves the tour{presenting ? ' · a clicker: Page Down / Page Up = Next / Previous' : ''}</p>
     </section>
+  )
+}
+
+/** Presenter mode: section of the talk, elapsed time and the planned time at this step, so the presenter can see whether they are on schedule. */
+function PresenterBar({ steps, index, elapsed, minutes }: { steps: TourStep[]; index: number; elapsed: number; minutes: number }) {
+  const section = steps[index].section!
+  const planned = steps.slice(0, index).reduce((a, s) => a + (s.seconds ?? 0), 0)
+  const late = elapsed - planned
+  return (
+    <div className="tour-presenter" data-testid="tour-presenter">
+      <span data-testid="tour-section">
+        Section {section} of {TALK_SECTIONS.length}: {TALK_SECTIONS[section - 1]}
+      </span>
+      <span data-testid="tour-timer" aria-live="off">
+        {fmtTime(Math.max(0, elapsed))} of {minutes}:00 · plan at this step {fmtTime(planned)}
+        {late > 30 ? ` (${fmtTime(late)} behind)` : ''} · about {steps[index].seconds ?? 0} s here
+      </span>
+    </div>
   )
 }

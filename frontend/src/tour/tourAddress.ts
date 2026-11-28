@@ -6,6 +6,17 @@ export type TourView = 'overview' | 'farm' | 'lab' | 'decision'
 
 export const TOUR_PARAM = 'tour'
 
+/** Day 18: which step list runs. `tour` = the 21-step guided tour; `demo5` / `demo10` = presenter mode with the 5- and 10-minute scripts. */
+export const SCRIPT_PARAM = 'script'
+export type ScriptId = 'tour' | 'demo5' | 'demo10'
+export const PRESENT_5_URL = '/?view=overview&tour=0&script=demo5'
+export const PRESENT_10_URL = '/?view=overview&tour=0&script=demo10'
+
+export function scriptOf(search: string): ScriptId {
+  const s = new URLSearchParams(search).get(SCRIPT_PARAM)
+  return s === 'demo5' || s === 'demo10' ? s : 'tour'
+}
+
 /** First step of the tour (the Overview). Kept equal to tourUrl(0) by a unit test. */
 export const TOUR_START_URL = '/?view=overview&tour=0'
 
@@ -28,6 +39,7 @@ export function requestedStep(search: string, count = Number.POSITIVE_INFINITY):
 export function withoutTour(search: string): string {
   const p = new URLSearchParams(search)
   p.delete(TOUR_PARAM)
+  p.delete(SCRIPT_PARAM)
   const s = p.toString()
   return s ? `?${s}` : ''
 }
