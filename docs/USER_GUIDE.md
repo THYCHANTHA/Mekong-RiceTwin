@@ -144,6 +144,18 @@ Reading the results:
   Water, the inflow marker and the timeline's irrigation ticks follow the chosen run, and the calendar date is kept.
 - **Compare strategies (vs NORMAL), Illustrative economics, Download** (five files), and **Statements and limitations**.
 
+## 3b. Keyboard and accessibility (Day 16)
+
+- **Skip link:** the first Tab on any page offers "Skip to main content".
+- **Timeline:** the slider works with the arrow keys and announces the date, the crop age and the growth stage.
+- **Charts:** every chart that can select a day is a Tab stop. Arrow keys move one day, Page Up / Page Down one week, and Home / End jump to the first or last
+  day. The 3D farm, the timeline and the panels follow, exactly as with a mouse click.
+- **3D farm:** screen readers get a text description of the scene for the selected day (date, stage, canopy cover, standing water or drying soil, irrigation).
+  Plots are selected with the P1-P6 buttons.
+- **Reduced motion:** if your system asks for reduced motion, the decorative movement in the 3D scene is held still: wind in the rice, water ripples, drifting
+  mist and the farmers' idle movement.
+- **Contrast:** text and chart lines meet the WCAG 2.2 contrast minimums in both the light and the dark theme (checked by an automated test).
+
 ## 4. Things to keep in mind
 
 - Simulated yields are potential-level values, about 2x the official Cambodian averages, and not calibrated.

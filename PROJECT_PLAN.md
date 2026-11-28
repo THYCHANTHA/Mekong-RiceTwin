@@ -21,7 +21,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 13 | Scenario intelligence and agricultural overview (product sprint) | ✅ Scenario Lab settings (planting date, crop, scenarios), run comparison, daily twin in the lab, `/?view=overview`; Vitest drive-letter root cause fixed; evidence `docs/evidence/day13/`. Software-renderer browser project not run |
 | 14 | 3D farm realism pass (product sprint) | ✅ richer rice hills, soil colour and cracks from the simulated soil water, water-stress leaf tint, ripples, hardware-only shadows; Playwright GPU 36/36, SwiftShader realism+farm 11/11; evidence `docs/evidence/day14/` |
 | 15 | Decision Lab summary and explanations; tablet layouts (product sprint) | ✅ decision summary with trade-offs and calendar, daily twin in the Decision Lab, tablet layouts with e2e `tablet.spec` (1024x768, 768x1024); Playwright GPU 38/38; evidence `docs/evidence/day15/` |
-| 16-21 | product sprint: accessibility (keyboard, screen reader, contrast), code-splitting, demo workflow, deployment structure, fresh-clone release gate, final documentation | 🟡 not started |
+| 16 | Accessibility and code-splitting (product sprint) | ✅ contrast test + fixes, skip link, h1, focus outlines, keyboard charts, 3D text description, reduced motion; lazy views and lazy three.js (overview 365 kB, was 1,556 kB); Playwright GPU 40/40; evidence `docs/evidence/day16/`. axe audit awaits dependency approval |
+| 17-21 | product sprint: demo workflow, deployment structure, fresh-clone release gate, final documentation; G9 remedy (owner decision) | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

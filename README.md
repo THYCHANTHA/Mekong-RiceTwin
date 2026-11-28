@@ -113,6 +113,10 @@ lower-case Windows drive letter in the working directory and is fixed: `npm test
 The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
 not part of the default run.
 
+**Accessibility and loading (Day 16):** a skip link, keyboard-operable charts and timeline, a text description of the 3D view, reduced-motion support,
+and a WCAG contrast test for both themes. Views load on demand; the overview downloads 365 kB of JavaScript and no three.js. An automated axe audit is
+not included yet: it needs a new test dependency (`@axe-core/playwright`), which awaits the owner's approval.
+
 **Known issue (open):** on the software renderer, the first farm test after the Decision Lab performance test sometimes fails, because Chromium's GPU process stalls.
 The hardware renderer is not affected. Diagnosis: [docs/evidence/day10/swiftshader_stall_diagnosis.md](docs/evidence/day10/swiftshader_stall_diagnosis.md).
 

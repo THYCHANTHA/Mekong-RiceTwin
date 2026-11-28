@@ -598,3 +598,21 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   Not run: full gate, software-renderer project, backend tests (no backend change).
 * **Limits:** tablet tested in desktop Chromium with tablet viewports (no touch device, no Safari/iPadOS); trade-offs are model differences under one
   weather scenario; G9 still NOT PASSED.
+
+
+---
+
+## Day 16 - 2026-11-28 - Accessibility and code-splitting (product sprint)
+
+* **Code-splitting** (commit `6d16e00`): lazy views in `App.tsx`; the 3D scene split into an eager `FarmScene` wrapper (WebGL check, error boundary, loading
+  message stay synchronous) and a lazy `FarmCanvas` with all three.js code. Measured in the browser (`e2e/bundle.spec`, fresh context, uncompressed JS):
+  overview 365 kB (was 1,556 kB; no three.js), Scenario Lab 415 kB and Decision Lab 525 kB before a run, 3D farm 1,309 kB. A named vendor chunk
+  (`advancedChunks`) was tried and **reverted**: it moved React into the three.js chunk, so every page would have downloaded three.js again.
+* **Accessibility** (WCAG 2.2, existing toolchain; `@axe-core/playwright` NOT added - new dependency, owner approval pending): contrast audit as a test
+  (`a11y/contrast.test.ts`, light + dark, text 4.5:1, chart graphics 3:1). Failures found and fixed: EXCESS WATER line 2.8:1 (now `#15966a`), ripening line
+  1.9:1 (new `--ripening-line` `#946f0e`; the first choice `#a07a12` failed the 4.5:1 text check and was darkened), dark-theme error text 2.7:1 and pressed-button
+  text 2.2:1. Skip link, `<h1>`, focus outlines, keyboard-operable charts (`a11y/chartKeys.ts`), slider `aria-valuetext`, a text description of the 3D view
+  (`sceneDescription`), reduced motion (`a11y/motion.ts`: sway, ripples, mist, idle figures).
+* **Verified:** contrast 38 + a11y 6 unit tests; e2e `a11y.spec` (Tab to skip link, Enter to main, chart arrow keys and End move the 3D farm's day, description
+  and slider text follow) and `bundle.spec`; Vitest 440/440; Playwright GPU all specs 40/40; SwiftShader farm, webgl, realism, a11y 14/14; typecheck; build.
+* **Limits:** no automated axe audit; no session with a real screen reader; the three.js chunk is still 934 kB (only on 3D views); G9 still NOT PASSED.

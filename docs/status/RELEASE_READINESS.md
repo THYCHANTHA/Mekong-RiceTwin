@@ -17,8 +17,8 @@ run on a second machine. Every line below was checked on this date with the stat
 | Mutation checks | 105/105 (2026-11-09) + 6/6 scoped for the robustness sweep; full 111 not re-run | `docs/evidence/day10/mutation_checks.txt`, `day11/mutation_checks_robustness_subset.txt` |
 | Fresh-clone install and test (original release gate) | **partly done**: this machine re-cloned and rebuilt everything from the lock files on 2026-11-28 | still to do: a second, clean machine; Linux/macOS never tested (the scripts and Playwright config assume Windows paths) |
 | Continuous integration | **none** | add CI (it also needs a decision about the SwiftShader project and the NIS originals, which CI cannot download without terms) |
-| Accessibility (axe) check | **none**; landmark and control labels exist (`aria-label` on regions, sliders, inputs) but no automated audit | adding `@axe-core/playwright` is a new dependency: owner decision |
-| Tablet viewport | not tested (desktop 1280x720 only) | original plan Day 17 |
+| Accessibility | Day 16: WCAG contrast test (both themes), skip link, `<h1>`, focus outlines, keyboard-operable charts and timeline, 3D text description, reduced motion; e2e `a11y.spec` | still no automated axe audit: adding `@axe-core/playwright` is a new dependency, owner decision; no screen-reader session with a real reader (NVDA / VoiceOver) was performed |
+| Tablet viewport | Day 15: 1024x768 and 768x1024 in desktop Chromium (e2e `tablet.spec`) | no real touch device or Safari / iPadOS |
 
 ## 2. Dependencies and build
 
@@ -27,7 +27,7 @@ run on a second machine. Every line below was checked on this date with the stat
 | Python lock reproduces the environment | yes; `pip check` clean; lock is exact but **not hash-pinned** | `requirements.lock`; gate "lock matches env" |
 | npm lock | `npm ci` reports 0 vulnerabilities (2026-11-28) | `npm ci` output |
 | Native binaries blocked by Windows Application Control | pandas 3.x (avoided by the pin), two optional fontTools extensions, and the first launch of a newly downloaded Chromium (2026-11-28) | `DEVELOPMENT_LOG` Day 1, 2, 10 |
-| Bundle size | one JavaScript chunk of **1.50 MB** (three.js and all three views); Vite warns about chunks over 500 kB | `frontend/dist/assets/`; code-splitting is open (plan Day 18) |
+| Bundle size | Day 16: views and the 3D scene load on demand; overview 365 kB of JS, 3D farm 1,309 kB (three.js chunk 934 kB, only on 3D views) | `docs/evidence/day16/bundle_per_view_chromium-gpu.json`; Vite still warns about the three.js chunk (> 500 kB) |
 | Deprecation warnings | Starlette's TestClient with httpx; THREE.Clock deprecated | test output |
 
 ## 3. Security and data protection
