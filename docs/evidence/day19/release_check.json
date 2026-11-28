@@ -1,0 +1,74 @@
+{
+  "verdict": "NOT READY FOR RELEASE (owner blockers)",
+  "checks": [
+    {
+      "check": "version",
+      "status": "PASS",
+      "detail": "0.9.0 everywhere, CHANGELOG section present"
+    },
+    {
+      "check": "notices",
+      "status": "PASS",
+      "detail": "up to date"
+    },
+    {
+      "check": "evidence",
+      "status": "PASS",
+      "detail": "16 manifests, 221 files verified; KNOWN (documented): docs/evidence/day01/fao_repo_inspection.txt"
+    },
+    {
+      "check": "secrets",
+      "status": "PASS",
+      "detail": "secret scan: 395 tracked text files checked, 0 possible secret(s)"
+    },
+    {
+      "check": "restricted",
+      "status": "PASS",
+      "detail": "623 tracked files; no NIS originals, FAO files or .env"
+    },
+    {
+      "check": "documents",
+      "status": "PASS",
+      "detail": "13 documents present"
+    },
+    {
+      "check": "git",
+      "status": "PASS",
+      "detail": "clean; branch wip/day10-g9-calibration-foundation at f58cdfd; no tags"
+    }
+  ],
+  "blockers": [
+    {
+      "item": "Project licence (`LICENSE` file)",
+      "status": "open: owner decision"
+    },
+    {
+      "item": "AquaCrop-OSPy licence (metadata MIT vs bundled Apache-2.0)",
+      "status": "open: ask the maintainers"
+    },
+    {
+      "item": "G9 calibration foundation gate",
+      "status": "open: owner chooses the remedy for the SwiftShader stall"
+    },
+    {
+      "item": "G4 FAO AquaCrop 7.3 cross-check",
+      "status": "open: waits for FAO's written permission (or owner accepts G4 as out of scope)"
+    },
+    {
+      "item": "First CI run on GitHub",
+      "status": "open: needs a push (owner decision)"
+    },
+    {
+      "item": "Second, clean Windows computer",
+      "status": "open: no computer available"
+    },
+    {
+      "item": "Personal paths in committed gate logs",
+      "status": "open: owner decision before the repository is public"
+    },
+    {
+      "item": "`main` branch, push and `v1.0.0` tag",
+      "status": "open: owner decision, after items 1-7"
+    }
+  ]
+}
