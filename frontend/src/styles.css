@@ -19,6 +19,7 @@
   --ripening-line: #946f0e; /* lines and text in the ripening hue (4.6:1); --ripening stays for fills and swatches */
   --error: #b33;
   --on-accent: #fff;
+  --link: #1a5fb4; /* Day 18 (axe): links had the browser default colour, unreadable on the dark theme */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -38,6 +39,7 @@
     --ripening-line: #e0b83c;
     --error: #ff8a80; /* #b33 was 2.7:1 on the dark panel */
     --on-accent: #0d1a10; /* white on the light dark-theme accent was 2.2:1 */
+    --link: #8ab4f8;
   }
 }
 * { box-sizing: border-box; }
@@ -229,6 +231,8 @@ td[data-available='false'] .cell-value { color: var(--muted); font-style: italic
 .data-table tr[aria-selected="true"] td { background: var(--sci-bg); }
 .tag { display: inline-block; font-size: 0.7rem; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 .tag-ok { border-color: var(--accent); color: var(--accent); }
+.data-table tr[aria-selected="true"] .tag-ok { border-color: var(--sci-ink); color: var(--sci-ink); } /* Day 18 (axe): accent on the selected-row blue was 4.0:1 */
+a { color: var(--link); } /* class rules such as .app-nav a and .skip-link are more specific and keep their colours */
 .run-switcher { display: flex; flex-wrap: wrap; gap: 6px; }
 .run-switcher button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent) inset; font-weight: 600; }
 .schedule-list { display: grid; gap: 4px; max-height: 220px; overflow-y: auto; }
@@ -373,3 +377,10 @@ main:focus { outline: none; }
 .tour-keys { margin: 8px 0 0; color: var(--muted); font-size: 0.75rem; }
 .tour-highlight { outline: 3px solid var(--accent) !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(47, 125, 59, 0.22); border-radius: 6px; }
 @media (max-width: 820px) { .tour-card { left: 16px; right: 16px; width: auto; max-height: 45vh; } }
+
+/* --- Day 18: presenter mode (speaker notes, timer) --- */
+.tour-presenter { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; color: var(--ink); background: var(--sci-bg); color: var(--sci-ink); padding: 4px 8px; border-radius: 6px; }
+.tour-notes { margin: 4px 0 10px; padding: 6px 8px; border: 1px dashed var(--line); border-radius: 6px; font-size: 0.85rem; }
+.tour-notes ul { margin: 2px 0 6px; padding-left: 18px; }
+.tour-notes-head { margin: 6px 0 2px; font-weight: 600; font-size: 0.78rem; color: var(--muted); }
+.tour-present-links { font-size: 0.82rem; color: var(--muted); }

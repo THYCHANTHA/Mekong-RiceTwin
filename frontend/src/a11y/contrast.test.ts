@@ -28,7 +28,9 @@ export const contrast = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05)
 }
 
-const TEXT: Array<[string, string]> = [['ink', 'bg'], ['ink', 'panel'], ['muted', 'bg'], ['muted', 'panel'], ['accent', 'panel'], ['accent', 'bg'], ['warn-ink', 'warn-bg'], ['sci-ink', 'sci-bg'], ['on-accent', 'accent'], ['error', 'panel'], ['error', 'bg'], ['ripening-line', 'panel']]
+const TEXT: Array<[string, string]> = [['ink', 'bg'], ['ink', 'panel'], ['muted', 'bg'], ['muted', 'panel'], ['accent', 'panel'], ['accent', 'bg'], ['warn-ink', 'warn-bg'], ['sci-ink', 'sci-bg'], ['on-accent', 'accent'], ['error', 'panel'], ['error', 'bg'], ['ripening-line', 'panel'],
+  // Day 18 (axe findings): links on every background they appear on; the 'selected' tag in a selected table row
+  ['link', 'panel'], ['link', 'bg'], ['link', 'warn-bg'], ['link', 'sci-bg'], ['sci-ink', 'sci-bg']]
 const GRAPHICS = ['sc-normal', 'sc-drought', 'sc-excess', 'ripening-line', 'accent', 'muted']
 
 describe.each([['light', light], ['dark', dark]] as const)('%s theme', (_name, theme) => {

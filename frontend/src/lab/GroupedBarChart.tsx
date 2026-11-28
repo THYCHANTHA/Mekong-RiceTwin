@@ -72,7 +72,7 @@ export function GroupedBarChart({ testId, title, description, groups, digits = 1
                     const label = `${fmtNumber(b.value, digits)}`
                     return (
                       <g key={b.scenario}>
-                        <rect x={x} y={top} width={bw} height={h} rx={4} fill={style.cssVar} data-testid={`${testId}-${g.id}-${b.scenario}`} data-value={b.value} aria-label={`${style.name}: ${label} ${g.unit}`} />
+                        <rect x={x} y={top} width={bw} height={h} rx={4} fill={style.cssVar} data-testid={`${testId}-${g.id}-${b.scenario}`} data-value={b.value} role="img" aria-label={`${style.name}: ${label} ${g.unit}`} />
                         <text x={x + bw / 2} y={negative ? top + h + 13 : top - 5} textAnchor="middle" className="barlabel">
                           {label}
                         </text>

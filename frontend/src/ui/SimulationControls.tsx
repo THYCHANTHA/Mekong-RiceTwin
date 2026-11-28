@@ -10,8 +10,8 @@ export function SimulationControls() {
       <button type="button" data-testid="btn-reset" onClick={() => dispatch({ type: 'reset' })} disabled={atStart && !timeline.playing} title="Back to the first day">
         Reset
       </button>
-      <button type="button" data-testid="btn-prev" onClick={() => dispatch({ type: 'prev' })} disabled={atStart} aria-label="Previous day">
-        Prev day
+      <button type="button" data-testid="btn-prev" onClick={() => dispatch({ type: 'prev' })} disabled={atStart}>
+        Previous day
       </button>
       <button type="button" data-testid="btn-play" onClick={() => dispatch({ type: 'toggle' })} aria-pressed={timeline.playing}>
         {timeline.playing ? 'Pause' : 'Play'}
