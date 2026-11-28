@@ -40,6 +40,12 @@ export interface FarmTestState {
   /** Day 9: the irrigation inflow marker as the REAL mesh holds it (visible on days the engine irrigated) and the depth it was given. */
   irrigationInflowVisible: boolean
   irrigationMm: number
+  /** Day 14: the soil as the REAL material holds it (colour follows soilWetness; crack overlay opacity follows soilCracks). */
+  soil: { wetness: number; cracksOpacity: number; cracksVisible: boolean; color: string }
+  /** Day 14: water-stress leaf tint the plant material was given (0 = none). */
+  plantStressTint: number
+  /** Day 14: shadow maps on (hardware renderers) or off (software renderer). */
+  shadows: boolean
   /** Decorative scenery actually built in the scene (not data). */
   scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
 }
@@ -77,6 +83,9 @@ export function farmState(): FarmTestState {
       plots: {},
       irrigationInflowVisible: false,
       irrigationMm: 0,
+      soil: { wetness: 1, cracksOpacity: 0, cracksVisible: false, color: '' },
+      plantStressTint: 0,
+      shadows: false,
       scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false, mistLayers: 0 },
     }
   }

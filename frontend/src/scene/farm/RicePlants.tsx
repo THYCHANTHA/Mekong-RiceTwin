@@ -32,6 +32,15 @@ interface Props {
   plantScale: number
   /** 0..1 development indicator: a fully developed crop is drawn slightly darker. */
   biomassFraction: number
+  /** Day 14: 1 - Tr/Tr,potential (engine); leaves shift toward yellow-grey with water stress (display mapping). */
+  waterStress?: number
+}
+
+/** Day 14 display mapping of water stress onto the leaf colour multiplier: green and blue are reduced, so stressed leaves look yellow-grey. */
+export function stressTint(stress: number, biomassFraction: number): [number, number, number] {
+  const s = Math.min(1, Math.max(0, stress))
+  const dark = 1 - 0.18 * Math.min(1, Math.max(0, biomassFraction))
+  return [dark, dark * (1 - 0.12 * s), dark * (1 - 0.55 * s)]
 }
 
 /**
@@ -39,7 +48,7 @@ interface Props {
  * visual stage; the per-instance scale comes from canopy cover. Raycasting is disabled: plots are selected through PlotSelector, not by testing
  * every plant.
  */
-export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props) {
+export function RicePlants({ layout, stage, plantScale, biomassFraction, waterStress = 0 }: Props) {
   const geoms = sharedHillGeometries()
   const hills = useMemo(() => hillPositions(layout), [layout])
   const time = useMemo(() => ({ value: 0 }), [])
@@ -67,6 +76,7 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
   useEffect(() => () => material.dispose(), [material])
   const mesh = useRef<InstancedMesh>(null)
   const hidePlants = hiddenParts().has('plants')
+  const variation = useMemo(() => new Color(), [])
 
   useLayoutEffect(() => {
     const m = mesh.current
@@ -80,15 +90,21 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
       o.scale.set(sxz, sy, sxz)
       o.updateMatrix()
       m.setMatrixAt(idx, o.matrix)
+      // Natural variation between hills (decorative, deterministic): slight brightness and green differences.
+      const b = 0.9 + 0.18 * hash01(h.k, 53)
+      variation.setRGB(b, b * (0.96 + 0.08 * hash01(h.k, 59)), b)
+      m.setColorAt(idx, variation)
     })
     m.instanceMatrix.needsUpdate = true
+    if (m.instanceColor) m.instanceColor.needsUpdate = true
     m.computeBoundingSphere()
   }, [hills, plantScale, stage])
 
   useLayoutEffect(() => {
-    // A fully developed crop is drawn up to 18 % darker (documented display transformation of the biomass share).
-    material.color = new Color().setScalar(1 - 0.18 * biomassFraction)
-  }, [material, biomassFraction])
+    // A fully developed crop is drawn up to 18 % darker (biomass share); water stress shifts the leaves toward yellow-grey (Day 14). Both documented display mappings.
+    const [r, g, b] = stressTint(waterStress, biomassFraction)
+    material.color = new Color(r, g, b)
+  }, [material, biomassFraction, waterStress])
 
   const tmp = useMemo(() => new Vector3(), [])
   useFrame(({ clock }) => {
@@ -103,8 +119,9 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction }: Props
     mat.matrix.fromArray(mx.array as Float32Array, 0)
     tmp.setFromMatrixScale(mat.matrix)
     s.plantScaleY = tmp.y
+    s.plantStressTint = waterStress
   })
 
   const geometry = geoms[stage]
-  return <instancedMesh key={stage} ref={mesh} visible={!hidePlants} name={`plants-${layout.id}`} args={[geometry, material, hills.length]} frustumCulled={false} raycast={() => null} />
+  return <instancedMesh key={stage} ref={mesh} visible={!hidePlants} name={`plants-${layout.id}`} args={[geometry, material, hills.length]} frustumCulled={false} castShadow raycast={() => null} />
 }

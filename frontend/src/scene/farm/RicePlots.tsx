@@ -4,6 +4,7 @@ import type { SceneState } from '../../viz/sceneState'
 import { RicePlants } from './RicePlants'
 import { hiddenParts } from '../../viz/profileFlags'
 import { WaterSurface } from './WaterSurface'
+import { SoilBeds } from './SoilBeds'
 
 /** The bund lattice around and between the plots. Height = simulated bund height with the same exaggeration as the water. */
 function Bunds({ height }: { height: number }) {
@@ -13,13 +14,13 @@ function Bunds({ height }: { height: number }) {
   return (
     <group name="bunds">
       {zs.map((z, i) => (
-        <mesh key={`bz${i}`} position={[0, h / 2, z]}>
+        <mesh key={`bz${i}`} position={[0, h / 2, z]} castShadow receiveShadow>
           <boxGeometry args={[FIELD_WIDTH_X, h, BUND_WIDTH]} />
           <meshStandardMaterial color="#8a7447" roughness={1} />
         </mesh>
       ))}
       {xs.map((x, i) => (
-        <mesh key={`bx${i}`} position={[x, h / 2, 0]}>
+        <mesh key={`bx${i}`} position={[x, h / 2, 0]} castShadow receiveShadow>
           <boxGeometry args={[BUND_WIDTH, h, FIELD_DEPTH_Z]} />
           <meshStandardMaterial color="#8a7447" roughness={1} />
         </mesh>
@@ -38,30 +39,24 @@ export function RicePlots({ state }: Props) {
   const beds = useMemo(() => PLOT_LAYOUTS, [])
   return (
     <group name="rice-plots">
+      <SoilBeds layouts={beds} wetness={v.soilWetness} cracks={v.soilCracks} probe />
       {beds.map((p) => (
         <group key={p.id} name={`plot-${p.id}`}>
-          <mesh position={[p.centreX, -0.05, p.centreZ]}>
-            <boxGeometry args={[p.widthX, 0.1, p.depthZ]} />
-            <meshStandardMaterial color="#5b4630" roughness={1} />
-          </mesh>
-          <RicePlants layout={p} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} />
+          <RicePlants layout={p} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} waterStress={v.waterStress} />
           <WaterSurface layout={p} height={v.waterHeight} visible={v.waterVisible} depthMm={state.scientific.pondedWaterMm} />
         </group>
       ))}
       <Bunds height={v.bundHeight} />
       <group name="foreground-fringe" visible={!hiddenParts().has('fringe')}>
         {/* DECORATIVE: the same crop, stage and water depth as the plots, planted along the south bank. Not selectable, not a model plot. */}
-        <mesh position={[FRINGE_LAYOUT.centreX, -0.05, FRINGE_LAYOUT.centreZ]} raycast={() => null}>
-          <boxGeometry args={[FRINGE_LAYOUT.widthX, 0.1, FRINGE_LAYOUT.depthZ]} />
-          <meshStandardMaterial color="#5b4630" roughness={1} />
-        </mesh>
+        <SoilBeds layouts={[FRINGE_LAYOUT]} wetness={v.soilWetness} cracks={v.soilCracks} />
         {[-1, 1].map((side) => (
           <mesh key={side} position={[FRINGE_LAYOUT.centreX, Math.max(v.bundHeight, 0.02) / 2, FRINGE_LAYOUT.centreZ + (side * (FRINGE_LAYOUT.depthZ + BUND_WIDTH)) / 2]} raycast={() => null}>
             <boxGeometry args={[FRINGE_LAYOUT.widthX + BUND_WIDTH * 2, Math.max(v.bundHeight, 0.02), BUND_WIDTH]} />
             <meshStandardMaterial color="#8a7447" roughness={1} />
           </mesh>
         ))}
-        <RicePlants layout={FRINGE_LAYOUT} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} />
+        <RicePlants layout={FRINGE_LAYOUT} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} waterStress={v.waterStress} />
         <WaterSurface layout={FRINGE_LAYOUT} height={v.waterHeight} visible={v.waterVisible} depthMm={state.scientific.pondedWaterMm} />
       </group>
     </group>

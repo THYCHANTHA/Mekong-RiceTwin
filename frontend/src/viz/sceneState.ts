@@ -10,6 +10,8 @@ export interface SeasonReference {
   peakBiomassGm2: number
   maxEtMm: number
   maxRunoffMm: number
+  minSoilWaterMm: number
+  maxSoilWaterMm: number
   dayCount: number
 }
 
@@ -51,6 +53,12 @@ export interface DayVisual {
   drainageFlow: number
   /** Day 9: true on a day the engine applied irrigation (> 0 mm gross). Drives the inflow marker only; the water level is always the simulated ponding. */
   irrigationActive: boolean
+  /** Day 14: 0 (driest day of the season) .. 1 (wettest, or standing water): soil colour. Display mapping of soil_water_mm (VISUAL.SOIL_RANGE_MIN_MM). */
+  soilWetness: number
+  /** Day 14: 0..1 opacity of the dry-soil cracks; 0 whenever water stands on the field (VISUAL.CRACK_WETNESS). */
+  soilCracks: number
+  /** Day 14: 1 - transpiration / potential transpiration (engine fields), 0 when there is no potential transpiration: leaf colour shift. */
+  waterStress: number
 }
 
 export interface PlotView {
@@ -80,9 +88,13 @@ export function seasonReference(r: SimulationResult): SeasonReference {
   const w = r.daily.water
   let maxEt = 0
   let maxRunoff = 0
+  let minSoil = Number.POSITIVE_INFINITY
+  let maxSoil = Number.NEGATIVE_INFINITY
   for (let i = 0; i < r.daily.dates.length; i++) {
     maxEt = Math.max(maxEt, w.transpiration_mm[i] + w.soil_evaporation_mm[i])
     maxRunoff = Math.max(maxRunoff, w.runoff_mm[i])
+    minSoil = Math.min(minSoil, w.soil_water_mm[i])
+    maxSoil = Math.max(maxSoil, w.soil_water_mm[i])
   }
   const ref: SeasonReference = {
     stages: stageBoundaries(r),
@@ -90,6 +102,8 @@ export function seasonReference(r: SimulationResult): SeasonReference {
     peakBiomassGm2: Math.max(r.summary.peak_biomass_g_m2, 1e-9),
     maxEtMm: maxEt,
     maxRunoffMm: maxRunoff,
+    minSoilWaterMm: minSoil,
+    maxSoilWaterMm: maxSoil,
     dayCount: r.daily.dates.length,
   }
   cache.set(r, ref)
@@ -140,7 +154,16 @@ export function buildSceneState(r: SimulationResult, dayIndex: number): SceneSta
     vapourIntensity: ref.maxEtMm > 0 ? clamp(et / ref.maxEtMm, 0, 1) : 0,
     drainageFlow: ref.maxRunoffMm > 0 ? clamp(sci.runoffMm / ref.maxRunoffMm, 0, 1) : 0,
     irrigationActive: sci.irrigationGrossMm > 0,
+    soilWetness: 1,
+    soilCracks: 0,
+    waterStress: 0,
   }
+  const ponded = sci.pondedWaterMm > VISUAL.PONDING_VISIBLE_MM
+  const range = ref.maxSoilWaterMm - ref.minSoilWaterMm
+  visual.soilWetness = ponded || !(range >= VISUAL.SOIL_RANGE_MIN_MM) ? 1 : clamp((w.soil_water_mm[dayIndex] - ref.minSoilWaterMm) / range, 0, 1)
+  visual.soilCracks = ponded ? 0 : clamp((VISUAL.CRACK_WETNESS - visual.soilWetness) / VISUAL.CRACK_WETNESS, 0, 1)
+  const trx = w.transpiration_potential_mm[dayIndex]
+  visual.waterStress = trx > 1e-9 ? clamp(1 - w.transpiration_mm[dayIndex] / trx, 0, 1) : 0
   const plots: PlotView[] = PLOT_IDS.map((id) => ({
     id,
     source: 'field-average',

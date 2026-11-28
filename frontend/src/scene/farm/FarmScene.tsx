@@ -26,6 +26,24 @@ export function webgl2Available(): boolean {
   }
 }
 
+/**
+ * Day 14: true when the browser renders WebGL in software (SwiftShader, llvmpipe, ...). Shadow maps are then left off: the software renderer already draws
+ * the farm at a few frames per second, and shadows are cosmetic. The probe context is released immediately.
+ */
+export function softwareRenderer(): boolean {
+  try {
+    const c = document.createElement('canvas')
+    const gl = c.getContext('webgl2')
+    if (!gl) return true
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info')
+    const name = String(dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER))
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return /swiftshader|llvmpipe|software|basic render/i.test(name)
+  } catch {
+    return true
+  }
+}
+
 interface BoundaryState {
   error: Error | null
 }
@@ -101,6 +119,7 @@ interface Props {
 export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: Props) {
   const [ready, setReady] = useState(false)
   const [supported] = useState(webgl2Available)
+  const [shadows] = useState(() => supported && !softwareRenderer())
   if (!supported) {
     return (
       <div role="alert" data-testid="webgl-unavailable" className="scene-message">
@@ -115,6 +134,7 @@ export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: 
         <Canvas
           camera={{ position: OVERVIEW_POSITION, fov: 45, near: 0.1, far: 900 }}
           dpr={[1, 1.5]}
+          shadows={shadows}
           gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
           onCreated={() => setReady(true)}
         >
@@ -122,7 +142,7 @@ export function FarmScene({ state, selectedPlot, onSelectPlot, cameraRequest }: 
           <fog attach="fog" args={['#f6cf9d', 110, 560]} />
           <Suspense fallback={null}>
             {!hiddenParts().has('sky') && <SkyBackdrop />}
-            <SceneLighting />
+            <SceneLighting shadows={shadows} />
             <FarmTerrain />
             <Scenery stage={state.visual.stage} />
             {!hiddenParts().has('mist') && <MistLayers />}

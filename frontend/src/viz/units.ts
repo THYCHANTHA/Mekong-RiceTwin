@@ -22,6 +22,14 @@ export const VISUAL = {
   SEEDLING_CANOPY_FRACTION_OF_PEAK: 0.25,
   /** Water is hidden below this depth (mm): treated as "no standing water" (matches the backend's ponding epsilon). */
   PONDING_VISIBLE_MM: 1e-6,
+  /**
+   * Day 14 DISPLAY MAPPINGS of the simulated soil water (docs/visualization/visualization_mapping.md):
+   * soil wetness = (soil_water_mm - season minimum) / (season maximum - season minimum), 1 while water stands on the field; when the season's soil-water
+   * range is below SOIL_RANGE_MIN_MM the soil is drawn wet throughout (a range that small is not a visible drying signal).
+   * Cracks appear only without standing water, growing linearly as wetness falls below CRACK_WETNESS.
+   */
+  SOIL_RANGE_MIN_MM: 10,
+  CRACK_WETNESS: 0.5,
 } as const
 
 /** mm of water -> scene height in metres, including the documented exaggeration. */
