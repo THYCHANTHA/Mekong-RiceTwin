@@ -210,6 +210,11 @@ describe('LabNotices', () => {
     expect(screen.getByTestId('notice-model').textContent).toContain('PROVISIONAL')
     expect(screen.getByTestId('notice-model').textContent).toContain('AquaCrop-OSPy 3.1.0')
     expect(screen.getByTestId('notice-flood').textContent).toContain('Flood damage is NOT simulated and NOT claimed')
+    // Day 11: the measured limitation of the engine is visible next to the scenario comparison
+    const weather = screen.getByTestId('notice-weather')
+    expect(weather.getAttribute('role')).toBe('note')
+    expect(weather.textContent).toContain('only through water stress')
+    expect(weather.textContent).toContain('same simulated yield')
   })
 })
 

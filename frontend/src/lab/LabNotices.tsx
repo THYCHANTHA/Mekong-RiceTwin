@@ -17,6 +17,14 @@ export function LabNotices({ report }: { report: ComparisonReport }) {
       <p className="notice notice-flood" data-testid="notice-flood" role="note">
         {report.statements[1]}
       </p>
+      {/* Day 11 robustness finding (docs/robustness/ROBUSTNESS_METHOD.md, verified on the engine with constant CO2): stated so that nobody reads a yield
+          difference between scenarios as a general weather response of rice. */}
+      <p className="notice notice-weather" data-testid="notice-weather" role="note">
+        <strong>How weather affects yield in this model:</strong> only through water stress. For the calendar-day PaddyRice crop used here, a season that keeps
+        standing water gives the same simulated yield whatever its sunshine or evaporation demand, and the 2019-2023 temperatures at this site made no difference
+        either (the model normalises crop water productivity by reference evapotranspiration). The yield differences here therefore come from water shortage, as
+        in DROUGHT. Real rice also responds to radiation, heat, nutrients and pests in ways this model does not represent.
+      </p>
     </div>
   )
 }
