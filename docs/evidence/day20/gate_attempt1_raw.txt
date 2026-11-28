@@ -1,0 +1,335 @@
+
+=== STEP: backend: pytest (all) ===
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 55%]
+........................................................................ [ 64%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+...............................................................          [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Mekong-RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+783 passed, 1 deselected, 1 warning in 51.29s
+
+=== STEP: backend: weather pipeline (offline: cache, client, QA, frozen data) ===
+........................................................................ [ 19%]
+........................................................................ [ 39%]
+........................................................................ [ 58%]
+........................................................................ [ 78%]
+........................................................................ [ 97%]
+.........                                                                [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Mekong-RiceTwin\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+369 passed, 1 deselected, 1 warning in 40.51s
+
+=== STEP: backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate) ===
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+........................................................................ [ 96%]
+.......                                                                  [100%]
+223 passed in 10.62s
+
+=== STEP: backend: crop engine (contract, validation, adapter, site correspondence) ===
+........................................................................ [100%]
+72 passed in 3.34s
+
+=== STEP: backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference) ===
+...........................................................              [100%]
+59 passed in 9.57s
+
+=== STEP: backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check) ===
+fixture matches generator: True
+schemas match models: True
+ospy_normal_2021_envelope matches a fresh run: True
+synthetic_demo_envelope matches a fresh run: True
+comparison_report matches a fresh run: True
+decision_report matches a fresh run: True
+decision_capabilities matches a fresh run: True
+
+=== STEP: backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety) ===
+.............................................................            [100%]
+61 passed in 6.64s
+
+=== STEP: backend: scenario laboratory (definitions, metrics, economics, series, orchestration, cache, exports, local-only) ===
+........................................................................ [ 66%]
+....................................                                     [100%]
+108 passed in 9.46s
+
+=== STEP: backend: decision lab (strategy contracts, engine-backed methods, budget, feasibility, selection, Pareto, cache, determinism, exports, local-only) ===
+......................................................                   [100%]
+54 passed in 14.49s
+
+=== STEP: backend: calibration foundation (sources, units, rice classification, geography, ingestion, comparability, observation contract, split, metrics, sensitivity) ===
+.......................................                                  [100%]
+39 passed in 5.01s
+
+=== STEP: data: source register vs preserved originals, processed reference data and blank observation template vs their generators (--check) ===
+source register matches the preserved originals: True
+processed agriculture data match a fresh build: True []
+observation template matches the contract: True []
+
+=== STEP: backend: robustness sweep (SCI-9/SCI-10: 5 POWER years x 6 planting dates x NORMAL/DROUGHT x 2 crops) evidence matches a fresh sweep (--check) ===
+robustness evidence matches a fresh sweep: True []
+
+=== STEP: backend: pip check ===
+No broken requirements found.
+
+=== STEP: backend: compileall ===
+
+=== STEP: backend: lock matches env ===
+requirements.lock matches installed packages
+
+=== STEP: frontend: typecheck ===
+
+> ricetwin-frontend@0.9.0 typecheck
+> tsc --noEmit
+
+
+=== STEP: frontend: vitest ===
+
+> ricetwin-frontend@0.9.0 test
+> node scripts/vitest-run.mjs
+
+
+ RUN  v5.1.0 D:/Mekong-RiceTwin/frontend
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+(node:15332) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:5852) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  38 passed (38)
+      Tests  474 passed (474)
+   Start at  17:04:48
+   Duration  27.19s (environment 62%, tests 21%, setup 9%, transform 4%, import 3%)
+
+Environment  jsdom was created 38 times · 104.96s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+=== STEP: frontend: production build ===
+
+> ricetwin-frontend@0.9.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 683 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.58 kB │ gzip:   0.38 kB
+dist/assets/index-ClDCEXkE.css                23.34 kB │ gzip:   5.47 kB
+dist/assets/motion-BZYGDP2W.js                 0.17 kB │ gzip:   0.14 kB
+dist/assets/ToolchainScene-WGzpULJN.js         1.32 kB │ gzip:   0.76 kB
+dist/assets/SimulationWorkspace-ZSNehuhs.js    6.58 kB │ gzip:   2.36 kB
+dist/assets/runMetrics-8CYxkimC.js             7.22 kB │ gzip:   2.78 kB
+dist/assets/OverviewDashboard-BeGvkR0U.js     13.05 kB │ gzip:   4.04 kB
+dist/assets/FarmView-CagC0Cd2.js              28.04 kB │ gzip:   8.11 kB
+dist/assets/GuidedTour-fUCVp9dU.js            28.53 kB │ gzip:  10.38 kB
+dist/assets/ScenarioLab-DzKhWgzI.js           36.05 kB │ gzip:  11.15 kB
+dist/assets/FarmCanvas-BquRhU3P.js            38.69 kB │ gzip:  13.62 kB
+dist/assets/comparisons-C8Jx0gtm.js           42.84 kB │ gzip:   9.18 kB
+dist/assets/dailyTwin-Cu92GN6L.js             77.19 kB │ gzip:  16.39 kB
+dist/assets/DecisionLab-C_JGpob7.js          152.79 kB │ gzip:  32.81 kB
+dist/assets/index-CxTc2iMj.js                227.06 kB │ gzip:  71.45 kB
+dist/assets/OrbitControls-Mc4KoKXl.js        934.00 kB │ gzip: 246.98 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 519ms
+
+=== STEP: e2e: playwright ===
+[WebServer] INFO:     Started server process [13852]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+[WebServer] (node:11948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 124 tests using 1 worker
+
+(node:21308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [chromium-swiftshader] › e2e\a11y.spec.ts:7:1 › keyboard: skip link, and a focused chart moves the selected day of the whole farm page (5.8s)
+  ok   2 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, light theme › overview: no serious or critical WCAG A/AA violations (3.2s)
+  ok   3 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, light theme › farm: no serious or critical WCAG A/AA violations (9.6s)
+  ok   4 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, light theme › scenario-lab: no serious or critical WCAG A/AA violations (36.3s)
+  ok   5 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, light theme › decision-lab: no serious or critical WCAG A/AA violations (36.7s)
+  ok   6 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, light theme › guided-tour: no serious or critical WCAG A/AA violations (3.0s)
+  ok   7 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › overview: no serious or critical WCAG A/AA violations (2.6s)
+  ok   8 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › farm: no serious or critical WCAG A/AA violations (15.4s)
+  ok   9 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › scenario-lab: no serious or critical WCAG A/AA violations (56.9s)
+  ok  10 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › decision-lab: no serious or critical WCAG A/AA violations (1.1m)
+  ok  11 [chromium-swiftshader] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › guided-tour: no serious or critical WCAG A/AA violations (3.6s)
+  ok  12 [chromium-swiftshader] › e2e\bundle.spec.ts:16:1 › each view downloads only the JavaScript it needs; the overview never loads three.js (12.5s)
+  ok  13 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › overview: every chart label meets WCAG 1.4.3 (2.0s)
+  ok  14 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › farm-twin: every chart label meets WCAG 1.4.3 (10.6s)
+  ok  15 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › scenario-lab: every chart label meets WCAG 1.4.3 (3.1s)
+  ok  16 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › decision-lab: every chart label meets WCAG 1.4.3 (3.9s)
+  ok  17 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › overview: every chart label meets WCAG 1.4.3 (2.6s)
+  ok  18 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › farm-twin: every chart label meets WCAG 1.4.3 (6.3s)
+  ok  19 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › scenario-lab: every chart label meets WCAG 1.4.3 (3.4s)
+  ok  20 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › decision-lab: every chart label meets WCAG 1.4.3 (4.2s)
+  ok  21 [chromium-swiftshader] › e2e\chart-text-contrast.spec.ts:101:1 › the measurement can fail: deliberately pale chart text is caught (1.9s)
+  ok  22 [chromium-swiftshader] › e2e\day13.spec.ts:33:3 › Day 13: overview dashboard and interactive Scenario Lab › overview: default season, values equal the API; another crop and planting date on request (2.4s)
+  ok  23 [chromium-swiftshader] › e2e\day13.spec.ts:67:3 › Day 13: overview dashboard and interactive Scenario Lab › lab: planting date and crop go to the API; two kept runs are compared with the API values; daily twin of the active scenario (10.7s)
+  ok  24 [chromium-swiftshader] › e2e\decision.spec.ts:100:3 › G8: the Smart Farm Decision Lab › choose, configure, run, observe REAL candidates, switch strategies, see the 3D water and timeline follow, export (1.2m)
+  ok  25 [chromium-swiftshader] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected (15.6s)
+  ok  26 [chromium-swiftshader] › e2e\decision.spec.ts:201:3 › G8: the Smart Farm Decision Lab › a failing API shows an error and NO data; an invalid configuration is explained (2.8s)
+  ok  27 [chromium-swiftshader] › e2e\decision.spec.ts:219:3 › G8: the Smart Farm Decision Lab › PERFORMANCE record: search latency (cold and cached), strategy switching and frame rate (evidence, not a promise) (34.3s)
+  ok  28 [chromium-swiftshader] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (8.5s)
+  ok  29 [chromium-swiftshader] › e2e\farm.spec.ts:138:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (9.0s)
+  ok  30 [chromium-swiftshader] › e2e\farm.spec.ts:157:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (7.5s)
+  ok  31 [chromium-swiftshader] › e2e\farm.spec.ts:185:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (9.1s)
+  ok  32 [chromium-swiftshader] › e2e\farm.spec.ts:208:3 › G5: interactive 3D farm driven by the selected simulation day › decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage (7.3s)
+  ok  33 [chromium-swiftshader] › e2e\farm.spec.ts:237:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (9.0s)
+  ok  34 [chromium-swiftshader] › e2e\farm.spec.ts:248:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (7.8s)
+  ok  35 [chromium-swiftshader] › e2e\farm.spec.ts:266:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (9.0s)
+  ok  36 [chromium-swiftshader] › e2e\farm.spec.ts:282:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (2.3s)
+  ok  37 [chromium-swiftshader] › e2e\farm.spec.ts:297:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (19.8s)
+  ok  38 [chromium-swiftshader] › e2e\lab.spec.ts:109:3 › G7: the scenario laboratory › executes NORMAL, DROUGHT and EXCESS WATER and displays the returned values, labels and provenance (6.3s)
+  ok  39 [chromium-swiftshader] › e2e\lab.spec.ts:155:3 › G7: the scenario laboratory › the ONE 3D scene follows the active scenario and the selected date: water, plant stage and daily values (4.9s)
+  ok  40 [chromium-swiftshader] › e2e\lab.spec.ts:187:3 › G7: the scenario laboratory › timeline behaviour: date changes with the slider and next/prev, and charts mark and select the same day (12.5s)
+  ok  41 [chromium-swiftshader] › e2e\lab.spec.ts:222:3 › G7: the scenario laboratory › exports: the four downloads carry provenance, dates, engine version, weather hashes, definitions, units and limitations (5.8s)
+  ok  42 [chromium-swiftshader] › e2e\lab.spec.ts:261:3 › G7: the scenario laboratory › changing the economics assumptions recalculates in place: the 3D scene, selected day and active scenario are kept (6.2s)
+  ok  43 [chromium-swiftshader] › e2e\lab.spec.ts:280:3 › G7: the scenario laboratory › a failing scientific API shows an error and no data (2.1s)
+  ok  44 [chromium-swiftshader] › e2e\lab.spec.ts:294:3 › G7: the scenario laboratory › repeated clicks on Run send one request (7.5s)
+  ok  45 [chromium-swiftshader] › e2e\lab.spec.ts:313:3 › G7: the scenario laboratory › the existing 3D farm view is unchanged and reachable from the lab (5.5s)
+  ok  46 [chromium-swiftshader] › e2e\lab.spec.ts:321:3 › G7: the scenario laboratory › PERFORMANCE record: API time, scenario switching latency and frame rate with the lab layout (evidence, not a promise) (42.7s)
+  ok  47 [chromium-swiftshader] › e2e\presenter.spec.ts:22:1 › presenter mode: the 5-minute script with a clicker, real engine runs, timer and speaker notes (15.6s)
+  ok  48 [chromium-swiftshader] › e2e\realism.spec.ts:36:1 › the soil, cracks and leaf tint follow the simulated water state of the selected day (11.0s)
+  ok  49 [chromium-swiftshader] › e2e\simulation.spec.ts:65:3 › G6: the 3D farm driven by the simulation API › synthetic mode loads first and is clearly labelled synthetic (4.6s)
+  ok  50 [chromium-swiftshader] › e2e\simulation.spec.ts:83:3 › G6: the 3D farm driven by the simulation API › local scientific mode: loading indicator, provenance, model status, and the scene follows the ACTUAL engine output day by day (11.1s)
+  ok  51 [chromium-swiftshader] › e2e\simulation.spec.ts:164:3 › G6: the 3D farm driven by the simulation API › a scenario is executed by the engine and labelled (drought) (9.7s)
+  ok  52 [chromium-swiftshader] › e2e\simulation.spec.ts:177:3 › G6: the 3D farm driven by the simulation API › switching back to the synthetic source restores the synthetic label (13.0s)
+  ok  53 [chromium-swiftshader] › e2e\simulation.spec.ts:188:3 › G6: the 3D farm driven by the simulation API › a failing scientific API shows an error and NO data: synthetic data is never substituted (3.0s)
+  ok  54 [chromium-swiftshader] › e2e\simulation.spec.ts:210:3 › G6: the 3D farm driven by the simulation API › repeated clicks on Run send one request (7.1s)
+  ok  55 [chromium-swiftshader] › e2e\simulation.spec.ts:231:3 › G6: the 3D farm driven by the simulation API › the scientific option is disabled, with the reason, when the server says it is unavailable (9.6s)
+  ok  56 [chromium-swiftshader] › e2e\tablet.spec.ts:43:5 › tablet-landscape 1024x768 › farm, overview, scenario lab and decision lab fit the width and keep their controls visible (8.5s)
+  ok  57 [chromium-swiftshader] › e2e\tablet.spec.ts:43:5 › tablet-portrait 768x1024 › farm, overview, scenario lab and decision lab fit the width and keep their controls visible (8.9s)
+  ok  58 [chromium-swiftshader] › e2e\tour.spec.ts:41:1 › guided tour: all four views, keyboard only, real engine runs through the tour actions (1.2m)
+  ok  59 [chromium-swiftshader] › e2e\tour.spec.ts:147:1 › guided tour: Escape leaves the tour from any step, Previous goes back across pages (4.5s)
+  ok  60 [chromium-swiftshader] › e2e\twin.spec.ts:41:3 › Day 12: daily crop and paddy-water twin › panels show the engine output of the selected day; a chart click moves the whole farm to that day (7.2s)
+  ok  61 [chromium-swiftshader] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (2.0s)
+  ok  62 [chromium-swiftshader] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (1.5s)
+(node:14828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  63 [chromium-gpu] › e2e\a11y.spec.ts:7:1 › keyboard: skip link, and a focused chart moves the selected day of the whole farm page (2.9s)
+  ok  64 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, light theme › overview: no serious or critical WCAG A/AA violations (2.4s)
+  ok  65 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, light theme › farm: no serious or critical WCAG A/AA violations (2.8s)
+  ok  66 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, light theme › scenario-lab: no serious or critical WCAG A/AA violations (3.6s)
+  ok  67 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, light theme › decision-lab: no serious or critical WCAG A/AA violations (4.1s)
+  ok  68 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, light theme › guided-tour: no serious or critical WCAG A/AA violations (2.0s)
+  ok  69 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › overview: no serious or critical WCAG A/AA violations (1.9s)
+  ok  70 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › farm: no serious or critical WCAG A/AA violations (2.9s)
+  ok  71 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › scenario-lab: no serious or critical WCAG A/AA violations (3.7s)
+  ok  72 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › decision-lab: no serious or critical WCAG A/AA violations (4.1s)
+  ok  73 [chromium-gpu] › e2e\axe.spec.ts:70:7 › axe audit, dark theme › guided-tour: no serious or critical WCAG A/AA violations (2.0s)
+  ok  74 [chromium-gpu] › e2e\bundle.spec.ts:16:1 › each view downloads only the JavaScript it needs; the overview never loads three.js (5.7s)
+  ok  75 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › overview: every chart label meets WCAG 1.4.3 (1.2s)
+  ok  76 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › farm-twin: every chart label meets WCAG 1.4.3 (1.6s)
+  ok  77 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › scenario-lab: every chart label meets WCAG 1.4.3 (1.7s)
+  ok  78 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, light theme › decision-lab: every chart label meets WCAG 1.4.3 (1.8s)
+  ok  79 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › overview: every chart label meets WCAG 1.4.3 (1.7s)
+  ok  80 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › farm-twin: every chart label meets WCAG 1.4.3 (1.5s)
+  ok  81 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › scenario-lab: every chart label meets WCAG 1.4.3 (1.6s)
+  ok  82 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:84:7 › SVG chart text contrast, dark theme › decision-lab: every chart label meets WCAG 1.4.3 (1.8s)
+  ok  83 [chromium-gpu] › e2e\chart-text-contrast.spec.ts:101:1 › the measurement can fail: deliberately pale chart text is caught (768ms)
+  ok  84 [chromium-gpu] › e2e\day13.spec.ts:33:3 › Day 13: overview dashboard and interactive Scenario Lab › overview: default season, values equal the API; another crop and planting date on request (943ms)
+  ok  85 [chromium-gpu] › e2e\day13.spec.ts:67:3 › Day 13: overview dashboard and interactive Scenario Lab › lab: planting date and crop go to the API; two kept runs are compared with the API values; daily twin of the active scenario (2.0s)
+  ok  86 [chromium-gpu] › e2e\decision.spec.ts:100:3 › G8: the Smart Farm Decision Lab › choose, configure, run, observe REAL candidates, switch strategies, see the 3D water and timeline follow, export (4.6s)
+  ok  87 [chromium-gpu] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected (2.0s)
+  ok  88 [chromium-gpu] › e2e\decision.spec.ts:201:3 › G8: the Smart Farm Decision Lab › a failing API shows an error and NO data; an invalid configuration is explained (911ms)
+  ok  89 [chromium-gpu] › e2e\decision.spec.ts:219:3 › G8: the Smart Farm Decision Lab › PERFORMANCE record: search latency (cold and cached), strategy switching and frame rate (evidence, not a promise) (7.1s)
+  ok  90 [chromium-gpu] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (2.0s)
+  ok  91 [chromium-gpu] › e2e\farm.spec.ts:138:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (2.4s)
+  ok  92 [chromium-gpu] › e2e\farm.spec.ts:157:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (2.0s)
+  ok  93 [chromium-gpu] › e2e\farm.spec.ts:185:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (1.9s)
+  ok  94 [chromium-gpu] › e2e\farm.spec.ts:208:3 › G5: interactive 3D farm driven by the selected simulation day › decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage (2.1s)
+  ok  95 [chromium-gpu] › e2e\farm.spec.ts:237:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (2.9s)
+  ok  96 [chromium-gpu] › e2e\farm.spec.ts:248:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (1.8s)
+  ok  97 [chromium-gpu] › e2e\farm.spec.ts:266:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (2.2s)
+  ok  98 [chromium-gpu] › e2e\farm.spec.ts:282:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (748ms)
+  ok  99 [chromium-gpu] › e2e\farm.spec.ts:297:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (11.2s)
+  ok 100 [chromium-gpu] › e2e\lab.spec.ts:109:3 › G7: the scenario laboratory › executes NORMAL, DROUGHT and EXCESS WATER and displays the returned values, labels and provenance (2.3s)
+  ok 101 [chromium-gpu] › e2e\lab.spec.ts:155:3 › G7: the scenario laboratory › the ONE 3D scene follows the active scenario and the selected date: water, plant stage and daily values (2.6s)
+  ok 102 [chromium-gpu] › e2e\lab.spec.ts:187:3 › G7: the scenario laboratory › timeline behaviour: date changes with the slider and next/prev, and charts mark and select the same day (2.4s)
+  ok 103 [chromium-gpu] › e2e\lab.spec.ts:222:3 › G7: the scenario laboratory › exports: the four downloads carry provenance, dates, engine version, weather hashes, definitions, units and limitations (2.7s)
+  ok 104 [chromium-gpu] › e2e\lab.spec.ts:261:3 › G7: the scenario laboratory › changing the economics assumptions recalculates in place: the 3D scene, selected day and active scenario are kept (2.1s)
+  ok 105 [chromium-gpu] › e2e\lab.spec.ts:280:3 › G7: the scenario laboratory › a failing scientific API shows an error and no data (711ms)
+  ok 106 [chromium-gpu] › e2e\lab.spec.ts:294:3 › G7: the scenario laboratory › repeated clicks on Run send one request (1.6s)
+  ok 107 [chromium-gpu] › e2e\lab.spec.ts:313:3 › G7: the scenario laboratory › the existing 3D farm view is unchanged and reachable from the lab (1.6s)
+  ok 108 [chromium-gpu] › e2e\lab.spec.ts:321:3 › G7: the scenario laboratory › PERFORMANCE record: API time, scenario switching latency and frame rate with the lab layout (evidence, not a promise) (6.3s)
+  ok 109 [chromium-gpu] › e2e\presenter.spec.ts:22:1 › presenter mode: the 5-minute script with a clicker, real engine runs, timer and speaker notes (4.3s)
+  ok 110 [chromium-gpu] › e2e\realism.spec.ts:36:1 › the soil, cracks and leaf tint follow the simulated water state of the selected day (1.8s)
+  ok 111 [chromium-gpu] › e2e\simulation.spec.ts:65:3 › G6: the 3D farm driven by the simulation API › synthetic mode loads first and is clearly labelled synthetic (1.4s)
+  ok 112 [chromium-gpu] › e2e\simulation.spec.ts:83:3 › G6: the 3D farm driven by the simulation API › local scientific mode: loading indicator, provenance, model status, and the scene follows the ACTUAL engine output day by day (3.2s)
+  ok 113 [chromium-gpu] › e2e\simulation.spec.ts:164:3 › G6: the 3D farm driven by the simulation API › a scenario is executed by the engine and labelled (drought) (1.6s)
+  ok 114 [chromium-gpu] › e2e\simulation.spec.ts:177:3 › G6: the 3D farm driven by the simulation API › switching back to the synthetic source restores the synthetic label (1.7s)
+  ok 115 [chromium-gpu] › e2e\simulation.spec.ts:188:3 › G6: the 3D farm driven by the simulation API › a failing scientific API shows an error and NO data: synthetic data is never substituted (912ms)
+  ok 116 [chromium-gpu] › e2e\simulation.spec.ts:210:3 › G6: the 3D farm driven by the simulation API › repeated clicks on Run send one request (2.1s)
+  ok 117 [chromium-gpu] › e2e\simulation.spec.ts:231:3 › G6: the 3D farm driven by the simulation API › the scientific option is disabled, with the reason, when the server says it is unavailable (1.5s)
+  ok 118 [chromium-gpu] › e2e\tablet.spec.ts:43:5 › tablet-landscape 1024x768 › farm, overview, scenario lab and decision lab fit the width and keep their controls visible (3.7s)
+  ok 119 [chromium-gpu] › e2e\tablet.spec.ts:43:5 › tablet-portrait 768x1024 › farm, overview, scenario lab and decision lab fit the width and keep their controls visible (3.6s)
+  ok 120 [chromium-gpu] › e2e\tour.spec.ts:41:1 › guided tour: all four views, keyboard only, real engine runs through the tour actions (10.3s)
+  ok 121 [chromium-gpu] › e2e\tour.spec.ts:147:1 › guided tour: Escape leaves the tour from any step, Previous goes back across pages (1.3s)
+  ok 122 [chromium-gpu] › e2e\twin.spec.ts:41:3 › Day 12: daily crop and paddy-water twin › panels show the engine output of the selected day; a chart click moves the whole farm to that day (2.1s)
+  ok 123 [chromium-gpu] › e2e\webgl.spec.ts:28:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › app opens, R3F canvas mounts, WebGL2 renders real frames, test value is readable (943ms)
+  ok 124 [chromium-gpu] › e2e\webgl.spec.ts:87:3 › G1 toolchain: React + R3F + WebGL2 + FastAPI › health indicator reports failure honestly when the API returns 503 (392ms)
+
+  124 passed (16.1m)
+
+=================== SUMMARY ===================
+
+Step                                                                                                                   
+----                                                                                                                   
+backend: pytest (all)                                                                                                  
+backend: weather pipeline (offline: cache, client, QA, frozen data)                                                    
+backend: ETo scientific tests (FAO-56 worked examples + unit/degenerate)                                               
+backend: crop engine (contract, validation, adapter, site correspondence)                                              
+backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)
+backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check)               
+backend: simulation API (contract, synthetic + scientific sources, provenance, errors, local-only safety)              
+backend: scenario laboratory (definitions, metrics, economics, series, orchestration, cache, exports, local-only)      
+backend: decision lab (strategy contracts, engine-backed methods, budget, feasibility, selection, Pareto, cache, det...
+backend: calibration foundation (sources, units, rice classification, geography, ingestion, comparability, observati...
+data: source register vs preserved originals, processed reference data and blank observation template vs their gener...
+backend: robustness sweep (SCI-9/SCI-10: 5 POWER years x 6 planting dates x NORMAL/DROUGHT x 2 crops) evidence match...
+backend: pip check                                                                                                     
+backend: compileall                                                                                                    
+backend: lock matches env                                                                                              
+frontend: typecheck                                                                                                    
+frontend: vitest                                                                                                       
+frontend: production build                                                                                             
+e2e: playwright                                                                                                        
+
+
+
+RESULT: PASS (all 19 steps)

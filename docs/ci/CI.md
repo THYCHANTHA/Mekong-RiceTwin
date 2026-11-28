@@ -1,7 +1,11 @@
 # Continuous integration (Day 18)
 
-Workflow: `.github/workflows/ci.yml`. **It has not run on GitHub yet**: nothing has been pushed (the owner decides when). Its blocking jobs were replayed
-locally, from the workflow file itself, with `scripts/ci_local.py` (results: `docs/evidence/day18/CI_RESULTS.md`).
+Workflow: `.github/workflows/ci.yml`. **Day 20: the branch was pushed (owner's approval) and GitHub reported `startup_failure` for the push run and for a
+manual run: no job started.** Repository settings allow Actions and all actions. The run page (read by the owner; the API shows no annotations) gives the reason:
+"The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings."
+So the workflow itself was never evaluated; it is an account billing matter for the owner (run: https://github.com/THYCHANTHA/Mekong-RiceTwin/actions/runs/46168293637). Private repositories use the account's Actions minutes (Windows runners count double); public repositories do not.
+Once billing is resolved, re-run the workflow from the run page or push again. The blocking jobs pass when replayed locally from the workflow file with
+`scripts/ci_local.py` (`docs/evidence/day18/CI_RESULTS.md`, `docs/evidence/day19/`).
 
 ## Jobs
 

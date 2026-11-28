@@ -1,6 +1,6 @@
 # docs/ index
 
-Start here: `../README.md` (overview, installation, running, testing), `USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab), `LIMITATIONS.md` (all scientific limitations on one page).
+Start here: `../README.md` (overview, installation, running, testing), `HANDOVER.md` (one-page hand-over), `USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab), `LIMITATIONS.md` (all scientific limitations on one page).
 
 Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENTS.md`, `../ARCHITECTURE.md`, `../MODEL_ASSUMPTIONS.md`, `../DEVELOPMENT_LOG.md`.
 
@@ -21,6 +21,7 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `deployment/DEPLOYMENT_READINESS.md` | Day 17: what a future deployment needs (configuration, build, start-up, data, security review, licences); nothing is deployed |
 | `evidence/day17/STARTUP.md` | Day 17: the one-command demo start and stop |
 | `release/RELEASE_CHECKLIST.md`, `release/VERSIONING.md` | Day 19: what blocks 1.0.0 (automated part: `scripts/release_check.py`); project and interface versions |
+| `HANDOVER.md` | Day 20: hand-over page (run, test, change, status, open items) |
 | `PRESENTER_SCRIPT.md` | presenter scripts, living copy with the Day 19 timings |
 | `SETUP_WINDOWS.md` | Day 18: setting up a new Windows computer (with `scripts/check-setup.ps1`) |
 | `ci/CI.md` | Day 18: the GitHub Actions workflow, what it runs and what it skips, and why |

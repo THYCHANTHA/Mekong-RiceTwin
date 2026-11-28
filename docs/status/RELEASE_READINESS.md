@@ -1,8 +1,8 @@
 # Release-readiness checklist (audit of 2026-11-28, branch `wip/day10-g9-calibration-foundation`)
 
-Verdict: **NOT READY for a public release or a `v1.0.0` tag.** It is fine as a private, locally run portfolio project. Four items block a release: G9 is not
-passed, the FAO permission for G4 is missing, the software licences are unresolved and the repository has no licence, and the fresh-clone release gate has not been
-run on a second machine. Every line below was checked on this date with the stated command or file; nothing is assumed.
+Verdict: **NOT READY for a public release or a `v1.0.0` tag.** It is fine as a private, locally run portfolio project. Day 20: G9 passed and the project licence
+is MIT. Still blocking: the FAO permission for G4 is missing, the AquaCrop-OSPy licence question is unresolved, CI has not run on GitHub (account billing), and the
+fresh-clone release gate has not been run on a second machine. Every line below was checked on this date with the stated command or file; nothing is assumed.
 
 ## 1. Gates and tests
 
@@ -10,7 +10,7 @@ run on a second machine. Every line below was checked on this date with the stat
 |---|---|---|
 | G1-G3, G5-G8 | PASSED | `docs/status/previous_milestone_audit.md`, `PROJECT_PLAN.md` |
 | G4 FAO 7.3 cross-check | **BLOCKED** (external) | written FAO permission not in `docs/validation/permission/`; owner action |
-| G9 calibration foundation | **NOT PASSED** | full gate passed in 1 of 4 attempts since the recovery; open software-renderer stall (`docs/evidence/day10/swiftshader_stall_diagnosis.md` section 5) - owner decision on the remedy |
+| G9 calibration foundation | **PASSED (Day 20)** | owner's remedy (own browser per software-renderer test); full gate at the first attempt: 19/19 steps, backend 783, Vitest 474, browser 124/124 (`docs/evidence/day20/gate_attempt1_raw.txt`) |
 | Backend tests | 741 passed, 1 deselected (live NASA test by design) | `pytest -q`, 2026-11-28 |
 | Frontend typecheck / Vitest / build | pass / 351 passed / pass | gate attempts 6 and 7 |
 | Browser tests (Playwright) | 64/64 in attempt 6; 63/64 in attempt 7 (SwiftShader only) | `docs/evidence/day10/` |
@@ -67,8 +67,8 @@ run on a second machine. Every line below was checked on this date with the stat
 
 Day 19: the authoritative list is now `docs/release/RELEASE_CHECKLIST.md` section 2, read by `scripts/release_check.py`.
 
-1. Choose the remedy for the SwiftShader GPU-process stall (diagnosis section 5), so that G9 can pass.
+1. Done on Day 20: remedy chosen (own browser per test); G9 passed.
 2. Store FAO's written reply in `docs/validation/permission/` (unblocks G4), or accept G4 as permanently out of scope.
-3. Choose a project licence, and ask the AquaCrop-OSPy maintainers about theirs.
+3. Done on Day 20: project licence MIT. Still open: ask the AquaCrop-OSPy maintainers about theirs.
 4. Decide whether to create `main`, push and tag (not done; no branch, tag or push was created during this audit).
-5. Done on Day 18: axe approved and added (dev-only). Still open: allow the first CI run on GitHub (it needs a push).
+5. Done on Day 18: axe approved and added (dev-only). Day 20: pushed; GitHub did not start the job (account payment or spending limit, Billing & plans).

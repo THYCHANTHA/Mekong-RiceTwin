@@ -1,0 +1,89 @@
+[WebServer] INFO:     Started server process [20396]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+[WebServer] (node:9508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:16848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium-swiftshader] › e2e\decision.spec.ts:100:3 › G8: the Smart Farm Decision Lab › choose, configure, run, observe REAL candidates, switch strategies, see the 3D water and timeline follow, export (51.0s)
+  x   2 [chromium-swiftshader] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected (1.0m)
+(node:18872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium-swiftshader] › e2e\decision.spec.ts:201:3 › G8: the Smart Farm Decision Lab › a failing API shows an error and NO data; an invalid configuration is explained (2.0s)
+  ok  4 [chromium-swiftshader] › e2e\decision.spec.ts:219:3 › G8: the Smart Farm Decision Lab › PERFORMANCE record: search latency (cold and cached), strategy switching and frame rate (evidence, not a promise) (25.4s)
+  x   5 [chromium-swiftshader] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors (21.3s)
+(node:3900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium-swiftshader] › e2e\farm.spec.ts:138:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev (14.3s)
+  ok  7 [chromium-swiftshader] › e2e\farm.spec.ts:157:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding) (10.0s)
+  ok  8 [chromium-swiftshader] › e2e\farm.spec.ts:185:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline (12.0s)
+  ok  9 [chromium-swiftshader] › e2e\farm.spec.ts:208:3 › G5: interactive 3D farm driven by the selected simulation day › decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage (7.3s)
+  ok 10 [chromium-swiftshader] › e2e\farm.spec.ts:237:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it (12.3s)
+  ok 11 [chromium-swiftshader] › e2e\farm.spec.ts:248:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it (6.7s)
+  ok 12 [chromium-swiftshader] › e2e\farm.spec.ts:266:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead (10.6s)
+  ok 13 [chromium-swiftshader] › e2e\farm.spec.ts:282:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works (1.5s)
+  ok 14 [chromium-swiftshader] › e2e\farm.spec.ts:297:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise) (30.7s)
+
+
+  1) [chromium-swiftshader] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected 
+
+    Test timeout of 60000ms exceeded while setting up "context".
+
+    Error: browser.newContext: Protocol error (Browser.setDownloadBehavior): Failed to find browser context for id F3F29CEBFDBBE7E4DC9D1E00630564CA
+
+    Error Context: test-results\decision-G8-the-Smart-Farm-b2aa5-ATEGY-with-nothing-selected-chromium-swiftshader\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\decision-G8-the-Smart-Farm-b2aa5-ATEGY-with-nothing-selected-chromium-swiftshader\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\decision-G8-the-Smart-Farm-b2aa5-ATEGY-with-nothing-selected-chromium-swiftshader\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-swiftshader] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('farm-scene-host').locator('canvas')
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('farm-scene-host').locator('canvas') with timeout 15000ms
+      - waiting for getByTestId('farm-scene-host').locator('canvas')
+
+
+      57 | async function openFarm(page: Page) {
+      58 |   await page.goto('/')
+    > 59 |   await expect(page.getByTestId('farm-scene-host').locator('canvas')).toBeVisible()
+         |                                                                       ^
+      60 |   await expect.poll(async () => (await hook(page))?.canvasMounted).toBe(true)
+      61 |   await expect(page.getByTestId('scene-loading')).toHaveCount(0)
+      62 | }
+        at openFarm (D:\Mekong-RiceTwin\frontend\e2e\farm.spec.ts:59:71)
+        at D:\Mekong-RiceTwin\frontend\e2e\farm.spec.ts:85:5
+
+    Error Context: test-results\farm-G5-interactive-3D-far-4db0b-tice-without-browser-errors-chromium-swiftshader\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\farm-G5-interactive-3D-far-4db0b-tice-without-browser-errors-chromium-swiftshader\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\farm-G5-interactive-3D-far-4db0b-tice-without-browser-errors-chromium-swiftshader\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium-swiftshader] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected 
+    [chromium-swiftshader] › e2e\farm.spec.ts:83:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors 
+  12 passed (5.6m)

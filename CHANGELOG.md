@@ -3,6 +3,17 @@
 All notable changes to Mekong RiceTwin. The project version is in `VERSION` (checked by `python scripts/version.py --check`); the result contract and the
 API have their own interface versions (`docs/release/VERSIONING.md`). Dates are development days of the 21-day plan. Nothing has been released or tagged.
 
+## [Unreleased] - Day 20 (2026-11-28)
+
+### Changed
+- Licence: the project's own code and documentation are MIT-licensed (`LICENSE`; owner's decision). Third-party licences are unchanged
+  (AquaCrop-OSPy question still open).
+- Browser tests on the software renderer give every test its own browser (`frontend/e2e/fixtures.ts`), the owner's remedy for the Day 10 GPU-process stall;
+  G9 passed. No assertion, timeout or retry changed.
+
+### Added
+- `docs/HANDOVER.md`: one-page hand-over.
+
 ## [0.9.0] - 2026-11-28 - release-candidate preparation (not released)
 
 First numbered version. Until Day 18 every file said 0.0.1 (packages) or 0.7.0 (API). 0.9.0 marks a feature-complete local application that is **not**

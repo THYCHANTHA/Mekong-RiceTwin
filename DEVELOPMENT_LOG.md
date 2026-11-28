@@ -697,3 +697,22 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   1.97 s idle); `testTimeout` raised to 15 s (commit `ceb1d9c`, no assertion changed); attempt 2 passed 18/18.
 * **Slip:** `npx tsx --version` fetched `tsx` into npm's cache (not a project dependency, not used further).
 * **Addendum (after the evidence commit):** `scripts/release_check.py --machine-only` (the mode CI uses) printed `RELEASE CHECK: READY` because it skips the owner blockers; it now prints `MACHINE CHECKS PASSED (owner blockers not evaluated ...)` and a test forbids `READY` in that mode. Backend release-tooling tests 17/17.
+
+---
+
+## Day 20 - 2026-11-28 - Owner decisions, G9, hand-over (final sprint)
+
+* **Owner decisions** (asked at the start): G9 remedy "own browser per test"; push the WIP branch (no `main`, no tag, no force-push); licence MIT.
+* **Licence** (commit `2dd3ba3`): `LICENSE` (MIT), `license` fields in pyproject and package.json (+ lock), README, notices regenerated; checklist item 1
+  resolved; `LICENSE` required by the release check.
+* **G9 remedy** (commit `3ddce90`): `frontend/e2e/fixtures.ts` gives every software-renderer test its own browser; all specs import from it. The first
+  version did not await the browser's exit and the reproduction still failed 1 test (the heavy browser was still shutting down); with the awaited close the
+  reproduction passed 14/14 twice (shared browser: 2 failures, as on Day 10). Tests, assertions, timeouts and retries unchanged.
+* **Full gate after the remedy: PASS at the first attempt** (19/19 steps; backend 783, Vitest 474, Playwright 124/124 on both renderers). **G9 passed.**
+* **Push**: `5839ac0..3ddce90`. GitHub reported `startup_failure` for the push run and a manual run; the owner read the reason on the run page: "recent
+  account payments have failed or your spending limit needs to be increased" (Billing & plans). The workflow itself was never evaluated. No deployment,
+  status or environment was created (checked through the API); check suites of other GitHub apps on the account (Vercel, Render, Cursor, Claude) were queued.
+* **Hand-over**: `docs/HANDOVER.md`; README and `docs/README.md` link it; CHANGELOG `[Unreleased]`.
+* **Owner request (end of day)**: make the 3D farm look like the owner's reference photos and video, with people working. Decisions: CC0 assets allowed,
+  midday sky, work after the gate. The references are used only as visual reference (third-party material); candidate CC0 assets identified.
+* **Not run:** full mutation run (no engine/API logic changed), a second computer, the workflow on GitHub.

@@ -1,0 +1,35 @@
+{
+  "project": "chromium-gpu",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "search": {
+    "candidates": 37,
+    "engineExecutionsCold": 0,
+    "serverWallSecondsCold": 0.2912226999978884,
+    "cacheHitRateWarm": 1,
+    "engineExecutionsWarm": 0
+  },
+  "apiColdMs": 333,
+  "apiCachedMs": 285,
+  "clickRunToResultsMs": 1136,
+  "strategySwitchMs": {
+    "samples": [
+      20.4,
+      18.6,
+      19.6,
+      18.4,
+      14.6,
+      15.4,
+      16,
+      15.6,
+      19
+    ],
+    "median": 18.4,
+    "max": 20.4
+  },
+  "framesPerSecondWithDecisionPage": 143.33,
+  "measuredAtUtc": "2026-11-28T10:19:48.908Z",
+  "note": "Wall-clock measurements driven by Playwright on one machine, headless. Cold = a planting date no earlier test used (every run executes); cached = the same request again. Not a benchmark."
+}

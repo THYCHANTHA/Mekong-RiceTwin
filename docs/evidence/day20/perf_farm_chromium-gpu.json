@@ -1,0 +1,38 @@
+{
+  "project": "chromium-gpu",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "vendor": "Google Inc. (Intel)",
+  "webgl2": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "canvasCssPx": {
+    "width": 940,
+    "height": 420
+  },
+  "measurements": [
+    {
+      "label": "overview, day index 60",
+      "fps": 143.89,
+      "seconds": 4.01,
+      "frames": 577
+    },
+    {
+      "label": "top view, day index 60",
+      "fps": 143.75,
+      "seconds": 4.01,
+      "frames": 577
+    }
+  ],
+  "scene": {
+    "drawCalls": 103,
+    "triangles": 350162,
+    "geometries": 86,
+    "textures": 10,
+    "plantInstances": 247,
+    "plants": 1482
+  },
+  "measuredAtUtc": "2026-11-28T10:20:19.549Z",
+  "note": "Frames counted by the R3F render loop over a wall-clock interval, with Playwright driving the page. Not a benchmark."
+}

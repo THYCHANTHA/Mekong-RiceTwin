@@ -125,7 +125,7 @@ npm run dev
 
 Open `http://127.0.0.1:5173/` (3D farm), `/?view=overview` (agricultural overview), `/?view=lab` (Scenario Lab) or `/?view=decision` (Decision Lab). The scientific source answers only clients on the same
 computer (loopback), and setting `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1` turns it off. FastAPI's default interactive docs at `/docs` are not disabled; they are
-not part of the tested contract. User guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+not part of the tested contract. User guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Hand-over (run, test, change, status, open items on one page): [docs/HANDOVER.md](docs/HANDOVER.md).
 
 ## Testing
 
@@ -152,15 +152,17 @@ axe-core audit (`frontend/e2e/axe.spec.ts`, dev-only dependency `@axe-core/playw
 results loaded; it fails on any serious or critical WCAG 2.2 A/AA violation (0 after the Day 18 fixes).
 
 **Continuous integration (Day 18):** `.github/workflows/ci.yml` runs backend tests, generator checks, the lock and secret checks, `npm audit`, typecheck,
-Vitest and the production build on Windows, with a manual, non-blocking browser job. It has not run on GitHub yet (nothing is pushed); its blocking
-jobs were replayed locally from the workflow file (`scripts/ci_local.py`). What it skips and why: [docs/ci/CI.md](docs/ci/CI.md).
+Vitest and the production build on Windows, with a manual, non-blocking browser job. Pushed on Day 20: GitHub reported `startup_failure` (no job started:
+an account billing or spending-limit message, see [docs/ci/CI.md](docs/ci/CI.md)); the blocking jobs pass when replayed locally from the workflow file
+(`scripts/ci_local.py`). What it skips and why: [docs/ci/CI.md](docs/ci/CI.md).
 
 **Engine access (Day 18):** crop-model runs are accepted only from this computer through the web app: a request forwarded by a proxy, sent to a
 non-local host name, sent by another website or missing the per-run token is refused, and `RICETWIN_DEPLOYMENT_MODE=server` switches engine runs off.
 Public deployment stays disabled ([docs/deployment/DEPLOYMENT_READINESS.md](docs/deployment/DEPLOYMENT_READINESS.md)).
 
-**Known issue (open):** on the software renderer, the first farm test after the Decision Lab performance test sometimes fails, because Chromium's GPU process stalls.
-The hardware renderer is not affected. Diagnosis: [docs/evidence/day10/swiftshader_stall_diagnosis.md](docs/evidence/day10/swiftshader_stall_diagnosis.md).
+**Fixed on Day 20 (was a known issue):** on the software renderer, the first farm test after the Decision Lab performance test sometimes failed, because
+Chromium's GPU process stalled ([diagnosis](docs/evidence/day10/swiftshader_stall_diagnosis.md)). Every software-renderer test now gets its own browser
+(`frontend/e2e/fixtures.ts`); the full gate passed at the first attempt ([docs/evidence/day20/](docs/evidence/day20/)).
 
 ## Reproducibility
 
