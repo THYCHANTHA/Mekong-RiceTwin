@@ -616,3 +616,29 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **Verified:** contrast 38 + a11y 6 unit tests; e2e `a11y.spec` (Tab to skip link, Enter to main, chart arrow keys and End move the 3D farm's day, description
   and slider text follow) and `bundle.spec`; Vitest 440/440; Playwright GPU all specs 40/40; SwiftShader farm, webgl, realism, a11y 14/14; typecheck; build.
 * **Limits:** no automated axe audit; no session with a real screen reader; the three.js chunk is still 934 kB (only on 3D views); G9 still NOT PASSED.
+
+
+---
+
+## Day 17 - 2026-11-28 - Reproducible demo, guided product tour, fresh-clone verification (product sprint)
+
+* **One-command demo** (commit `0b4b653`): `scripts\start-demo.ps1` checks Node.js 24.11+, Python 3.12 in `backend\.venv` (and imports the API), the frontend
+  packages (`-Install` creates what is missing from the lock files), refuses busy ports and a demo that is still running, starts uvicorn and Vite (or
+  `-Production`: build + `vite preview`) in the background with logs in `.demo\`, waits for API health, page, `/api` forwarding and the data sources, and opens
+  the guided tour. On failure it prints the log tail and stops what it started. `stop-demo.ps1` stops only the recorded processes (start time checked).
+  **Found and fixed:** the first version (`Start-Process` with redirection) never returned to a caller reading its output through a pipe, because the servers
+  inherited the pipe handle; the services are now started through `cmd.exe` with `UseShellExecute` (no handle inheritance). Returns 4.7 s after start.
+* **Guided tour** (commits `0b4b653`, `081e1c4`): 21 steps (Overview 7, 3D farm 5, Scenario Lab 5, Decision Lab 4); the step lives in the address (`tour=<n>`);
+  each step highlights and scrolls to a real `data-testid` element; optional actions operate the real controls (run the engine on the farm, run the scenarios,
+  keep a run + plant 2021-07-15 + run + keep, run the decision evaluation); tags SYNTHETIC / PROVISIONAL / ILLUSTRATIVE / REAL WEATHER / DECORATIVE; no numbers
+  in the tour text (unit-tested); keyboard: focus on the step title, Tab between buttons, Escape leaves. The tour first cost every page about 18 kB in the entry
+  chunk; it is now lazy-loaded only when `tour=` is in the address (entry 226.55 kB, tour 17.69 kB).
+* **Fresh clone** (`docs/evidence/day17/FRESH_CLONE.md`): local clone of `0b4b653` in `D:\rt-fresh`, `PIP_NO_CACHE_DIR=1` and an empty npm cache; `start-demo.ps1
+  -Install -Production` exit 0 in 135.4 s; `pip freeze` equals `requirements.lock` (38/38); `POST /api/simulations` (local scientific, normal) returned the
+  committed recorded `simulation_id` and `result_sha256`; all views and the tour in Chromium with no console errors (12/12); backend 741 passed, 1 deselected;
+  git tree clean afterwards; re-verified after `git pull` to `081e1c4`. Shared and not re-tested: Python, Node.js, Playwright browsers; no second machine.
+* **Deployment preparation** (nothing deployed): `docs/deployment/DEPLOYMENT_READINESS.md`, `.env.example`. New finding recorded: a reverse proxy on the same
+  machine would make every visitor look like a loopback client, so `require_local_client` is not access control in such a deployment.
+* **Verified:** tour unit 12; Vitest 452/452; typecheck; build; e2e `tour.spec` GPU 2/2 and SwiftShader 2/2 (once); `tablet`, `a11y`, `bundle` GPU 4/4.
+  **Not run:** full gate (G9 still open), other browser specs, backend tests in the working copy (no backend change), mutation checks, the browser-opening and
+  `-Wait` modes of the start script, a real screen reader.

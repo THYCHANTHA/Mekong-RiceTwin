@@ -24,8 +24,10 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 | Decision summary (water saved, yield kept, gain over rainfed under the same weather, grain per m³ of irrigation, illustrative profit, irrigation calendar, reasoning) and the daily twin of the strategy shown | `/?view=decision` | model differences, not field-validated savings |
 | Cambodian reference statistics (NIS CAS 2023/2024, Census of Agriculture 2023) with comparability screening; field-observation template; calibration and validation-split framework; parameter sensitivity | backend `calibration/`, `docs/calibration/` | framework only: no field data exist |
 | Multi-year (2019-2023) and planting-date robustness sweep | backend `robustness/`, `docs/robustness/` | model behaviour, not validation |
+| Guided product tour: 21 steps over the four views, highlights the real controls, can operate them for you, labels synthetic / provisional / illustrative information | header link "Guided tour", `/?view=overview&tour=0` | explains the product; shows no numbers of its own |
+| One-command demo start and stop | `scripts\start-demo.ps1`, `scripts\stop-demo.ps1` | Windows PowerShell 5.1 and 7; tested on this machine and from a fresh clone |
 
-There are no screenshots in the repository. `frontend/scripts/capture_story.mjs` and `scripts/make_story_media.py` generate a video and images from the running
+Screenshots of the guided tour through all four views are in [docs/evidence/day17/screenshots/](docs/evidence/day17/screenshots/) (earlier days' evidence folders have more). `frontend/scripts/capture_story.mjs` and `scripts/make_story_media.py` generate a video and images from the running
 app into the git-ignored `media/` folder ([docs/visualization/story_media.md](docs/visualization/story_media.md)).
 
 ## Architecture
@@ -54,6 +56,27 @@ version and limitations. Details: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/visu
 | `data/weather/` | frozen NASA POWER dataset 2019-2023 with `MANIFEST.sha256` |
 | `data/reference/`, `data/processed/` | Cambodian source register (metadata and hashes only) and derived reference statistics |
 | `docs/` | method, validation, decisions (ADRs), evidence per day; index in [docs/README.md](docs/README.md) |
+
+## Quick start: one command (Windows PowerShell)
+
+From the repository root, on a machine with Python 3.12 and Node.js 24.11+:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Install
+```
+
+It checks the tools, installs whatever is missing from the lock files (`-Install`; leave it out once installed), starts the API and the web app in the
+background, waits until both really answer (including one check that the crop model is available), and opens the guided tour in your browser. Stop
+everything with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop-demo.ps1
+```
+
+Options: `-Production` (build and serve the production bundle), `-ApiPort` / `-WebPort` (defaults 8000 / 5173), `-NoBrowser`, `-NoTour`, `-Wait` (stay
+in the window; Ctrl+C stops both). Logs go to `.demo\` (git-ignored). If a port is busy or a demo is already running, it says so and starts nothing; if a
+service fails to start, it stops what it started and prints the end of the log. Details: [docs/evidence/day17/STARTUP.md](docs/evidence/day17/STARTUP.md).
+Deployment is **not** set up; what it would need is reviewed in [docs/deployment/DEPLOYMENT_READINESS.md](docs/deployment/DEPLOYMENT_READINESS.md).
 
 ## Installation (tested on Windows 11 only)
 
@@ -108,7 +131,7 @@ The gate runs 19 steps and never stops early:
 - Playwright on SwiftShader (software) and on the hardware GPU
 
 It exits non-zero if any step fails. Latest recorded counts: backend 741 passed (1 deselected: the live NASA POWER test); Vitest 383 (2026-11-28). The earlier intermittent Vitest setup failure was caused by a
-lower-case Windows drive letter in the working directory and is fixed: `npm test` starts Vitest from an upper-case path (`docs/evidence/day13/`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers); Day 13 added `e2e/day13.spec.ts` (2 more tests, 70 in total).
+lower-case Windows drive letter in the working directory and is fixed: `npm test` starts Vitest from an upper-case path (`docs/evidence/day13/`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers); Day 13 added `e2e/day13.spec.ts` (2 more tests, 70 in total). Day 16 added `a11y` and `bundle` specs; Day 17 added `e2e/tour.spec.ts` (the guided tour, walked with the keyboard against the real engine). Vitest: 452 (Day 17).
 
 The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
 not part of the default run.

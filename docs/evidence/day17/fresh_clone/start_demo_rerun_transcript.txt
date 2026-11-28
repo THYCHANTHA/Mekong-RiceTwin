@@ -1,0 +1,53 @@
+[demo] Mekong RiceTwin demo - repository D:\rt-fresh
+[demo] Checking the tools...
+[demo]   Node.js 24.11.1
+[demo]   Python 3.12.5 with the API's packages
+[demo]   frontend packages present
+[demo] Building the production web app (npm run build)...
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 682 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.58 kB │ gzip:   0.39 kB
+dist/assets/index-ozrrbEU1.css                22.74 kB │ gzip:   5.36 kB
+dist/assets/motion-BZYGDP2W.js                 0.17 kB │ gzip:   0.14 kB
+dist/assets/ToolchainScene-CPIg0Faf.js         1.32 kB │ gzip:   0.76 kB
+dist/assets/SimulationWorkspace-KKVmQnwu.js    6.58 kB │ gzip:   2.36 kB
+dist/assets/runMetrics-Bv-lfob3.js             7.22 kB │ gzip:   2.78 kB
+dist/assets/OverviewDashboard-BfTK0g3C.js     13.05 kB │ gzip:   4.04 kB
+dist/assets/GuidedTour-C0D8XE5T.js            17.69 kB │ gzip:   6.69 kB
+dist/assets/FarmView-DfdXYtsF.js              28.04 kB │ gzip:   8.11 kB
+dist/assets/ScenarioLab-DLet0AWM.js           36.04 kB │ gzip:  11.15 kB
+dist/assets/FarmCanvas-9Td8pLWU.js            38.69 kB │ gzip:  13.62 kB
+dist/assets/comparisons-DtemEE8U.js           42.84 kB │ gzip:   9.18 kB
+dist/assets/dailyTwin-KTvDMtwS.js             77.22 kB │ gzip:  16.39 kB
+dist/assets/DecisionLab-CXHGkVMl.js          152.79 kB │ gzip:  32.81 kB
+dist/assets/index-hK8mXfPK.js                226.55 kB │ gzip:  71.30 kB
+dist/assets/OrbitControls-B53KU_BQ.js        934.00 kB │ gzip: 246.99 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 683ms
+[demo] Starting the API on http://127.0.0.1:8100 ...
+[demo] Starting the web app (preview server) on http://127.0.0.1:5200 ...
+[demo] Waiting for the services (at most 120 s)...
+[demo]   ready: API health
+[demo]   ready: web page
+[demo]   ready: web app -> API proxy
+[demo]   ready: crop model (local scientific simulation) available
+
+[demo] Mekong RiceTwin is running.
+[demo]   Guided tour : http://127.0.0.1:5200/?view=overview&tour=0
+[demo]   Overview    : http://127.0.0.1:5200/?view=overview      3D farm: http://127.0.0.1:5200/
+[demo]   Scenario Lab: http://127.0.0.1:5200/?view=lab           Decision Lab: http://127.0.0.1:5200/?view=decision
+[demo]   API         : http://127.0.0.1:8100/api/health   (logs: .demo\)
+[demo]   The crop model is AquaCrop-OSPy, PROVISIONAL and NOT calibrated for Cambodia; results are what-if experiments, not forecasts.
+[demo] Stop it with:  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop-demo.ps1

@@ -18,4 +18,6 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `decision/irrigation_capabilities.md` | Day 9: what the installed AquaCrop-OSPy 3.1.0 supports for irrigation (methods, units, defaults, limitations) |
 | `irrigation/` | Day 9 decision lab: `IRRIGATION_STRATEGIES.md`, `OPTIMIZATION_METHOD.md`, `PARETO_ANALYSIS.md`, `DECISION_CHALLENGES.md` |
 | `robustness/` | Day 11 (SCI-9, SCI-10): `ROBUSTNESS_METHOD.md` (method, findings, limits), `ROBUSTNESS_RESULTS.md` (generated tables); evidence `evidence/day11/` |
+| `deployment/DEPLOYMENT_READINESS.md` | Day 17: what a future deployment needs (configuration, build, start-up, data, security review, licences); nothing is deployed |
+| `evidence/day17/STARTUP.md` | Day 17: the one-command demo start and stop |
 | `calibration/` | Day 10: `DATA_SOURCE_REGISTER.md`, `DATA_COMPARABILITY.md`, `OBSERVATION_SCHEMA.md`, `CALIBRATION_PROTOCOL.md`, `VALIDATION_SPLIT.md`, `DATA_GAP_REGISTER.md` |

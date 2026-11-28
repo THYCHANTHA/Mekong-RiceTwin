@@ -22,7 +22,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 14 | 3D farm realism pass (product sprint) | ✅ richer rice hills, soil colour and cracks from the simulated soil water, water-stress leaf tint, ripples, hardware-only shadows; Playwright GPU 36/36, SwiftShader realism+farm 11/11; evidence `docs/evidence/day14/` |
 | 15 | Decision Lab summary and explanations; tablet layouts (product sprint) | ✅ decision summary with trade-offs and calendar, daily twin in the Decision Lab, tablet layouts with e2e `tablet.spec` (1024x768, 768x1024); Playwright GPU 38/38; evidence `docs/evidence/day15/` |
 | 16 | Accessibility and code-splitting (product sprint) | ✅ contrast test + fixes, skip link, h1, focus outlines, keyboard charts, 3D text description, reduced motion; lazy views and lazy three.js (overview 365 kB, was 1,556 kB); Playwright GPU 40/40; evidence `docs/evidence/day16/`. axe audit awaits dependency approval |
-| 17-21 | product sprint: demo workflow, deployment structure, fresh-clone release gate, final documentation; G9 remedy (owner decision) | 🟡 not started |
+| 17 | Reproducible demo, guided tour, fresh-clone verification (product sprint) | ✅ one-command start/stop (`scripts\start-demo.ps1`, `stop-demo.ps1`); 21-step guided tour on the real pages (keyboard, real controls, provenance tags); fresh clone installed from the lock files, simulation identical to the recorded result, backend 741 passed; deployment review (`docs/deployment/`), nothing deployed; evidence `docs/evidence/day17/` |
+| 18-21 | product sprint: second-machine release check, CI decision, final documentation and demo script; G9 remedy (owner decision) | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

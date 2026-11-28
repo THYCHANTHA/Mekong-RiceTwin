@@ -15,7 +15,8 @@ run on a second machine. Every line below was checked on this date with the stat
 | Frontend typecheck / Vitest / build | pass / 351 passed / pass | gate attempts 6 and 7 |
 | Browser tests (Playwright) | 64/64 in attempt 6; 63/64 in attempt 7 (SwiftShader only) | `docs/evidence/day10/` |
 | Mutation checks | 105/105 (2026-11-09) + 6/6 scoped for the robustness sweep; full 111 not re-run | `docs/evidence/day10/mutation_checks.txt`, `day11/mutation_checks_robustness_subset.txt` |
-| Fresh-clone install and test (original release gate) | **partly done**: this machine re-cloned and rebuilt everything from the lock files on 2026-11-28 | still to do: a second, clean machine; Linux/macOS never tested (the scripts and Playwright config assume Windows paths) |
+| Fresh-clone install and test (original release gate) | **done on this machine** (Day 17): clean clone, packages downloaded from the lock files with empty caches, one-command start, engine simulation identical to the committed recorded result, all views, backend 741 passed (`docs/evidence/day17/FRESH_CLONE.md`) | still to do: a second, clean machine (Python, Node.js and Playwright browsers were shared); Linux/macOS never tested (the scripts and Playwright config assume Windows) |
+| One-command demo | Day 17: `scripts\start-demo.ps1` / `stop-demo.ps1` (Windows PowerShell 5.1 and 7), guided tour | browser opening and `-Wait` mode not run in automation |
 | Continuous integration | **none** | add CI (it also needs a decision about the SwiftShader project and the NIS originals, which CI cannot download without terms) |
 | Accessibility | Day 16: WCAG contrast test (both themes), skip link, `<h1>`, focus outlines, keyboard-operable charts and timeline, 3D text description, reduced motion; e2e `a11y.spec` | still no automated axe audit: adding `@axe-core/playwright` is a new dependency, owner decision; no screen-reader session with a real reader (NVDA / VoiceOver) was performed |
 | Tablet viewport | Day 15: 1024x768 and 768x1024 in desktop Chromium (e2e `tablet.spec`) | no real touch device or Safari / iPadOS |
@@ -37,7 +38,7 @@ run on a second machine. Every line below was checked on this date with the stat
 | Credentials in tracked files | none found (patterns: api/secret keys, passwords, private keys, AWS/GitHub/Slack tokens) | `git grep` over all tracked files except evidence logs and lock files |
 | `.env`, keys, credentials | git-ignored | `.gitignore` |
 | Restricted NIS originals | git-ignored, not tracked | `git check-ignore`, `git ls-files` |
-| Scientific API exposure | loopback clients only, and can be disabled (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`); the dev commands bind 127.0.0.1; no CORS configuration, no authentication | `api/simulations.py`; **do not deploy publicly as is** |
+| Scientific API exposure | loopback clients only, and can be disabled (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`); the dev commands bind 127.0.0.1; no CORS configuration, no authentication. Behind a reverse proxy on the same machine every visitor would appear as loopback, so the guard is **not** access control | `api/simulations.py`, `docs/deployment/DEPLOYMENT_READINESS.md` section 6; **do not deploy publicly as is** |
 | Personal paths in committed evidence | gate logs contain the local Windows user path (`C:\Users\<user>\...`), as in 15 earlier evidence files | owner decision before making the repository public |
 | Named contact addresses | FAO's public contact addresses (from FAO's own notice) appear in planning documents | review before publishing |
 

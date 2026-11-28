@@ -1,0 +1,60 @@
+[demo] Mekong RiceTwin demo - repository D:\rt-fresh
+[demo] Checking the tools...
+[demo]   Node.js 24.11.1
+[demo] Creating backend\.venv with Python 3.12 and installing backend\requirements.lock (a few minutes)...
+[demo]   Python 3.12.5 with the API's packages
+[demo] Installing the frontend packages from package-lock.json (npm ci)...
+
+added 160 packages in 44s
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
+[demo]   frontend packages present
+[demo] Building the production web app (npm run build)...
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 681 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.58 kB │ gzip:   0.39 kB
+dist/assets/index-ozrrbEU1.css                22.74 kB │ gzip:   5.36 kB
+dist/assets/ToolchainScene-D6dzazz2.js         1.32 kB │ gzip:   0.76 kB
+dist/assets/SimulationWorkspace-CPrqniuC.js    6.58 kB │ gzip:   2.36 kB
+dist/assets/runMetrics-BtsyOtQO.js             7.22 kB │ gzip:   2.78 kB
+dist/assets/OverviewDashboard-CF1TmXth.js     13.05 kB │ gzip:   4.04 kB
+dist/assets/FarmView-D1gksw8o.js              28.01 kB │ gzip:   8.09 kB
+dist/assets/ScenarioLab-C0zv7c5k.js           36.04 kB │ gzip:  11.15 kB
+dist/assets/FarmCanvas-Byz0UVb4.js            38.66 kB │ gzip:  13.61 kB
+dist/assets/comparisons-pLS__jur.js           42.84 kB │ gzip:   9.18 kB
+dist/assets/dailyTwin-BVLi49S2.js             77.22 kB │ gzip:  16.39 kB
+dist/assets/DecisionLab-h9ExyX13.js          152.79 kB │ gzip:  32.81 kB
+dist/assets/index-D6IgljG2.js                243.97 kB │ gzip:  77.51 kB
+dist/assets/OrbitControls-BfGgERJZ.js        934.00 kB │ gzip: 246.98 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 701ms
+[demo] Starting the API on http://127.0.0.1:8100 ...
+[demo] Starting the web app (preview server) on http://127.0.0.1:5200 ...
+[demo] Waiting for the services (at most 120 s)...
+[demo]   ready: API health
+[demo]   ready: web page
+[demo]   ready: web app -> API proxy
+[demo]   ready: crop model (local scientific simulation) available
+
+[demo] Mekong RiceTwin is running.
+[demo]   Guided tour : http://127.0.0.1:5200/?view=overview&tour=0
+[demo]   Overview    : http://127.0.0.1:5200/?view=overview      3D farm: http://127.0.0.1:5200/
+[demo]   Scenario Lab: http://127.0.0.1:5200/?view=lab           Decision Lab: http://127.0.0.1:5200/?view=decision
+[demo]   API         : http://127.0.0.1:8100/api/health   (logs: .demo\)
+[demo]   The crop model is AquaCrop-OSPy, PROVISIONAL and NOT calibrated for Cambodia; results are what-if experiments, not forecasts.
+[demo] Stop it with:  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop-demo.ps1

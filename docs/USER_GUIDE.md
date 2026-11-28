@@ -1,8 +1,24 @@
 # User guide - 3D farm, Scenario Lab and Decision Lab
 
-Start the API and the web app as described in the [README](../README.md#running), then open `http://127.0.0.1:5173/`. The header has a health light ("API: ok")
-and links to the three views. Everything you see is either **synthetic** (labelled so on screen) or the output of the **PROVISIONAL, uncalibrated** crop model.
+Start the demo with one command (`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start-demo.ps1`, see the [README](../README.md#quick-start-one-command-windows-powershell)),
+or start the API and the web app by hand as described under [Running](../README.md#running), then open `http://127.0.0.1:5173/`. The header has a health light
+("API: ok"), links to the four views and the **Guided tour**. Everything you see is either **synthetic** (labelled so on screen) or the output of the **PROVISIONAL, uncalibrated** crop model.
 Nothing here is a measurement from a farm, and nothing is agricultural advice. See [LIMITATIONS.md](LIMITATIONS.md).
+
+## 0. Guided tour (Day 17)
+
+Press **Guided tour** in the header (or open `/?view=overview&tour=0`). A card in a corner of the screen walks through 21 steps: the Overview (7), the 3D farm
+(5), the Scenario Lab (5) and the Decision Lab (4). Each step outlines the real panel or control it explains and scrolls it into view.
+
+- **Next / Previous** move one step; when the next step is on another page the button says so ("Next: Scenario Lab") and opens that page. The step is part of
+  the address (`&tour=7`), so a page reload or a shared link keeps your place.
+- **Exit tour**, **Finish the tour** or the **Escape** key leave the tour; the page stays where you are.
+- Some steps offer a button such as **Run the crop model for me** or **Compare with a later planting date**. It uses the page's own controls, exactly as you
+  could (choose an option, type a date, press Run), and the results come from the server as usual. If a control is unavailable, the card says so.
+- Tags on each step say what kind of information it is about: SYNTHETIC (invented demonstration data), PROVISIONAL (uncalibrated crop model), ILLUSTRATIVE
+  (assumed prices), REAL WEATHER (NASA POWER estimates, not farm measurements), DECORATIVE (scenery that is not simulated).
+- The tour never shows numbers of its own: every value you read is on the page itself.
+- Keyboard: focus moves to the step title on every step (a screen reader reads it); Tab reaches the card's buttons; Escape leaves.
 
 ## 1. The 3D farm (`/`)
 

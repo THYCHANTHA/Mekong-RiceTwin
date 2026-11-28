@@ -1,0 +1,108 @@
+{
+  "base": "http://127.0.0.1:5200/",
+  "checks": [
+    {
+      "name": "POST /api/simulations local_scientific normal: HTTP 200",
+      "ok": true,
+      "detail": "HTTP 200 in 0.2 s"
+    },
+    {
+      "name": "engine is AquaCrop-OSPy 3.1.0, provisional, not synthetic",
+      "ok": true,
+      "detail": "AquaCrop-OSPy 3.1.0; model_status=PROVISIONAL; calibration=NOT_CALIBRATED_NOT_LOCALLY_VALIDATED"
+    },
+    {
+      "name": "simulation_id equals the committed recorded result",
+      "ok": true,
+      "detail": "sim_034c84e04ac006ab8c20 vs sim_034c84e04ac006ab8c20"
+    },
+    {
+      "name": "result_sha256 equals the committed recorded result",
+      "ok": true,
+      "detail": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a"
+    },
+    {
+      "name": "season summary equals the recorded one",
+      "ok": true,
+      "detail": "yield 7.323 t/ha, 104 days, rain 898 mm"
+    },
+    {
+      "name": "Overview: default season simulated",
+      "ok": true,
+      "detail": "Season loaded · cmp_28689b3b624744881d0b"
+    },
+    {
+      "name": "3D farm: synthetic demonstration loads first",
+      "ok": true,
+      "detail": "Loaded SYNTHETIC demonstration · sim_567f621fffc0cbc306c2 · computed now"
+    },
+    {
+      "name": "3D farm: engine run shown and WebGL scene mounted",
+      "ok": true,
+      "detail": "Loaded LOCAL SCIENTIFIC simulation · sim_034c84e04ac006ab8c20 · from cache"
+    },
+    {
+      "name": "Scenario Lab: three scenarios compared",
+      "ok": true,
+      "detail": "Compared 3 scenarios · cmp_1cbe9f734e75a1ac817d"
+    },
+    {
+      "name": "Decision Lab: evaluation finished",
+      "ok": true,
+      "detail": "37 candidates · FEASIBLE_STRATEGY_FOUND · opt_081ebd8d6de6c2b977fc"
+    },
+    {
+      "name": "Guided tour opens on step 1",
+      "ok": true,
+      "detail": "Welcome to Mekong RiceTwin"
+    },
+    {
+      "name": "no page errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "simulation": {
+    "simulation_id": "sim_034c84e04ac006ab8c20",
+    "result_sha256": "034c84e04ac006ab8c20277345b681591e85cf2411dffb1fcc07f292180bf67a",
+    "cached": false,
+    "summary": {
+      "planting_date": "2021-06-15",
+      "last_simulated_date": "2021-09-26",
+      "harvest_date": "2021-09-27",
+      "season_length_days": 104,
+      "harvest_step": 103,
+      "dry_yield_t_ha": 7.322825156003448,
+      "fresh_yield_t_ha": 8.136472395559387,
+      "yield_potential_t_ha": 7.3775263879615505,
+      "peak_biomass_g_m2": 1702.9825944194063,
+      "rain_mm": 898,
+      "irrigation_reported_mm": 0,
+      "irrigation_to_field_mm": 0,
+      "soil_evaporation_mm": 90.23774015465182,
+      "transpiration_mm": 326.97060170461907,
+      "evapotranspiration_mm": 417.2083418592709,
+      "runoff_mm": 187.514110021033,
+      "deep_percolation_mm": 187.90000000000006,
+      "tile_drainage_mm": 0,
+      "capillary_rise_mm": 0,
+      "groundwater_inflow_mm": 0,
+      "initial_storage_mm": 695.0000000000001,
+      "final_storage_mm": 800.3775481196967,
+      "water_productivity_kg_m3_rain_plus_irrigation": 0.8154593714925888,
+      "water_productivity_kg_m3_evapotranspiration": 1.7551962464052362,
+      "phenology": {
+        "first_green_canopy_dap": 3,
+        "max_root_depth_reached_dap": 21,
+        "peak_canopy_dap": 73,
+        "senescence_start_dap": 75,
+        "harvest_index_build_start_dap": 68,
+        "maturity_dap": 104,
+        "peak_canopy_cover_fraction": 0.9492936291909957,
+        "max_root_depth_m": 0.5
+      }
+    },
+    "seconds": 0.2
+  },
+  "passed": true
+}
