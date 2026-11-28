@@ -115,3 +115,19 @@ describe('presenter mode in the tour card', () => {
     expect(screen.queryByTestId('tour-notes')).toBeNull()
   })
 })
+
+describe('speaking time (Day 19 rehearsal check)', () => {
+  // A calm presentation pace is about 130 words per minute. The plain-language notes of each step must fit the step's planned time at that pace;
+  // the technical notes are an alternative for a technical audience and, said in addition, may run at most 50 % over the step's time.
+  const WPM = 130
+  const words = (xs: string[] = []) => xs.join(' ').split(/\s+/).filter(Boolean).length
+  const secondsFor = (n: number) => (n / WPM) * 60
+  it.each([['demo5', DEMO5], ['demo10', DEMO10]] as const)('%s: notes fit the planned time', (_id, steps) => {
+    const rows = steps.map((s) => ({ id: s.id, planned: s.seconds!, everyone: Math.round(secondsFor(words(s.notes?.everyone))), withTechnical: Math.round(secondsFor(words(s.notes?.everyone) + words(s.notes?.technical))) }))
+    console.info(`${_id} speaking time at ${WPM} wpm (s):\n` + rows.map((r) => `  ${r.id.padEnd(18)} planned ${String(r.planned).padStart(3)}  everyone ${String(r.everyone).padStart(3)}  +technical ${String(r.withTechnical).padStart(3)}`).join('\n'))
+    for (const r of rows) {
+      expect(r.everyone, `${r.id}: plain-language notes take ${r.everyone} s, planned ${r.planned} s`).toBeLessThanOrEqual(r.planned)
+      expect(r.withTechnical, `${r.id}: with the technical notes ${r.withTechnical} s, planned ${r.planned} s`).toBeLessThanOrEqual(r.planned * 1.5)
+    }
+  })
+})

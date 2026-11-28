@@ -2,20 +2,27 @@
 .SYNOPSIS
   Runs every required check for Mekong RiceTwin (Day 2 / gate G1) and exits non-zero if ANY step fails.
 .DESCRIPTION
-  Steps (all are always attempted so one failure does not hide another):
-    1. Backend: pytest (everything; network is blocked by tests/conftest.py)
-    2. Backend: weather pipeline offline tests (cache, client, QA, frozen dataset)
-    3. Backend: ETo scientific tests (FAO-56 worked examples, unit and degenerate-input tests)
-    4. Backend: crop engine contract, validation, adapter and approved-site dataset correspondence
-    5. Backend: engine scientific tests (independent water-balance closure, ponded-water semantics, TileDrain,
-       PaddyRice vs PaddyRiceGDD, NORMAL/DROUGHT/EXCESS scenarios, bundled-reference cross-check)
-    6. Backend: pip check
-    7. Backend: python compileall
-    8. Backend: requirements.lock matches the installed environment
-    9. Frontend: TypeScript typecheck
-   10. Frontend: Vitest unit tests
-   11. Frontend: production build
-   12. Playwright E2E (chromium-swiftshader + chromium-gpu projects)
+  Steps (all are always attempted so one failure does not hide another). Header updated on Day 19 to list the 19 steps the script runs:
+    1. backend: pytest (all; network is blocked by tests/conftest.py)
+    2. backend: weather pipeline (offline: cache, client, QA, frozen data)
+    3. backend: ETo scientific tests (FAO-56 worked examples, unit and degenerate inputs)
+    4. backend: crop engine (contract, validation, adapter, site correspondence)
+    5. backend: engine scientific (water-balance closure, surface storage, tile drain, PaddyRice vs GDD, scenarios, reference)
+    6. backend: synthetic fixture, contract schemas and recorded API test data match their generators (--check)
+    7. backend: simulation API (contract, sources, provenance, errors, local-only safety)
+    8. backend: scenario laboratory
+    9. backend: decision lab
+   10. backend: calibration foundation
+   11. data: NIS source register vs preserved originals, processed reference data, observation template (--check; needs the NIS originals)
+   12. backend: robustness sweep evidence matches a fresh sweep (--check)
+   13. backend: pip check
+   14. backend: compileall
+   15. backend: requirements.lock matches the installed environment
+   16. frontend: TypeScript typecheck
+   17. frontend: Vitest
+   18. frontend: production build
+   19. e2e: Playwright (chromium-swiftshader + chromium-gpu projects)
+  The version, third-party-notices and secret checks (Day 19) are in CI and scripts/release_check.py, not in this gate.
   Not part of the default run (about 40 s): backend\scripts\mutation_check.py (TEST-4 mutation checks).
   Nothing is skipped silently: a missing prerequisite is reported as a FAILED step.
 .EXAMPLE

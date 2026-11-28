@@ -142,16 +142,17 @@ export const DEMO10: TourStep[] = [
   { ...FUTURE, section: 10, seconds: 20, notes: N.future },
 ]
 
+// Day 19: timings rebalanced by the speaking-time check (130 words per minute): the introduction and the 3D step needed more time than planned.
 export const DEMO5: TourStep[] = [
-  present('welcome', 1, 30, N.welcome),
-  present('ov-provenance', 2, 20, N.provenance),
-  present('farm-intro', 3, 20, N.farmIntro),
-  present('farm-scene', 3, 30, { everyone: [...N.scene.everyone, ...N.timeline.everyone, ...N.crop.everyone] }),
+  present('welcome', 1, 42, N.welcome),
+  present('ov-provenance', 2, 15, N.provenance),
+  present('farm-intro', 3, 16, N.farmIntro),
+  present('farm-scene', 3, 35, { everyone: [...N.scene.everyone, ...N.timeline.everyone, ...N.crop.everyone] }),
   present('farm-water', 5, 30, N.water),
-  present('lab-run', 6, 25, N.scenarios),
-  present('lab-kpis', 7, 35, N.kpis),
-  present('decision-run', 8, 35, { everyone: [...N.decisionSetup.everyone, ...N.decisionRun.everyone] }, { action: CHALLENGE_A_AND_RUN }),
-  present('decision-summary', 9, 40, N.summary),
+  present('lab-run', 6, 20, N.scenarios),
+  present('lab-kpis', 7, 30, N.kpis),
+  present('decision-run', 8, 30, { everyone: [...N.decisionSetup.everyone, ...N.decisionRun.everyone] }, { action: CHALLENGE_A_AND_RUN }),
+  present('decision-summary', 9, 38, N.summary),
   present('decision-limits', 10, 35, { everyone: [...N.limits.everyone, ...N.future.everyone] }),
 ]
 
