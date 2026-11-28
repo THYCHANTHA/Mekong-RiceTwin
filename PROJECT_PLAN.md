@@ -19,7 +19,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 11 | Multi-year and planting-date robustness (SCI-9, SCI-10; no gate of its own) | ✅ backend sweep, tests (16) and report done (`docs/robustness/`, DEVELOPMENT_LOG Day 11). Not a validation; full browser gate not re-run (Day 10 software-renderer issue open) |
 | 12 | Daily crop and paddy-water twin on the farm page (product sprint) | ✅ panels, charts, stage strip, water balance, stress indicator; 17 unit/component tests + e2e `twin.spec.ts`; evidence `docs/evidence/day12/`. Software-renderer browser project not run |
 | 13 | Scenario intelligence and agricultural overview (product sprint) | ✅ Scenario Lab settings (planting date, crop, scenarios), run comparison, daily twin in the lab, `/?view=overview`; Vitest drive-letter root cause fixed; evidence `docs/evidence/day13/`. Software-renderer browser project not run |
-| 14-21 | product sprint: 3D farm realism, Decision Lab explanations, UX polish and tablet layout, accessibility, code-splitting, demo workflow, fresh-clone release gate | 🟡 not started |
+| 14 | 3D farm realism pass (product sprint) | ✅ richer rice hills, soil colour and cracks from the simulated soil water, water-stress leaf tint, ripples, hardware-only shadows; Playwright GPU 36/36, SwiftShader realism+farm 11/11; evidence `docs/evidence/day14/` |
+| 15-21 | product sprint: Decision Lab explanations, UX polish and tablet layout, accessibility, code-splitting, demo workflow, fresh-clone release gate | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |

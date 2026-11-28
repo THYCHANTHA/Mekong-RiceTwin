@@ -24,7 +24,11 @@ If the server fails, the page shows the error and **no data**: synthetic data ar
 
 | You see | It comes from | Notes |
 |---|---|---|
-| Water surface in the plots | `ponded_water_mm` of the selected day | drawn **3x higher** than real (documented exaggeration) so that a few mm are visible; hidden when there is no ponding |
+| Water surface in the plots | `ponded_water_mm` of the selected day | drawn **3x higher** than real (documented exaggeration) so that a few mm are visible; hidden when there is no ponding; the ripples are decorative |
+| Soil colour of the plots | simulated soil water (`soil_water_mm`) relative to the season's driest and wettest days | dark wet mud while flooded or wet, lighter dry clay as the field drains (Day 14) |
+| Cracks in the soil | the same, only when no water stands on the field | appear and strengthen as the soil approaches the season's driest state; the crack pattern is decorative |
+| Leaf colour turning yellow-grey | water stress: transpiration below its potential (1 - Tr / Tr,potential) | usually none while water stands on the field |
+| Shadows | none (lighting) | on computers with a hardware GPU only |
 | Rice plant size and form | canopy cover and the growth stage derived from the phenology milestones | 4 stylised stages; plants are not botanically modelled |
 | Inflow marker at the canal | irrigation on that day | Decision Lab runs only (the scientific baseline is rainfed) |
 | Drainage streams at the south bund | overtopping runoff on that day | |

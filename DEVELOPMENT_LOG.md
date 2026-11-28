@@ -560,3 +560,22 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   equal independent API calls); screenshots of the working interface. Not run: full gate, software-renderer project, backend tests (no backend change).
 * **Open:** G9 NOT PASSED (mechanism B); kept runs are not persisted across reloads; the overview has no economics editor; crop parameters are not adjustable
   (default, uncalibrated; only the two engine crop files are offered).
+
+
+---
+
+## Day 14 - 2026-11-28 - 3D farm realism pass (product sprint)
+
+* **Inspection:** instanced rice hills (one draw call per plot), four procedural hill shapes by derived stage, plant scale from canopy cover, flat brown soil,
+  flat water plane, no shadows; only water height, stage, size and a few indicators reached the scene; soil and leaves ignored the simulated water state.
+  Plots were already keyboard-selectable (P1-P6 buttons).
+* **Built** (commit `695080c`): richer hills (gradients, twisted blades, culms, panicles with grains; <= 148 triangles per hill, inside the Day 6 budget), soil
+  beds whose colour follows simulated soil water and dry-season cracks without standing water, water-stress leaf tint (1 - Tr/Tr,potential), decorative
+  ripples, low-sun shadows on hardware renderers only, test-hook probes. Mappings: `docs/visualization/visualization_mapping.md` (Day 14 section).
+* **Verified:** realismMapping 8 tests (real run: the season's driest day = wetness 0 and full cracks; ponded days = wet, no cracks; tiny soil-water range = wet);
+  e2e `realism.spec` (material values equal the mapping of independent API data on three days; shadows on GPU, off on SwiftShader); Vitest 391/391; Playwright
+  GPU all specs 36/36; SwiftShader realism + farm 11/11; typecheck; build.
+* **Performance** (`e2e/farm.spec` PERFORMANCE, Intel Iris Xe): 143.7 / 144.1 fps before and after (display-capped, so remaining headroom is not measured);
+  draw calls 89 -> 103; triangles 114,443 -> 350,162. SwiftShader 5.97 / 7.7 -> 5.35 / 6.97 fps (about -10 %). Files in `docs/evidence/day14/`.
+* **Limits:** plant shapes stay a drawing convention (not cultivar morphology); cracks and ripples are decorative patterns; the soil mapping is relative to each
+  season's own range (not an absolute moisture scale); shadows absent on software renderers. G9 still NOT PASSED.

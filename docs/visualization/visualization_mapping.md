@@ -49,3 +49,18 @@ Invented shapes, deterministic, no assets.
 
 ## What is verified automatically
 `viz/sceneState.test.ts` (40 mm → exactly 40 mm scientific / `0.04×3` m scene, inverse round-trip, bund ratio, no flooding above the bund, zero ponding, canopy monotone, stage order and boundaries, null milestones, index errors), and `e2e/farm.spec.ts` which reads the **real water mesh y-position** and the **real instanced-plant geometry** from the running scene and compares them with the fixture values.
+
+
+## Day 14 realism pass: additional display mappings (`viz/sceneState.ts`, `viz/units.ts` VISUAL)
+
+| Scene element | Contract fields | Mapping (display only) |
+|---|---|---|
+| Soil colour of the plot beds | `daily.water.soil_water_mm`, `ponded_water_mm` | `soilWetness` = (soil water - season minimum) / (season maximum - season minimum); 1 while water stands on the field (> 1e-6 mm); 1 throughout when the season's range is below `SOIL_RANGE_MIN_MM` = 10 mm. Colour runs linearly from dry clay `#a58a63` (0) to wet mud `#3e2d1c` (1); roughness 0.95 (dry) to 0.60 (wet). |
+| Dry-soil cracks | same | `soilCracks` = 0 with standing water, otherwise (`CRACK_WETNESS` 0.5 - wetness) / 0.5, clamped to 0..1; crack overlay opacity = 0.9 x soilCracks, hidden below 0.01. The crack pattern itself is decorative (procedural Voronoi edges). |
+| Leaf colour shift | `transpiration_mm`, `transpiration_potential_mm` | `waterStress` = 1 - Tr / Tr,potential (0 when the potential is zero); plant colour multiplier = biomass darkening d = 1 - 0.18 x biomass share, times (1, 1 - 0.12 s, 1 - 0.55 s): stressed leaves look yellow-grey. |
+| Rice hill shapes | derived visual stage, canopy cover (unchanged) | richer procedural hills: leaf colour gradient base to tip, culms and panicles with grain clusters from heading; <= 150 triangles per hill. Natural variation between hills (brightness, green) is decorative. |
+| Water ripples | none | decorative drifting normal map; the plane height is still `ponded_water_mm` x 3 / 1000. |
+| Shadows | none | low-sun shadow maps on hardware renderers only; software renderers (SwiftShader, llvmpipe) keep them off. |
+
+Verified by `viz/realismMapping.test.ts` (real engine run and controlled variants) and `e2e/realism.spec.ts` (the REAL material values equal the mapping of
+independent API data on a ponded day, the season's driest day and a ripening day).
