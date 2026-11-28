@@ -127,6 +127,15 @@ yield, within a water budget. It is labelled **SIMULATED EXPERIMENT - NOT AGRICU
 6. **Run candidate evaluation.** Every candidate is a full engine run; repeated identical requests come from the cache.
 
 Reading the results:
+- **Decision summary (Day 15)** comes first:
+  - what was chosen, or a plain statement that nothing met both constraints (nothing is relaxed);
+  - the trade-offs: water saved compared with full irrigation (mm, % and m³/ha), the share of the reference yield kept, the yield gain over a **rainfed crop
+    under the same weather**, the extra grain per m³ of irrigation water, and the difference in illustrative profit;
+  - the engine-applied irrigation calendar, with the crop's day after planting and its derived stage on each irrigation day;
+  - the server's reasoning ("Why this result").
+  The NORMAL reference is a different weather scenario, so it is never used for these differences.
+- **Daily twin** (below the 3D farm): the crop-development and paddy-water panels of the strategy shown in the farm. Irrigation days appear in the water
+  balance.
 - **Optimization results:** each candidate with its irrigation, yield, retention, feasibility and Pareto status.
   - `NO_FEASIBLE_STRATEGY` means no candidate met the target within the budget. Nothing is relaxed silently.
   - The selected strategy is the best **within the evaluated, bounded set**, not a global optimum.

@@ -21,6 +21,7 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 | Interactive Scenario Lab settings (planting date 2019-01-01 to 2023-06-15, PaddyRice / PaddyRiceGDD, weather scenarios), comparison of up to 4 kept runs aligned by crop age, the daily twin of the active scenario | `/?view=lab` | rainfed only; model responses, not field results |
 | Agricultural overview: crop, weather, water, production and illustrative economics of one season, every figure with its source | `/?view=overview` | PROVISIONAL model output; economics are placeholders |
 | Decision Lab: rainfed, soil-moisture-threshold and fixed-schedule irrigation evaluated by the real engine; water budget, yield-retention target, Pareto frontier, 5 exports | `/?view=decision` | best candidate within a bounded grid, not agricultural advice |
+| Decision summary (water saved, yield kept, gain over rainfed under the same weather, grain per m³ of irrigation, illustrative profit, irrigation calendar, reasoning) and the daily twin of the strategy shown | `/?view=decision` | model differences, not field-validated savings |
 | Cambodian reference statistics (NIS CAS 2023/2024, Census of Agriculture 2023) with comparability screening; field-observation template; calibration and validation-split framework; parameter sensitivity | backend `calibration/`, `docs/calibration/` | framework only: no field data exist |
 | Multi-year (2019-2023) and planting-date robustness sweep | backend `robustness/`, `docs/robustness/` | model behaviour, not validation |
 

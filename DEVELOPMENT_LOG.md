@@ -579,3 +579,22 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   draw calls 89 -> 103; triangles 114,443 -> 350,162. SwiftShader 5.97 / 7.7 -> 5.35 / 6.97 fps (about -10 %). Files in `docs/evidence/day14/`.
 * **Limits:** plant shapes stay a drawing convention (not cultivar morphology); cracks and ripples are decorative patterns; the soil mapping is relative to each
   season's own range (not an absolute moisture scale); shadows absent on software renderers. G9 still NOT PASSED.
+
+
+---
+
+## Day 15 - 2026-11-28 - Decision Lab summary and tablet layouts (product sprint)
+
+* **Inspection:** the optimization report already carries the server's explanation, the full-irrigation baseline, the NORMAL reference (a different weather
+  scenario) and, in every search, a rainfed candidate under the SAME weather; the explanation was shown only inside the candidate section.
+* **Built** (commit `908e8a1`): `decision/DecisionSummary.tsx` + `decisionTradeoffs.ts` (water saved vs full irrigation in mm, % and m3/ha; yield kept;
+  gain over the same-weather rainfed candidate; extra grain per m3 of irrigation; illustrative profit differences; irrigation calendar with derived stage;
+  the server explanation moved here); the daily twin of the strategy shown in the farm; tablet CSS (below 820 px the farm layouts grow with their content,
+  compact overlays). Recorded Challenge A example: 98 mm (49 %) saved for 98.3 % of the reference yield; +3.79 t/ha over rainfed for 100 mm = 3.79 kg/m3.
+* **Defect found by looking at tablet screenshots:** in portrait the stacked side panel (date, selected day, plots, provenance) was clipped inside a
+  fixed-height row. Fixed. The first version of the new clipping check did not detect it (verified by running it against the old CSS); it was rewritten to
+  detect any nested clipping container and now fails without the fix (`aside.side hides 808 px`) and passes with it.
+* **Verified:** day15.test 5 tests; Vitest 396/396; e2e `tablet.spec` (2 viewports x 4 views, real engine); Playwright GPU all specs 38/38; typecheck; build.
+  Not run: full gate, software-renderer project, backend tests (no backend change).
+* **Limits:** tablet tested in desktop Chromium with tablet viewports (no touch device, no Safari/iPadOS); trade-offs are model differences under one
+  weather scenario; G9 still NOT PASSED.
