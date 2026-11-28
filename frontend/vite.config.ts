@@ -23,5 +23,8 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test-setup.ts'],
+    // Day 19: the timeout only guards against hangs, it asserts nothing. The slowest component test takes 1.97 s on an idle machine; under CPU load (a CI
+    // replay running next to a browser test run) it took more than the 5 s default and failed. CI runners can be slower than the development machine.
+    testTimeout: 15_000,
   },
 })
