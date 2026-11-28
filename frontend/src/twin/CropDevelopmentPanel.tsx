@@ -58,7 +58,7 @@ export function CropDevelopmentPanel() {
 
       <div className="twin-charts">
         <DailyChart
-          testId="chart-canopy"
+          testId="twin-chart-canopy"
           title="Canopy cover"
           unit="%"
           description="simulated canopy cover and the canopy the crop would have without water stress, by day"
@@ -73,7 +73,7 @@ export function CropDevelopmentPanel() {
           digits={0}
         />
         <DailyChart
-          testId="chart-biomass"
+          testId="twin-chart-biomass"
           title="Above-ground biomass"
           unit="g/m²"
           description="simulated dry biomass and the no-stress biomass, by day"
@@ -88,7 +88,7 @@ export function CropDevelopmentPanel() {
           digits={0}
         />
         <DailyChart
-          testId="chart-yield"
+          testId="twin-chart-yield"
           title="Grain formation"
           unit="t/ha"
           description="dry grain accumulated by the engine from the start of yield formation, by day"

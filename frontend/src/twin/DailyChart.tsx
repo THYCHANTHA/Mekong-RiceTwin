@@ -26,6 +26,8 @@ interface Props {
   stageBands?: readonly StageBand[]
   zero?: boolean
   digits?: number
+  /** Day 13: label for position i instead of a calendar date (e.g. 'DAP 30' when runs with different planting dates are aligned). */
+  xLabel?: (i: number) => string
 }
 
 const W = 640
@@ -33,6 +35,17 @@ const H = 220
 const M = { l: 48, r: 26, t: 12, b: 28 }
 const PW = W - M.l - M.r
 const PH = H - M.t - M.b
+/** About `count` evenly spaced indices including the first and the last. */
+function evenTicks(n: number, count: number): number[] {
+  if (n <= 0) return []
+  const out: number[] = []
+  for (let k = 0; k < Math.min(count, n); k++) {
+    const i = Math.round((k * (n - 1)) / Math.max(1, Math.min(count, n) - 1))
+    if (out[out.length - 1] !== i) out.push(i)
+  }
+  return out
+}
+
 const STAGE_FILL: Record<string, string> = { seedling: 'var(--seedling)', tillering: 'var(--tillering)', reproductive: 'var(--reproductive)', ripening: 'var(--ripening)' }
 
 /**
@@ -40,7 +53,7 @@ const STAGE_FILL: Record<string, string> = { seedling: 'var(--seedling)', tiller
  * background (labelled in the legend as a display convention). Hover shows the day's values; a click selects that day for the whole page (3D farm, timeline,
  * panels). A missing value is a gap, never zero.
  */
-export function DailyChart({ testId, title, unit, description, dates, series, selectedIndex, onSelectIndex, stageBands, zero = true, digits = 1 }: Props) {
+export function DailyChart({ testId, title, unit, description, dates, series, selectedIndex, onSelectIndex, stageBands, zero = true, digits = 1, xLabel }: Props) {
   const [hover, setHover] = useState<number | null>(null)
   const n = dates.length
   const geo = useMemo(() => {
@@ -52,8 +65,10 @@ export function DailyChart({ testId, title, unit, description, dates, series, se
     const bars = series.filter((s) => s.kind === 'bar')
     const lines = series.filter((s) => s.kind !== 'bar').map((s) => ({ s, d: linePath(s.values, (i) => x.map(i), (v) => y.map(v)) }))
     const half = n > 1 ? PW / (n - 1) / 2 : PW / 2 // stage bands span half a day on each side, so adjacent bands meet without a gap
-    return { dom, ticks, x, y, barW, bars, lines, half, xt: dateTicks(dates, 6), y0: y.map(Math.max(domain[0], 0)) }
-  }, [series, dates, zero, n])
+    const xt = xLabel ? evenTicks(n, 6).map((i) => ({ index: i, label: xLabel(i) })) : dateTicks(dates, 6)
+    return { dom, ticks, x, y, barW, bars, lines, half, xt, y0: y.map(Math.max(domain[0], 0)) }
+  }, [series, dates, zero, n, xLabel])
+  const at = (i: number) => (xLabel ? xLabel(i) : dates[i])
 
   const shown = hover ?? (selectedIndex >= 0 && selectedIndex < n ? selectedIndex : null)
   const indexAt = (e: { clientX: number; currentTarget: SVGRectElement }): number | null => {
@@ -127,7 +142,7 @@ export function DailyChart({ testId, title, unit, description, dates, series, se
           </svg>
           {hover !== null && (
             <div className="tooltip" role="tooltip" style={{ left: `${((M.l + geo.x.map(hover)) / W) * 100}%` }} data-testid={`${testId}-tooltip`}>
-              <strong>{dates[hover]}</strong>
+              <strong>{at(hover)}</strong>
               {series.map((s) => (
                 <div key={s.id}>
                   {s.label}: {fmt(s.values[hover])}
@@ -149,7 +164,7 @@ export function DailyChart({ testId, title, unit, description, dates, series, se
         {stageBands && stageBands.length > 0 && <li className="legend-note">Shaded: derived visual stage ({stageBands.map((b) => STAGE_LABEL[b.stage]).join(' → ')}), a display convention</li>}
       </ul>
       <p className="readout" data-testid={`${testId}-readout`} data-index={shown ?? ''}>
-        {shown === null ? 'Select a day.' : `${dates[shown]}: ${series.map((s) => `${s.label} ${fmt(s.values[shown])}`).join(' · ')}`}
+        {shown === null ? 'Select a day.' : `${at(shown)}: ${series.map((s) => `${s.label} ${fmt(s.values[shown])}`).join(' · ')}`}
       </p>
     </figure>
   )

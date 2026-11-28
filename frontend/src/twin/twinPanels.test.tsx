@@ -48,11 +48,11 @@ describe('crop development panel (real engine result)', () => {
 
   it('a click on a chart selects that day for the whole page', () => {
     render(<Panels />)
-    const plot = screen.getByTestId('chart-biomass-plot')
+    const plot = screen.getByTestId('twin-chart-biomass-plot')
     plot.getBoundingClientRect = () => ({ left: 0, width: 580, top: 0, height: 100, right: 580, bottom: 100, x: 0, y: 0, toJSON: () => ({}) })
     fireEvent.click(plot, { clientX: 580, clientY: 10 })
     expect(iso()).toBe(real.daily.dates[real.daily.dates.length - 1])
-    expect(screen.getByTestId('chart-canopy-marker').getAttribute('data-index')).toBe(String(real.daily.dates.length - 1))
+    expect(screen.getByTestId('twin-chart-canopy-marker').getAttribute('data-index')).toBe(String(real.daily.dates.length - 1))
   })
 })
 
