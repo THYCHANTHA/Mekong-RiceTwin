@@ -59,7 +59,8 @@ version and limitations. Details: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/visu
 
 ## Quick start: one command (Windows PowerShell)
 
-From the repository root, on a machine with Python 3.12 and Node.js 24.11+:
+From the repository root, on a machine with Python 3.12 and Node.js 24.11+. New computer? Run `powershell -NoProfile -ExecutionPolicy Bypass -File
+scripts\check-setup.ps1 -Online` first (it checks every prerequisite and prints the fix); step by step: [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start-demo.ps1 -Install
@@ -73,8 +74,10 @@ everything with:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop-demo.ps1
 ```
 
-Options: `-Production` (build and serve the production bundle), `-ApiPort` / `-WebPort` (defaults 8000 / 5173), `-NoBrowser`, `-NoTour`, `-Wait` (stay
-in the window; Ctrl+C stops both). Logs go to `.demo\` (git-ignored). If a port is busy or a demo is already running, it says so and starts nothing; if a
+Options: `-Production` (build and serve the production bundle), `-ApiPort` / `-WebPort` (defaults 8000 / 5173), `-NoBrowser`, `-NoTour`, `-Present 5` /
+`-Present 10` (presenter mode with speaker notes and a timer; scripts in [docs/evidence/day18/PRESENTER_SCRIPT.md](docs/evidence/day18/PRESENTER_SCRIPT.md)),
+`-Wait` (stay in the window; Ctrl+C stops both). Each start creates a fresh random access token that only the web app's proxy sends, so other programs
+cannot start engine runs (Day 18). Logs go to `.demo\` (git-ignored). If a port is busy or a demo is already running, it says so and starts nothing; if a
 service fails to start, it stops what it started and prints the end of the log. Details: [docs/evidence/day17/STARTUP.md](docs/evidence/day17/STARTUP.md).
 Deployment is **not** set up; what it would need is reviewed in [docs/deployment/DEPLOYMENT_READINESS.md](docs/deployment/DEPLOYMENT_READINESS.md).
 
@@ -131,14 +134,23 @@ The gate runs 19 steps and never stops early:
 - Playwright on SwiftShader (software) and on the hardware GPU
 
 It exits non-zero if any step fails. Latest recorded counts: backend 741 passed (1 deselected: the live NASA POWER test); Vitest 383 (2026-11-28). The earlier intermittent Vitest setup failure was caused by a
-lower-case Windows drive letter in the working directory and is fixed: `npm test` starts Vitest from an upper-case path (`docs/evidence/day13/`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers); Day 13 added `e2e/day13.spec.ts` (2 more tests, 70 in total). Day 16 added `a11y` and `bundle` specs; Day 17 added `e2e/tour.spec.ts` (the guided tour, walked with the keyboard against the real engine). Vitest: 452 (Day 17).
+lower-case Windows drive letter in the working directory and is fixed: `npm test` starts Vitest from an upper-case path (`docs/evidence/day13/`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers); Day 13 added `e2e/day13.spec.ts` (2 more tests, 70 in total). Day 16 added `a11y` and `bundle` specs; Day 17 added `e2e/tour.spec.ts` (the guided tour, walked with the keyboard against the real engine). Vitest: 452 (Day 17). Day 18: backend 766, Vitest 471, and `e2e/axe.spec.ts` (accessibility audit) and `e2e/presenter.spec.ts` (presenter mode).
 
 The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
 not part of the default run.
 
-**Accessibility and loading (Day 16):** a skip link, keyboard-operable charts and timeline, a text description of the 3D view, reduced-motion support,
-and a WCAG contrast test for both themes. Views load on demand; the overview downloads 365 kB of JavaScript and no three.js. An automated axe audit is
-not included yet: it needs a new test dependency (`@axe-core/playwright`), which awaits the owner's approval.
+**Accessibility and loading (Day 16, 18):** a skip link, keyboard-operable charts and timeline, a text description of the 3D view, reduced-motion support,
+and a WCAG contrast test for both themes. Views load on demand; the overview downloads 365 kB of JavaScript and no three.js. Day 18 adds an automated
+axe-core audit (`frontend/e2e/axe.spec.ts`, dev-only dependency `@axe-core/playwright`): the four views and the tour, light and dark theme, with real
+results loaded; it fails on any serious or critical WCAG 2.2 A/AA violation (0 after the Day 18 fixes).
+
+**Continuous integration (Day 18):** `.github/workflows/ci.yml` runs backend tests, generator checks, the lock and secret checks, `npm audit`, typecheck,
+Vitest and the production build on Windows, with a manual, non-blocking browser job. It has not run on GitHub yet (nothing is pushed); its blocking
+jobs were replayed locally from the workflow file (`scripts/ci_local.py`). What it skips and why: [docs/ci/CI.md](docs/ci/CI.md).
+
+**Engine access (Day 18):** crop-model runs are accepted only from this computer through the web app: a request forwarded by a proxy, sent to a
+non-local host name, sent by another website or missing the per-run token is refused, and `RICETWIN_DEPLOYMENT_MODE=server` switches engine runs off.
+Public deployment stays disabled ([docs/deployment/DEPLOYMENT_READINESS.md](docs/deployment/DEPLOYMENT_READINESS.md)).
 
 **Known issue (open):** on the software renderer, the first farm test after the Decision Lab performance test sometimes fails, because Chromium's GPU process stalls.
 The hardware renderer is not affected. Diagnosis: [docs/evidence/day10/swiftshader_stall_diagnosis.md](docs/evidence/day10/swiftshader_stall_diagnosis.md).

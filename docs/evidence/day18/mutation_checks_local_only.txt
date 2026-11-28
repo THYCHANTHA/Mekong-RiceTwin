@@ -1,0 +1,10 @@
+BASELINE (no mutation): exit=0  753 passed, 1 deselected, 1 warning in 48.52s
+[CAUGHT (tests failed)] api: local-only guard removed (Day 18: the access decision is ignored)
+      -> 1 failed, 510 passed, 1 deselected, 1 warning in 14.20s
+[CAUGHT (tests failed)] lab api: comparison endpoint no longer local-only
+      -> 1 failed, 526 passed, 1 deselected, 1 warning in 14.68s
+[CAUGHT (tests failed)] decision api: optimize no longer local-only
+      -> 1 failed, 526 passed, 1 deselected, 1 warning in 14.51s
+AFTER RESTORE: exit=0  753 passed, 1 deselected, 1 warning in 48.77s
+SUMMARY: 3/3 mutations caught; survivors/skipped: 0 (only names containing 'local-only')
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (38 files)

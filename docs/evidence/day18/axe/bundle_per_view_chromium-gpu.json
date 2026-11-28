@@ -1,0 +1,122 @@
+{
+  "measuredAtUtc": "2026-11-28T08:52:17.887Z",
+  "note": "Uncompressed bytes of the JavaScript files each view downloads on a fresh context (production build, vite preview).",
+  "views": {
+    "overview": {
+      "files": [
+        {
+          "file": "index-ClIIoTa1.js",
+          "bytes": 226789
+        },
+        {
+          "file": "dailyTwin-zHk6QjAI.js",
+          "bytes": 77199
+        },
+        {
+          "file": "comparisons-CGjz6JLn.js",
+          "bytes": 42846
+        },
+        {
+          "file": "OverviewDashboard-CstIm3uJ.js",
+          "bytes": 13057
+        },
+        {
+          "file": "runMetrics-BqeKAHfH.js",
+          "bytes": 7226
+        }
+      ],
+      "totalBytes": 367117,
+      "largestBytes": 226789
+    },
+    "farm": {
+      "files": [
+        {
+          "file": "OrbitControls-BvuxXceJ.js",
+          "bytes": 934001
+        },
+        {
+          "file": "index-ClIIoTa1.js",
+          "bytes": 226789
+        },
+        {
+          "file": "dailyTwin-zHk6QjAI.js",
+          "bytes": 77199
+        },
+        {
+          "file": "FarmCanvas-CcEDqfe7.js",
+          "bytes": 38696
+        },
+        {
+          "file": "FarmView-vg39TUpL.js",
+          "bytes": 28044
+        },
+        {
+          "file": "SimulationWorkspace-CyR23rFj.js",
+          "bytes": 6584
+        },
+        {
+          "file": "motion-BZYGDP2W.js",
+          "bytes": 176
+        }
+      ],
+      "totalBytes": 1311489,
+      "largestBytes": 934001
+    },
+    "scenario-lab": {
+      "files": [
+        {
+          "file": "index-ClIIoTa1.js",
+          "bytes": 226789
+        },
+        {
+          "file": "dailyTwin-zHk6QjAI.js",
+          "bytes": 77199
+        },
+        {
+          "file": "comparisons-CGjz6JLn.js",
+          "bytes": 42846
+        },
+        {
+          "file": "ScenarioLab-HwaESdmU.js",
+          "bytes": 36059
+        },
+        {
+          "file": "FarmView-vg39TUpL.js",
+          "bytes": 28044
+        },
+        {
+          "file": "runMetrics-BqeKAHfH.js",
+          "bytes": 7226
+        }
+      ],
+      "totalBytes": 418163,
+      "largestBytes": 226789
+    },
+    "decision-lab": {
+      "files": [
+        {
+          "file": "index-ClIIoTa1.js",
+          "bytes": 226789
+        },
+        {
+          "file": "DecisionLab-BSuN4_z9.js",
+          "bytes": 152793
+        },
+        {
+          "file": "dailyTwin-zHk6QjAI.js",
+          "bytes": 77199
+        },
+        {
+          "file": "comparisons-CGjz6JLn.js",
+          "bytes": 42846
+        },
+        {
+          "file": "FarmView-vg39TUpL.js",
+          "bytes": 28044
+        }
+      ],
+      "totalBytes": 527671,
+      "largestBytes": 226789
+    }
+  }
+}

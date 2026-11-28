@@ -15,10 +15,10 @@ run on a second machine. Every line below was checked on this date with the stat
 | Frontend typecheck / Vitest / build | pass / 351 passed / pass | gate attempts 6 and 7 |
 | Browser tests (Playwright) | 64/64 in attempt 6; 63/64 in attempt 7 (SwiftShader only) | `docs/evidence/day10/` |
 | Mutation checks | 105/105 (2026-11-09) + 6/6 scoped for the robustness sweep; full 111 not re-run | `docs/evidence/day10/mutation_checks.txt`, `day11/mutation_checks_robustness_subset.txt` |
-| Fresh-clone install and test (original release gate) | **done on this machine** (Day 17): clean clone, packages downloaded from the lock files with empty caches, one-command start, engine simulation identical to the committed recorded result, all views, backend 741 passed (`docs/evidence/day17/FRESH_CLONE.md`) | still to do: a second, clean machine (Python, Node.js and Playwright browsers were shared); Linux/macOS never tested (the scripts and Playwright config assume Windows) |
+| Fresh-clone install and test (original release gate) | **done on this machine** (Day 17): clean clone, packages downloaded from the lock files with empty caches, one-command start, engine simulation identical to the committed recorded result, all views, backend 741 passed (`docs/evidence/day17/FRESH_CLONE.md`) | Day 18: `scripts/check-setup.ps1` and `docs/SETUP_WINDOWS.md` prepare it. Still to do: a second, clean machine (**none was available**) (Python, Node.js and Playwright browsers were shared); Linux/macOS never tested (the scripts and Playwright config assume Windows) |
 | One-command demo | Day 17: `scripts\start-demo.ps1` / `stop-demo.ps1` (Windows PowerShell 5.1 and 7), guided tour | browser opening and `-Wait` mode not run in automation |
-| Continuous integration | **none** | add CI (it also needs a decision about the SwiftShader project and the NIS originals, which CI cannot download without terms) |
-| Accessibility | Day 16: WCAG contrast test (both themes), skip link, `<h1>`, focus outlines, keyboard-operable charts and timeline, 3D text description, reduced motion; e2e `a11y.spec` | still no automated axe audit: adding `@axe-core/playwright` is a new dependency, owner decision; no screen-reader session with a real reader (NVDA / VoiceOver) was performed |
+| Continuous integration | **workflow ready, not yet run on GitHub** (Day 18): `.github/workflows/ci.yml`, backend + frontend blocking on Windows, browser checks manual and non-blocking; local replay of both blocking jobs from the workflow file in the temporary clone at `dddcdfd` (no local changes; Day 17 venv reused, node_modules reinstalled by npm ci): **PASSED** (18/18 steps) | first run needs a push (owner decision); skipped checks and reasons in `docs/ci/CI.md` |
+| Accessibility | Day 16 contrast test, skip link, `<h1>`, focus outlines, keyboard charts and timeline, 3D text description, reduced motion; **Day 18 automated axe-core audit**: 4 views + tour, light and dark, WCAG 2.2 A/AA, **0 violations** after fixing 5 findings (`docs/evidence/day18/axe/`) | colour contrast of SVG chart text is axe "incomplete" (manual review open); no session with a real screen reader |
 | Tablet viewport | Day 15: 1024x768 and 768x1024 in desktop Chromium (e2e `tablet.spec`) | no real touch device or Safari / iPadOS |
 
 ## 2. Dependencies and build
@@ -38,7 +38,7 @@ run on a second machine. Every line below was checked on this date with the stat
 | Credentials in tracked files | none found (patterns: api/secret keys, passwords, private keys, AWS/GitHub/Slack tokens) | `git grep` over all tracked files except evidence logs and lock files |
 | `.env`, keys, credentials | git-ignored | `.gitignore` |
 | Restricted NIS originals | git-ignored, not tracked | `git check-ignore`, `git ls-files` |
-| Scientific API exposure | loopback clients only, and can be disabled (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`); the dev commands bind 127.0.0.1; no CORS configuration, no authentication. Behind a reverse proxy on the same machine every visitor would appear as loopback, so the guard is **not** access control | `api/simulations.py`, `docs/deployment/DEPLOYMENT_READINESS.md` section 6; **do not deploy publicly as is** |
+| Scientific API exposure | **Day 18 fix**: engine runs only for local, unforwarded requests with a local Host and Origin and, under `start-demo.ps1` / Playwright, a per-run token; `RICETWIN_DEPLOYMENT_MODE=server` switches them off; security headers; JSON errors without internals; no CORS (tested); 8/8 access mutations caught | `docs/evidence/day18/SECURITY_REVIEW.md`; still no user authentication: **do not deploy publicly** |
 | Personal paths in committed evidence | gate logs contain the local Windows user path (`C:\Users\<user>\...`), as in 15 earlier evidence files | owner decision before making the repository public |
 | Named contact addresses | FAO's public contact addresses (from FAO's own notice) appear in planning documents | review before publishing |
 
@@ -68,4 +68,4 @@ run on a second machine. Every line below was checked on this date with the stat
 2. Store FAO's written reply in `docs/validation/permission/` (unblocks G4), or accept G4 as permanently out of scope.
 3. Choose a project licence, and ask the AquaCrop-OSPy maintainers about theirs.
 4. Decide whether to create `main`, push and tag (not done; no branch, tag or push was created during this audit).
-5. Approve new dev dependencies (axe accessibility testing) and CI.
+5. Done on Day 18: axe approved and added (dev-only). Still open: allow the first CI run on GitHub (it needs a push).

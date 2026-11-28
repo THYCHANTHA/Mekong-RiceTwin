@@ -1,0 +1,121 @@
+﻿{
+    "checkedAt":  "2026-11-28T15:46:08",
+    "computer":  "redacted",
+    "ready":  true,
+    "checks":  [
+                   {
+                       "check":  "Windows",
+                       "status":  "PASS",
+                       "detail":  "Windows 10.0.26300.0 (build 26300)",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "PowerShell",
+                       "status":  "PASS",
+                       "detail":  "PowerShell 5.1.26100.10068 (Desktop)",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Git",
+                       "status":  "PASS",
+                       "detail":  "git version 2.52.0.windows.1",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Repository",
+                       "status":  "PASS",
+                       "detail":  "D:\\Mekong-RiceTwin (branch wip/day10-g9-calibration-foundation)",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Python 3.12",
+                       "status":  "PASS",
+                       "detail":  "Python 3.12.5 64-bit via \u0027py -3.12\u0027",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Node.js",
+                       "status":  "PASS",
+                       "detail":  "Node.js v24.11.1, npm 11.6.2",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Free disk space",
+                       "status":  "PASS",
+                       "detail":  "10.2 GB free on D:",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Repository path length",
+                       "status":  "PASS",
+                       "detail":  "18 characters",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Windows long paths",
+                       "status":  "PASS",
+                       "detail":  "LongPathsEnabled = 1",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Smart App Control",
+                       "status":  "WARN",
+                       "detail":  "ON (enforcing)",
+                       "fix":  "it can block unsigned native packages (on the development machine: pandas 3.x, two fontTools extensions, a freshly downloaded Chromium). If start-demo reports an import error, see README \u003e Installation"
+                   },
+                   {
+                       "check":  "Port 8000",
+                       "status":  "PASS",
+                       "detail":  "free",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Port 5173",
+                       "status":  "PASS",
+                       "detail":  "free",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "RICETWIN_* variables",
+                       "status":  "PASS",
+                       "detail":  "none set",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "backend\\.venv",
+                       "status":  "PASS",
+                       "detail":  "present (Python 3.12.5)",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "frontend\\node_modules",
+                       "status":  "PASS",
+                       "detail":  "present",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Playwright Chromium (tests only)",
+                       "status":  "PASS",
+                       "detail":  "present in %USERPROFILE%\\AppData\\Local\\ms-playwright",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Reach https://pypi.org/simple/",
+                       "status":  "PASS",
+                       "detail":  "HTTP 200",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Reach https://files.pythonhosted.org/",
+                       "status":  "PASS",
+                       "detail":  "reachable (HTTP 404)",
+                       "fix":  ""
+                   },
+                   {
+                       "check":  "Reach https://registry.npmjs.org/",
+                       "status":  "PASS",
+                       "detail":  "HTTP 200",
+                       "fix":  ""
+                   }
+               ]
+}

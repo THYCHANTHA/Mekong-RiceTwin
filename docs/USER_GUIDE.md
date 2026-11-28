@@ -20,6 +20,19 @@ Press **Guided tour** in the header (or open `/?view=overview&tour=0`). A card i
 - The tour never shows numbers of its own: every value you read is on the page itself.
 - Keyboard: focus moves to the step title on every step (a screen reader reads it); Tab reaches the card's buttons; Escape leaves.
 
+### Presenter mode (Day 18)
+
+For a talk, start with `scripts\start-demo.ps1 -Present 5` or `-Present 10`, or use the links on the tour's first card (`/?view=overview&tour=0&script=demo5`
+or `script=demo10`). The card then also shows:
+- the **section of the talk** (1-10: introduction, the digital twin, 3D exploration, daily growth, paddy water, scenarios, comparison, irrigation decisions,
+  yield and economics, limitations and future development);
+- a **timer** (it starts on the first step and continues across pages), the time planned at this step and "behind" when you are more than 30 s late;
+- **speaker notes** for everyone and for a technical audience. "Hide speaker notes" hides them when the screen is shared (remembered for the session).
+
+A presentation clicker works: Page Down = Next, Page Up = Previous, while the focus is on the card (it moves there on every step) or on nothing in
+particular; a focused chart or form field keeps its own keys. The numbers in the notes are the recorded results of the default settings; if you change a
+setting live, read the values on the screen instead. Full scripts with browser actions: `docs/evidence/day18/PRESENTER_SCRIPT.md`.
+
 ## 1. The 3D farm (`/`)
 
 **Choose the data.** In "Data source":
@@ -171,6 +184,8 @@ Reading the results:
 - **Reduced motion:** if your system asks for reduced motion, the decorative movement in the 3D scene is held still: wind in the rice, water ripples, drifting
   mist and the farmers' idle movement.
 - **Contrast:** text and chart lines meet the WCAG 2.2 contrast minimums in both the light and the dark theme (checked by an automated test).
+- **Automated audit (Day 18):** axe-core checks the four views and the tour in both themes against WCAG 2.2 A/AA; the Day 18 findings (link colour in the
+  dark theme, a status tag in selected table rows, the "Previous day" button's name, chart bars without a role) were fixed.
 
 ## 4. Things to keep in mind
 

@@ -1,0 +1,20 @@
+BASELINE (no mutation): exit=0  753 passed, 1 deselected, 1 warning in 47.79s
+[CAUGHT (tests failed)] api: local-only guard removed (Day 18: the access decision is ignored)
+      -> 1 failed, 510 passed, 1 deselected, 1 warning in 33.50s
+[CAUGHT (tests failed)] access: forwarding headers ignored (a same-machine proxy makes everyone local again)
+      -> 1 failed, 510 passed, 1 deselected, 1 warning in 15.41s
+[CAUGHT (tests failed)] access: Host header not checked (DNS rebinding, public host name)
+      -> 1 failed, 517 passed, 1 deselected, 1 warning in 14.37s
+[CAUGHT (tests failed)] access: Origin/Referer of another website accepted
+      -> 1 failed, 519 passed, 1 deselected, 1 warning in 14.13s
+[CAUGHT (tests failed)] access: configured token not required for local requests
+      -> 1 failed, 525 passed, 1 deselected, 1 warning in 14.41s
+[CAUGHT (tests failed)] access: remote opt-in no longer needs a token
+      -> 1 failed, 530 passed, 1 deselected, 1 warning in 14.00s
+[CAUGHT (tests failed)] access: server mode still runs the engine
+      -> 1 failed, 527 passed, 1 deselected, 1 warning in 13.95s
+[CAUGHT (tests failed)] access: peer address not checked
+      -> 1 failed, 531 passed, 1 deselected, 1 warning in 14.01s
+AFTER RESTORE: exit=0  753 passed, 1 deselected, 1 warning in 47.96s
+SUMMARY: 8/8 mutations caught; survivors/skipped: 0 (only names containing 'access')
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (38 files)

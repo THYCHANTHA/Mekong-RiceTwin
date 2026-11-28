@@ -642,3 +642,33 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **Verified:** tour unit 12; Vitest 452/452; typecheck; build; e2e `tour.spec` GPU 2/2 and SwiftShader 2/2 (once); `tablet`, `a11y`, `bundle` GPU 4/4.
   **Not run:** full gate (G9 still open), other browser specs, backend tests in the working copy (no backend change), mutation checks, the browser-opening and
   `-Wait` modes of the start script, a real screen reader.
+
+
+---
+
+## Day 18 - 2026-11-28 - CI, presenter mode, accessibility automation, security, second-machine readiness (product sprint)
+
+* **Security** (commit `ba72e26`): the Day 17 weakness (a same-machine reverse proxy made every visitor "local") is fixed by `ricetwin.api.access`: an engine
+  request is local only with a loopback peer, no forwarding header, a local Host, a local or absent Origin/Referer (not cross-site) and, when configured, the
+  per-run token (`RICETWIN_ACCESS_TOKEN`, added by the Vite proxy; created by `start-demo.ps1` and Playwright). `RICETWIN_DEPLOYMENT_MODE=server` switches
+  engine runs off and hides the API docs; the remote opt-in now requires the token; unsafe configuration stops the API. Security headers; JSON 500 without
+  internals. Tests: `test_access_policy.py`; one existing test tightened (remote opt-in); backend 766 passed; mutations: access 8/8, api 11/11, app 1/1,
+  local-only 3/3. End to end in the real demo: app 200, direct 403 `TOKEN_REQUIRED`, foreign Origin 403. Observation: uvicorn's default proxy-header
+  handling rewrites the peer, so a forwarded request is refused as `NOT_LOOPBACK` (still refused).
+* **Accessibility automation** (commit `33182f1`): `@axe-core/playwright` 4.14.1 (dev-only, approved); `e2e/axe.spec.ts` over the four views and the tour in
+  both themes with real results; 5 real findings fixed (dark-theme link colour, selected-row tag contrast, "Previous day" name, SVG bars without role);
+  0 violations. axe "incomplete": colour contrast of SVG chart text (reasons recorded; manual review open). My first explanation (WebGL canvas) was wrong
+  and was corrected.
+* **Presenter mode** (commit `255612c`): 5-minute (10 steps) and 10-minute (16 steps) scripts over ten talk sections, speaker notes for both audiences, timer,
+  clicker keys, `-Present 5|10`; every quoted number recomputed from the recorded API data by a unit test; `e2e/presenter.spec.ts`;
+  `docs/evidence/day18/PRESENTER_SCRIPT.md`.
+* **CI** (commit `dddcdfd`): `.github/workflows/ci.yml` (backend, frontend; manual non-blocking browser job), `scripts/check_secrets.py`,
+  `scripts/ci_local.py`; local replay of both blocking jobs from the workflow file in the temporary clone at `dddcdfd` (no local changes; Day 17 venv reused, node_modules reinstalled by npm ci): **PASSED** (18/18 steps). Not run on GitHub (nothing pushed). Skips and reasons: `docs/ci/CI.md`.
+* **Second-machine readiness**: `scripts/check-setup.ps1` (19 checks, READY here with 1 warning: Smart App Control on) and `docs/SETUP_WINDOWS.md`.
+  **No second computer was available.**
+* **Verified:** backend 766; Vitest 471 (one load-sensitive failure in `decisionLab.test.tsx` while a mutation run used the CPU; passed alone and in the
+  next full run); Playwright GPU 17/17 (axe 10, presenter, tour 2, keyboard, tablet 2, bundle). **Not run:** the workflow on GitHub, the full gate and
+  SwiftShader suites (G9), the full mutation run, a second computer, a real screen reader or clicker.
+* **Process notes:** deleting the ignored folders of the temporary clone (`git clean -fdX` in `D:\rt-fresh`) was refused by the permission system, so the
+  CI replay reused that clone's Day 17 virtual environment (lock equality verified by the workflow) while `npm ci` reinstalled `node_modules`. A command once
+  resolved a relative path against `frontend\` and created an empty untracked `frontend\scripts\start-demo.ps1`, removed at once.

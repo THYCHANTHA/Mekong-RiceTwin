@@ -1,0 +1,26 @@
+BASELINE (no mutation): exit=0  753 passed, 1 deselected, 1 warning in 47.00s
+[CAUGHT (tests failed)] api: provenance accepts any engine name for the scientific source
+      -> 1 failed, 720 passed, 1 deselected, 1 warning in 48.08s
+[CAUGHT (tests failed)] api: synthetic result accepted without its SYNTHETIC warnings
+      -> 1 failed, 722 passed, 1 deselected, 1 warning in 49.99s
+[CAUGHT (tests failed)] api: result hash not verified before returning
+      -> 1 failed, 559 passed, 1 deselected, 1 warning in 30.11s
+[CAUGHT (tests failed)] api: an engine failure is silently answered with the synthetic season
+      -> 1 failed, 558 passed, 1 deselected, 1 warning in 28.62s
+[CAUGHT (tests failed)] api: cache key ignores the scenario
+      -> 1 failed, 630 passed, 1 deselected, 1 warning in 35.02s
+[CAUGHT (tests failed)] api: local-only guard removed (Day 18: the access decision is ignored)
+      -> 1 failed, 510 passed, 1 deselected, 1 warning in 14.71s
+[CAUGHT (tests failed)] api: wait limit removed (timeout never raised)
+      -> 1 failed, 747 passed, 1 deselected, 1 warning in 47.68s
+[CAUGHT (tests failed)] api: planting-date window rule removed
+      -> 1 failed, 628 passed, 1 deselected, 1 warning in 36.65s
+[CAUGHT (tests failed)] api: disabled scientific source still runs
+      -> 1 failed, 679 passed, 1 deselected, 1 warning in 47.53s
+[CAUGHT (tests failed)] lab api: comparison endpoint no longer local-only
+      -> 1 failed, 526 passed, 1 deselected, 1 warning in 14.69s
+[CAUGHT (tests failed)] decision api: optimize no longer local-only
+      -> 1 failed, 526 passed, 1 deselected, 1 warning in 14.05s
+AFTER RESTORE: exit=0  753 passed, 1 deselected, 1 warning in 49.18s
+SUMMARY: 11/11 mutations caught; survivors/skipped: 0 (only names containing 'api:')
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (38 files)

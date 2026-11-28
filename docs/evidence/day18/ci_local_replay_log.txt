@@ -1,0 +1,267 @@
+
+== job backend (backend (pytest, generator checks, lock, secret scan))
+  [ok] actions/checkout@v4: git working copy
+  [ok] actions/setup-python@v5: python is Python 3.12.5
+  -> Create backend\.venv from requirements.lock  (in backend)
+Requirement already satisfied: annotated-doc==0.0.5 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 1)) (0.0.5)
+Requirement already satisfied: annotated-types==0.8.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 2)) (0.8.0)
+Requirement already satisfied: anyio==4.16.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 3)) (4.16.0)
+Requirement already satisfied: aquacrop==3.1.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 4)) (3.1.0)
+Requirement already satisfied: certifi==2026.10.23 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 5)) (2026.10.23)
+Requirement already satisfied: click==8.5.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 6)) (8.5.1)
+Requirement already satisfied: colorama==0.4.6 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 7)) (0.4.6)
+Requirement already satisfied: contourpy==1.4.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 8)) (1.4.0)
+Requirement already satisfied: cycler==0.12.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 9)) (0.12.1)
+Requirement already satisfied: fastapi==0.162.2 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 10)) (0.162.2)
+Requirement already satisfied: fonttools==4.68.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 11)) (4.68.0)
+Requirement already satisfied: h11==0.16.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 12)) (0.16.0)
+Requirement already satisfied: httpcore==1.0.9 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 13)) (1.0.9)
+Requirement already satisfied: httpx==0.28.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 14)) (0.28.1)
+Requirement already satisfied: idna==3.20 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 15)) (3.20)
+Requirement already satisfied: iniconfig==2.3.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 16)) (2.3.1)
+Requirement already satisfied: kiwisolver==1.5.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 17)) (1.5.1)
+Requirement already satisfied: matplotlib==3.11.2 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 18)) (3.11.2)
+Requirement already satisfied: numpy==2.5.4 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 19)) (2.5.4)
+Requirement already satisfied: opentelemetry-api==1.45.2 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 20)) (1.45.2)
+Requirement already satisfied: packaging==26.3 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 21)) (26.3)
+Requirement already satisfied: pandas==2.3.3 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 22)) (2.3.3)
+Requirement already satisfied: pillow==13.0.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 23)) (13.0.0)
+Requirement already satisfied: pluggy==1.7.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 24)) (1.7.0)
+Requirement already satisfied: pydantic==2.14.3 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 25)) (2.14.3)
+Requirement already satisfied: pydantic_core==2.50.4 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 26)) (2.50.4)
+Requirement already satisfied: Pygments==2.21.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 27)) (2.21.0)
+Requirement already satisfied: pyparsing==3.3.3 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 28)) (3.3.3)
+Requirement already satisfied: pytest==9.2.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 29)) (9.2.0)
+Requirement already satisfied: python-dateutil==4.0.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 30)) (4.0.0)
+Requirement already satisfied: pytz==2026.6 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 31)) (2026.6)
+Requirement already satisfied: seaborn==0.13.2 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 32)) (0.13.2)
+Requirement already satisfied: starlette==1.10.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 33)) (1.10.0)
+Requirement already satisfied: tqdm==4.70.1 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 34)) (4.70.1)
+Requirement already satisfied: typing-inspection==0.4.5 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 35)) (0.4.5)
+Requirement already satisfied: typing_extensions==4.16.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 36)) (4.16.0)
+Requirement already satisfied: tzdata==2026.6 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 37)) (2026.6)
+Requirement already satisfied: uvicorn==0.54.0 in d:\rt-fresh\backend\.venv\lib\site-packages (from -r requirements.lock (line 38)) (0.54.0)
+  [ok] Create backend\.venv from requirements.lock  exit=0  4.3s
+  -> Installed packages equal requirements.lock; pip check  (in backend)
+No broken requirements found.
+  [ok] Installed packages equal requirements.lock; pip check  exit=0  1.5s
+  -> Secret scan of tracked files  (in .)
+secret scan: 384 tracked text files checked, 0 possible secret(s)
+  [ok] Secret scan of tracked files  exit=0  1.3s
+  -> pytest (offline; the live NASA POWER test is deselected by its marker)  (in backend)
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 28%]
+........................................................................ [ 37%]
+........................................................................ [ 46%]
+........................................................................ [ 56%]
+........................................................................ [ 65%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 93%]
+..............................................                           [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\rt-fresh\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+766 passed, 1 deselected, 1 warning in 53.05s
+  [ok] pytest (offline; the live NASA POWER test is deselected by its marker)  exit=0  54.3s
+  -> Generated files match their generators (--check; none needs the NIS originals)  (in backend)
+== generate_synthetic_fixture.py --check
+fixture matches generator: True
+== export_contract_schema.py --check
+schemas match models: True
+== generate_recorded_result.py --check
+ospy_normal_2021_envelope matches a fresh run: True
+synthetic_demo_envelope matches a fresh run: True
+comparison_report matches a fresh run: True
+decision_report matches a fresh run: True
+decision_capabilities matches a fresh run: True
+== export_observation_template.py --check
+observation template matches the contract: True []
+== run_robustness.py --check
+robustness evidence matches a fresh sweep: True []
+  [ok] Generated files match their generators (--check; none needs the NIS originals)  exit=0  24.6s
+  -> compileall  (in backend)
+  [ok] compileall  exit=0  0.5s
+  [ok] Upload pytest results: artifact paths present: ['backend/test-results/'] of ['backend/test-results/']
+
+== job frontend (frontend (audit, typecheck, Vitest, production build))
+  [ok] actions/checkout@v4: git working copy
+  [ok] actions/setup-node@v4: node is v24.11.1
+  -> npm ci (exact versions from package-lock.json)  (in frontend)
+
+added 162 packages in 11s
+  [ok] npm ci (exact versions from package-lock.json)  exit=0  11.5s
+  -> npm audit (fails on high or critical advisories)  (in frontend)
+found 0 vulnerabilities
+  [ok] npm audit (fails on high or critical advisories)  exit=0  1.9s
+  -> Typecheck  (in frontend)
+
+> ricetwin-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+  [ok] Typecheck  exit=0  2.3s
+  -> Vitest (unit and component tests, incl. contrast and accessibility)  (in frontend)
+
+> ricetwin-frontend@0.0.1 test
+> node scripts/vitest-run.mjs --reporter=default --reporter=junit --outputFile.junit=test-results/vitest.xml
+
+
+ RUN  v5.1.0 D:/rt-fresh/frontend
+
+ ✓ src/viz/sceneState.test.ts (30 tests) 45ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/ui/farmUi.test.tsx (18 tests) 1170ms
+ ✓ src/lab/labComponents.test.tsx (26 tests) 1233ms
+   ✓ LineChart (6)
+     ✓ draws one line per scenario, with a distinct dash, a legend and a readout for the selected date 418ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/lab/day13.test.tsx (15 tests) 4151ms
+   ✓ Scenario Lab with settings, comparison and daily twin (4)
+     ✓ planting date and crop reach the request; the result is re-runnable only when settings change 897ms
+     ✓ the daily twin of the active scenario is shown in the lab and follows the scenario switch 556ms
+     ✓ two kept runs are compared side by side with values from each report 1994ms
+   ✓ Agricultural overview (3)
+     ✓ a weather scenario and crop are requested with NORMAL as the reference; failures show no data 401ms
+ ✓ src/api/simulations.test.ts (25 tests) 183ms
+ ✓ src/api/comparisons.test.ts (22 tests) 325ms
+ ✓ src/ui/workspace.test.tsx (20 tests) 5471ms
+   ✓ data source selector and run control (8)
+     ✓ opens on the synthetic demonstration and says so (banner, badge, status) 367ms
+     ✓ Run loads the local scientific simulation with the chosen scenario and replaces the banner and provenance 457ms
+     ✓ shows model status, engine, hashes, limitations and a yield note that says it is not a forecast 315ms
+     ✓ switching back to the synthetic source restores the synthetic banner 527ms
+     ✓ re-running the same configuration restarts the timeline at day 1 332ms
+   ✓ failures: an error and no data, never silent substitution (7)
+     ✓ Try again repeats the same request and recovers when the server recovers 348ms
+   ✓ source availability (2)
+     ✓ a failing sources request is shown but does not block running 300ms
+   ✓ timeline synchronisation on ACTUAL engine data (2)
+     ✓ every readout follows the selected day of the real OSPy result 480ms
+     ✓ the plot inspector shows the same day as the summary (one selected state) 388ms
+ ✓ src/tour/tour.test.tsx (12 tests) 1307ms
+   ✓ tour actions operate the real controls (3)
+     ✓ stop with a message when an option is unavailable or a control stays disabled or is missing 475ms
+ ✓ src/decision/decisionLab.test.tsx (18 tests) 5531ms
+   ✓ controls (inputs only; nothing agricultural is computed in the browser) (5)
+     ✓ strategy selection, schedule editing, budget and target reach the request 693ms
+     ✓ threshold targets per growth stage reach the request; "optimized" sends no strategy of its own 714ms
+     ✓ a challenge loads its configuration into the editable controls and is labelled as an experiment 312ms
+   ✓ running, loading, errors (8)
+     ✓ shows loading while the server works, then the complete candidate set from the report 332ms
+     ✓ NO_FEASIBLE_STRATEGY is shown as such, with nothing selected 308ms
+   ✓ 3D farm, timeline and inspector follow the selected strategy (4)
+     ✓ switching strategy swaps the result, keeps the date, and updates ponding and irrigation from the new result 843ms
+     ✓ a candidate is executed in full on request and drives the farm; clicking an applied event moves the timeline 919ms
+     ✓ editing the shared economic assumptions re-requests the same configuration with the new prices 585ms
+ ✓ src/tour/presentation.test.tsx (9 tests) 286ms
+ ✓ src/lab/scenarioLab.test.tsx (22 tests) 8966ms
+   ✓ the laboratory opens idle and runs the three scenarios on request (3)
+     ✓ Run sends ONE request, shows a loading indicator, then the dashboard with all three scenarios 810ms
+     ✓ the first run requests the default configuration (NORMAL, DROUGHT, EXCESS WATER, default economics) 311ms
+   ✓ scenario switching drives ONE 3D scene and every panel from the same state (7)
+     ✓ starts on NORMAL; switching changes the KPIs, the 3D scenario marker and the daily values, from the returned results 853ms
+     ✓ the selected DATE is kept when the scenario changes, and the day panel shows the NEW scenario's values for that date 942ms
+     ✓ the charts mark the same date as the 3D day panel, and clicking a chart changes the selected day for everything 712ms
+     ✓ the same-date readouts under the charts are the three scenarios' values from the aligned series 360ms
+     ✓ the timeline controls and the plot inspector keep working across scenario switches (one selected state) 821ms
+     ✓ a season that ends earlier keeps the nearest valid day instead of crashing 542ms
+     ✓ a NEW run starts again at day 1 while switching scenarios does not 601ms
+   ✓ economics refresh happens in place (2)
+     ✓ Apply re-requests with the new assumptions, keeps the report and the selected day on screen, and updates only the economics 1097ms
+     ✓ a failed refresh keeps the previous report and says the economics were not recalculated 806ms
+   ✓ exports from the page (1)
+     ✓ downloads the summary CSV through the server using the request that produced the report 558ms
+ ✓ src/viz/realDataMapping.test.ts (11 tests) 40ms
+ ✓ src/twin/dailyTwin.test.ts (9 tests) 33ms
+ ✓ src/sim/useSimulationRun.test.tsx (10 tests) 543ms
+ ✓ src/api/decisions.test.ts (14 tests) 566ms
+ ✓ src/decision/day15.test.tsx (5 tests) 1092ms
+   ✓ Decision Lab shows the summary first and the daily twin of the strategy in the farm (1)
+     ✓ summary values, calendar and the server explanation; the twin follows the strategy switch 932ms
+ ✓ src/a11y/a11y.test.tsx (6 tests) 401ms
+ ✓ src/lab/chartMath.test.ts (17 tests) 47ms
+ ✓ src/sim/timeline.test.ts (15 tests) 14ms
+(node:16408) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/viz/realismMapping.test.ts (8 tests) 49ms
+ ✓ src/contracts/apiContractParity.test.ts (4 tests) 35ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+ ✓ src/twin/twinPanels.test.tsx (8 tests) 1636ms
+   ✓ crop development panel (real engine result) (3)
+     ✓ shows the selected day of the engine output and follows the timeline 789ms
+ ✓ src/contracts/decisionContractParity.test.ts (4 tests) 107ms
+ ✓ src/contracts/validate.test.ts (15 tests) 51ms
+ ✓ src/provenance/checkProvenance.test.ts (19 tests) 28ms
+(node:14612) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lab/labData.test.ts (7 tests) 17ms
+ ✓ src/a11y/contrast.test.ts (48 tests) 21ms
+ ✓ src/scene/farm/farmGeometry.test.ts (8 tests) 159ms
+ ✓ src/viz/scenery.test.ts (8 tests) 23ms
+ ✓ src/contracts/comparisonContractParity.test.ts (4 tests) 71ms
+ ✓ src/fixtures/loadDemoSeason.test.ts (7 tests) 17ms
+ ✓ src/sim/retarget.test.ts (6 tests) 14ms
+ ✓ src/contracts/contractParity.test.ts (3 tests) 11ms
+ ✓ src/scene/farm/sceneErrorBoundary.test.tsx (2 tests) 67ms
+ ✓ src/viz/irrigationMapping.test.ts (2 tests) 15ms
+ ✓ src/api/health.test.ts (9 tests) 22ms
+ ✓ src/components/HealthIndicator.test.tsx (2 tests) 100ms
+ ✓ src/viz/profileFlags.test.ts (3 tests) 4ms
+
+ Test Files  38 passed (38)
+      Tests  471 passed (471)
+   Start at  16:02:09
+   Duration  28.17s (environment 65%, tests 19%, setup 10%, transform 3%, import 3%)
+
+Environment  jsdom was created 38 times · 113.51s total, 65% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to D:/rt-fresh/frontend/test-results/vitest.xml
+  [ok] Vitest (unit and component tests, incl. contrast and accessibility)  exit=0  29.8s
+  -> Production build  (in frontend)
+
+> ricetwin-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 683 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                0.58 kB │ gzip:   0.38 kB
+dist/assets/index-ClDCEXkE.css                23.34 kB │ gzip:   5.47 kB
+dist/assets/motion-BZYGDP2W.js                 0.17 kB │ gzip:   0.14 kB
+dist/assets/ToolchainScene-ByjiwMcD.js         1.32 kB │ gzip:   0.76 kB
+dist/assets/SimulationWorkspace-CyR23rFj.js    6.58 kB │ gzip:   2.36 kB
+dist/assets/runMetrics-BqeKAHfH.js             7.22 kB │ gzip:   2.78 kB
+dist/assets/OverviewDashboard-CstIm3uJ.js     13.05 kB │ gzip:   4.04 kB
+dist/assets/FarmView-vg39TUpL.js              28.04 kB │ gzip:   8.11 kB
+dist/assets/GuidedTour-Cj0Z_cKh.js            28.53 kB │ gzip:  10.38 kB
+dist/assets/ScenarioLab-HwaESdmU.js           36.05 kB │ gzip:  11.15 kB
+dist/assets/FarmCanvas-CcEDqfe7.js            38.69 kB │ gzip:  13.62 kB
+dist/assets/comparisons-CGjz6JLn.js           42.84 kB │ gzip:   9.18 kB
+dist/assets/dailyTwin-zHk6QjAI.js             77.19 kB │ gzip:  16.39 kB
+dist/assets/DecisionLab-BSuN4_z9.js          152.79 kB │ gzip:  32.81 kB
+dist/assets/index-ClIIoTa1.js                226.78 kB │ gzip:  71.38 kB
+dist/assets/OrbitControls-BvuxXceJ.js        934.00 kB │ gzip: 246.98 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 589ms
+  [ok] Production build  exit=0  2.9s
+  [ok] Upload Vitest results: artifact paths present: ['frontend/test-results/'] of ['frontend/test-results/']
+  [ok] Upload production build: artifact paths present: ['frontend/dist/'] of ['frontend/dist/']
+
+CI REPLAY PASSED

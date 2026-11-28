@@ -1,0 +1,38 @@
+{
+  "view": "farm",
+  "theme": "dark",
+  "project": "chromium-gpu",
+  "url": "/",
+  "axeVersion": "4.14.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 76,
+      "reasons": [
+        [
+          "Element's background color could not be determined because element contains an image node",
+          65
+        ],
+        [
+          "Element content is too short to determine if it is actual text content",
+          10
+        ],
+        [
+          "Element content contains only non-text characters",
+          1
+        ]
+      ]
+    }
+  ],
+  "passes": 36
+}

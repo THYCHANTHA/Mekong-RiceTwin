@@ -20,3 +20,10 @@
 - The scientific data source executes AquaCrop-OSPy on the machine that runs the API. It answers only loopback clients by default (`LOCAL_ONLY`), can be switched off (`RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`), and must not be deployed publicly while the licence discrepancy above is unresolved.
 - `frontend/src/test-data/ospy_normal_2021_envelope.json` is a recorded API response (numbers computed by the pip-installed package, no source code), used only by tests and not part of the production bundle. If upstream clarifies that output values may not be committed, delete it and regenerate locally with `backend/scripts/generate_recorded_result.py`.
 - FAO AquaCrop 7.3 is not downloaded or used (G4 BLOCKED BY PERMISSION).
+
+## Day 18 additions
+- `@axe-core/playwright` 4.14.1 and its dependency `axe-core` 4.14.x (Deque Systems): **MPL-2.0**. Development-only (`devDependencies`), used by the browser
+  accessibility audit (`frontend/e2e/axe.spec.ts`); not part of the production bundle and not redistributed. Approved by the owner on Day 18.
+- The CI workflow uses GitHub's own actions (`actions/checkout`, `setup-python`, `setup-node`, `upload-artifact`, `cache`) at major-version tags; nothing
+  is vendored.
+- The engine access policy (`backend/src/ricetwin/api/access.py`) keeps AquaCrop-OSPy runs local while the licence question above is open; `RICETWIN_DEPLOYMENT_MODE=server` switches them off on any shared machine.

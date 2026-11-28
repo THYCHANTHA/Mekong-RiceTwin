@@ -20,4 +20,8 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `robustness/` | Day 11 (SCI-9, SCI-10): `ROBUSTNESS_METHOD.md` (method, findings, limits), `ROBUSTNESS_RESULTS.md` (generated tables); evidence `evidence/day11/` |
 | `deployment/DEPLOYMENT_READINESS.md` | Day 17: what a future deployment needs (configuration, build, start-up, data, security review, licences); nothing is deployed |
 | `evidence/day17/STARTUP.md` | Day 17: the one-command demo start and stop |
+| `SETUP_WINDOWS.md` | Day 18: setting up a new Windows computer (with `scripts/check-setup.ps1`) |
+| `ci/CI.md` | Day 18: the GitHub Actions workflow, what it runs and what it skips, and why |
+| `evidence/day18/PRESENTER_SCRIPT.md` | Day 18: 5- and 10-minute presenter scripts (presenter mode in the app) |
+| `evidence/day18/SECURITY_REVIEW.md` | Day 18: engine access policy, the fix for the Day 17 proxy weakness, remaining blockers |
 | `calibration/` | Day 10: `DATA_SOURCE_REGISTER.md`, `DATA_COMPARABILITY.md`, `OBSERVATION_SCHEMA.md`, `CALIBRATION_PROTOCOL.md`, `VALIDATION_SPLIT.md`, `DATA_GAP_REGISTER.md` |

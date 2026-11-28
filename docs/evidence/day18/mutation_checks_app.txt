@@ -1,0 +1,6 @@
+BASELINE (no mutation): exit=0  753 passed, 1 deselected, 1 warning in 48.62s
+[CAUGHT (tests failed)] app: unexpected errors leak their message
+      -> 1 failed, 534 passed, 1 deselected, 1 warning in 14.57s
+AFTER RESTORE: exit=0  753 passed, 1 deselected, 1 warning in 48.71s
+SUMMARY: 1/1 mutations caught; survivors/skipped: 0 (only names containing 'app:')
+SOURCE FILES BYTE-IDENTICAL TO PRE-RUN STATE: True (38 files)
