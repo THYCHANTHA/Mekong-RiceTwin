@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 19: the contrast check axe could not finish. The Day 18 axe audit left colour contrast "incomplete" for text inside the SVG charts (axe: "element

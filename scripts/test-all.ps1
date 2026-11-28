@@ -38,7 +38,7 @@ $results  = [System.Collections.Generic.List[object]]::new()
 $env:RICETWIN_API_PORT = '8765'
 # Browser performance records are committed evidence: the gate names the CURRENT day's folder explicitly (tests default to the git-ignored test-results),
 # so a gate run can never overwrite an earlier day's evidence. Update this line when a new day's gate is recorded.
-$env:RICETWIN_PERF_EVIDENCE_DIR = Join-Path $root 'docs\evidence\day10'
+$env:RICETWIN_PERF_EVIDENCE_DIR = Join-Path $root 'docs\evidence\day20'   # Day 20: G9 gate after the owner-chosen remedy (was day10)
 
 function Invoke-Step {
     param([string]$Name, [string]$WorkDir, [scriptblock]$Action)

@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 15: tablet layouts. Every view at 1024x768 (landscape) and 768x1024 (portrait): no horizontal page overflow, the main controls visible.

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 const MARKER = 'ricetwin-g1-toolchain-v1'
 

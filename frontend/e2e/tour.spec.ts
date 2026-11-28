@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 17: the guided tour in the real application, against the REAL API and crop engine. The whole tour is walked with the keyboard only (Tab and Enter),

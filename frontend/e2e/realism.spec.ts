@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 14: the realism pass keeps the scene tied to the model. On the REAL engine run, the soil material (colour, cracks) and the plant tint must follow the

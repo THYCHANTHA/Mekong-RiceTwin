@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /** The committed synthetic season, read from disk: the expectations below come from the DATA, not from the app under test. */
 const season = JSON.parse(readFileSync(resolve(process.cwd(), 'src/fixtures/synthetic_demo_season_v1.json'), 'utf8')) as {

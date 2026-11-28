@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 12: the daily crop and paddy-water twin under the 3D farm, against the REAL engine through the REAL API. Expected values come from an independent API call

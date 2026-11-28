@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page, type Route } from './fixtures'
 
 /**
  * Day 7: the 3D farm driven by the simulation API. The expected values come from the SAME API (fetched independently by the test for the same

@@ -1,6 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /**
  * Day 13: the agricultural overview and the interactive Scenario Lab (planting date, crop, run comparison) against the REAL engine through the REAL API.

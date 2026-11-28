@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page, type Route } from './fixtures'
 
 /**
  * Day 8 (G7): the scenario laboratory against the REAL engine. Expected values are fetched independently from the same API (POST /api/comparisons) and compared with what the

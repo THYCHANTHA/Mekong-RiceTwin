@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /** Day 16: keyboard operation and text equivalents in the real application (no new dependency; the axe audit awaits approval of @axe-core/playwright). */
 interface Hook { canvasMounted: boolean; dayIndex: number; date: string }

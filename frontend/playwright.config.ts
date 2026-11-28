@@ -15,7 +15,7 @@ const BACKEND_PORT = Number(process.env.RICETWIN_API_PORT ?? 8000)
 //  - gpu: full Chromium (new headless), hardware ANGLE/D3D11. Verified on this machine in docs/evidence/day02/webgl_probe.json.
 const SOFTWARE_GL_ARGS = ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 
-export default defineConfig({
+export default defineConfig<object, { isolateBrowserPerTest: boolean }>({
   testDir: './e2e',
   fullyParallel: false,
   workers: 1,
@@ -35,7 +35,9 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'chromium-swiftshader', use: { launchOptions: { args: SOFTWARE_GL_ARGS } } },
+    // Day 20, G9 remedy (owner decision): every software-renderer test gets its own browser (e2e/fixtures.ts), so a GPU-process stall left by one test
+    // (docs/evidence/day10/swiftshader_stall_diagnosis.md section 5) cannot reach the next. Tests, timeouts and retries are unchanged.
+    { name: 'chromium-swiftshader', use: { launchOptions: { args: SOFTWARE_GL_ARGS }, isolateBrowserPerTest: process.env.RICETWIN_SHARED_SWIFTSHADER_BROWSER !== '1' } }, // the variable restores the old shared browser, for diagnosis only
     { name: 'chromium-gpu', use: { channel: 'chromium' } },
   ],
   // Servers are started by Playwright (never reused) so a stale process cannot fake a pass.
