@@ -1,4 +1,5 @@
-import { useMemo, useState, type PointerEvent } from 'react'
+import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { CHART_KEYS_HINT, nextIndexForKey } from '../a11y/chartKeys'
 import type { ScenarioId } from '../contracts/simulationApi'
 import { SCENARIO_STYLE } from './labData'
 import { dateTicks, fmtNumber, linePath, linearScale, nearestIndex, niceTicks, spreadLabels, valueDomain } from './chartMath'
@@ -65,9 +66,22 @@ export function LineChart({ testId, title, unit, description, dates, series, sel
     if (i !== null) setHover(i)
   }
   const fmt = (v: number | null) => (v === null ? 'no record' : `${fmtNumber(v, digits)} ${unit}`)
+  const hintId = useId()
+  const onKey = (e: KeyboardEvent<HTMLElement>) => {
+    if (!onSelectDate) return
+    const k = nextIndexForKey(e.key, sel, n)
+    if (k === null) return
+    e.preventDefault()
+    onSelectDate(dates[k])
+  }
 
   return (
-    <figure className="chart" data-testid={testId}>
+    <figure className="chart" data-testid={testId} tabIndex={onSelectDate ? 0 : undefined} onKeyDown={onKey} aria-describedby={onSelectDate ? hintId : undefined}>
+      {onSelectDate && (
+        <span id={hintId} className="visually-hidden">
+          {CHART_KEYS_HINT}
+        </span>
+      )}
       <figcaption className="chart-title">
         {title} <span className="chart-unit">({unit})</span>
       </figcaption>

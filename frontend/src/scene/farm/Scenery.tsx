@@ -7,6 +7,7 @@ import type { VisualStage } from '../../viz/stage'
 import { farmState } from './farmTestHook'
 import { buildPalmCrown } from './sceneryGeometry'
 import { hiddenParts } from '../../viz/profileFlags'
+import { prefersReducedMotion } from '../../a11y/motion'
 
 /**
  * DECORATIVE SCENERY ONLY. People, palms, trees and houses make the scene feel like a Cambodian paddy landscape. They are generated in code
@@ -134,9 +135,10 @@ function Farmer({ f, stage }: { f: FarmerPlacement; stage: VisualStage }) {
     const t = clock.elapsedTime + f.phase
     bend.current += (target - bend.current) * (1 - Math.exp(-3 * Math.min(dt, 0.1)))
     const working = bend.current > 0.5
-    if (pivot.current) pivot.current.rotation.x = bend.current + Math.sin(t * (working ? 1.6 : 0.7)) * (working ? 0.07 : 0.02)
-    if (armL.current) armL.current.rotation.x = Math.sin(t * 1.6) * (working ? 0.35 : 0.1)
-    if (armR.current) armR.current.rotation.x = -Math.sin(t * 1.6) * (working ? 0.35 : 0.1)
+    const idle = prefersReducedMotion() ? 0 : 1 // the pose follows the stage; the idle swing is decorative motion
+    if (pivot.current) pivot.current.rotation.x = bend.current + idle * Math.sin(t * (working ? 1.6 : 0.7)) * (working ? 0.07 : 0.02)
+    if (armL.current) armL.current.rotation.x = idle * Math.sin(t * 1.6) * (working ? 0.35 : 0.1)
+    if (armR.current) armR.current.rotation.x = -idle * Math.sin(t * 1.6) * (working ? 0.35 : 0.1)
   })
   return (
     <group name={f.id} position={[pos.x, 0, pos.z]} rotation={[0, f.rotationY, 0]}>

@@ -1,0 +1,118 @@
+{
+  "measuredAtUtc": "2026-11-28T02:26:55.757Z",
+  "note": "Uncompressed bytes of the JavaScript files each view downloads on a fresh context (production build, vite preview).",
+  "views": {
+    "overview": {
+      "files": [
+        {
+          "file": "index-CNRNArhF.js",
+          "bytes": 225536
+        },
+        {
+          "file": "dailyTwin-CIJlkkBt.js",
+          "bytes": 76422
+        },
+        {
+          "file": "comparisons-0RNz9r8g.js",
+          "bytes": 42846
+        },
+        {
+          "file": "OverviewDashboard-3le_6g5-.js",
+          "bytes": 13047
+        },
+        {
+          "file": "runMetrics-Re4HT7Ou.js",
+          "bytes": 7226
+        }
+      ],
+      "totalBytes": 365077,
+      "largestBytes": 225536
+    },
+    "farm": {
+      "files": [
+        {
+          "file": "OrbitControls-Dj1wcdaY.js",
+          "bytes": 934001
+        },
+        {
+          "file": "index-CNRNArhF.js",
+          "bytes": 225536
+        },
+        {
+          "file": "dailyTwin-CIJlkkBt.js",
+          "bytes": 76422
+        },
+        {
+          "file": "FarmCanvas-Cdh5ZRZg.js",
+          "bytes": 38608
+        },
+        {
+          "file": "FarmView-CkC_snR_.js",
+          "bytes": 27408
+        },
+        {
+          "file": "SimulationWorkspace-DAXxwdq_.js",
+          "bytes": 6579
+        }
+      ],
+      "totalBytes": 1308554,
+      "largestBytes": 934001
+    },
+    "scenario-lab": {
+      "files": [
+        {
+          "file": "index-CNRNArhF.js",
+          "bytes": 225536
+        },
+        {
+          "file": "dailyTwin-CIJlkkBt.js",
+          "bytes": 76422
+        },
+        {
+          "file": "comparisons-0RNz9r8g.js",
+          "bytes": 42846
+        },
+        {
+          "file": "ScenarioLab-Bmc89zby.js",
+          "bytes": 35697
+        },
+        {
+          "file": "FarmView-CkC_snR_.js",
+          "bytes": 27408
+        },
+        {
+          "file": "runMetrics-Re4HT7Ou.js",
+          "bytes": 7226
+        }
+      ],
+      "totalBytes": 415135,
+      "largestBytes": 225536
+    },
+    "decision-lab": {
+      "files": [
+        {
+          "file": "index-CNRNArhF.js",
+          "bytes": 225536
+        },
+        {
+          "file": "DecisionLab-C4U6yw2_.js",
+          "bytes": 152793
+        },
+        {
+          "file": "dailyTwin-CIJlkkBt.js",
+          "bytes": 76422
+        },
+        {
+          "file": "comparisons-0RNz9r8g.js",
+          "bytes": 42846
+        },
+        {
+          "file": "FarmView-CkC_snR_.js",
+          "bytes": 27408
+        }
+      ],
+      "totalBytes": 525005,
+      "largestBytes": 225536
+    }
+  }
+}

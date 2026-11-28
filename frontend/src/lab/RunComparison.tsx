@@ -18,7 +18,7 @@ const RUN_STYLE = [
   { color: 'var(--sc-normal)', dash: '' },
   { color: 'var(--sc-drought)', dash: '7 4' },
   { color: 'var(--sc-excess)', dash: '2 3' },
-  { color: 'var(--ripening)', dash: '10 3 2 3' },
+  { color: 'var(--ripening-line)', dash: '10 3 2 3' },
 ]
 
 const fmt = (v: number | null, digits: number) => (v === null ? 'not available' : fmtNumber(v, digits))

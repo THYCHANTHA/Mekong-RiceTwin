@@ -1,9 +1,20 @@
+import { Suspense, lazy } from 'react'
 import { HealthIndicator } from './components/HealthIndicator'
-import { ToolchainScene } from './scene/ToolchainScene'
-import { ScenarioLab } from './lab/ScenarioLab'
-import { DecisionLab } from './decision/DecisionLab'
-import { SimulationWorkspace } from './ui/SimulationWorkspace'
-import { OverviewDashboard } from './overview/OverviewDashboard'
+
+// Day 16: each view is its own chunk, loaded when it is opened; three.js is loaded only by the 3D scene (scene/farm/FarmCanvas.tsx) and the toolchain shell.
+const ToolchainScene = lazy(() => import('./scene/ToolchainScene').then((m) => ({ default: m.ToolchainScene })))
+const ScenarioLab = lazy(() => import('./lab/ScenarioLab').then((m) => ({ default: m.ScenarioLab })))
+const DecisionLab = lazy(() => import('./decision/DecisionLab').then((m) => ({ default: m.DecisionLab })))
+const SimulationWorkspace = lazy(() => import('./ui/SimulationWorkspace').then((m) => ({ default: m.SimulationWorkspace })))
+const OverviewDashboard = lazy(() => import('./overview/OverviewDashboard').then((m) => ({ default: m.OverviewDashboard })))
+
+function ViewLoading() {
+  return (
+    <div className="state-card" role="status" data-testid="view-loading">
+      <span className="spinner" aria-hidden="true" /> Loading the view...
+    </div>
+  )
+}
 
 /**
  * `/`                    -> the interactive 3D farm driven by a simulation result from the API (Day 7): synthetic demonstration or local scientific run.
@@ -20,8 +31,11 @@ export default function App() {
   const overview = view === 'overview'
   return (
     <div className="app">
+      <a className="skip-link" href="#main-content" data-testid="skip-link">
+        Skip to main content
+      </a>
       <header className="app-header">
-        <strong>Mekong RiceTwin</strong>
+        <h1 className="app-title">Mekong RiceTwin</h1>
         <span>{toolchain ? 'Toolchain shell (Day 2) - no agricultural data yet' : lab ? 'Scenario Lab - weather stress tests' : decision ? 'Decision Lab - irrigation strategies' : overview ? 'Agricultural overview' : 'Daily crop and paddy-water twin'}</span>
         {!toolchain && (
           <nav className="app-nav" aria-label="Views">
@@ -41,7 +55,9 @@ export default function App() {
         )}
         <HealthIndicator />
       </header>
-      <main className={`app-main${lab || decision || overview ? ' app-main-scroll' : ''}`}>{toolchain ? <ToolchainScene /> : lab ? <ScenarioLab /> : decision ? <DecisionLab /> : overview ? <OverviewDashboard /> : <SimulationWorkspace />}</main>
+      <main id="main-content" tabIndex={-1} className={`app-main${lab || decision || overview ? ' app-main-scroll' : ''}`}>
+        <Suspense fallback={<ViewLoading />}>{toolchain ? <ToolchainScene /> : lab ? <ScenarioLab /> : decision ? <DecisionLab /> : overview ? <OverviewDashboard /> : <SimulationWorkspace />}</Suspense>
+      </main>
     </div>
   )
 }

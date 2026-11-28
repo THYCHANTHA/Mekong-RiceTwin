@@ -145,7 +145,7 @@ export function PaddyWaterPanel() {
           dates={result.daily.dates}
           series={[
             { id: 'ponded', label: 'Standing water', values: w.ponded_water_mm, color: 'var(--sc-normal)' },
-            { id: 'soil', label: 'Soil water (profile)', values: w.soil_water_mm, color: 'var(--ripening)', dash: '6 4' },
+            { id: 'soil', label: 'Soil water (profile)', values: w.soil_water_mm, color: 'var(--ripening-line)', dash: '6 4' },
           ]}
           selectedIndex={i}
           onSelectIndex={select}

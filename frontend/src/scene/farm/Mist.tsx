@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { DataTexture, DoubleSide, LinearFilter, RGBAFormat, RepeatWrapping, UnsignedByteType } from 'three'
 import { hash01 } from '../../viz/hash'
 import { farmState } from './farmTestHook'
+import { prefersReducedMotion } from '../../a11y/motion'
 
 /** 128x16 soft mist texture: alpha fades to nothing at the top and bottom edges and varies along the ring. Generated in code. */
 function makeMistTexture(seed: number): DataTexture {
@@ -42,6 +43,7 @@ export function MistLayers() {
     return () => textures.forEach((t) => t.dispose())
   }, [textures])
   useFrame((_s, dt) => {
+    if (prefersReducedMotion()) return
     LAYERS.forEach((l, i) => {
       textures[i].offset.x = (textures[i].offset.x + l.speed * dt) % 1
     })

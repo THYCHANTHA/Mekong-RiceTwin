@@ -15,7 +15,10 @@
   --sci-ink: #0b3556;
   --sc-normal: #2a78d6;
   --sc-drought: #eb6834;
-  --sc-excess: #1baf7a;
+  --sc-excess: #15966a; /* Day 16: was #1baf7a (2.8:1 on white); lines need 3:1 (WCAG 1.4.11) */
+  --ripening-line: #946f0e; /* lines and text in the ripening hue (4.6:1); --ripening stays for fills and swatches */
+  --error: #b33;
+  --on-accent: #fff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -32,6 +35,9 @@
     --sc-normal: #3987e5;
     --sc-drought: #d95926;
     --sc-excess: #199e70;
+    --ripening-line: #e0b83c;
+    --error: #ff8a80; /* #b33 was 2.7:1 on the dark panel */
+    --on-accent: #0d1a10; /* white on the light dark-theme accent was 2.2:1 */
   }
 }
 * { box-sizing: border-box; }
@@ -40,7 +46,7 @@ body { background: var(--bg); color: var(--ink); font-family: system-ui, sans-se
 button, select, input { font: inherit; }
 button { cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; }
 button:disabled { opacity: 0.45; cursor: default; }
-button[aria-pressed='true'] { background: var(--accent); color: #fff; border-color: var(--accent); }
+button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 .app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
 .app-header { padding: 8px 16px; display: flex; gap: 24px; align-items: center; border-bottom: 1px solid var(--line); flex-wrap: wrap; background: var(--panel); }
@@ -105,7 +111,7 @@ button[aria-pressed='true'] { background: var(--accent); color: #fff; border-col
 .source-bar label { display: flex; gap: 6px; align-items: center; }
 .sim-status { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
 .hint { color: var(--muted); }
-.source-unavailable { color: #b33; }
+.source-unavailable { color: var(--error); }
 .state-card { margin: 24px auto; max-width: 560px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: grid; gap: 8px; justify-items: start; }
 .state-error { border-color: #b33; }
 .mono { font-family: monospace; font-size: 0.85rem; }
@@ -189,7 +195,7 @@ td[data-available='false'] .cell-value { color: var(--muted); font-style: italic
 .economics input, .economics select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .econ-statement { background: var(--warn-bg); color: var(--warn-ink); padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; }
 .formulas { color: var(--muted); font-size: 0.78rem; }
-.form-error { color: #b33; font-size: 0.85rem; }
+.form-error { color: var(--error); font-size: 0.85rem; }
 .export-ok { color: var(--accent); }
 .export-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .hint { color: var(--muted); font-size: 0.8rem; }
@@ -331,3 +337,12 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   .app-header { gap: 8px 16px; }
   .daily-twin { padding: 10px; }
 }
+
+/* ---- Day 16: accessibility ---- */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 50; background: var(--panel); color: var(--ink); padding: 8px 12px; border: 2px solid var(--accent); border-radius: 6px; }
+.skip-link:focus { top: 8px; }
+.app-title { margin: 0; font-size: 1rem; font-weight: 700; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--sc-normal); outline-offset: 2px; }
+.chart:focus-visible { outline: 3px solid var(--sc-normal); outline-offset: 2px; }
+main:focus { outline: none; }

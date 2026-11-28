@@ -93,7 +93,7 @@ export function CropDevelopmentPanel() {
           unit="t/ha"
           description="dry grain accumulated by the engine from the start of yield formation, by day"
           dates={result.daily.dates}
-          series={[{ id: 'y', label: 'Dry grain (engine)', values: c.dry_yield_t_ha, color: 'var(--ripening)' }]}
+          series={[{ id: 'y', label: 'Dry grain (engine)', values: c.dry_yield_t_ha, color: 'var(--ripening-line)' }]}
           selectedIndex={i}
           onSelectIndex={select}
           stageBands={bands}

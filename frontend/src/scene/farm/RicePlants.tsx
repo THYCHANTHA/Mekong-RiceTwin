@@ -7,6 +7,7 @@ import { hash01 } from '../../viz/hash'
 import { HILL_SPACING, type PlotLayout } from '../../viz/plots'
 import type { VisualStage } from '../../viz/stage'
 import { hiddenParts } from '../../viz/profileFlags'
+import { prefersReducedMotion } from '../../a11y/motion'
 
 const MARGIN = 0.4
 
@@ -57,7 +58,7 @@ export function RicePlants({ layout, stage, plantScale, biomassFraction, waterSt
     // Wind sway on the GPU: each hill sways with its own phase, more at the tips (height squared). Cosmetic only.
     m.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = time
-      shader.uniforms.uSway = { value: hiddenParts().has('sway') ? 0 : 1 }
+      shader.uniforms.uSway = { value: hiddenParts().has('sway') || prefersReducedMotion() ? 0 : 1 }
       shader.vertexShader =
         'uniform float uTime;\nuniform float uSway;\n' +
         shader.vertexShader.replace(

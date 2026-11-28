@@ -29,6 +29,7 @@ export function SimulationTimeline() {
         type="range"
         data-testid="timeline-slider"
         aria-label="Simulation day"
+        aria-valuetext={`${scene.scientific.date}, day ${scene.scientific.daysAfterPlanting} after planting, ${STAGE_LABEL[scene.visual.stage]}`}
         min={0}
         max={Math.max(0, timeline.dayCount - 1)}
         step={1}

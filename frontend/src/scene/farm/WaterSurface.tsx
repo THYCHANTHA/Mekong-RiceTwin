@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { DataTexture, LinearMipmapLinearFilter, RepeatWrapping, RGBAFormat, UnsignedByteType, Vector2, type Mesh, type MeshStandardMaterial } from 'three'
 import { plotProbe } from './farmTestHook'
 import type { PlotLayout } from '../../viz/plots'
+import { prefersReducedMotion } from '../../a11y/motion'
 
 interface Props {
   layout: PlotLayout
@@ -56,7 +57,7 @@ export function WaterSurface({ layout, height, visible, depthMm }: Props) {
   const mesh = useRef<Mesh>(null)
   const mat = useRef<MeshStandardMaterial>(null)
   useFrame(({ clock }) => {
-    if (ripple) ripple.offset.set(clock.elapsedTime * 0.012, clock.elapsedTime * 0.008)
+    if (ripple && !prefersReducedMotion()) ripple.offset.set(clock.elapsedTime * 0.012, clock.elapsedTime * 0.008)
     const m = mesh.current
     if (m) {
       const p = plotProbe(layout.id)

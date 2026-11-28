@@ -1,4 +1,5 @@
-import { useMemo, useState, type PointerEvent } from 'react'
+import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { CHART_KEYS_HINT, nextIndexForKey } from '../a11y/chartKeys'
 import { dateTicks, fmtNumber, linePath, linearScale, nearestIndex, niceTicks, valueDomain } from '../lab/chartMath'
 import { STAGE_LABEL } from '../viz/stage'
 import type { StageBand } from './dailyTwin'
@@ -77,9 +78,22 @@ export function DailyChart({ testId, title, unit, description, dates, series, se
   }
   const fmt = (v: number | null | undefined) => (v === null || v === undefined ? 'not available' : `${fmtNumber(v, digits)} ${unit}`)
   const nBars = geo.bars.length
+  const hintId = useId()
+  const onKey = (e: KeyboardEvent<HTMLElement>) => {
+    if (!onSelectIndex) return
+    const k = nextIndexForKey(e.key, selectedIndex, n)
+    if (k === null) return
+    e.preventDefault()
+    onSelectIndex(k)
+  }
 
   return (
-    <figure className="chart twin-chart" data-testid={testId}>
+    <figure className="chart twin-chart" data-testid={testId} tabIndex={onSelectIndex ? 0 : undefined} onKeyDown={onKey} aria-describedby={onSelectIndex ? hintId : undefined}>
+      {onSelectIndex && (
+        <span id={hintId} className="visually-hidden">
+          {CHART_KEYS_HINT}
+        </span>
+      )}
       <figcaption className="chart-title">
         {title} <span className="chart-unit">({unit})</span>
       </figcaption>
