@@ -542,3 +542,21 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   working page (`docs/evidence/day12/screenshots/`). Not run: full gate, software-renderer project, backend tests (no backend change).
 * **Open:** intermittent Vitest setup failure (every file fails before any test; passes on re-run; cause unknown, caches ruled in and out without a conclusion);
   mechanism B (Day 10). The Scenario and Decision Labs do not show the daily twin yet.
+
+
+---
+
+## Day 13 - 2026-11-28 - Scenario intelligence and agricultural overview (product sprint)
+
+* **Inspection:** `POST /api/comparisons` already accepted planting date, crop and scenarios and returns results, metrics and economics; the Lab UI only sent
+  `{}`. No backend change was needed. The endpoint has no irrigation input, so the Lab states "rainfed" instead of offering a control.
+* **Built** (commit `201a164`): Scenario Lab settings (planting date, PaddyRice / PaddyRiceGDD, scenarios; minimal request, re-run only on change, invalid dates
+  blocked); keep-and-compare up to 4 runs (server metrics + transpiration achieved, differences, crop-age-aligned charts, factual explanation incl. planting-year
+  CO2 effect); the Day 12 daily twin of the active scenario inside the Lab; the agricultural overview `/?view=overview` (crop, weather, water, production,
+  illustrative economics; every figure with its source). Details: `docs/evidence/day13/`.
+* **Root cause found and fixed** (commit `8ab963e`): the "intermittent" Vitest setup failure since Day 11 depends on the case of the Windows drive letter in the
+  working directory (`d:/` fails 2/2, `D:/` passes 2/2); `npm test` now starts Vitest from an upper-case path. Earlier cache hypotheses were refuted.
+* **Verified:** typecheck; build (1.54 MB); Vitest 383/383; Day 13 unit/component tests 15; Playwright GPU lab + day13 + twin + farm 22/22 (real engine; values
+  equal independent API calls); screenshots of the working interface. Not run: full gate, software-renderer project, backend tests (no backend change).
+* **Open:** G9 NOT PASSED (mechanism B); kept runs are not persisted across reloads; the overview has no economics editor; crop parameters are not adjustable
+  (default, uncalibrated; only the two engine crop files are offered).

@@ -57,6 +57,23 @@ field average). If the browser has no WebGL 2, the page says so, and the timelin
 
 ## 2. Scenario Lab (`/?view=lab`)
 
+**Settings (Day 13).** Before running, choose:
+- the planting (transplanting) date, between 2019-01-01 and 2023-06-15 (the weather of that year is used);
+- the crop representation: *PaddyRice*, a fixed 104-day season, or *PaddyRiceGDD*, whose season length follows temperature;
+- which weather scenarios to run. NORMAL is always included.
+
+Irrigation is not a setting here: every Scenario Lab run is rainfed, and irrigation strategies are compared in the Decision Lab. After a run, **Run with these
+settings** becomes available again only when you change something. The settings of the shown result are printed above it.
+
+**Compare runs.** **Keep this run for comparison** stores the current result (up to four runs). Change the settings, run again, and keep the new run. The
+"Compare runs" section then shows, for one weather scenario at a time:
+- yield, biomass, crop duration, peak canopy, rainfall, irrigation, evapotranspiration, transpiration achieved, water productivity and illustrative profit, with
+  the differences from the first run;
+- canopy, biomass and cumulative evapotranspiration charts aligned by days after planting;
+- a short explanation that quotes the numbers. It is a model response, not a field result.
+
+Below the 3D farm, the **daily twin** shows the active scenario's crop development and paddy water, exactly as on the farm page.
+
 The lab runs three **controlled stress tests** of the same season and compares them:
 
 | Scenario | What changes | What it is not |
@@ -72,6 +89,21 @@ Steps:
 4. "All metrics, every scenario" is the full table, with each scenario's definition.
 5. **Illustrative economics (USD):** the price and cost fields are editable placeholders, not Cambodian market data. Changing them recalculates in place.
 6. **Download:** four files (summary CSV, daily CSV, report JSON, manifest JSON) carrying provenance, hashes, units and limitations.
+
+## 2b. Agricultural overview (`/?view=overview`)
+
+One season on one page. Choose a planting date, a crop and a weather scenario, then press **Show this season**; the default season loads when the page opens.
+The timeline selects the day.
+
+| Card | What it shows |
+|---|---|
+| Crop | day after planting, season progress, derived growth stage |
+| Weather | the selected day's temperatures, rain and reference ET; season means and totals (NASA POWER grid-cell estimates) |
+| Water | standing water, soil water, water received to date and over the season, transpiration achieved (the water-stress indicator) |
+| Production | simulated dry yield (uncalibrated), biomass, water productivity |
+| Economics | illustrative revenue, costs, profit and break-even price, with the placeholder prices listed |
+
+Hover over a figure to see where it comes from. Economics use the placeholder assumptions; change them in the Scenario Lab.
 
 ## 3. Decision Lab (`/?view=decision`)
 

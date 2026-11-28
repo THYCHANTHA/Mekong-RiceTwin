@@ -18,6 +18,8 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 | Daily crop and paddy-water twin under the farm: days after planting, derived stage, canopy and biomass vs no-stress, grain formation, water stress (Tr / potential Tr), daily water in/out with the engine's balance check, season-to-date totals, charts that select the day for the whole page | `/` | contract fields only; no irrigation requirement is computed by the engine (stated on screen) |
 | Two data sources: a deterministic **synthetic demonstration** season, and the **local scientific** simulation | `/` | synthetic data are always labelled `SYNTHETIC DEMONSTRATION DATA - NOT MEASURED FARM OBSERVATIONS` |
 | Scenario Lab: NORMAL vs DROUGHT vs EXCESS WATER (controlled weather transformations), 17 metrics, charts, illustrative economics, 4 exports | `/?view=lab` | stress tests, not forecasts |
+| Interactive Scenario Lab settings (planting date 2019-01-01 to 2023-06-15, PaddyRice / PaddyRiceGDD, weather scenarios), comparison of up to 4 kept runs aligned by crop age, the daily twin of the active scenario | `/?view=lab` | rainfed only; model responses, not field results |
+| Agricultural overview: crop, weather, water, production and illustrative economics of one season, every figure with its source | `/?view=overview` | PROVISIONAL model output; economics are placeholders |
 | Decision Lab: rainfed, soil-moisture-threshold and fixed-schedule irrigation evaluated by the real engine; water budget, yield-retention target, Pareto frontier, 5 exports | `/?view=decision` | best candidate within a bounded grid, not agricultural advice |
 | Cambodian reference statistics (NIS CAS 2023/2024, Census of Agriculture 2023) with comparability screening; field-observation template; calibration and validation-split framework; parameter sensitivity | backend `calibration/`, `docs/calibration/` | framework only: no field data exist |
 | Multi-year (2019-2023) and planting-date robustness sweep | backend `robustness/`, `docs/robustness/` | model behaviour, not validation |
@@ -87,7 +89,7 @@ cd frontend
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/` (3D farm), `/?view=lab` (Scenario Lab) or `/?view=decision` (Decision Lab). The scientific source answers only clients on the same
+Open `http://127.0.0.1:5173/` (3D farm), `/?view=overview` (agricultural overview), `/?view=lab` (Scenario Lab) or `/?view=decision` (Decision Lab). The scientific source answers only clients on the same
 computer (loopback), and setting `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1` turns it off. FastAPI's default interactive docs at `/docs` are not disabled; they are
 not part of the tested contract. User guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
@@ -104,8 +106,8 @@ The gate runs 19 steps and never stops early:
 - frontend typecheck, Vitest and the production build
 - Playwright on SwiftShader (software) and on the hardware GPU
 
-It exits non-zero if any step fails. Latest recorded counts: backend 741 passed (1 deselected: the live NASA POWER test); Vitest 368 (2026-11-28; an intermittent setup failure, in which every file
-fails before any test runs, is open, see `docs/evidence/day12/TEST_RESULTS.md`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers).
+It exits non-zero if any step fails. Latest recorded counts: backend 741 passed (1 deselected: the live NASA POWER test); Vitest 383 (2026-11-28). The earlier intermittent Vitest setup failure was caused by a
+lower-case Windows drive letter in the working directory and is fixed: `npm test` starts Vitest from an upper-case path (`docs/evidence/day13/`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers); Day 13 added `e2e/day13.spec.ts` (2 more tests, 70 in total).
 
 The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
 not part of the default run.

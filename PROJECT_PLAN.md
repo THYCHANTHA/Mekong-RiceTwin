@@ -18,7 +18,8 @@ Legend: ✅ done and verified · 🟡 planned · ⛔ gate (must pass before cont
 | 10 | Cambodian crop calibration and validation **foundation** (**G9**) | ⛔ **NOT PASSED**: all G9-specific checks and mutation 105/105 pass; the full gate passed once (attempt 6) but the final verification failed on an intermittent software-renderer (SwiftShader) browser stall that needs an owner decision (`docs/evidence/day10/swiftshader_stall_diagnosis.md`). **Not a calibration** in any case: status stays PROVISIONAL - NOT LOCALLY CALIBRATED (no field observations exist) |
 | 11 | Multi-year and planting-date robustness (SCI-9, SCI-10; no gate of its own) | ✅ backend sweep, tests (16) and report done (`docs/robustness/`, DEVELOPMENT_LOG Day 11). Not a validation; full browser gate not re-run (Day 10 software-renderer issue open) |
 | 12 | Daily crop and paddy-water twin on the farm page (product sprint) | ✅ panels, charts, stage strip, water balance, stress indicator; 17 unit/component tests + e2e `twin.spec.ts`; evidence `docs/evidence/day12/`. Software-renderer browser project not run |
-| 13-21 | product sprint: 3D farm realism, Scenario Lab controls (planting date, crop), Decision Lab explanations, dashboard, UX, accessibility, code-splitting, fresh-clone release gate | 🟡 not started |
+| 13 | Scenario intelligence and agricultural overview (product sprint) | ✅ Scenario Lab settings (planting date, crop, scenarios), run comparison, daily twin in the lab, `/?view=overview`; Vitest drive-letter root cause fixed; evidence `docs/evidence/day13/`. Software-renderer browser project not run |
+| 14-21 | product sprint: 3D farm realism, Decision Lab explanations, UX polish and tablet layout, accessibility, code-splitting, demo workflow, fresh-clone release gate | 🟡 not started |
 
 ## 1. Gates (critical milestones)
 | Gate | After | Pass condition | If it fails |
