@@ -1,4 +1,9 @@
+import { randomBytes } from 'node:crypto'
 import { defineConfig } from '@playwright/test'
+
+// Day 18: a fresh random access token per test run, inherited by both web servers below (the API requires it for engine runs, the Vite preview
+// proxy adds it to /api requests). Tests that call the API go through the proxy, as the browser does.
+process.env.RICETWIN_ACCESS_TOKEN ??= randomBytes(24).toString('hex')
 
 const FRONTEND_PORT = 4173
 // The API port is configurable so the test run can use a port of its own and never collide with a developer's running dev server

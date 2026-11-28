@@ -38,6 +38,8 @@ DC_SERVICE = BACKEND / "src/ricetwin/decision/service.py"
 DC_MODELS = BACKEND / "src/ricetwin/decision/models.py"
 DC_EXPORTS = BACKEND / "src/ricetwin/decision/exports.py"
 API_DECISIONS = BACKEND / "src/ricetwin/api/decisions.py"
+API_ACCESS = BACKEND / "src/ricetwin/api/access.py"
+API_APP = BACKEND / "src/ricetwin/api/app.py"
 CB = BACKEND / "src/ricetwin/calibration"
 CB_UNITS, CB_CLASS, CB_INGEST, CB_COMP, CB_OBS, CB_SPLIT, CB_METRICS, CB_SENS, CB_SRC = (CB / f for f in (
     "units.py", "classify.py", "ingest.py", "comparability.py", "observations.py", "split.py", "metrics.py", "sensitivity.py", "sources.py"))
@@ -81,7 +83,16 @@ MUTATIONS = [
     ("api: result hash not verified before returning", API_SERVICE, "if result.result_sha256 != result.compute_hash():", "if False:"),
     ("api: an engine failure is silently answered with the synthetic season", API_SERVICE, '            raise ApiError(500, "ENGINE_ERROR", f"the crop engine failed: {exc}") from exc', "            return demo_season.build()"),
     ("api: cache key ignores the scenario", API_MODELS, "return sha256_of(self.model_dump(mode=\"json\"))", "return sha256_of({\"source\": self.source})"),
-    ("api: local-only guard removed", API_ROUTES, 'if host in LOOPBACK_HOSTS or os.environ.get(ENV_ALLOW_REMOTE) == "1":', "if True:"),
+    ("api: local-only guard removed (Day 18: the access decision is ignored)", API_ROUTES, "    if not decision.allowed:", "    if False:"),
+    # ---- access policy (Day 18: a proxy on the same machine must not make visitors local)
+    ("access: forwarding headers ignored (a same-machine proxy makes everyone local again)", API_ACCESS, "    if forwarded:", "    if False:"),
+    ("access: Host header not checked (DNS rebinding, public host name)", API_ACCESS, "    if not is_loopback_host(_hostname_of_host_header(headers.get(\"host\") or \"\")):", "    if False:"),
+    ("access: Origin/Referer of another website accepted", API_ACCESS, "        if value is not None and not _page_is_local(value):", "        if False:"),
+    ("access: configured token not required for local requests", API_ACCESS, "    if policy.token is not None and not token_ok:", "    if False:"),
+    ("access: remote opt-in no longer needs a token", API_ACCESS, "        if allow_remote and token is None:", "        if False:"),
+    ("access: server mode still runs the engine", API_ACCESS, '        return self.mode == "local"', "        return True"),
+    ("access: peer address not checked", API_ACCESS, "    if not is_loopback_host(peer_host):", "    if False:"),
+    ("app: unexpected errors leak their message", API_APP, '        return _error_json(500, "INTERNAL_ERROR", "an unexpected error occurred on the server")', '        return _error_json(500, "INTERNAL_ERROR", str(exc))'),
     ("api: wait limit removed (timeout never raised)", API_SERVICE, "fut.result(timeout=self._timeout_s)", "fut.result()"),
     ("api: planting-date window rule removed", API_SERVICE, "if planting < weather.dates[0] or (end - planting).days + 1 < MIN_WINDOW_DAYS:", "if False:"),
     ("api: disabled scientific source still runs", API_SERVICE, 'if request.source == "local_scientific" and not self._scientific_enabled:', "if False:"),
@@ -173,6 +184,8 @@ def run_tests() -> tuple[int, str]:
 
 
 LOCK = BACKEND / ".mutation.lock"
+# Day 18: optional `--only <text>` runs only the mutations whose name contains the text (default: all)
+ONLY = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else ""
 
 
 def main() -> int:
@@ -197,7 +210,8 @@ def _run() -> int:
         print("baseline is not green; mutation results would be meaningless")
         return 2
     survived = 0
-    for name, path, old, new in MUTATIONS:
+    selected = [m for m in MUTATIONS if not ONLY or ONLY in m[0]]
+    for name, path, old, new in selected:
         original_bytes = path.read_bytes()  # byte-exact backup (line endings preserved)
         original = original_bytes.decode("utf-8")
         if old not in original:
@@ -215,7 +229,7 @@ def _run() -> int:
         print(f"[{verdict}] {name}\n      -> {last}")
     code, last = run_tests()
     print(f"AFTER RESTORE: exit={code}  {last}")
-    print(f"SUMMARY: {len(MUTATIONS) - survived}/{len(MUTATIONS)} mutations caught; survivors/skipped: {survived}")
+    print(f"SUMMARY: {len(selected) - survived}/{len(selected)} mutations caught; survivors/skipped: {survived}" + (f" (only names containing {ONLY!r})" if ONLY else ""))
     return 0 if survived == 0 and code == 0 else 1
 
 

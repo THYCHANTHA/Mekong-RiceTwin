@@ -29,6 +29,7 @@ from ricetwin.decision.service import DecisionService, run_cache_key  # noqa: E4
 from ricetwin.scenarios import economics as eco  # noqa: E402
 
 LOCAL = ("127.0.0.1", 50000)
+LOCAL_URL = "http://127.0.0.1:8000"  # Day 18: engine requests must name this computer in the Host header (ricetwin.api.access)
 REMOTE = ("203.0.113.9", 50000)
 DROUGHT = DecisionContext(weather_scenario="drought")
 SMALL = SearchSpace(threshold=ThresholdSearch(levels_pct=(20.0, 40.0, 60.0, 100.0), max_depths_per_event_mm=(25.0,)),
@@ -359,7 +360,7 @@ def test_exports_carry_the_required_provenance(drought_report):
 def client(lab):
     app = create_app(lab._sim)
     app.state.decision_service = lab
-    return TestClient(app, client=LOCAL)
+    return TestClient(app, client=LOCAL, base_url=LOCAL_URL)
 
 
 def test_api_capabilities_and_challenges(client):

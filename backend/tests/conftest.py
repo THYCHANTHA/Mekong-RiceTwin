@@ -14,6 +14,13 @@ LOOPBACK = {"127.0.0.1", "::1", "localhost", "0.0.0.0"}  # in-process event-loop
 
 
 @pytest.fixture(autouse=True)
+def _clean_access_environment(monkeypatch):
+    """Day 18: the access policy reads environment variables; a developer's shell (or a running demo) must not change test results."""
+    for name in ("RICETWIN_DEPLOYMENT_MODE", "RICETWIN_ACCESS_TOKEN", "RICETWIN_ALLOW_REMOTE_SCIENTIFIC", "RICETWIN_DISABLE_LOCAL_SCIENTIFIC"):
+        monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture(autouse=True)
 def _block_network(request, monkeypatch):
     """Refuse every connection to a non-loopback address (asyncio/anyio use loopback socketpairs internally)."""
     if request.node.get_closest_marker("live"):

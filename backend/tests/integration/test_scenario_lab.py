@@ -26,6 +26,7 @@ from ricetwin.scenarios.models import ComparisonReport, ComparisonRequest  # noq
 from ricetwin.scenarios.service import ComparisonService, scenario_cache_key  # noqa: E402
 
 LOCAL = ("127.0.0.1", 50000)
+LOCAL_URL = "http://127.0.0.1:8000"  # Day 18: engine requests must name this computer in the Host header (ricetwin.api.access)
 REMOTE = ("203.0.113.9", 50000)
 ORDER = ["normal", "drought", "excess_water"]
 
@@ -70,7 +71,7 @@ def report(lab) -> ComparisonReport:
 
 @pytest.fixture(scope="module")
 def client(sim):
-    return TestClient(create_app(sim), client=LOCAL)
+    return TestClient(create_app(sim), client=LOCAL, base_url=LOCAL_URL)
 
 
 def out(report, sid):
@@ -285,7 +286,7 @@ def test_a_failing_scenario_fails_the_whole_comparison_without_partial_results(a
             return run(request, weather)
 
     sim = SimulationService(engine_factory=lambda: Eng(adapter, []))
-    r = TestClient(create_app(sim), client=LOCAL).post("/api/comparisons", json={})
+    r = TestClient(create_app(sim), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={})
     assert r.status_code == 500 and r.json()["error"]["code"] == "ENGINE_ERROR"
     assert "outcomes" not in r.json() and "result" not in r.json()
 
@@ -357,18 +358,18 @@ def test_invalid_comparison_requests_are_rejected_with_field_details(client, bod
 @pytest.mark.parametrize("date_text", ["2018-06-15", "2023-06-16"])
 def test_invalid_planting_dates_are_rejected_before_any_run(adapter, date_text):
     sim, lab, calls = counting(adapter)
-    r = TestClient(create_app(sim), client=LOCAL).post("/api/comparisons", json={"planting_date": date_text})
+    r = TestClient(create_app(sim), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={"planting_date": date_text})
     assert r.status_code == 422 and r.json()["error"]["code"] == "INVALID_CONFIGURATION" and calls == []
 
 
 def test_missing_and_tampered_weather_data_are_503_and_never_synthetic(tmp_path, frozen_dir):
-    r = TestClient(create_app(SimulationService(data_dir=tmp_path / "nope")), client=LOCAL).post("/api/comparisons", json={})
+    r = TestClient(create_app(SimulationService(data_dir=tmp_path / "nope")), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={})
     assert r.status_code == 503 and r.json()["error"]["code"] == "WEATHER_DATA_UNAVAILABLE" and "outcomes" not in r.json()
     copy = tmp_path / "ds"
     shutil.copytree(frozen_dir, copy)
     f = copy / "weather_daily.csv"
     f.write_bytes(f.read_bytes() + b"\n")
-    r2 = TestClient(create_app(SimulationService(data_dir=copy)), client=LOCAL).post("/api/comparisons", json={})
+    r2 = TestClient(create_app(SimulationService(data_dir=copy)), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={})
     assert r2.status_code == 503 and r2.json()["error"]["code"] == "WEATHER_DATA_UNAVAILABLE"
 
 
@@ -381,7 +382,7 @@ def test_comparison_is_local_only(sim):
 
 def test_comparison_can_be_disabled_on_a_server(monkeypatch):
     monkeypatch.setenv("RICETWIN_DISABLE_LOCAL_SCIENTIFIC", "1")
-    r = TestClient(create_app(SimulationService()), client=LOCAL).post("/api/comparisons", json={})
+    r = TestClient(create_app(SimulationService()), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={})
     assert r.status_code == 403 and r.json()["error"]["code"] == "LOCAL_SCIENTIFIC_DISABLED"
 
 
@@ -391,7 +392,7 @@ def test_engine_unavailable_is_reported(adapter):
     def no_engine():
         raise UnsupportedEngineVersionError("aquacrop could not be imported")
 
-    r = TestClient(create_app(SimulationService(engine_factory=no_engine)), client=LOCAL).post("/api/comparisons", json={})
+    r = TestClient(create_app(SimulationService(engine_factory=no_engine)), client=LOCAL, base_url=LOCAL_URL).post("/api/comparisons", json={})
     assert r.status_code == 503 and r.json()["error"]["code"] == "ENGINE_UNAVAILABLE"
 
 
@@ -472,7 +473,7 @@ def test_export_endpoints(client, report, kind, media, ext):
 
 def test_export_reuses_cached_results_and_reflects_economics_inputs(adapter):
     sim, lab, calls = counting(adapter)
-    c = TestClient(create_app(sim), client=LOCAL)
+    c = TestClient(create_app(sim), client=LOCAL, base_url=LOCAL_URL)
     c.post("/api/comparisons", json={})
     n = len(calls)
     r = c.post("/api/comparisons/export/summary_csv", json={"economics": {"price_per_kg_usd": 0.55}})

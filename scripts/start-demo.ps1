@@ -15,6 +15,8 @@
   Create backend\.venv from requirements.lock and run `npm ci` when they are missing (needs Python 3.12 and Node.js; downloads packages).
 .PARAMETER Production
   Build the web app (`npm run build`) and serve the production build with `vite preview` instead of the development server.
+.PARAMETER Present
+  Open presenter mode instead of the guided tour: 5 (5-minute demonstration) or 10 (10-minute presentation), with speaker notes and a timer.
 .PARAMETER Wait
   Stay in this window; Ctrl+C stops both services.
 .EXAMPLE
@@ -30,6 +32,7 @@ param(
     [switch]$Production,
     [switch]$NoBrowser,
     [switch]$NoTour,
+    [ValidateSet('', '5', '10')][string]$Present = '',
     [switch]$Wait,
     [int]$TimeoutSeconds = 120
 )
@@ -161,6 +164,14 @@ $apiOut = Join-Path $demoDir 'api.log';  $apiErr = Join-Path $demoDir 'api.err.l
 $webOut = Join-Path $demoDir 'web.log';  $webErr = Join-Path $demoDir 'web.err.log'
 foreach ($f in @($apiOut, $apiErr, $webOut, $webErr)) { if (Test-Path $f) { Remove-Item $f } }
 
+# Day 18: a fresh random access token for this run. The API then serves engine runs only to requests that carry it, and the Vite proxy adds it, so the
+# app works in the browser while other programs (or a misconfigured proxy) cannot start engine runs. It is kept only in these two processes' environments.
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 24
+$rng.GetBytes($bytes)
+$token = -join ($bytes | ForEach-Object { $_.ToString('x2') })
+$previousToken = $env:RICETWIN_ACCESS_TOKEN
+$env:RICETWIN_ACCESS_TOKEN = $token
 Say "Starting the API on http://127.0.0.1:$ApiPort ..."
 $api = Start-Hidden $venvPy (@('-m', 'uvicorn', 'ricetwin.api.app:app', '--app-dir', 'src', '--host', '127.0.0.1', '--port', "$ApiPort")) $backend $apiOut $apiErr
 
@@ -171,7 +182,7 @@ $viteArgs += @('--host', '127.0.0.1', '--port', "$WebPort", '--strictPort')
 Say "Starting the web app ($viteMode server) on http://127.0.0.1:$WebPort ..."
 $previousApiPort = $env:RICETWIN_API_PORT
 $env:RICETWIN_API_PORT = "$ApiPort"   # read by frontend\vite.config.ts for the /api proxy (the new process inherits this environment)
-try { $web = Start-Hidden $node.Source $viteArgs $frontend $webOut $webErr } finally { $env:RICETWIN_API_PORT = $previousApiPort }
+try { $web = Start-Hidden $node.Source $viteArgs $frontend $webOut $webErr } finally { $env:RICETWIN_API_PORT = $previousApiPort; $env:RICETWIN_ACCESS_TOKEN = $previousToken }
 
 $webUrl = "http://127.0.0.1:$WebPort/"
 @{
@@ -219,6 +230,7 @@ if ($sci -and $sci.available) {
 # --- 6. open the browser --------------------------------------------------------------------------------------------------------------------
 $openUrl = "${webUrl}?view=overview&tour=0"
 if ($NoTour) { $openUrl = "${webUrl}?view=overview" }
+if ($Present) { $openUrl = "${webUrl}?view=overview&tour=0&script=demo$Present" }   # Day 18: presenter mode (5- or 10-minute script)
 Write-Host ""
 Write-Host "[demo] Mekong RiceTwin is running." -ForegroundColor Green
 Say "  Guided tour : ${webUrl}?view=overview&tour=0"

@@ -16,6 +16,8 @@ import pytest
 warnings.filterwarnings("ignore", message=".*httpx.*")
 from fastapi.testclient import TestClient  # noqa: E402
 
+from ricetwin.api.access import AccessConfigError  # noqa: E402
+
 from ricetwin.api.app import create_app  # noqa: E402
 from ricetwin.api.simulation_models import (  # noqa: E402
     ErrorResponse, SimulationEnvelope, SimulationRunRequest, SourcesResponse,
@@ -31,6 +33,7 @@ from ricetwin.crop_engine.models import SimulationResult  # noqa: E402
 from ricetwin.synthetic import demo_season  # noqa: E402
 
 LOCAL = ("127.0.0.1", 50000)
+LOCAL_URL = "http://127.0.0.1:8000"  # Day 18: engine requests must name this computer in the Host header (ricetwin.api.access)
 REMOTE = ("203.0.113.9", 50000)  # TEST-NET-3: not a loopback address
 SYN = {"source": "synthetic_demonstration"}
 SCI = {"source": "local_scientific"}
@@ -57,7 +60,7 @@ def stub_service(fn, **kw) -> SimulationService:
 
 
 def client_for(service: SimulationService, host=LOCAL) -> TestClient:
-    return TestClient(create_app(service), client=host)
+    return TestClient(create_app(service), client=host, base_url=LOCAL_URL)
 
 
 @pytest.fixture(scope="module")
@@ -501,9 +504,21 @@ def test_scientific_mode_refuses_non_local_clients_but_synthetic_is_open(service
     assert remote.post("/api/simulations", json=SYN).status_code == 200
 
 
-def test_remote_scientific_needs_an_explicit_opt_in(service, monkeypatch):
+def test_remote_scientific_needs_an_explicit_opt_in_and_a_token(service, monkeypatch):
+    # Day 18: the opt-in alone no longer opens the engine to the network (it used to); it fails closed until a token is configured,
+    # and then only requests carrying the token are served.
+    running = client_for(service, REMOTE)  # a server that is already running when the setting appears
     monkeypatch.setenv("RICETWIN_ALLOW_REMOTE_SCIENTIFIC", "1")
-    assert client_for(service, REMOTE).post("/api/simulations", json=SCI).status_code == 200
+    r = running.post("/api/simulations", json=SCI)
+    assert r.status_code == 503 and r.json()["error"]["code"] == "ACCESS_MISCONFIGURED"
+    with pytest.raises(AccessConfigError):  # and a new server refuses to start with it
+        create_app(service)
+    token = "t" * 40
+    monkeypatch.setenv("RICETWIN_ACCESS_TOKEN", token)
+    remote = client_for(service, REMOTE)
+    assert remote.post("/api/simulations", json=SCI).status_code == 403
+    assert remote.post("/api/simulations", json=SCI, headers={"X-RiceTwin-Token": "x" * 40}).status_code == 403
+    assert remote.post("/api/simulations", json=SCI, headers={"X-RiceTwin-Token": token}).status_code == 200
 
 
 def test_scientific_mode_can_be_disabled_on_a_server(monkeypatch):

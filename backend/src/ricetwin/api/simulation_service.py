@@ -160,6 +160,13 @@ class SimulationService:
     def _scientific_status(self) -> tuple[bool, str | None]:
         if not self._scientific_enabled:
             return False, f"disabled on this server ({ENV_DISABLE}=1)"
+        try:
+            from ricetwin.api.access import AccessConfigError, AccessPolicy  # local import: access has no dependency on this module
+
+            if not AccessPolicy.from_env().engine_runs_enabled:
+                return False, "switched off on this server (RICETWIN_DEPLOYMENT_MODE=server)"
+        except AccessConfigError as exc:
+            return False, f"the server's access configuration is unsafe: {exc}"
         if not self._data_dir.is_dir():
             return False, "the frozen weather dataset was not found"
         try:

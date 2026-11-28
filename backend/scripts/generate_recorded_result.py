@@ -71,7 +71,7 @@ def engine_of(env: dict) -> str:
 
 
 def main() -> int:
-    client = TestClient(create_app(), client=("127.0.0.1", 50000))
+    client = TestClient(create_app(), client=("127.0.0.1", 50000), base_url="http://127.0.0.1:8000")
     check = "--check" in sys.argv
     ok = True
     for name, (path, body) in RECORDINGS.items():

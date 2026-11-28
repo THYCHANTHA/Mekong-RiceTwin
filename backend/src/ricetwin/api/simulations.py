@@ -1,17 +1,15 @@
 """HTTP layer of the simulation API: GET /api/simulations/sources and POST /api/simulations."""
 from __future__ import annotations
 
-import os
-
 from fastapi import APIRouter, Request
 
 from ricetwin.api.simulation_models import (
     ErrorResponse, SimulationEnvelope, SimulationRunRequest, SourcesResponse,
 )
+from ricetwin.api.access import ENV_ALLOW_REMOTE, AccessConfigError, AccessPolicy, decide
 from ricetwin.api.simulation_service import ApiError, SimulationService, build_provenance
 
-ENV_ALLOW_REMOTE = "RICETWIN_ALLOW_REMOTE_SCIENTIFIC"
-LOOPBACK_HOSTS = {"127.0.0.1", "::1", "localhost"}
+__all__ = ["ENV_ALLOW_REMOTE", "require_local_client", "router"]  # ENV_ALLOW_REMOTE re-exported for older imports
 
 router = APIRouter(prefix="/api/simulations", tags=["simulations"])
 
@@ -26,11 +24,16 @@ def service_of(request: Request) -> SimulationService:
 
 
 def require_local_client(request: Request) -> None:
-    """The scientific source runs a third-party model whose licence is unresolved: only the local machine may trigger it."""
-    host = request.client.host if request.client else None
-    if host in LOOPBACK_HOSTS or os.environ.get(ENV_ALLOW_REMOTE) == "1":
-        return
-    raise ApiError(403, "LOCAL_ONLY", "the local scientific simulation can only be started from the machine that runs the server")
+    """Engine runs only for requests that pass the access policy (ricetwin.api.access): local, not proxied, not cross-site, token if configured.
+    A configuration that would be unsafe fails closed (503), never open."""
+    try:
+        policy = AccessPolicy.from_env()
+    except AccessConfigError as exc:
+        raise ApiError(503, "ACCESS_MISCONFIGURED", "the server's access configuration is unsafe, so engine runs are refused", ({"field": "access", "message": str(exc)},))
+    decision = decide(policy, request.client.host if request.client else None, request.headers)
+    if not decision.allowed:
+        raise ApiError(403, "LOCAL_ONLY", "the local scientific simulation can only be started from the machine that runs the server, through the RiceTwin web app",
+                       ({"field": "access", "reason": decision.code, "message": decision.reason},))
 
 
 @router.get("/sources", response_model=SourcesResponse)

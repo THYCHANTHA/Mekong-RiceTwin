@@ -1,4 +1,4 @@
-# Deployment readiness (Day 17, 2026-11-28)
+# Deployment readiness (Day 17, updated Day 18, 2026-11-28)
 
 **Nothing has been deployed or published.** This page reviews what a future deployment would need, so that the decision can be made with the facts at
 hand. Public deployment is **blocked**: the software licences are unresolved, and the API has no access control (section 6).
@@ -29,7 +29,9 @@ No variable is required; every default is safe for local use. Nothing reads a `.
 | Variable | Read by | Default | Effect |
 |---|---|---|---|
 | `RICETWIN_DISABLE_LOCAL_SCIENTIFIC` | API (`simulation_service.py`) | unset | `1` turns the crop-model source off; only the synthetic demonstration is served |
-| `RICETWIN_ALLOW_REMOTE_SCIENTIFIC` | API (`simulations.py`) | unset | `1` lets non-loopback clients start engine runs. **Do not set on a shared server** (section 6) |
+| `RICETWIN_DEPLOYMENT_MODE` | API (`access.py`) | `local` | `server` switches engine runs **off** whatever else is set and hides the API docs; the only setting for a machine others can reach. Any other value stops the API from starting |
+| `RICETWIN_ACCESS_TOKEN` | API, Vite dev/preview proxy | unset | shared secret (32+ characters): engine requests must carry it in `X-RiceTwin-Token`. `start-demo.ps1` and Playwright create a fresh random one per run; the Vite proxy adds the header; the browser never sees it. A shorter value stops the API from starting |
+| `RICETWIN_ALLOW_REMOTE_SCIENTIFIC` | API (`access.py`) | unset | `1` accepts engine requests from other machines **only with the token** (Day 18; before, it opened the engine to anyone). Without a token the API refuses to start, and a running API refuses engine runs (`ACCESS_MISCONFIGURED`). Not for a public server |
 | `RICETWIN_API_PORT` | Vite dev/preview proxy, Playwright, `start-demo.ps1` | `8000` | port the web app forwards `/api` to |
 | `RICETWIN_PERF_EVIDENCE_DIR`, `RICETWIN_SCREENSHOT_DIR`, `RICETWIN_EVIDENCE_DIR` | browser tests only | unset | where tests write evidence files |
 
@@ -56,8 +58,8 @@ cd backend
   at a time (a single-thread executor) and caches results in memory. Several workers would each have their own cache and engine queue.
 * Long requests: a Decision Lab optimisation runs dozens of engine simulations (seconds to about a minute). A proxy timeout must allow for that; the web app
   waits up to its own `DECISION_TIMEOUT_MS`.
-* `/api/health` answers `{"status": "ok"}` and suits a liveness check. FastAPI's interactive docs (`/docs`, `/openapi.json`) are on; disable them for a public
-  deployment, or accept them.
+* `/api/health` answers `{"status": "ok"}` and suits a liveness check. FastAPI's interactive docs (`/docs`, `/openapi.json`) are on in `local` mode and
+  off in `server` mode (Day 18).
 
 ## 5. Data and model files
 
@@ -72,11 +74,13 @@ cd backend
 
 | Topic | Finding | Needed before a public deployment |
 |---|---|---|
-| Authentication | none | add authentication, or deploy only on a private network |
-| **Loopback guard behind a proxy** | engine runs are allowed only for clients whose address is loopback (`require_local_client`). Behind a reverse proxy **on the same machine, every visitor arrives from 127.0.0.1**, so the guard would let everyone through without anyone noticing | do not rely on the guard behind a proxy: set `RICETWIN_DISABLE_LOCAL_SCIENTIFIC=1`, or add authentication first. Also do not enable uvicorn's `--proxy-headers` without restricting `--forwarded-allow-ips` |
+| Authentication | none for users; engine runs can require a shared token (`RICETWIN_ACCESS_TOKEN`), which the demo uses per run | real user authentication before any multi-user deployment |
+| **Loopback guard behind a proxy** (found Day 17, **fixed Day 18**) | the guard used to trust the TCP peer address alone, so a reverse proxy on the same machine made every visitor "local". Now (`backend/src/ricetwin/api/access.py`) a request is local only if the peer is loopback **and** it carries no forwarding header (`Forwarded`, `X-Forwarded-*`, `X-Real-IP`, `Via`, ...) **and** its Host names this computer **and** its Origin/Referer (if any) is a page on this computer and not `Sec-Fetch-Site: cross-site` **and** it carries the token when one is configured. Tested with real proxied requests (`tests/integration/test_access_policy.py`) and mutation checks | the checks are defence in depth, **not authentication**: a proxy can rewrite Host and drop headers. For any reachable machine set `RICETWIN_DEPLOYMENT_MODE=server` (engine off). There is deliberately no mode that serves engine runs to the public |
 | Cost of requests | each engine run costs CPU seconds; an optimisation costs dozens of runs; there is no rate limit | rate limiting or authentication |
-| CORS | not configured: browsers allow same-origin calls only | keep same-origin |
-| Host header | no `TrustedHostMiddleware` | set allowed hosts at the proxy |
+| CORS | not configured, deliberately: no `Access-Control-Allow-Origin` is ever sent (tested), so browsers allow same-origin calls only; cross-site requests to engine endpoints are also refused by the Origin check | keep same-origin |
+| Host header | engine endpoints refuse a Host that is not this computer (defeats DNS rebinding); other endpoints accept any Host | set allowed hosts at the proxy |
+| Response headers and errors | Day 18: every response carries `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`; unexpected exceptions return `{"error": {"code": "INTERNAL_ERROR"}}` without internals (tested) | add HSTS and a Content-Security-Policy at the proxy |
+| Dependency and secret checks | Day 18 CI: `npm audit --audit-level=high`, installed Python packages must equal the exact lock, `pip check`, a secret scan of tracked files (`scripts/check_secrets.py`) | `pip-audit` (new dependency, not approved); hash-pinned Python lock |
 | HTTPS | not handled by the app | terminate TLS at the proxy |
 | Secrets | none used; credential scan clean (`RELEASE_READINESS.md` section 3) | keep secrets out of the repository |
 | Personal paths in evidence | committed gate logs contain the local Windows user path | owner decision before the repository is made public |
@@ -115,6 +119,6 @@ server {
 ## 9. What remains before any deployment (in order)
 
 1. Licences: a project licence, and an answer about AquaCrop-OSPy's (section 7).
-2. Access control for engine runs, or the scientific source turned off (section 6).
+2. Real user authentication; until then `RICETWIN_DEPLOYMENT_MODE=server` keeps engine runs off on any reachable machine (section 6, Day 18).
 3. G9 and the other release blockers in `docs/status/RELEASE_READINESS.md`.
 4. A tested deployment recipe (container or service definitions), on a machine other than this one.
