@@ -16,6 +16,9 @@ import { WaterBudgetControl } from './WaterBudgetControl'
 import { YieldTargetControl } from './YieldTargetControl'
 import { DEFAULT_DRAFT, WEATHER_LABEL, buildRequest, runEntries, type LabInputs, type RunKey, type StrategyChoice } from './decisionData'
 import { useDecisionRun, type DecisionState, type InspectState } from './useDecisionRun'
+import { DecisionSummary } from './DecisionSummary'
+import { CropDevelopmentPanel } from '../twin/CropDevelopmentPanel'
+import { PaddyWaterPanel } from '../twin/PaddyWaterPanel'
 
 export function decisionStatusText(s: DecisionState): string {
   switch (s.phase) {
@@ -54,6 +57,7 @@ function Results({ report, request, runId, inspect, onInspect, onApplyEconomics,
   // The key changes only on a new run; switching strategies swaps `result` in place and the selected date is kept (retargeted by date).
   return (
     <SimulationProvider key={runId} result={active.run.result}>
+      <DecisionSummary report={report} />
       <section className="panel" aria-label="Strategy shown in the farm" data-testid="run-switcher-panel">
         <h3>Show in the 3D farm</h3>
         <div className="run-switcher" role="group" aria-label="Strategy shown" data-testid="run-switcher">
@@ -71,6 +75,15 @@ function Results({ report, request, runId, inspect, onInspect, onApplyEconomics,
       </section>
       <section className="lab-farm" aria-label="3D farm for the active strategy" data-testid="decision-farm" data-run={active.key} data-strategy={active.run.strategy.strategy_id}>
         <FarmPanel envelope={runAsEnvelope(active.run)} />
+      </section>
+      <section className="lab-twin" aria-label="Daily twin of the strategy shown" data-testid="decision-twin" data-run={active.key}>
+        <h3>
+          Daily twin: {active.label} <span className="field-hint">same strategy and day as the 3D farm above; irrigation days appear in the water balance</span>
+        </h3>
+        <div className="daily-twin">
+          <CropDevelopmentPanel />
+          <PaddyWaterPanel />
+        </div>
       </section>
       <div className="decision-grid">
         <StrategyInspector run={active.run} label={active.label} />

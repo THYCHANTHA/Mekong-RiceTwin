@@ -29,11 +29,7 @@ export function OptimizationResults({ report: r, activeCandidateId, inspectingId
       <p className={`status-banner status-${r.status}`} role="status" data-testid="optimization-status">
         {STATUS_TEXT[r.status]}
       </p>
-      <ul data-testid="explanation">
-        {r.explanation.map((x, i) => (
-          <li key={i}>{x}</li>
-        ))}
-      </ul>
+      <p className="hint">The reasoning behind the result is summarised at the top of the results (Decision summary).</p>
       <dl className="kv" data-testid="objective">
         <dt>Objective</dt>
         <dd className="mono">{r.objective.formula}</dd>

@@ -317,3 +317,17 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 .ov-figure dt { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
 .ov-figure dd { margin: 0; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ov-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+
+/* ---- Day 15: tablet layouts (portrait <= 820 px) ---- */
+@media (max-width: 820px) {
+  /* The stacked side panel (date, selected day, plots, provenance) must flow into the page instead of being clipped by a fixed-height 3D row. */
+  .farm-layout, .farm-layout.with-twin, .lab-farm .farm-layout { height: auto; grid-template-rows: auto auto auto auto; overflow: visible; }
+  .farm-main { grid-template-rows: minmax(340px, 52vh) auto; overflow: visible; }
+  .side { overflow: visible; }
+  /* Compact scene overlays on a small canvas; the disclosure notes stay. */
+  .hud { font-size: 0.72rem; max-width: 190px; padding: 6px 8px; gap: 2px; }
+  .hud-value { font-size: 1rem; }
+  .hud button { padding: 2px 8px; }
+  .app-header { gap: 8px 16px; }
+  .daily-twin { padding: 10px; }
+}

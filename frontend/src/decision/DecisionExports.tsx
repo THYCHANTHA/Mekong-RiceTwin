@@ -40,7 +40,7 @@ export function DecisionExports({ request, fetchImpl = fetchDecisionExport, save
     }
   }
   return (
-    <section className="exports panel" aria-label="Downloads" data-testid="decision-exports">
+    <section className="exports panel" aria-label="Downloads" data-testid="decision-exports" id="decision-exports">
       <h3>Download</h3>
       <div className="export-row">
         {DECISION_EXPORT_KINDS.map((k) => (
