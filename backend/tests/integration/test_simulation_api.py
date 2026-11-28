@@ -89,7 +89,11 @@ def synthetic(client) -> dict:
 
 # ------------------------------------------------------------------------------------------------------------ contract
 def test_health_is_unchanged(client):
-    assert client.get("/api/health").json() == {"status": "ok", "service": "mekong-rice-twin-api"}
+    # Day 19: the health contract was deliberately extended with the project version (compatible: the frontend accepts its absence);
+    # still an exact comparison, so any other change fails here.
+    from ricetwin import __version__
+
+    assert client.get("/api/health").json() == {"status": "ok", "service": "mekong-rice-twin-api", "version": __version__}
 
 
 def test_sources_lists_both_modes_with_honest_flags(client):

@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
+from ricetwin import __version__
 from ricetwin.api.access import AccessPolicy
 from ricetwin.api.simulation_service import ApiError, SimulationService
 from ricetwin.api.comparisons import router as comparisons_router
@@ -31,6 +32,7 @@ SECURITY_HEADERS = {
 class HealthResponse(BaseModel):
     status: str
     service: str
+    version: str  # Day 19: the project version (root VERSION file, scripts/version.py)
 
 
 def _error_json(status: int, code: str, message: str, details=()) -> JSONResponse:
@@ -41,7 +43,7 @@ def create_app(service: SimulationService | None = None) -> FastAPI:
     # An invalid or unsafe access configuration stops the server from starting (AccessConfigError), instead of running with a guess.
     policy = AccessPolicy.from_env()
     docs = {} if policy.mode == "local" else {"docs_url": None, "redoc_url": None, "openapi_url": None}  # no API docs in server mode
-    app = FastAPI(title="Mekong RiceTwin API", version="0.7.0", **docs)
+    app = FastAPI(title="Mekong RiceTwin API", version=__version__, **docs)
     app.state.deployment_mode = policy.mode
     app.state.simulation_service = service or SimulationService()
     app.state.comparison_service = ComparisonService(app.state.simulation_service)
@@ -49,7 +51,7 @@ def create_app(service: SimulationService | None = None) -> FastAPI:
 
     @app.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
-        return HealthResponse(status="ok", service=SERVICE_NAME)
+        return HealthResponse(status="ok", service=SERVICE_NAME, version=__version__)
 
     @app.exception_handler(ApiError)
     async def _api_error(_: Request, exc: ApiError) -> JSONResponse:

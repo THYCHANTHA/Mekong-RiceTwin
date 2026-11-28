@@ -35,7 +35,7 @@ env:
 
 jobs:
   backend:
-    name: backend (pytest, generator checks, lock, secret scan)
+    name: backend (release checks, pytest, generator checks, lock)
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
@@ -60,9 +60,9 @@ jobs:
           $diff = Compare-Object $installed $locked
           if ($diff) { $diff | Format-Table | Out-String | Write-Host; exit 1 }
           .\.venv\Scripts\python.exe -m pip check
-      - name: Secret scan of tracked files
+      - name: Release checks (version, third-party notices, evidence hashes, secret scan, restricted files, documents, git)
         working-directory: .
-        run: backend\.venv\Scripts\python.exe scripts\check_secrets.py
+        run: backend\.venv\Scripts\python.exe scripts\release_check.py --machine-only
       - name: pytest (offline; the live NASA POWER test is deselected by its marker)
         run: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --junitxml=test-results/pytest.xml
       - name: Generated files match their generators (--check; none needs the NIS originals)

@@ -7,7 +7,7 @@ export function HealthIndicator({ fetchImpl }: { fetchImpl?: typeof fetch }) {
   useEffect(() => {
     let cancelled = false
     fetchHealth(fetchImpl)
-      .then((h) => !cancelled && setState({ kind: 'ok', service: h.service }))
+      .then((h) => !cancelled && setState({ kind: 'ok', service: h.service, version: h.version }))
       .catch(
         (e: unknown) => !cancelled && setState({ kind: 'error', message: e instanceof Error ? e.message : String(e) }),
       )
@@ -20,7 +20,7 @@ export function HealthIndicator({ fetchImpl }: { fetchImpl?: typeof fetch }) {
     state.kind === 'loading'
       ? 'API: checking…'
       : state.kind === 'ok'
-        ? `API: ok (${state.service})`
+        ? `API: ok (${state.service}${state.version ? ` v${state.version}` : ''})`
         : `API: unreachable (${state.message})`
   const color = state.kind === 'ok' ? '#2e9d4f' : state.kind === 'error' ? '#c0392b' : '#999'
 

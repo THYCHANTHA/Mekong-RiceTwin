@@ -8,6 +8,12 @@ describe('parseHealth', () => {
       service: 'mekong-rice-twin-api',
     })
   })
+  it('accepts the Day 19 version field and rejects a malformed one', () => {
+    expect(parseHealth({ status: 'ok', service: 's', version: '0.9.0' })).toEqual({ status: 'ok', service: 's', version: '0.9.0' })
+    expect(() => parseHealth({ status: 'ok', service: 's', version: 9 })).toThrow()
+    expect(() => parseHealth({ status: 'ok', service: 's', version: 'latest' })).toThrow()
+  })
+
   it.each([[null], ['ok'], [{}], [{ status: 'degraded', service: 'x' }], [{ status: 'ok' }], [{ status: 'ok', service: '' }]])(
     'rejects invalid payload %j',
     (bad) => {
