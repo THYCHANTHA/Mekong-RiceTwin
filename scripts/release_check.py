@@ -177,7 +177,12 @@ def main(argv: list[str]) -> int:
     for item, state in blockers:
         print(f"[BLOCKER] {item}: {state}")
     failed = any(r["status"] == "FAIL" for r in results)
-    verdict = "MACHINE CHECKS FAILED" if failed else ("NOT READY FOR RELEASE (owner blockers)" if blockers else "READY")
+    if failed:
+        verdict = "MACHINE CHECKS FAILED"
+    elif "--machine-only" in argv:  # owner blockers were not evaluated: never say READY here (CI logs must not overstate)
+        verdict = "MACHINE CHECKS PASSED (owner blockers not evaluated; run without --machine-only for the release verdict)"
+    else:
+        verdict = "NOT READY FOR RELEASE (owner blockers)" if blockers else "READY"
     print(f"\nRELEASE CHECK: {verdict}")
     if "--json" in argv:
         Path(argv[argv.index("--json") + 1]).write_text(json.dumps({"verdict": verdict, "checks": results,

@@ -696,3 +696,4 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **CI replay:** attempt 1 at `8199f21` failed 17/18 (a Vitest component test timed out at the 5 s default while a browser run shared the CPU;
   1.97 s idle); `testTimeout` raised to 15 s (commit `ceb1d9c`, no assertion changed); attempt 2 passed 18/18.
 * **Slip:** `npx tsx --version` fetched `tsx` into npm's cache (not a project dependency, not used further).
+* **Addendum (after the evidence commit):** `scripts/release_check.py --machine-only` (the mode CI uses) printed `RELEASE CHECK: READY` because it skips the owner blockers; it now prints `MACHINE CHECKS PASSED (owner blockers not evaluated ...)` and a test forbids `READY` in that mode. Backend release-tooling tests 17/17.

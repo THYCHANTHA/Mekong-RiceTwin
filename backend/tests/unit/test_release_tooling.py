@@ -75,3 +75,13 @@ def test_owner_blockers_are_read_from_the_checklist_and_resolved_rows_are_droppe
 def test_the_real_checklist_still_lists_the_licence_and_g9_as_open():
     items = [i for i, _ in release_check.owner_blockers()]
     assert any("licence" in i.lower() for i in items) and any("G9" in i for i in items)
+
+
+def test_machine_only_mode_never_claims_ready(monkeypatch, capsys):
+    for name in ("check_version", "check_notices", "check_evidence", "check_secrets", "check_restricted", "check_documents", "check_git"):
+        monkeypatch.setattr(release_check, name, lambda: ("PASS", "stubbed"))
+    assert release_check.main(["--machine-only"]) == 0
+    out = capsys.readouterr().out
+    assert "RELEASE CHECK: MACHINE CHECKS PASSED (owner blockers not evaluated" in out and "RELEASE CHECK: READY" not in out
+    assert release_check.main([]) == 2  # the real checklist still has open owner items
+    assert "NOT READY FOR RELEASE" in capsys.readouterr().out
