@@ -2,7 +2,7 @@
 
 Start the demo with one command (`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start-demo.ps1`, see the [README](../README.md#quick-start-one-command-windows-powershell)),
 or start the API and the web app by hand as described under [Running](../README.md#running), then open `http://127.0.0.1:5173/`. The header has a health light
-("API: ok"), links to the four views and the **Guided tour**. Everything you see is either **synthetic** (labelled so on screen) or the output of the **PROVISIONAL, uncalibrated** crop model.
+("API: ok", with the service name and, from Day 19, the version, e.g. `v0.9.0`), links to the four views and the **Guided tour**. Everything you see is either **synthetic** (labelled so on screen) or the output of the **PROVISIONAL, uncalibrated** crop model.
 Nothing here is a measurement from a farm, and nothing is agricultural advice. See [LIMITATIONS.md](LIMITATIONS.md).
 
 ## 0. Guided tour (Day 17)
@@ -31,7 +31,7 @@ or `script=demo10`). The card then also shows:
 
 A presentation clicker works: Page Down = Next, Page Up = Previous, while the focus is on the card (it moves there on every step) or on nothing in
 particular; a focused chart or form field keeps its own keys. The numbers in the notes are the recorded results of the default settings; if you change a
-setting live, read the values on the screen instead. Full scripts with browser actions: `docs/evidence/day18/PRESENTER_SCRIPT.md`.
+setting live, read the values on the screen instead. Full scripts with browser actions: `docs/PRESENTER_SCRIPT.md`.
 
 ## 1. The 3D farm (`/`)
 

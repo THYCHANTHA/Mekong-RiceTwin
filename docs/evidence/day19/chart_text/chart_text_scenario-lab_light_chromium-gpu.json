@@ -1,0 +1,58 @@
+{
+  "view": "scenario-lab",
+  "theme": "light",
+  "measured": 183,
+  "failing": [],
+  "lowest": [
+    {
+      "text": "0",
+      "chart": "twin-chart-canopy",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "50",
+      "chart": "twin-chart-canopy",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "100",
+      "chart": "twin-chart-canopy",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "15 Jun",
+      "chart": "twin-chart-canopy",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "6 Jul",
+      "chart": "twin-chart-canopy",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    }
+  ]
+}

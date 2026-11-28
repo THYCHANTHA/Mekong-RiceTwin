@@ -1,0 +1,58 @@
+{
+  "view": "overview",
+  "theme": "light",
+  "measured": 29,
+  "failing": [],
+  "lowest": [
+    {
+      "text": "20",
+      "chart": "ov-chart-temp",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "25",
+      "chart": "ov-chart-temp",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "30",
+      "chart": "ov-chart-temp",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "35",
+      "chart": "ov-chart-temp",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    },
+    {
+      "text": "15 Jun",
+      "chart": "ov-chart-temp",
+      "fill": "rgb(90, 106, 92)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 5.75,
+      "required": 4.5,
+      "fontPx": 11,
+      "bold": false
+    }
+  ]
+}

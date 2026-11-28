@@ -672,3 +672,27 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **Process notes:** deleting the ignored folders of the temporary clone (`git clean -fdX` in `D:\rt-fresh`) was refused by the permission system, so the
   CI replay reused that clone's Day 17 virtual environment (lock equality verified by the workflow) while `npm ci` reinstalled `node_modules`. A command once
   resolved a relative path against `frontend\` and created an empty untracked `frontend\scripts\start-demo.ps1`, removed at once.
+
+
+---
+
+## Day 19 - 2026-11-28 - Release-candidate preparation (product sprint)
+
+* **Version** (commit `387042b`): one project version, **0.9.0**, in `VERSION` and copied by `scripts/version.py` into pyproject, `ricetwin.__version__`
+  (FastAPI version and a new `/api/health` field `version`; header shows it), package.json and package-lock.json; `--check` in CI. Interface versions stay
+  separate (`docs/release/VERSIONING.md`). Two exact health-contract tests updated to the new exact shape.
+* **CHANGELOG.md**, **THIRD_PARTY_NOTICES.md** (generated: 38 Python pins with licences from package metadata, 66 npm packages in the app tree, 140 npm dev
+  tools; AquaCrop-OSPy licence question flagged; `webgl-constants` declares no licence), **release checklist** (`docs/release/RELEASE_CHECKLIST.md`) and
+  `scripts/release_check.py` (version, notices, all 16 evidence manifests with the documented Day 1 mismatch as KNOWN, secrets, restricted files,
+  documents, git; owner blockers from the checklist). CI now runs the release check in machine-only mode instead of the separate secret scan.
+* **Chart-text contrast** (commit `23b2414`): measured directly in the browser where axe was "incomplete": 0 failures in 702 measurements (lowest 5.75:1
+  light, 6.82:1 dark); a control with pale text fails as expected. Checklist item 8 resolved.
+* **Presenter rehearsal check** (commit `8199f21`): notes must fit each step's time at 130 words per minute; the 5-minute script was over at the introduction
+  (36 s / 30) and the 3D step (34 / 30) and was rebalanced (291 s). Living copy `docs/PRESENTER_SCRIPT.md`. Gate script header lists its 19 steps;
+  pyproject description fixed.
+* **Verified:** backend 782 passed (1 deselected); Vitest 474; typecheck; build; Playwright GPU: chart-text 9/9, tablet, webgl, axe, keyboard 15/15;
+  CI replay in the temporary clone at `ceb1d9c`: PASSED (18/18 steps); release check: all machine checks PASS, verdict NOT READY FOR RELEASE (8 owner blockers).
+  **Not run:** the workflow on GitHub, the full gate and SwiftShader suites (G9), mutation checks (no engine or API logic changed), a second computer.
+* **CI replay:** attempt 1 at `8199f21` failed 17/18 (a Vitest component test timed out at the 5 s default while a browser run shared the CPU;
+  1.97 s idle); `testTimeout` raised to 15 s (commit `ceb1d9c`, no assertion changed); attempt 2 passed 18/18.
+* **Slip:** `npx tsx --version` fetched `tsx` into npm's cache (not a project dependency, not used further).

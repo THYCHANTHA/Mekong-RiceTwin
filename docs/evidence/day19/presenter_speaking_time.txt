@@ -1,0 +1,32 @@
+stdout | src/tour/presentation.test.tsx > speaking time (Day 19 rehearsal check) > demo5: notes fit the planned time
+demo5 speaking time at 130 wpm (s):
+  welcome            planned  42  everyone  36  +technical  61
+  ov-provenance      planned  15  everyone  11  +technical  21
+  farm-intro         planned  16  everyone  10  +technical  23
+  farm-scene         planned  35  everyone  34  +technical  34
+  farm-water         planned  30  everyone  18  +technical  34
+  lab-run            planned  20  everyone  14  +technical  26
+  lab-kpis           planned  30  everyone  22  +technical  34
+  decision-run       planned  30  everyone  22  +technical  22
+  decision-summary   planned  38  everyone  26  +technical  37
+  decision-limits    planned  35  everyone  28  +technical  28
+stdout | src/tour/presentation.test.tsx > speaking time (Day 19 rehearsal check) > demo10: notes fit the planned time
+demo10 speaking time at 130 wpm (s):
+  welcome            planned  45  everyone  36  +technical  61
+  ov-provenance      planned  35  everyone  11  +technical  21
+  farm-intro         planned  30  everyone  10  +technical  23
+  farm-scene         planned  45  everyone  12  +technical  24
+  farm-timeline      planned  25  everyone  10  +technical  10
+  farm-crop          planned  45  everyone  12  +technical  22
+  farm-water         planned  55  everyone  18  +technical  34
+  lab-setup          planned  35  everyone  14  +technical  26
+  lab-run            planned  20  everyone   5  +technical   5
+  lab-kpis           planned  50  everyone  22  +technical  34
+  lab-compare        planned  35  everyone   9  +technical   9
+  decision-setup     planned  35  everyone  15  +technical  25
+  decision-run       planned  25  everyone   7  +technical  19
+  decision-summary   planned  60  everyone  26  +technical  37
+  decision-limits    planned  40  everyone  18  +technical  30
+  future             planned  20  everyone  11  +technical  11
+ ✓ src/tour/presentation.test.tsx > speaking time (Day 19 rehearsal check) > demo5: notes fit the planned time 10ms
+ ✓ src/tour/presentation.test.tsx > speaking time (Day 19 rehearsal check) > demo10: notes fit the planned time 2ms

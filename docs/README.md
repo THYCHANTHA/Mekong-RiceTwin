@@ -20,6 +20,8 @@ Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENT
 | `robustness/` | Day 11 (SCI-9, SCI-10): `ROBUSTNESS_METHOD.md` (method, findings, limits), `ROBUSTNESS_RESULTS.md` (generated tables); evidence `evidence/day11/` |
 | `deployment/DEPLOYMENT_READINESS.md` | Day 17: what a future deployment needs (configuration, build, start-up, data, security review, licences); nothing is deployed |
 | `evidence/day17/STARTUP.md` | Day 17: the one-command demo start and stop |
+| `release/RELEASE_CHECKLIST.md`, `release/VERSIONING.md` | Day 19: what blocks 1.0.0 (automated part: `scripts/release_check.py`); project and interface versions |
+| `PRESENTER_SCRIPT.md` | presenter scripts, living copy with the Day 19 timings |
 | `SETUP_WINDOWS.md` | Day 18: setting up a new Windows computer (with `scripts/check-setup.ps1`) |
 | `ci/CI.md` | Day 18: the GitHub Actions workflow, what it runs and what it skips, and why |
 | `evidence/day18/PRESENTER_SCRIPT.md` | Day 18: 5- and 10-minute presenter scripts (presenter mode in the app) |

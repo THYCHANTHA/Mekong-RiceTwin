@@ -1,0 +1,46 @@
+{
+  "view": "scenario-lab",
+  "theme": "light",
+  "project": "chromium-gpu",
+  "url": "/?view=lab",
+  "axeVersion": "4.14.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 200,
+      "reasons": [
+        [
+          "Element's background color could not be determined because element contains an image node",
+          172
+        ],
+        [
+          "Element content is too short to determine if it is actual text content",
+          24
+        ],
+        [
+          "Element's background color could not be determined because it's partially obscured by another element",
+          2
+        ],
+        [
+          "Element content contains only non-text characters",
+          1
+        ],
+        [
+          "Element's background color could not be determined because it is overlapped by another element",
+          1
+        ]
+      ]
+    }
+  ],
+  "passes": 37
+}

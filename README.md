@@ -57,6 +57,13 @@ version and limitations. Details: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/visu
 | `data/reference/`, `data/processed/` | Cambodian source register (metadata and hashes only) and derived reference statistics |
 | `docs/` | method, validation, decisions (ADRs), evidence per day; index in [docs/README.md](docs/README.md) |
 
+## Version and release status
+
+Version **0.9.0** (`VERSION`; release-candidate preparation, **not released**). `CHANGELOG.md` lists what it contains; `THIRD_PARTY_NOTICES.md` lists
+every package and its declared licence (generated). `backend\.venv\Scripts\python.exe scripts\release_check.py` runs the automated part of the
+[release checklist](docs/release/RELEASE_CHECKLIST.md) and lists the owner decisions that still block 1.0.0 (licences, G4, G9, the first CI run on
+GitHub, a second computer). Versioning rules: [docs/release/VERSIONING.md](docs/release/VERSIONING.md).
+
 ## Quick start: one command (Windows PowerShell)
 
 From the repository root, on a machine with Python 3.12 and Node.js 24.11+. New computer? Run `powershell -NoProfile -ExecutionPolicy Bypass -File
@@ -75,7 +82,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\stop-demo.ps1
 ```
 
 Options: `-Production` (build and serve the production bundle), `-ApiPort` / `-WebPort` (defaults 8000 / 5173), `-NoBrowser`, `-NoTour`, `-Present 5` /
-`-Present 10` (presenter mode with speaker notes and a timer; scripts in [docs/evidence/day18/PRESENTER_SCRIPT.md](docs/evidence/day18/PRESENTER_SCRIPT.md)),
+`-Present 10` (presenter mode with speaker notes and a timer; scripts in [docs/PRESENTER_SCRIPT.md](docs/PRESENTER_SCRIPT.md)),
 `-Wait` (stay in the window; Ctrl+C stops both). Each start creates a fresh random access token that only the web app's proxy sends, so other programs
 cannot start engine runs (Day 18). Logs go to `.demo\` (git-ignored). If a port is busy or a demo is already running, it says so and starts nothing; if a
 service fails to start, it stops what it started and prints the end of the log. Details: [docs/evidence/day17/STARTUP.md](docs/evidence/day17/STARTUP.md).

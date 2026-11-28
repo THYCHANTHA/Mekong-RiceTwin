@@ -1,0 +1,159 @@
+{
+  "workflow": ".github/workflows/ci.yml",
+  "root": "D:\\rt-fresh",
+  "started_utc": "2026-11-28T09:34:18+00:00",
+  "git_head": "ceb1d9c",
+  "jobs": [
+    {
+      "job": "backend",
+      "ok": true,
+      "steps": [
+        {
+          "step": 1,
+          "name": "actions/checkout@v4",
+          "kind": "uses",
+          "check": "git working copy",
+          "ok": true
+        },
+        {
+          "step": 2,
+          "name": "actions/setup-python@v5",
+          "kind": "uses",
+          "check": "python is Python 3.12.5",
+          "ok": true
+        },
+        {
+          "step": 3,
+          "name": "Create backend\\.venv from requirements.lock",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 4.4,
+          "ok": true
+        },
+        {
+          "step": 4,
+          "name": "Installed packages equal requirements.lock; pip check",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 1.5,
+          "ok": true
+        },
+        {
+          "step": 5,
+          "name": "Release checks (version, third-party notices, evidence hashes, secret scan, restricted files, documents, git)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 1.5,
+          "ok": true
+        },
+        {
+          "step": 6,
+          "name": "pytest (offline; the live NASA POWER test is deselected by its marker)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 52.6,
+          "ok": true
+        },
+        {
+          "step": 7,
+          "name": "Generated files match their generators (--check; none needs the NIS originals)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 25.5,
+          "ok": true
+        },
+        {
+          "step": 8,
+          "name": "compileall",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 0.5,
+          "ok": true
+        },
+        {
+          "step": 9,
+          "name": "Upload pytest results",
+          "kind": "uses",
+          "check": "artifact paths present: ['backend/test-results/'] of ['backend/test-results/']",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "job": "frontend",
+      "ok": true,
+      "steps": [
+        {
+          "step": 1,
+          "name": "actions/checkout@v4",
+          "kind": "uses",
+          "check": "git working copy",
+          "ok": true
+        },
+        {
+          "step": 2,
+          "name": "actions/setup-node@v4",
+          "kind": "uses",
+          "check": "node is v24.11.1",
+          "ok": true
+        },
+        {
+          "step": 3,
+          "name": "npm ci (exact versions from package-lock.json)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 11.4,
+          "ok": true
+        },
+        {
+          "step": 4,
+          "name": "npm audit (fails on high or critical advisories)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 1.7,
+          "ok": true
+        },
+        {
+          "step": 5,
+          "name": "Typecheck",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 2.4,
+          "ok": true
+        },
+        {
+          "step": 6,
+          "name": "Vitest (unit and component tests, incl. contrast and accessibility)",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 30.3,
+          "ok": true
+        },
+        {
+          "step": 7,
+          "name": "Production build",
+          "kind": "run",
+          "exit_code": 0,
+          "seconds": 3.1,
+          "ok": true
+        },
+        {
+          "step": 8,
+          "name": "Upload Vitest results",
+          "kind": "uses",
+          "check": "artifact paths present: ['frontend/test-results/'] of ['frontend/test-results/']",
+          "ok": true
+        },
+        {
+          "step": 9,
+          "name": "Upload production build",
+          "kind": "uses",
+          "check": "artifact paths present: ['frontend/dist/'] of ['frontend/dist/']",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "ok": true,
+  "finished_utc": "2026-11-28T09:36:33+00:00"
+}

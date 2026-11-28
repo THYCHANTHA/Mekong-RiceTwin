@@ -18,13 +18,14 @@ run on a second machine. Every line below was checked on this date with the stat
 | Fresh-clone install and test (original release gate) | **done on this machine** (Day 17): clean clone, packages downloaded from the lock files with empty caches, one-command start, engine simulation identical to the committed recorded result, all views, backend 741 passed (`docs/evidence/day17/FRESH_CLONE.md`) | Day 18: `scripts/check-setup.ps1` and `docs/SETUP_WINDOWS.md` prepare it. Still to do: a second, clean machine (**none was available**) (Python, Node.js and Playwright browsers were shared); Linux/macOS never tested (the scripts and Playwright config assume Windows) |
 | One-command demo | Day 17: `scripts\start-demo.ps1` / `stop-demo.ps1` (Windows PowerShell 5.1 and 7), guided tour | browser opening and `-Wait` mode not run in automation |
 | Continuous integration | **workflow ready, not yet run on GitHub** (Day 18): `.github/workflows/ci.yml`, backend + frontend blocking on Windows, browser checks manual and non-blocking; local replay of both blocking jobs from the workflow file in the temporary clone at `dddcdfd` (no local changes; Day 17 venv reused, node_modules reinstalled by npm ci): **PASSED** (18/18 steps) | first run needs a push (owner decision); skipped checks and reasons in `docs/ci/CI.md` |
-| Accessibility | Day 16 contrast test, skip link, `<h1>`, focus outlines, keyboard charts and timeline, 3D text description, reduced motion; **Day 18 automated axe-core audit**: 4 views + tour, light and dark, WCAG 2.2 A/AA, **0 violations** after fixing 5 findings (`docs/evidence/day18/axe/`) | colour contrast of SVG chart text is axe "incomplete" (manual review open); no session with a real screen reader |
+| Accessibility | Day 16 contrast test, skip link, `<h1>`, focus outlines, keyboard charts and timeline, 3D text description, reduced motion; **Day 18 automated axe-core audit**: 4 views + tour, light and dark, WCAG 2.2 A/AA, **0 violations** after fixing 5 findings (`docs/evidence/day18/axe/`) | SVG chart-text contrast (axe "incomplete") measured directly on Day 19: 0 failures, lowest 5.75:1 light / 6.82:1 dark (`frontend/e2e/chart-text-contrast.spec.ts`); no session with a real screen reader |
 | Tablet viewport | Day 15: 1024x768 and 768x1024 in desktop Chromium (e2e `tablet.spec`) | no real touch device or Safari / iPadOS |
 
 ## 2. Dependencies and build
 
 | Item | Status | Evidence |
 |---|---|---|
+| Third-party notices | Day 19: `THIRD_PARTY_NOTICES.md` generated from the installed Python packages and the npm lock (38 Python, 66 npm in the app tree, 140 npm dev tools); one npm package declares no licence (`webgl-constants`) | `scripts/generate_notices.py --check` (in CI) |
 | Python lock reproduces the environment | yes; `pip check` clean; lock is exact but **not hash-pinned** | `requirements.lock`; gate "lock matches env" |
 | npm lock | `npm ci` reports 0 vulnerabilities (2026-11-28) | `npm ci` output |
 | Native binaries blocked by Windows Application Control | pandas 3.x (avoided by the pin), two optional fontTools extensions, and the first launch of a newly downloaded Chromium (2026-11-28) | `DEVELOPMENT_LOG` Day 1, 2, 10 |
@@ -48,8 +49,8 @@ run on a second machine. Every line below was checked on this date with the stat
 |---|---|---|
 | API contracts | exported JSON Schemas match the Pydantic models; TypeScript parity tests pass | `export_contract_schema.py --check`, Vitest contract tests |
 | Recorded API test data | match fresh runs (5 files) | `generate_recorded_result.py --check` |
-| Versions | `pyproject.toml` 0.0.1, `package.json` 0.0.1, FastAPI app 0.7.0, contract 1.0.0, API version "1" | not aligned; decide a versioning scheme before tagging |
-| Stale metadata | `backend/pyproject.toml` description still says "Day 2 toolchain skeleton; no agricultural logic yet"; the `scripts/test-all.ps1` header comment lists 12 steps (the script runs 19) | cosmetic; fix with the next change to those files |
+| Versions | **aligned on Day 19**: project version 0.9.0 in `VERSION`, `pyproject.toml`, `ricetwin.__version__` (API and `/api/health`), `package.json`, `package-lock.json`; interface versions separate (contract 1.0.0, API "1") | `scripts/version.py --check` (in CI); `docs/release/VERSIONING.md` |
+| Stale metadata | **fixed on Day 19**: `backend/pyproject.toml` description; the `scripts/test-all.ps1` header now lists its 19 steps | - |
 | Evidence manifests | Days 1-7 53/54, Day 8, Day 9, Day 10, Day 11 and the frozen weather verify; one Day 1 hash was recorded from a working copy whose bytes differed from the committed file | `DEVELOPMENT_LOG` Day 10 continuation |
 
 ## 5. Licensing (blocks publication)
@@ -63,6 +64,8 @@ run on a second machine. Every line below was checked on this date with the stat
 | NASA POWER, Copernicus DEM, ODC boundaries | attribution recorded; the Copernicus acknowledgement wording is still unverified |
 
 ## 6. Owner decisions needed (in order)
+
+Day 19: the authoritative list is now `docs/release/RELEASE_CHECKLIST.md` section 2, read by `scripts/release_check.py`.
 
 1. Choose the remedy for the SwiftShader GPU-process stall (diagnosis section 5), so that G9 can pass.
 2. Store FAO's written reply in `docs/validation/permission/` (unblocks G4), or accept G4 as permanently out of scope.
