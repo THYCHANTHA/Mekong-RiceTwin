@@ -13,6 +13,8 @@ import { SimulationDateDisplay } from './SimulationDateDisplay'
 import { SimulationTimeline } from './SimulationTimeline'
 import { ProvenanceBadge, ProvenancePanel } from './ProvenancePanel'
 import { ScientificNotice, SyntheticNotice } from './SyntheticNotice'
+import { CropDevelopmentPanel } from '../twin/CropDevelopmentPanel'
+import { PaddyWaterPanel } from '../twin/PaddyWaterPanel'
 
 /** Shown instead of the farm when the result is missing or invalid. Nothing is repaired or invented. */
 export function DataError({ errors }: { errors: string[] }) {
@@ -60,13 +62,14 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
   )
 }
 
-export function FarmPanel({ envelope }: { envelope: SimulationEnvelope }) {
+/** `dailyTwin` (Day 12) adds the crop-development and paddy-water panels under the farm; the Scenario and Decision Labs keep their own layouts. */
+export function FarmPanel({ envelope, dailyTwin = false }: { envelope: SimulationEnvelope; dailyTwin?: boolean }) {
   const { result, scene, selectedPlot, selectPlot } = useSimulation()
   const [camera, setCamera] = useState<CameraRequest>({ preset: 'overview', nonce: 0, plotId: null })
   // The banner follows what the RESULT says about itself (and the provenance check has already confirmed it agrees with the request).
   const synthetic = isSyntheticResult(result)
   return (
-    <div className="farm-layout">
+    <div className={`farm-layout${dailyTwin ? " with-twin" : ""}`}>
       {synthetic ? (
         <SyntheticNotice detail={`Scenario "${result.label}". Not engine output; not calibrated for Cambodia.`} badge={<ProvenanceBadge envelope={envelope} />} />
       ) : (
@@ -88,6 +91,12 @@ export function FarmPanel({ envelope }: { envelope: SimulationEnvelope }) {
         <SimulationControls />
         <SimulationTimeline />
       </footer>
+      {dailyTwin && (
+        <div className="daily-twin" data-testid="daily-twin">
+          <CropDevelopmentPanel />
+          <PaddyWaterPanel />
+        </div>
+      )}
     </div>
   )
 }
@@ -99,7 +108,7 @@ export function FarmPanel({ envelope }: { envelope: SimulationEnvelope }) {
 export function FarmView({ envelope, runKey }: { envelope: SimulationEnvelope; runKey?: number | string }) {
   return (
     <SimulationProvider key={runKey ?? envelope.simulation_id} result={envelope.result}>
-      <FarmPanel envelope={envelope} />
+      <FarmPanel envelope={envelope} dailyTwin />
     </SimulationProvider>
   )
 }

@@ -19,7 +19,7 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <strong>Mekong RiceTwin</strong>
-        <span>{toolchain ? 'Toolchain shell (Day 2) - no agricultural data yet' : lab ? 'Scenario laboratory (Day 8)' : decision ? 'Smart Farm Decision Lab (Day 9)' : 'Interactive rice farm - connected to the simulation API (Day 7)'}</span>
+        <span>{toolchain ? 'Toolchain shell (Day 2) - no agricultural data yet' : lab ? 'Scenario Lab - weather stress tests' : decision ? 'Decision Lab - irrigation strategies' : 'Daily crop and paddy-water twin'}</span>
         {!toolchain && (
           <nav className="app-nav" aria-label="Views">
             <a href="/" aria-current={lab || decision ? undefined : 'page'} data-testid="nav-farm">
