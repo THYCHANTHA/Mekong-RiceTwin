@@ -51,4 +51,4 @@ from a clean clone without manual steps. The working repository `D:\Mekong-RiceT
   browser or console to interrupt.
 * Cloning from GitHub: the Day 17 commits are local only (nothing was pushed).
 
-The clone folder `D:\rt-fresh` was created only for this check and removed afterwards (about 1 GB with the environments); the commands above recreate it.
+The clone folder `D:\rt-fresh` was created only for this check (about 1 GB with the environments). It is **still on disk**: removing it was blocked by the agent's file-protection rules, so it is left for the owner to delete (no process is running from it; nothing in it is needed).
