@@ -524,3 +524,21 @@ line was not edited.
 * Audit commands: `git grep` for credential patterns (none), `git status --ignored` (NIS originals, venv, caches ignored; nothing generated is tracked by mistake),
   largest tracked files (<= 616 kB), version strings (not aligned), bundle size (1.50 MB single chunk). No screenshots exist in the repository and none were made.
 * No code changed.
+
+---
+
+## Day 12 - 2026-11-28 - Daily crop and paddy-water twin (product sprint)
+
+**Priority change (user, 2026-11-28):** 80 % build / 20 % verify; intermittent browser failures are documented and deferred unless they block a feature.
+**G9 (practical closure):** the NIS originals were already restored and verified (8/8); Day 10 documentation, evidence manifest and gate logs are complete; gate
+attempt 6 passed all 18 steps, the final verification (attempt 7) failed on the software-renderer stall (mechanism B). **G9 stays NOT PASSED** and is recorded as
+an open release blocker (`docs/status/RELEASE_READINESS.md`); development continues.
+
+* Committed the reviewed Scenario Lab notice (weather acts on yield only through water stress): `5cbbdab`.
+* **Built:** crop-development and paddy-water panels under the 3D farm (`frontend/src/twin/`), sharing the selected day with the scene and timeline; charts select
+  the day for the whole page. Contract fields only; water accounting = backend equation with the engine residual shown; water stress = Tr / potential Tr; no
+  irrigation requirement invented. Details: `docs/evidence/day12/IMPLEMENTATION_NOTES.md`, `FEATURES.md`. Commit `fede17c`.
+* **Verified:** typecheck; build; Vitest 368/368 (full, repeated); new unit/component tests 17; Playwright GPU twin + farm + simulation 18/18; screenshots of the
+  working page (`docs/evidence/day12/screenshots/`). Not run: full gate, software-renderer project, backend tests (no backend change).
+* **Open:** intermittent Vitest setup failure (every file fails before any test; passes on re-run; cause unknown, caches ruled in and out without a conclusion);
+  mechanism B (Day 10). The Scenario and Decision Labs do not show the daily twin yet.

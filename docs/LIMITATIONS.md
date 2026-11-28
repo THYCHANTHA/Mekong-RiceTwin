@@ -24,6 +24,7 @@ project. Each line names where the evidence is. If a statement elsewhere seems s
 | Pests, diseases, weeds, lodging, salinity, harvest losses | none of these losses is in the yield | `MODEL_ASSUMPTIONS.md` S-5 |
 | Irrigation that keeps a ponding depth | the threshold method never maintains ponding; the lab supports rainfed, threshold and fixed schedule only | `decision/irrigation_capabilities.md` |
 | Groundwater table, capillary rise | these terms are zero by construction | `crop_engine/water_balance.py` |
+| An irrigation requirement or deficit-based irrigation advice | the engine outputs applied irrigation only; the daily twin says so for rainfed runs, and the water-stress indicator is Tr / potential Tr | `docs/evidence/day12/IMPLEMENTATION_NOTES.md` |
 | Lateral flow between plots; separate plots | the 6 plots in 3D are one field-average simulation | `visualization/3d_scene_architecture.md` |
 
 ## 3. Behaviour of the engine you should know

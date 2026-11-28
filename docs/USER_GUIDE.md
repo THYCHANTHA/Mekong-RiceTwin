@@ -33,6 +33,25 @@ If the server fails, the page shows the error and **no data**: synthetic data ar
 
 The six plots are visual subdivisions of **one** field-average simulation; they are not separate fields.
 
+**Daily crop and paddy-water twin (below the 3D scene; scroll down).** Two panels follow the selected day, and a click on any of their charts selects that day for
+the whole page, including the 3D farm.
+
+*Crop development:*
+- days after planting and the derived growth stage, with a strip showing which stages are done, current, upcoming or not reached;
+- canopy cover and above-ground biomass, each compared with what the model would grow without water stress (a gap between the lines means water stress);
+- harvest index, dry grain so far (with the season result, uncalibrated), root depth and thermal time;
+- charts of canopy, biomass and grain formation, with the derived stages shaded behind them.
+
+*Paddy water balance:*
+- standing water against the bund height, soil water, and water stress, shown as the share of potential transpiration the crop achieved;
+- the selected day's water in (rain, irrigation entering the field) and out (transpiration, evaporation, runoff, deep percolation), and the resulting change in
+  stored water;
+- the engine's balance check, shown as "closes" or "DOES NOT CLOSE";
+- season-to-date totals, and charts of daily fluxes, stored water and cumulative water.
+
+Every value shows its source field as a tooltip. The engine computes no irrigation requirement: rainfed runs say so, and irrigation strategies are tried in the
+Decision Lab.
+
 **Camera.** Drag to orbit. **Overview** and **Top view** are camera presets. Click a plot to select it; the plot inspector then shows that plot (same values as the
 field average). If the browser has no WebGL 2, the page says so, and the timeline and daily values still work.
 

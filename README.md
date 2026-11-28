@@ -15,6 +15,7 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 | Daily rice growth (canopy, biomass, harvest index, phenology) and paddy water balance (rain, ponding, runoff, percolation, evaporation, transpiration) | backend `crop_engine/` | engine output; the water balance closes independently to < 1e-9 mm per day |
 | Weather pipeline: NASA POWER client, cache, quality checks, FAO-56 Penman-Monteith ETo | backend `weather/`, `eto/` | tested against the FAO-56 worked examples (within 0.05 mm/day) |
 | Interactive 3D farm: 6 bunded plots, about 1,500 instanced rice plants by growth stage, ponded water height from the model, canals, timeline, plot inspector | `/` | the visuals follow the selected day's simulated values; the scenery (palms, houses, people) is decorative and labelled as such |
+| Daily crop and paddy-water twin under the farm: days after planting, derived stage, canopy and biomass vs no-stress, grain formation, water stress (Tr / potential Tr), daily water in/out with the engine's balance check, season-to-date totals, charts that select the day for the whole page | `/` | contract fields only; no irrigation requirement is computed by the engine (stated on screen) |
 | Two data sources: a deterministic **synthetic demonstration** season, and the **local scientific** simulation | `/` | synthetic data are always labelled `SYNTHETIC DEMONSTRATION DATA - NOT MEASURED FARM OBSERVATIONS` |
 | Scenario Lab: NORMAL vs DROUGHT vs EXCESS WATER (controlled weather transformations), 17 metrics, charts, illustrative economics, 4 exports | `/?view=lab` | stress tests, not forecasts |
 | Decision Lab: rainfed, soil-moisture-threshold and fixed-schedule irrigation evaluated by the real engine; water budget, yield-retention target, Pareto frontier, 5 exports | `/?view=decision` | best candidate within a bounded grid, not agricultural advice |
@@ -103,7 +104,8 @@ The gate runs 19 steps and never stops early:
 - frontend typecheck, Vitest and the production build
 - Playwright on SwiftShader (software) and on the hardware GPU
 
-It exits non-zero if any step fails. The latest recorded counts are backend 741 passed (1 deselected: the live NASA POWER test), Vitest 351 and Playwright 64.
+It exits non-zero if any step fails. Latest recorded counts: backend 741 passed (1 deselected: the live NASA POWER test); Vitest 368 (2026-11-28; an intermittent setup failure, in which every file
+fails before any test runs, is open, see `docs/evidence/day12/TEST_RESULTS.md`); Playwright 64 in the last full gate; Day 12 added one browser test (`e2e/twin.spec.ts`), so a full run now has 66 (33 tests x 2 renderers).
 
 The mutation checks (`backend\.venv\Scripts\python.exe backend\scripts\mutation_check.py`, 111 deliberate defects) show that the backend tests can fail; they are
 not part of the default run.
