@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/vitest-run.mjs",
     "preview": "vite preview",
     "e2e": "playwright test"
   },
