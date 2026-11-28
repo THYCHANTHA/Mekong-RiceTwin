@@ -1,0 +1,176 @@
+# Mekong RiceTwin - continuous integration (Day 18).
+#
+# Blocking jobs (every push and pull request): backend and frontend. They run on Windows, the only platform the project is tested on (the scripts and the
+# Playwright configuration assume Windows paths). What is NOT run here, and why, is listed in docs/ci/CI.md:
+#   - the live NASA POWER test (pytest marker `live`, deselected by pyproject.toml: needs the internet; all other tests block network access);
+#   - the NIS source-register and ingestion checks (they need the NIS originals, which are not in the repository because NIS states no licence);
+#   - the browser suites as a blocker: GitHub runners have no GPU, and the software-renderer (SwiftShader) suite has an open intermittent stall (gate G9,
+#     docs/evidence/day10/swiftshader_stall_diagnosis.md). A smaller browser job (accessibility audit, tour, keyboard) can be started by hand and never blocks;
+#   - mutation checks and the robustness sweep's full gate: slow, run locally (scripts/test-all.ps1).
+# No secrets are used. Permissions are read-only.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      browser_checks:
+        description: "Also run the non-blocking browser job (axe audit, guided tour, keyboard) on SwiftShader"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "24.11.1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  backend:
+    name: backend (pytest, generator checks, lock, secret scan)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - name: Create backend\.venv from requirements.lock
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+      - name: Installed packages equal requirements.lock; pip check
+        run: |
+          $installed = (.\.venv\Scripts\python.exe -m pip freeze --exclude-editable) | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ } | Sort-Object
+          $locked = Get-Content requirements.lock | ForEach-Object { $_.Trim().ToLowerInvariant() } | Where-Object { $_ } | Sort-Object
+          $diff = Compare-Object $installed $locked
+          if ($diff) { $diff | Format-Table | Out-String | Write-Host; exit 1 }
+          .\.venv\Scripts\python.exe -m pip check
+      - name: Secret scan of tracked files
+        working-directory: .
+        run: backend\.venv\Scripts\python.exe scripts\check_secrets.py
+      - name: pytest (offline; the live NASA POWER test is deselected by its marker)
+        run: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --junitxml=test-results/pytest.xml
+      - name: Generated files match their generators (--check; none needs the NIS originals)
+        run: |
+          $failed = 0
+          foreach ($s in 'generate_synthetic_fixture.py', 'export_contract_schema.py', 'generate_recorded_result.py', 'export_observation_template.py', 'run_robustness.py') {
+            Write-Host "== $s --check"
+            .\.venv\Scripts\python.exe "scripts\$s" --check
+            if ($LASTEXITCODE -ne 0) { $failed++ }
+          }
+          exit $failed
+      - name: compileall
+        run: .\.venv\Scripts\python.exe -m compileall -q src tests
+      - name: Upload pytest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: backend/test-results/
+          retention-days: 14
+
+  frontend:
+    name: frontend (audit, typecheck, Vitest, production build)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: npm ci (exact versions from package-lock.json)
+        run: npm ci --no-audit --no-fund
+      - name: npm audit (fails on high or critical advisories)
+        run: npm audit --audit-level=high
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Vitest (unit and component tests, incl. contrast and accessibility)
+        run: npm test -- --reporter=default --reporter=junit --outputFile.junit=test-results/vitest.xml
+      - name: Production build
+        run: npm run build
+      - name: Upload Vitest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-results
+          path: frontend/test-results/
+          retention-days: 14
+      - name: Upload production build
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+          retention-days: 7
+
+  browser-checks:
+    name: browser checks on SwiftShader (manual, non-blocking)
+    if: github.event_name == 'workflow_dispatch' && inputs.browser_checks
+    needs: [backend, frontend]
+    runs-on: windows-latest
+    timeout-minutes: 40
+    continue-on-error: true  # never blocks: no GPU on the runner and the open G9 SwiftShader stall
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: frontend
+    env:
+      RICETWIN_API_PORT: "8765"
+      RICETWIN_EVIDENCE_DIR: ${{ github.workspace }}/frontend/test-results/axe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend and frontend
+        run: |
+          python -m venv ..\backend\.venv
+          ..\backend\.venv\Scripts\python.exe -m pip install -r ..\backend\requirements.lock
+          npm ci --no-audit --no-fund
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+      - name: Install Chromium for Playwright
+        run: npx playwright install chromium
+      - name: Build
+        run: npm run build
+      - name: Accessibility audit, guided tour, keyboard (SwiftShader)
+        run: npx playwright test e2e/axe.spec.ts e2e/tour.spec.ts e2e/a11y.spec.ts --project=chromium-swiftshader
+      - name: Upload Playwright report and axe results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-checks
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 14
