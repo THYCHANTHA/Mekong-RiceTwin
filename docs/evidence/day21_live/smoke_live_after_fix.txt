@@ -1,0 +1,7 @@
+Re-test after the fix (deploy dep-dc5t5vgjo6nc73d6h2k0, commit 39e5e27): 45 requests from one computer, each with a DIFFERENT made-up
+X-Forwarded-For. (2 requests from the same computer were made just before, so the 40-unit allowance had 38 left.)
+A first attempt that also forged CF-Connecting-IP was refused by Cloudflare itself (HTTP 403, 'error code: 1000') on every request:
+visitors cannot set that header at all.
+status codes: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429]
+first 429 at request: 37
+RESULT: PASS - made-up X-Forwarded-For addresses no longer evade the per-visitor limit
