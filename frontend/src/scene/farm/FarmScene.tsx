@@ -8,7 +8,11 @@ const FarmCanvas = lazy(() => import('./FarmCanvas'))
 export function webgl2Available(): boolean {
   try {
     const c = document.createElement('canvas')
-    return !!c.getContext('webgl2')
+    const gl = c.getContext('webgl2')
+    // Day 21: release the probe context at once (as softwareRenderer() does). It used to stay alive until garbage collection, one per mount of a 3D view,
+    // so a long session (tour, view switches) piled up WebGL contexts in the browser's GPU process.
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !!gl
   } catch {
     return false
   }
