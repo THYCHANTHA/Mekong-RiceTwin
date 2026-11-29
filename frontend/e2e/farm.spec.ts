@@ -41,7 +41,22 @@ interface FarmHook {
   controlsEnabled: boolean
   selectedPlot: string | null
   plots: Record<string, PlotProbe>
-  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
+  scenery: {
+    palms: number
+    trees: number
+    huts: number
+    farmers: number
+    farmerPose: string | null
+    bundlesVisible: boolean
+    mistLayers: number
+    farmerActivity: string | null
+    sheavesVisible: boolean
+    carriersVisible: number
+    tractorVisible: boolean
+    peopleModel: string | null
+  }
+  assets: Record<string, string>
+  canopyFill: { opacity: number; y: number }
 }
 const hook = (page: Page) => page.evaluate(() => (window as unknown as { __RICETWIN_FARM__?: FarmHook }).__RICETWIN_FARM__ ?? null)
 
@@ -220,17 +235,44 @@ test.describe('G5: interactive 3D farm driven by the selected simulation day', (
     const hh = (await hook(page))!
     expect(hh.plots.F1.waterY).toBeCloseTo(hh.plots.P1.waterY, 9)
     expect(sc.huts).toBe(3)
-    // Young crop: planters bend and seedling bundles lie in the water.
+    // Day 20: the CC0 people, sky, ground and soil textures are the ones on screen (not the code-drawn fallbacks).
+    await expect.poll(async () => (await hook(page))!.scenery.peopleModel).toBe('cc0')
+    await expect.poll(async () => (await hook(page))!.assets).toEqual({ sky: 'cc0', ground: 'cc0', soil: 'cc0', people: 'cc0' })
+    // Young crop: the workers transplant (bent over), seedling bundles lie in the water, a hand tractor puddles the neighbouring field.
     await goToDay(page, 3)
-    await expect.poll(async () => (await hook(page))!.scenery.farmerPose).toBe('bending')
-    expect((await hook(page))!.scenery.bundlesVisible).toBe(true)
-    // Ripening crop: farmers stand upright, no bundles.
-    await goToDay(page, N - 5)
-    await expect.poll(async () => (await hook(page))!.scenery.farmerPose).toBe('upright')
+    await expect.poll(async () => (await hook(page))!.scenery.farmerActivity).toBe('transplanting')
     sc = (await hook(page))!.scenery
+    expect(sc.farmerPose).toBe('bending')
+    expect(sc.bundlesVisible).toBe(true)
+    expect(sc.tractorVisible).toBe(true)
+    expect(sc.sheavesVisible).toBe(false)
+    // Day 20 behaviour change (owner's request, people working as in a real season; was "upright" on Days 6-19): in the last 10 days of the season the
+    // workers harvest bent over, sheaves lie on the bunds and one worker carries sheaves; no bundles, no tractor.
+    await goToDay(page, N - 5)
+    await expect.poll(async () => (await hook(page))!.scenery.farmerActivity).toBe('harvesting')
+    sc = (await hook(page))!.scenery
+    expect(sc.farmerPose).toBe('bending')
     expect(sc.bundlesVisible).toBe(false)
+    expect(sc.sheavesVisible).toBe(true)
+    expect(sc.carriersVisible).toBe(1)
+    expect(sc.tractorVisible).toBe(false)
     // Scenery is cheap: instanced palms/trees keep the draw-call count modest.
     expect((await hook(page))!.drawCalls).toBeLessThan(120)
+    expect(errors).toEqual([])
+  })
+
+  test('Day 20: the canopy layer follows the simulated canopy cover of the selected day (almost none when young, closed when ripe)', async ({ page }) => {
+    const errors = trackBrowserErrors(page)
+    await openFarm(page)
+    const expected = (cc: number) => Math.min(0.92, Math.max(0, 1.1 * cc)) // display mapping, docs/visualization/visualization_mapping.md
+    for (const day of [3, Math.round(N / 2), N - 5]) {
+      await goToDay(page, day)
+      const cc = season.daily.crop.canopy_cover_fraction[day]
+      await expect.poll(async () => Math.abs((await hook(page))!.canopyFill.opacity - expected(cc)), { message: `day ${day} canopy ${cc}` }).toBeLessThan(1e-9)
+    }
+    const young = expected(season.daily.crop.canopy_cover_fraction[3])
+    const ripe = expected(season.daily.crop.canopy_cover_fraction[N - 5])
+    expect(ripe, 'the ripe crop closes the canopy more than the young crop').toBeGreaterThan(young)
     expect(errors).toEqual([])
   })
 

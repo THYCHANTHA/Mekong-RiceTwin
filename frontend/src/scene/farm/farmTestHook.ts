@@ -47,7 +47,25 @@ export interface FarmTestState {
   /** Day 14: shadow maps on (hardware renderers) or off (software renderer). */
   shadows: boolean
   /** Decorative scenery actually built in the scene (not data). */
-  scenery: { palms: number; trees: number; huts: number; farmers: number; farmerPose: string | null; bundlesVisible: boolean; mistLayers: number }
+  scenery: {
+    palms: number
+    trees: number
+    huts: number
+    farmers: number
+    farmerPose: string | null
+    bundlesVisible: boolean
+    mistLayers: number
+    /** Day 20: what the workers do (viz/scenery.ts activityFor), whether sheaves / the sheaf carrier / the tractor are shown, and which people model is drawn. */
+    farmerActivity: string | null
+    sheavesVisible: boolean
+    carriersVisible: number
+    tractorVisible: boolean
+    peopleModel: 'cc0' | 'procedural' | null
+  }
+  /** Day 20: the canopy layer as the REAL material holds it (opacity follows the simulated canopy cover) and its height. */
+  canopyFill: { opacity: number; y: number }
+  /** Day 20: which asset-backed parts show their CC0 version ('cc0') or the code-drawn fallback ('fallback'). */
+  assets: Record<string, 'cc0' | 'fallback'>
 }
 
 declare global {
@@ -86,7 +104,9 @@ export function farmState(): FarmTestState {
       soil: { wetness: 1, cracksOpacity: 0, cracksVisible: false, color: '' },
       plantStressTint: 0,
       shadows: false,
-      scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false, mistLayers: 0 },
+      scenery: { palms: 0, trees: 0, huts: 0, farmers: 0, farmerPose: null, bundlesVisible: false, mistLayers: 0, farmerActivity: null, sheavesVisible: false, carriersVisible: 0, tractorVisible: false, peopleModel: null },
+      assets: {},
+      canopyFill: { opacity: 0, y: 0 },
     }
   }
   return window.__RICETWIN_FARM__

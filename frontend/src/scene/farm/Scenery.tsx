@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { CylinderGeometry, DoubleSide, IcosahedronGeometry, MeshStandardMaterial, Object3D, type Group, type InstancedMesh } from 'three'
+import { Color, CylinderGeometry, DoubleSide, IcosahedronGeometry, MeshStandardMaterial, Object3D, type Group, type InstancedMesh } from 'three'
 import { hash01 } from '../../viz/hash'
-import { BEND_RADIANS, farmerPlacements, farmerPosition, hutPlacements, palmPlacements, poseForStage, showSeedlingBundles, treePlacements, type FarmerPlacement } from '../../viz/scenery'
+import { BEND_RADIANS, activityFor, farmerPlacements, farmerPosition, hutPlacements, palmPlacements, poseForActivity, showSeedlingBundles, treePlacements, type FarmerActivity, type FarmerPlacement } from '../../viz/scenery'
+import { AssetBoundary } from './cc0Assets'
+import { Workers } from './Workers'
 import type { VisualStage } from '../../viz/stage'
 import { farmState } from './farmTestHook'
-import { buildPalmCrown } from './sceneryGeometry'
+import { buildPalmCrown, buildTreeCrown } from './sceneryGeometry'
 import { hiddenParts } from '../../viz/profileFlags'
 import { prefersReducedMotion } from '../../a11y/motion'
 
@@ -59,18 +61,23 @@ function SugarPalms() {
 
 function TreeLine() {
   const places = useMemo(treePlacements, [])
-  const geo = useMemo(() => new IcosahedronGeometry(1, 1), [])
-  const mat = useMemo(() => new MeshStandardMaterial({ color: '#3d5a2c', roughness: 1, flatShading: true }), [])
+  const geo = useMemo(buildTreeCrown, [])
+  const mat = useMemo(() => new MeshStandardMaterial({ vertexColors: true, roughness: 1 }), [])
   const ref = useRef<InstancedMesh>(null)
   useLayoutEffect(() => {
     const o = new Object3D()
     places.forEach((p, i) => {
-      o.position.set(p.x, p.height * 0.45, p.z)
-      o.scale.set(p.radius, p.height * 0.6, p.radius)
+      o.position.set(p.x, p.height * 0.5, p.z)
+      o.rotation.set(0, hash01(i, 207) * 6.28, 0)
+      o.scale.set(p.radius, p.height * 0.62, p.radius)
       o.updateMatrix()
       ref.current?.setMatrixAt(i, o.matrix)
+      // natural variation between trees (decorative): some greener, some darker
+      const b = 0.8 + 0.35 * hash01(i, 209)
+      ref.current?.setColorAt(i, new Color(b * (0.95 + 0.1 * hash01(i, 211)), b, b * 0.9))
     })
     if (ref.current) ref.current.instanceMatrix.needsUpdate = true
+    if (ref.current?.instanceColor) ref.current.instanceColor.needsUpdate = true
     farmState().scenery.trees = places.length
   }, [places])
   useEffect(
@@ -121,15 +128,15 @@ const MAT_SKIN = new MeshStandardMaterial({ color: '#a97c58', roughness: 0.9 })
 const MAT_TROUSERS = new MeshStandardMaterial({ color: '#35364a', roughness: 1 })
 const MAT_HAT = new MeshStandardMaterial({ color: '#d9a441', roughness: 0.8, side: DoubleSide })
 
-/** A low-poly farmer in a conical hat. Bends while the crop is young, stands upright later; sways gently. Scenery, not data. */
-function Farmer({ f, stage }: { f: FarmerPlacement; stage: VisualStage }) {
+/** A low-poly farmer in a conical hat (Days 6-19; since Day 20 the fallback while the CC0 people load). Bends for field work; sways gently. Scenery, not data. */
+function Farmer({ f, activity }: { f: FarmerPlacement; activity: FarmerActivity }) {
   const pivot = useRef<Group>(null)
   const armL = useRef<Group>(null)
   const armR = useRef<Group>(null)
   const pos = farmerPosition(f)
   const shirt = useMemo(() => new MeshStandardMaterial({ color: f.shirt, roughness: 0.9 }), [f.shirt])
   useEffect(() => () => shirt.dispose(), [shirt])
-  const target = BEND_RADIANS[poseForStage(stage)]
+  const target = BEND_RADIANS[poseForActivity(activity)]
   const bend = useRef(target)
   useFrame(({ clock }, dt) => {
     const t = clock.elapsedTime + f.phase
@@ -169,17 +176,23 @@ function Farmer({ f, stage }: { f: FarmerPlacement; stage: VisualStage }) {
   )
 }
 
-function Farmers({ stage }: { stage: VisualStage }) {
+function Farmers({ activity }: { activity: FarmerActivity }) {
   const people = useMemo(farmerPlacements, [])
   useEffect(() => {
     const s = farmState().scenery
     s.farmers = people.length
-    s.farmerPose = poseForStage(stage)
-  }, [people, stage])
+    s.farmerActivity = activity
+    s.farmerPose = poseForActivity(activity)
+    s.sheavesVisible = false
+    s.carriersVisible = 0
+    s.tractorVisible = false
+    s.peopleModel = 'procedural'
+    farmState().assets.people = 'fallback'
+  }, [people, activity])
   return (
     <group name="farmers">
       {people.map((f) => (
-        <Farmer key={f.id} f={f} stage={stage} />
+        <Farmer key={f.id} f={f} activity={activity} />
       ))}
     </group>
   )
@@ -222,13 +235,18 @@ function SeedlingBundles({ stage }: { stage: VisualStage }) {
 }
 
 /** Everything decorative. */
-export function Scenery({ stage }: { stage: VisualStage }) {
+export function Scenery({ stage, daysToSeasonEnd, bundHeight }: { stage: VisualStage; daysToSeasonEnd: number; bundHeight: number }) {
+  const activity = activityFor(stage, daysToSeasonEnd)
   return (
     <group name="scenery">
       {!hiddenParts().has('palms') && <SugarPalms />}
       {!hiddenParts().has('trees') && <TreeLine />}
       {!hiddenParts().has('huts') && <Huts />}
-      {!hiddenParts().has('farmers') && <Farmers stage={stage} />}
+      {!hiddenParts().has('farmers') && (
+        <AssetBoundary name="people" fallback={<Farmers activity={activity} />}>
+          <Workers stage={stage} daysToSeasonEnd={daysToSeasonEnd} bundHeight={bundHeight} />
+        </AssetBoundary>
+      )}
       {!hiddenParts().has('farmers') && <SeedlingBundles stage={stage} />}
     </group>
   )

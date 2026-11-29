@@ -10,7 +10,7 @@ import { MistLayers } from './Mist'
 import { PlotSelector } from './PlotSelector'
 import { RicePlots } from './RicePlots'
 import { Scenery } from './Scenery'
-import { SkyBackdrop } from './SkyBackdrop'
+import { HORIZON_HAZE, SkyBackdrop } from './SkyBackdrop'
 import { SceneLighting } from './SceneLighting'
 import { farmState, plotProbe } from './farmTestHook'
 import { PLOT_LAYOUTS } from '../../viz/plots'
@@ -70,19 +70,19 @@ interface CanvasProps {
 export default function FarmCanvas({ state, selectedPlot, onSelectPlot, cameraRequest, shadows, onReady }: CanvasProps) {
   return (
     <Canvas
-      camera={{ position: OVERVIEW_POSITION, fov: 45, near: 0.1, far: 900 }}
+      camera={{ position: OVERVIEW_POSITION, fov: 45, near: 0.1, far: 1000 }}
       dpr={[1, 1.5]}
       shadows={shadows}
       gl={{ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
       onCreated={onReady}
     >
-      <color attach="background" args={['#f3c892']} />
-      <fog attach="fog" args={['#f6cf9d', 110, 560]} />
+      <color attach="background" args={['#b9c7da']} />
+      <fog attach="fog" args={[HORIZON_HAZE, 140, 760]} />
       <Suspense fallback={null}>
         {!hiddenParts().has('sky') && <SkyBackdrop />}
         <SceneLighting shadows={shadows} />
-        <FarmTerrain />
-        <Scenery stage={state.visual.stage} />
+        <FarmTerrain stage={state.visual.stage} flooded={state.visual.waterVisible} />
+        <Scenery stage={state.visual.stage} daysToSeasonEnd={state.visual.daysToSeasonEnd} bundHeight={state.visual.bundHeight} />
         {!hiddenParts().has('mist') && <MistLayers />}
         {!hiddenParts().has('canals') && <IrrigationCanals />}
         <IrrigationInflow active={state.visual.irrigationActive} mm={state.scientific.irrigationGrossMm} />

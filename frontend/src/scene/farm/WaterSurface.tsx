@@ -79,7 +79,7 @@ export function WaterSurface({ layout, height, visible, depthMm }: Props) {
       <planeGeometry args={[layout.widthX - 0.02, layout.depthZ - 0.02]} />
       <meshStandardMaterial
         ref={mat}
-        color={`rgb(${Math.round(92 - 40 * shade)}, ${Math.round(150 - 50 * shade)}, ${Math.round(175 - 40 * shade)})`}
+        color={`rgb(${Math.round(70 - 30 * shade)}, ${Math.round(108 - 35 * shade)}, ${Math.round(124 - 30 * shade)})`}
         transparent
         opacity={0.55}
         roughness={0.04}

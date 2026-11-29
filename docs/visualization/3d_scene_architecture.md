@@ -77,7 +77,7 @@ Target mood (from the user's brief): golden-hour dawn, ripe golden rice in the f
 * Limits (honest): this is a real-time WebGL scene, not photoreal, not 8k, and the people and palms are stylised. It reproduces the mood, not the photograph. No third-party asset was added.
 
 ## 5. Assets and licences
-**No third-party asset is used.** All geometry is generated in code (`riceGeometry.ts`, `sceneryGeometry.ts`, box/plane/cylinder/cone primitives); the only textures (ground noise 64×64, haze disc 16×16) are generated in code with a deterministic hash. No fonts are fetched (plot labels are DOM via `<Html>`). Libraries (three, R3F, drei) are the pinned dependencies of Day 2.
+**Day 20: superseded for the sky, ground, soil and people** - CC0 assets were added at the owner's decision (list, sources and processing: `frontend/public/assets/cc0/SOURCES.md`; section "Day 20" below). Until Day 19: **No third-party asset is used.** All geometry is generated in code (`riceGeometry.ts`, `sceneryGeometry.ts`, box/plane/cylinder/cone primitives); the only textures (ground noise 64×64, haze disc 16×16) are generated in code with a deterministic hash. No fonts are fetched (plot labels are DOM via `<Html>`). Libraries (three, R3F, drei) are the pinned dependencies of Day 2.
 
 ## 6. Performance design
 * Plants: one `InstancedMesh` per plot (1 482 hills in 6 draw calls). Shared stage geometries (at most 80 triangles per hill) built once. Raycasting disabled on plants/water; clicks hit one flat plane per plot.
@@ -92,3 +92,25 @@ Target mood (from the user's brief): golden-hour dawn, ripe golden rice in the f
 
 ## 8. Routing
 `/` = the simulation workspace (source selector + farm). `/?view=toolchain` = the Day 2 spinning-cube shell. `/?hide=mist,palms,...` removes scene parts for profiling only (`viz/profileFlags.ts`). The two G1 Playwright tests moved to that URL with every assertion unchanged (documented in DEVELOPMENT_LOG Day 6).
+
+## Day 20: realism upgrade with CC0 assets (owner's request and decisions)
+
+* **Request:** make the farm look like the owner's reference photos and video of Cambodian rice fields, with people working. **Decisions (asked):** CC0
+  assets allowed; midday sky; built after the Day 20 gate. The reference photos and video are third-party material and are used only as visual reference.
+* **Sky:** CC0 photograph (Poly Haven, Kloofendal 48d partly cloudy, pure sky) as background + its HDR for image-based lighting; sun direction measured on
+  the photograph and used for the directional light and shadows (about 49 degrees high). Fallback: a code-drawn midday gradient.
+* **Ground:** CC0 grass texture; outside the farm a shader draws a patchwork of other paddies to the horizon (same visual stage as the farm, flooded while
+  the crop is a seedling). Decorative, not simulated.
+* **Soil:** CC0 mud detail (grey, so the Day 14 wetness colour still sets the hue) and a crack mask from a CC0 photograph (the Day 14 crack opacity still
+  sets how strongly it shows).
+* **Bunds:** merged into one mesh per group, grass-textured (13 draw calls, 26 with shadows -> 1 / 2).
+* **Canopy layer** (`CanopyFill.tsx`): opacity = simulated canopy cover (display mapping in `visualization_mapping.md`), so a closed crop hides the water.
+* **People** (`Workers.tsx`): CC0 Quaternius mannequins (female and male, one skeleton), clothing painted in a shader by skeleton region, checked shirts,
+  hats/headscarf, sickle; CC0 animations `Farm_PlantSeed`, `Farm_Harvest`, `Idle_FoldArms_Loop`, `Walk_Carry_Loop`. Activity per day:
+  `viz/scenery.ts activityFor` (transplanting, weeding, inspecting, harvesting in the last 10 days). A sheaf carrier and sheaves during the harvest; a
+  code-drawn two-wheel tractor with an operator puddles a neighbouring field at the seedling stage. Reduced motion holds one pose. Fallback: the Day 6
+  code-drawn farmers.
+* **Budget:** GPU draw calls 75-89 over the season (Day 19: 103; limit in the tests 120). All parts that need a file fall back to code-drawn versions if it
+  cannot be loaded (`cc0Assets.tsx AssetBoundary`); the test hook reports which version is on screen (`assets`).
+* **Limits (honest):** a real-time browser scene, not a photograph: the people are smooth mannequins with painted clothes, the plants are low-poly, the
+  distant fields are painted on flat ground.

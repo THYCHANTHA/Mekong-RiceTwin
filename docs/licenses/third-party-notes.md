@@ -31,3 +31,9 @@
 ## Day 20: the project's own licence
 - The owner chose the **MIT** licence for the project's own code and documentation (`LICENSE`). It does not change the terms of any
   third-party component or data source; the AquaCrop-OSPy question above stays open.
+
+## CC0 assets of the 3D farm (Day 20)
+
+Sky (Poly Haven HDRI), mud, cracked-mud and grass textures (Poly Haven) and two animated mannequins (Quaternius, Universal Animation Library 2) are
+**CC0 1.0**: public domain, no attribution required, no restriction on redistribution. Sources, authors, processing and SHA-256:
+`frontend/public/assets/cc0/SOURCES.md`. They do not change the AquaCrop-OSPy licence question.

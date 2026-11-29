@@ -59,6 +59,8 @@ export interface DayVisual {
   soilCracks: number
   /** Day 14: 1 - transpiration / potential transpiration (engine fields), 0 when there is no potential transpiration: leaf colour shift. */
   waterStress: number
+  /** Day 20: days from the selected day to the last simulated day (0 on the last day). Used only to choose what the decorative workers do. */
+  daysToSeasonEnd: number
 }
 
 export interface PlotView {
@@ -157,6 +159,7 @@ export function buildSceneState(r: SimulationResult, dayIndex: number): SceneSta
     soilWetness: 1,
     soilCracks: 0,
     waterStress: 0,
+    daysToSeasonEnd: ref.dayCount - 1 - dayIndex,
   }
   const ponded = sci.pondedWaterMm > VISUAL.PONDING_VISIBLE_MM
   const range = ref.maxSoilWaterMm - ref.minSoilWaterMm

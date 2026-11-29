@@ -15,7 +15,7 @@ function makeMistTexture(seed: number): DataTexture {
     const profile = Math.sin(Math.PI * v) ** 1.6
     for (let x = 0; x < w; x++) {
       const n = 0.55 + 0.45 * (0.5 * hash01(Math.floor(x / 8), seed) + 0.5 * hash01(Math.floor(x / 3), seed + 7))
-      d.set([255, 232, 196, Math.round(255 * profile * n)], (y * w + x) * 4)
+      d.set([214, 224, 236, Math.round(255 * profile * n)], (y * w + x) * 4)
     }
   }
   const t = new DataTexture(d, w, h, RGBAFormat, UnsignedByteType)
@@ -28,12 +28,12 @@ function makeMistTexture(seed: number): DataTexture {
 }
 
 const LAYERS = [
-  { radius: 115, height: 9, opacity: 0.42, speed: 0.004, seed: 11 },
-  { radius: 175, height: 16, opacity: 0.5, speed: -0.0025, seed: 23 },
+  { radius: 115, height: 7, opacity: 0.16, speed: 0.004, seed: 11 },
+  { radius: 175, height: 14, opacity: 0.3, speed: -0.0025, seed: 23 },
 ]
 
 /**
- * Light morning mist: two open cylinders around the landscape that slowly drift. They sit beyond the paddies and veil the distant palms
+ * Day 20: light midday heat haze (was a warm morning mist): two open cylinders around the landscape that slowly drift. They sit beyond the paddies and veil the distant palms
  * and tree line. Decorative atmosphere only: not tied to simulated humidity, rainfall or any data.
  */
 export function MistLayers() {

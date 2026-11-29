@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Color, DataTexture, LinearMipmapLinearFilter, MeshStandardMaterial, RepeatWrapping, RGBAFormat, SRGBColorSpace, UnsignedByteType } from 'three'
+import { Color, DataTexture, LinearMipmapLinearFilter, MeshStandardMaterial, NoColorSpace, RepeatWrapping, RGBAFormat, SRGBColorSpace, TextureLoader, UnsignedByteType, Vector2, type Texture } from 'three'
+import { useLoader } from '@react-three/fiber'
+import { AssetBoundary, CC0 } from './cc0Assets'
 import { hash01 } from '../../viz/hash'
 import type { PlotLayout } from '../../viz/plots'
 import { farmState } from './farmTestHook'
@@ -10,6 +12,9 @@ import { farmState } from './farmTestHook'
  * when the profile has drained toward the season's minimum), and dry-season cracks fade in with `soilCracks` (only when no water stands on the field).
  * Both are DISPLAY MAPPINGS of `daily.water.soil_water_mm` / `ponded_water_mm` (viz/units.ts VISUAL, docs/visualization/visualization_mapping.md);
  * the crack pattern itself is decorative. Textures are generated in code (no image files, no licence).
+ * Day 20: the mud detail and the crack pattern come from CC0 photographs (Poly Haven "brown_mud", "mud_cracked_dry_03"; public/assets/cc0/SOURCES.md),
+ * prepared as a grey brightness map and a crack mask so the colour and the crack opacity are STILL set only by the display mapping above. The code-drawn
+ * textures remain the fallback while they load or if they fail.
  */
 export const SOIL_WET = '#3e2d1c'
 export const SOIL_DRY = '#a58a63'
@@ -100,21 +105,69 @@ interface Props {
   probe?: boolean
 }
 
-export function SoilBeds({ layouts, wetness, cracks, probe = false }: Props) {
+interface SoilTextures {
+  mud: Texture
+  mudNormal: Texture
+  cracks: Texture
+  cracksNormal: Texture
+}
+
+const MUD_NORMAL_SCALE = new Vector2(0.8, 0.8)
+const CRACK_NORMAL_SCALE = new Vector2(1.2, 1.2)
+
+function tiled(t: Texture, repeat: number, colour: boolean): Texture {
+  const c = t.clone()
+  c.wrapS = c.wrapT = RepeatWrapping
+  c.repeat.set(repeat, repeat)
+  c.colorSpace = colour ? SRGBColorSpace : NoColorSpace
+  c.anisotropy = 4
+  c.needsUpdate = true
+  return c
+}
+
+function SoilBedsWith({ layouts, wetness, cracks, probe = false, textures }: Props & { textures: SoilTextures | null }) {
   const soil = useMemo(() => {
+    if (textures) {
+      // CC0 detail: grey brightness (mean 0.8) multiplied by the mapped soil colour, plus the photograph's surface normals
+      return new MeshStandardMaterial({ map: tiled(textures.mud, 3, true), normalMap: tiled(textures.mudNormal, 3, false), normalScale: MUD_NORMAL_SCALE, roughness: 0.95, metalness: 0 })
+    }
     const m = new MeshStandardMaterial({ map: mudTexture(), roughness: 0.95, metalness: 0 })
     m.map = mudTexture().clone()
     m.map.repeat.set(3, 3)
     m.map.needsUpdate = true
     return m
-  }, [])
+  }, [textures])
   const crackMat = useMemo(() => {
+    if (textures) {
+      // the crack mask is the alpha (white = crack); the overlay's opacity is the mapped soilCracks value, exactly as with the code-drawn pattern
+      return new MeshStandardMaterial({
+        color: '#2a1c10',
+        alphaMap: tiled(textures.cracks, 1.5, false),
+        normalMap: tiled(textures.cracksNormal, 1.5, false),
+        normalScale: CRACK_NORMAL_SCALE,
+        transparent: true,
+        depthWrite: false,
+        roughness: 1,
+        opacity: 0,
+      })
+    }
     const t = crackTexture().clone()
     t.repeat.set(2, 2)
     t.needsUpdate = true
     return new MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: 1, opacity: 0 })
-  }, [])
-  useEffect(() => () => { soil.map?.dispose(); soil.dispose(); crackMat.map?.dispose(); crackMat.dispose() }, [soil, crackMat])
+  }, [textures])
+  useEffect(
+    () => () => {
+      soil.map?.dispose()
+      soil.normalMap?.dispose()
+      soil.dispose()
+      crackMat.map?.dispose()
+      crackMat.alphaMap?.dispose()
+      crackMat.normalMap?.dispose()
+      crackMat.dispose()
+    },
+    [soil, crackMat],
+  )
   useLayoutEffect(() => {
     soil.color.copy(soilColor(wetness))
     // wet mud is glossier than dry clay
@@ -139,5 +192,30 @@ export function SoilBeds({ layouts, wetness, cracks, probe = false }: Props) {
         </group>
       ))}
     </group>
+  )
+}
+
+function TexturedSoilBeds(props: Props) {
+  const [mud, mudNormal, cracks, cracksNormal] = useLoader(TextureLoader, [CC0.mudGrey, CC0.mudNormal, CC0.cracksMask, CC0.cracksNormal])
+  const textures = useMemo(() => ({ mud, mudNormal, cracks, cracksNormal }), [mud, mudNormal, cracks, cracksNormal])
+  useEffect(() => {
+    if (props.probe) farmState().assets.soil = 'cc0'
+  }, [props.probe])
+  return <SoilBedsWith {...props} textures={textures} />
+}
+
+function FallbackSoilBeds(props: Props) {
+  useEffect(() => {
+    if (props.probe) farmState().assets.soil = 'fallback'
+  }, [props.probe])
+  return <SoilBedsWith {...props} textures={null} />
+}
+
+/** The paddy soil: CC0 detail once loaded, the code-drawn textures until then or if loading fails. Colour and cracks follow the simulation either way. */
+export function SoilBeds(props: Props) {
+  return (
+    <AssetBoundary name="soil" fallback={<FallbackSoilBeds {...props} />}>
+      <TexturedSoilBeds {...props} />
+    </AssetBoundary>
   )
 }

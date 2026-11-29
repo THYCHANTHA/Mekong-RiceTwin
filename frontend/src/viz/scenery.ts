@@ -102,8 +102,34 @@ export function farmerPosition(f: FarmerPlacement): { x: number; z: number } {
   return { x: plot.centreX + f.dx, z: plot.centreZ + f.dz }
 }
 
-export function poseForStage(stage: VisualStage): FarmerPose {
-  return stage === 'seedling' || stage === 'tillering' ? 'bending' : 'upright'
+/**
+ * Day 20 (owner's request: people working as in a real season): what the decorative workers do on the selected day. Transplanting while the crop is a
+ * seedling, weeding at tillering, walking the field and inspecting from flowering, and cutting the rice with sickles in the last
+ * HARVEST_WINDOW_DAYS days of the simulated season. A drawing convention, NOT a model output, labour estimate or recommended calendar.
+ */
+export type FarmerActivity = 'transplanting' | 'weeding' | 'inspecting' | 'harvesting'
+export const HARVEST_WINDOW_DAYS = 10
+
+export function activityFor(stage: VisualStage, daysToSeasonEnd: number): FarmerActivity {
+  if (stage === 'seedling') return 'transplanting'
+  if (stage === 'tillering') return 'weeding'
+  if (stage === 'ripening' && daysToSeasonEnd <= HARVEST_WINDOW_DAYS) return 'harvesting'
+  return 'inspecting'
+}
+
+/** Body posture of an activity: field work is done bent over, inspecting is done standing. */
+export function poseForActivity(activity: FarmerActivity): FarmerPose {
+  return activity === 'inspecting' ? 'upright' : 'bending'
+}
+
+/** Cut sheaves lie on the stubble, and a worker carries sheaves along the bund, only while the harvest is going on. */
+export function showSheaves(activity: FarmerActivity): boolean {
+  return activity === 'harvesting'
+}
+
+/** A two-wheel tractor puddles a neighbouring field while the crop is at the seedling stage (land preparation runs late in some fields). */
+export function showTractor(stage: VisualStage): boolean {
+  return stage === 'seedling'
 }
 
 /** Forward lean of the torso in radians for a pose (0 = standing straight). */

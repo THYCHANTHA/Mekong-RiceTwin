@@ -1,4 +1,5 @@
-import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
+import { BufferGeometry, Color, Float32BufferAttribute, IcosahedronGeometry } from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { hash01 } from '../../viz/hash'
 
 /** Unit sugar-palm crown: a ball of drooping fronds around the origin (the instance matrix puts it on top of a trunk). Procedural, no asset. */
@@ -41,6 +42,45 @@ export function buildPalmCrown(): BufferGeometry {
   }
   const g = new BufferGeometry()
   g.setAttribute('position', new Float32BufferAttribute(pos, 3))
+  g.setAttribute('color', new Float32BufferAttribute(col, 3))
+  g.computeVertexNormals()
+  g.computeBoundingSphere()
+  return g
+}
+
+/**
+ * Day 20: a unit tree crown made of several overlapping lumps (mango / tamarind / bamboo clumps on the horizon read as cauliflower shapes in the
+ * reference photos), darker underneath and lighter on top (vertex colours). Procedural, no asset; about 640 triangles.
+ */
+export function buildTreeCrown(): BufferGeometry {
+  const lumps: Array<[number, number, number, number]> = [
+    [0, 0, 0, 0.78],
+    [0.55, 0.15, 0.2, 0.55],
+    [-0.5, 0.1, -0.15, 0.58],
+    [0.1, 0.45, -0.35, 0.5],
+    [-0.15, 0.5, 0.4, 0.46],
+  ]
+  const parts = lumps.map(([x, y, z, r], k) => {
+    const g = new IcosahedronGeometry(r, 1).toNonIndexed()
+    const pos = g.getAttribute('position')
+    for (let i = 0; i < pos.count; i++) {
+      const j = 1 + 0.12 * (hash01(i * 7 + k * 131, 501) - 0.5)
+      pos.setXYZ(i, pos.getX(i) * j + x, pos.getY(i) * j + y, pos.getZ(i) * j + z)
+    }
+    return g
+  })
+  const g = mergeGeometries(parts)!
+  parts.forEach((p) => p.dispose())
+  const pos = g.getAttribute('position')
+  const col = new Float32Array(pos.count * 3)
+  const low = new Color('#2c4620')
+  const high = new Color('#6f9a45')
+  const c = new Color()
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.min(1, Math.max(0, (pos.getY(i) + 0.7) / 1.8))
+    c.copy(low).lerp(high, t * t)
+    col.set([c.r, c.g, c.b], i * 3)
+  }
   g.setAttribute('color', new Float32BufferAttribute(col, 3))
   g.computeVertexNormals()
   g.computeBoundingSphere()

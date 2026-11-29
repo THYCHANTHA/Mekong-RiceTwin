@@ -29,10 +29,11 @@ interface HillSpec {
 }
 
 export const HILL_SPECS: Record<VisualStage, HillSpec> = {
-  seedling: { blades: 8, length: 0.3, lean: 0.5, droop: 0.12, width: 0.02, leafBase: '#6aa944', leafTip: '#b5e07c', culms: 0, panicles: 0, panicleLength: 0, paniclePose: 0, panicleBase: '#000000', panicleTip: '#000000', grainsPerPanicle: 0, grain: '#000000' },
-  tillering: { blades: 16, length: 0.56, lean: 0.58, droop: 0.22, width: 0.03, leafBase: '#3f8a2c', leafTip: '#8fcd55', culms: 0, panicles: 0, panicleLength: 0, paniclePose: 0, panicleBase: '#000000', panicleTip: '#000000', grainsPerPanicle: 0, grain: '#000000' },
-  reproductive: { blades: 16, length: 0.86, lean: 0.42, droop: 0.28, width: 0.032, leafBase: '#2f7425', leafTip: '#76b843', culms: 5, panicles: 5, panicleLength: 0.2, paniclePose: 0.25, panicleBase: '#8aa83c', panicleTip: '#c8d36a', grainsPerPanicle: 3, grain: '#d5dc86' },
-  ripening: { blades: 14, length: 0.8, lean: 0.55, droop: 0.5, width: 0.03, leafBase: '#7b8a3a', leafTip: '#d4c25d', culms: 6, panicles: 6, panicleLength: 0.26, paniclePose: 0.85, panicleBase: '#b9962e', panicleTip: '#e8c34a', grainsPerPanicle: 3, grain: '#f0cf5a' },
+  // Day 20: colours retuned for the midday light of the reference photos (fresh yellow-green seedlings, deep green tillers, golden ripe crop).
+  seedling: { blades: 8, length: 0.3, lean: 0.5, droop: 0.12, width: 0.02, leafBase: '#5f9a3a', leafTip: '#b9e27a', culms: 0, panicles: 0, panicleLength: 0, paniclePose: 0, panicleBase: '#000000', panicleTip: '#000000', grainsPerPanicle: 0, grain: '#000000' },
+  tillering: { blades: 16, length: 0.56, lean: 0.58, droop: 0.22, width: 0.03, leafBase: '#2f7a22', leafTip: '#8ccf4e', culms: 0, panicles: 0, panicleLength: 0, paniclePose: 0, panicleBase: '#000000', panicleTip: '#000000', grainsPerPanicle: 0, grain: '#000000' },
+  reproductive: { blades: 16, length: 0.86, lean: 0.42, droop: 0.28, width: 0.032, leafBase: '#2a6c20', leafTip: '#7dbd45', culms: 5, panicles: 5, panicleLength: 0.2, paniclePose: 0.25, panicleBase: '#94b043', panicleTip: '#d3da76', grainsPerPanicle: 3, grain: '#dde28e' },
+  ripening: { blades: 14, length: 0.8, lean: 0.55, droop: 0.5, width: 0.03, leafBase: '#8c8a36', leafTip: '#e0c55a', culms: 6, panicles: 6, panicleLength: 0.26, paniclePose: 0.85, panicleBase: '#c49a2c', panicleTip: '#f0cd52', grainsPerPanicle: 3, grain: '#f6d867' },
 }
 
 const BLADE_RINGS = 3

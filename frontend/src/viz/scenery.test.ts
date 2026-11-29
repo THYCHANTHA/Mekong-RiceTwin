@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { PLOT_LAYOUTS } from './plots'
 import {
-  BEND_RADIANS, CLEAR_X, CLEAR_Z, PALM_COUNT, TREE_COUNT, farmerPlacements, farmerPosition, hutPlacements, palmPlacements, poseForStage, showSeedlingBundles, treePlacements,
+  BEND_RADIANS, CLEAR_X, CLEAR_Z, PALM_COUNT, TREE_COUNT, farmerPlacements, farmerPosition, hutPlacements, palmPlacements, activityFor, poseForActivity, showSheaves, showTractor, HARVEST_WINDOW_DAYS, showSeedlingBundles, treePlacements,
 } from './scenery'
 import { VISUAL_STAGES } from './stage'
 
@@ -45,9 +45,25 @@ describe('decorative scenery placement (not data)', () => {
     expect(new Set(farmerPlacements().map((f) => f.id)).size).toBe(4)
   })
 
-  it('farmer pose depends only on the visual stage: bending while young, upright later', () => {
-    expect(VISUAL_STAGES.map(poseForStage)).toEqual(['bending', 'bending', 'upright', 'upright'])
+  it('the activity of the workers follows the season: transplanting, weeding, inspecting, and harvesting only in the last days', () => {
+    const far = HARVEST_WINDOW_DAYS + 30
+    expect(VISUAL_STAGES.map((st) => activityFor(st, far))).toEqual(['transplanting', 'weeding', 'inspecting', 'inspecting'])
+    expect(activityFor('ripening', HARVEST_WINDOW_DAYS)).toBe('harvesting')
+    expect(activityFor('ripening', HARVEST_WINDOW_DAYS + 1)).toBe('inspecting')
+    expect(activityFor('ripening', 0)).toBe('harvesting')
+    // the harvest window never applies before the crop ripens (a short season must not show harvesting green rice)
+    expect(activityFor('reproductive', 0)).toBe('inspecting')
+    expect(activityFor('seedling', 0)).toBe('transplanting')
+  })
+
+  it('posture follows the activity: bent over for field work, upright for inspecting', () => {
+    expect((['transplanting', 'weeding', 'inspecting', 'harvesting'] as const).map(poseForActivity)).toEqual(['bending', 'bending', 'upright', 'bending'])
     expect(BEND_RADIANS.bending).toBeGreaterThan(BEND_RADIANS.upright)
+  })
+
+  it('sheaves appear only during the harvest, the tractor only at the seedling stage', () => {
+    expect((['transplanting', 'weeding', 'inspecting', 'harvesting'] as const).map(showSheaves)).toEqual([false, false, false, true])
+    expect(VISUAL_STAGES.map(showTractor)).toEqual([true, false, false, false])
   })
 
   it('seedling bundles are shown only at the seedling stage', () => {
