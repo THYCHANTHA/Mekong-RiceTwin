@@ -1,4 +1,9 @@
-# Deployment readiness (Day 17, updated Day 18, 2026-11-28)
+# Deployment readiness (Day 17, updated Day 18, 2026-11-28; Day 21 addendum)
+
+> **Day 21:** the owner decided to publish the live model. A `public` mode with cost limits, a `Dockerfile` and a Render blueprint now exist; the recipe
+> and what protects the server are in [DEPLOY_PUBLIC.md](DEPLOY_PUBLIC.md). The sections below are the Day 17-18 review and remain the background; its
+> 'no public mode' statements are superseded by that page. The AquaCrop-OSPy licence question is still open (both candidate licences allow running it
+> as a service).
 
 **Nothing has been deployed or published.** This page reviews what a future deployment would need, so that the decision can be made with the facts at
 hand. Public deployment is **blocked**: the software licences are unresolved, and the API has no access control (section 6).

@@ -1,0 +1,25 @@
+# Day 21: Render Blueprint for the public demo of Mekong RiceTwin (owner's decision to publish the live model).
+# One web service built from the Dockerfile: the web app and the API on one origin. Step-by-step guide: docs/deployment/DEPLOY_PUBLIC.md
+services:
+  - type: web
+    name: mekong-ricetwin
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free            # free: sleeps after 15 min idle and has little CPU; "starter" keeps it awake and runs simulations several times faster
+    region: singapore     # closest Render region to Cambodia
+    branch: wip/day10-g9-calibration-foundation
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RICETWIN_DEPLOYMENT_MODE
+        value: public
+      - key: RICETWIN_ALLOWED_HOSTS
+        value: mekong-ricetwin.onrender.com   # change this if Render gives the service another address
+      - key: RICETWIN_TRUST_PROXY
+        value: "1"
+      - key: RICETWIN_PUBLIC_MAX_CONCURRENT
+        value: "2"
+      - key: RICETWIN_PUBLIC_RATE
+        value: "40/600"
+      - key: RICETWIN_PUBLIC_DAILY_BUDGET
+        value: "2000"

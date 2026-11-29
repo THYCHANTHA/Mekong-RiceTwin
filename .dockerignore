@@ -1,0 +1,19 @@
+# Day 21: keep the Docker build context small and free of local or private files
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+media
+docs
+reference
+data/reference
+backend/tests
+.env
+.env.*
+*.pem
+*.key
+credentials*.json

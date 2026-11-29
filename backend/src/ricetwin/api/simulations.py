@@ -31,6 +31,9 @@ def require_local_client(request: Request) -> None:
     except AccessConfigError as exc:
         raise ApiError(503, "ACCESS_MISCONFIGURED", "the server's access configuration is unsafe, so engine runs are refused", ({"field": "access", "message": str(exc)},))
     decision = decide(policy, request.client.host if request.client else None, request.headers)
+    if not decision.allowed and policy.is_public:
+        raise ApiError(403, "FORBIDDEN_ORIGIN", "simulations can only be started from this site's own pages",
+                       ({"field": "access", "reason": decision.code, "message": decision.reason},))
     if not decision.allowed:
         raise ApiError(403, "LOCAL_ONLY", "the local scientific simulation can only be started from the machine that runs the server, through the RiceTwin web app",
                        ({"field": "access", "reason": decision.code, "message": decision.reason},))

@@ -748,3 +748,17 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **Open (owner):** AquaCrop-OSPy licence question, G4 permission, CI billing, second computer, personal paths in old logs, public repository / `main` / tag.
 * **Not run:** second computer, real screen reader, GitHub workflow, full mutation run.
 
+---
+
+## Day 21 (afternoon) - 2026-11-29 - Public deployment of the live model, prepared
+
+* **Owner's request:** publish the app so that others can test and use it. **Decisions (asked):** live model on a server (not the pre-computed demo
+  that was recommended); host Vercel. Vercel cannot run the model (long-lived Python process, long requests), so the model and the web app go to **Render**
+  as one service; Vercel's limitation was explained.
+* **Built:** `public` deployment mode (allowed host names, cross-site refusal, no token, docs hidden), cost limits (2 concurrent requests, 40 units per
+  visitor per 10 minutes, 2000 units per UTC day, 64 KB bodies), static web app served by the API, `Dockerfile`, `.dockerignore`, `render.yaml`,
+  `docs/deployment/DEPLOY_PUBLIC.md`. One existing test changed on purpose ("public" is now a valid mode); new test cases for its requirements.
+* **Verified:** backend 809 passed (26 new); 5 injected bugs caught; the app run as the container runs it and used by a browser as a visitor: 10/10 checks
+  (`docs/evidence/day21_public/`).
+* **Not done:** the Render service itself (owner's account), the Docker build and Linux (no Docker here), the live smoke test.
+

@@ -3,6 +3,13 @@
 All notable changes to Mekong RiceTwin. The project version is in `VERSION` (checked by `python scripts/version.py --check`); the result contract and the
 API have their own interface versions (`docs/release/VERSIONING.md`). Dates are development days of the 21-day plan. Nothing has been released or tagged.
 
+## [Unreleased] - Day 21 afternoon
+
+### Added
+- Public deployment of the live model (owner's decision): `RICETWIN_DEPLOYMENT_MODE=public` (open engine runs on allowed host names, cross-site requests
+  refused, no token), cost limits (concurrency, per-visitor rate, daily budget, request size; `backend/src/ricetwin/api/limits.py`), the built web app served
+  by the API (`RICETWIN_STATIC_DIR`), `Dockerfile`, `render.yaml`, `docs/deployment/DEPLOY_PUBLIC.md`.
+
 ## [0.10.0] - 2026-11-29 - end of the 21-day plan (not released, no tag)
 
 ### Added (Day 20 evening, owner's request)

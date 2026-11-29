@@ -124,9 +124,14 @@ def test_server_mode_switches_engine_runs_off_and_hides_the_docs(service, monkey
 
 
 @pytest.mark.parametrize("env, message", [
-    ({"RICETWIN_DEPLOYMENT_MODE": "public"}, "must be one of"),
+    # Day 21: "public" became a real mode (owner's decision); an unknown mode is still refused
+    ({"RICETWIN_DEPLOYMENT_MODE": "production"}, "must be one of"),
     ({"RICETWIN_ACCESS_TOKEN": "short"}, "at least 32"),
     ({"RICETWIN_ALLOW_REMOTE_SCIENTIFIC": "1"}, "requires RICETWIN_ACCESS_TOKEN"),
+    # Day 21: public mode never starts without an explicit host list, and never with a token (a token cannot stay secret in a public page)
+    ({"RICETWIN_DEPLOYMENT_MODE": "public"}, "requires RICETWIN_ALLOWED_HOSTS"),
+    ({"RICETWIN_DEPLOYMENT_MODE": "public", "RICETWIN_ALLOWED_HOSTS": "demo.example.org", "RICETWIN_ACCESS_TOKEN": "x" * 40}, "does not use"),
+    ({"RICETWIN_DEPLOYMENT_MODE": "public", "RICETWIN_ALLOWED_HOSTS": "https://demo.example.org"}, "plain host names"),
 ])
 def test_unsafe_configuration_stops_the_server_from_starting(monkeypatch, env, message):
     for k, v in env.items():

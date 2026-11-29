@@ -135,6 +135,14 @@ def _field_details(errors) -> tuple[dict, ...]:
     return tuple({"field": e.field, "message": e.message} for e in errors)
 
 
+def _scientific_description() -> str:
+    """Local mode keeps the Day 7 wording; public mode (Day 21) says that the run happens on the shared server."""
+    base = "Runs the AquaCrop-OSPy adapter on the frozen NASA POWER weather for the study point. Provisional and uncalibrated."
+    if os.environ.get("RICETWIN_DEPLOYMENT_MODE", "").strip().lower() == "public":
+        return base + " Runs on this public demo server, with limits on how many simulations can run."
+    return base + " Local execution only."
+
+
 class SimulationService:
     def __init__(
         self,
@@ -185,7 +193,7 @@ class SimulationService:
             SourceInfo(
                 id="local_scientific", label="Local scientific simulation (AquaCrop-OSPy)", is_synthetic=False, runs_crop_model=True, available=ok,
                 unavailable_reason=why, scenarios=("normal", "drought", "excess_water"),
-                description="Runs the AquaCrop-OSPy adapter on the frozen NASA POWER weather for the study point. Provisional and uncalibrated. Local execution only.",
+                description=_scientific_description(),
             ),
         ]
 

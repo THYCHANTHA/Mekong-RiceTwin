@@ -8,7 +8,7 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 
 **Start here:** [case study](docs/CASE_STUDY.md) (one page: the question, what it does, how it was checked, what it is not) ·
 [final report](docs/FINAL_REPORT.md) (gates, verification, open items) · [hand-over](docs/HANDOVER.md) (run, test, change) ·
-more screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/).
+more screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/) · [publishing the live demo](docs/deployment/DEPLOY_PUBLIC.md).
 
 > **Scientific status: PROVISIONAL - NOT LOCALLY CALIBRATED.** The crop model uses its default paddy-rice parameters (from Los Baños, Philippines). It has not
 > been calibrated or validated against Cambodian field measurements, because none exist in this project. Simulated yields are potential-level values, about

@@ -1,0 +1,16 @@
+Public-mode smoke test (Day 21), this computer, Windows, GPU Chromium as a visitor.
+Server: uvicorn ricetwin.api.app:app, RICETWIN_DEPLOYMENT_MODE=public, RICETWIN_ALLOWED_HOSTS=127.0.0.1,localhost, RICETWIN_STATIC_DIR=frontend/dist,
+RICETWIN_TRUST_PROXY=1, default limits (2 concurrent, 40/600 per client, 2000 per day, 64 KB), one port (8123), web app and API on one origin.
+
+PASS  3D farm: AquaCrop-OSPy simulation runs for a visitor  (3294 ms)
+PASS  3D farm: scene and CC0 assets load from the same origin
+PASS  Scenario Lab: three scenarios run  (800 ms)
+PASS  Decision Lab: candidate search runs and a strategy is selected  (7335 ms)
+PASS  no browser errors during normal use
+PASS  health endpoint
+PASS  API docs hidden in public mode
+PASS  a page of another website is refused  (403)
+PASS  an oversized request is refused  (413)
+PASS  the per-visitor rate limit applies  (after 40 requests, Retry-After 600)
+
+Not covered: the Docker build, Linux, Render's proxy, speed on a small cloud instance.

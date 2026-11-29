@@ -1,0 +1,9 @@
+Mutation check of the Day 21 public-mode code (tests: test_public_mode.py + test_access_policy.py, 51 tests). Each bug was injected alone,
+the tests run with -x, the file restored.
+
+M1 the Host allowlist is skipped in public mode            -> caught (1 failed)
+M2 the Origin / Referer check is skipped in public mode    -> caught (1 failed)
+M3 the concurrency limit never refuses                      -> caught (1 failed)
+M4 the per-client rate limit never refuses                  -> caught (1 failed)
+M5 public mode starts without RICETWIN_ALLOWED_HOSTS        -> caught (1 failed)
+After restoring: 51 passed. Full backend suite: 809 passed, 1 deselected (live NASA test, by design).
