@@ -1,0 +1,17 @@
+Live smoke test (Day 21, 2026-11-29), against https://mekong-ricetwin.onrender.com (Render, free plan, Oregon), GPU Chromium on the owner's computer as a visitor.
+Deploy dep-dc5t3np7lnhs73d88ql0 of commit 34cbcad; /api/health: {"status":"ok","service":"mekong-rice-twin-api","version":"0.10.0"}
+
+PASS  3D farm: AquaCrop-OSPy simulation runs for a visitor  (3242 ms)
+PASS  3D farm: scene and CC0 assets load from the same origin
+PASS  Scenario Lab: three scenarios run  (4099 ms)
+PASS  Decision Lab: candidate search runs and a strategy is selected  (60576 ms)
+PASS  no browser errors during normal use
+PASS  health endpoint
+PASS  API docs hidden in public mode
+PASS  a page of another website is refused  (403)
+PASS  an oversized request is refused  (413)
+PASS  the per-visitor rate limit applies  (after 40 requests, Retry-After 587)
+
+Finding: the rate-limit check sent a made-up X-Forwarded-For and was limited under THAT address, so Render passes a client-supplied X-Forwarded-For
+through and the per-visitor limit could be evaded with it. Fixed in the next commit: the client is identified by CF-Connecting-IP (set by Cloudflare,
+which fronts *.onrender.com) when present. Re-test: see smoke_live_after_fix.txt.

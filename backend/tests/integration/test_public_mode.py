@@ -180,6 +180,10 @@ def test_client_key_uses_forwarded_for_only_behind_a_trusted_proxy():
     assert PublicLimits(trust_proxy=False).client_key("10.0.0.1", hdr) == "10.0.0.1"
     assert PublicLimits(trust_proxy=True).client_key("10.0.0.1", hdr) == "198.51.100.5"
     assert PublicLimits(trust_proxy=True).client_key("10.0.0.1", {}) == "10.0.0.1"
+    # Day 21: behind Cloudflare (Render), the edge's own header wins over a forgeable X-Forwarded-For
+    both = {"cf-connecting-ip": "203.0.113.50", "x-forwarded-for": "198.51.100.5"}
+    assert PublicLimits(trust_proxy=True).client_key("10.0.0.1", both) == "203.0.113.50"
+    assert PublicLimits(trust_proxy=False).client_key("10.0.0.1", both) == "10.0.0.1"
 
 
 @pytest.mark.parametrize("env", [{"RICETWIN_PUBLIC_RATE": "abc"}, {"RICETWIN_PUBLIC_RATE": "0/60"}, {"RICETWIN_PUBLIC_MAX_CONCURRENT": "0"}])

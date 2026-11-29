@@ -1,5 +1,8 @@
 # Publishing the live demo (Day 21)
 
+**Live since 2026-11-29: https://mekong-ricetwin.onrender.com** (Render free plan, region Oregon, service `srv-dc5t22cipgvc73b1k040`; it was created in the
+dashboard, not from `render.yaml`, so its region differs from the blueprint's Singapore). Live smoke test 10/10: `docs/evidence/day21_live/`.
+
 The owner decided on Day 21 to publish the **live** application: visitors run the real crop model (AquaCrop-OSPy) on a server. This page is the recipe and
 the record of what protects the server. The licence question about AquaCrop-OSPy is still open (its package metadata says MIT, its bundled licence file
 says Apache-2.0); both licences allow running the software as a service, and the owner chose to publish before the maintainers answer.
@@ -55,6 +58,6 @@ searches would be cut off; one Render service avoids that.
 ## Known limits of the public demo
 * Results are kept in memory (16 most recent) and lost when the service restarts or sleeps.
 * One simulation runs at a time; busy moments answer "please try again".
-* The per-visitor limit can be evaded by someone who forges headers when calling the server directly; the concurrency limit and the daily budget still cap
-  the total cost.
+* Visitors are identified by `CF-Connecting-IP` (Cloudflare, in front of Render, sets it); without it, by the first `X-Forwarded-For` address, which a
+  client can forge (found in the live test). The concurrency limit and the daily budget cap the total cost in any case.
 * No user accounts. Nothing visitors do is stored.

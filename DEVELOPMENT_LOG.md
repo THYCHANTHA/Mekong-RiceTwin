@@ -762,3 +762,8 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
   (`docs/evidence/day21_public/`).
 * **Not done:** the Render service itself (owner's account), the Docker build and Linux (no Docker here), the live smoke test.
 
+* **Live (Day 21, evening):** https://mekong-ricetwin.onrender.com is up (Render free plan, Oregon). Repository made public at the owner's choice after a full-history check (no
+  restricted files, keys or private e-mails). Settings added to the owner's dashboard-created service through Render's API; a duplicate service deleted.
+  Live smoke test 10/10 (simulation 3.2 s, Scenario Lab 4.1 s, Decision Lab 61 s). Finding: Render passes a client-supplied X-Forwarded-For through;
+  fixed by identifying visitors with CF-Connecting-IP (`docs/evidence/day21_live/`).
+

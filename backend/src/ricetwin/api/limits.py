@@ -10,9 +10,10 @@ They apply to POST requests under /api/ only (GET requests are cheap and cached)
   * daily budget: the whole server spends at most RICETWIN_PUBLIC_DAILY_BUDGET units per UTC day (default 2000), 429 DAILY_BUDGET_EXHAUSTED after.
 
 Units: a simulation counts 1, a scenario comparison 3 (three engine runs), a strategy evaluation 2, an optimisation 10. Exports count 1.
-The client is identified by the TCP peer, or, with RICETWIN_TRUST_PROXY=1 (set it only behind a proxy that overwrites X-Forwarded-For, such as
-Render's), by the first X-Forwarded-For address. A client that forges that header can evade the per-client limit but not the concurrency limit or the
-daily budget, which bound the server's total cost.
+The client is identified by the TCP peer, or, with RICETWIN_TRUST_PROXY=1 (set it only behind a trusted proxy), by the address the proxy reports:
+CF-Connecting-IP first (Render's public hostnames sit behind Cloudflare, which sets this header itself and replaces a value sent by the client), then the
+first X-Forwarded-For address. Day 21 live test: Render passes a client-supplied X-Forwarded-For through, so that header alone can be forged; the
+concurrency limit and the daily budget bound the server's total cost in any case.
 """
 from __future__ import annotations
 
@@ -86,6 +87,9 @@ class PublicLimits:
 
     def client_key(self, peer_host: str | None, headers) -> str:
         if self.trust_proxy:
+            edge = (headers.get("cf-connecting-ip") or "").strip()
+            if edge:
+                return edge
             first = (headers.get("x-forwarded-for") or "").split(",")[0].strip()
             if first:
                 return first

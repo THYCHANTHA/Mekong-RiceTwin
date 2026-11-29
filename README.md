@@ -6,7 +6,8 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 
 ![The 3D farm at harvest time, driven by the AquaCrop-OSPy run of the recorded 2021 season (people, palms and sky are decorative)](docs/evidence/day21/screens/01_harvest_overview.jpg)
 
-**Start here:** [case study](docs/CASE_STUDY.md) (one page: the question, what it does, how it was checked, what it is not) ·
+**Try it live: [mekong-ricetwin.onrender.com](https://mekong-ricetwin.onrender.com)** (free server: the first visit after a quiet period takes about a minute; a Decision Lab search
+about a minute) · **Start here:** [case study](docs/CASE_STUDY.md) (one page: the question, what it does, how it was checked, what it is not) ·
 [final report](docs/FINAL_REPORT.md) (gates, verification, open items) · [hand-over](docs/HANDOVER.md) (run, test, change) ·
 more screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/) · [publishing the live demo](docs/deployment/DEPLOY_PUBLIC.md).
 
