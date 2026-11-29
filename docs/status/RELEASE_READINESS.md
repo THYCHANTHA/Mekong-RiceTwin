@@ -1,6 +1,7 @@
-# Release-readiness checklist (audit of 2026-11-28, branch `wip/day10-g9-calibration-foundation`)
+# Release-readiness checklist (audit of 2026-11-28, updated 2026-11-29 at the end of the plan; branch `wip/day10-g9-calibration-foundation`)
 
-Verdict: **NOT READY for a public release or a `v1.0.0` tag.** It is fine as a private, locally run portfolio project. Day 20: G9 passed and the project licence
+Verdict: **NOT READY for a public release or a `v1.0.0` tag.** It is fine as a private, locally run portfolio project. Day 21: version 0.10.0, full gate 19/19
+on the final code (`docs/evidence/day21/`). Day 20: G9 passed and the project licence
 is MIT. Still blocking: the FAO permission for G4 is missing, the AquaCrop-OSPy licence question is unresolved, CI has not run on GitHub (account billing), and the
 fresh-clone release gate has not been run on a second machine. Every line below was checked on this date with the stated command or file; nothing is assumed.
 

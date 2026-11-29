@@ -716,3 +716,35 @@ an open release blocker (`docs/status/RELEASE_READINESS.md`); development contin
 * **Owner request (end of day)**: make the 3D farm look like the owner's reference photos and video, with people working. Decisions: CC0 assets allowed,
   midday sky, work after the gate. The references are used only as visual reference (third-party material); candidate CC0 assets identified.
 * **Not run:** full mutation run (no engine/API logic changed), a second computer, the workflow on GitHub.
+
+---
+
+## Day 20 (evening) - 2026-11-28 - 3D farm realism with CC0 assets (owner's request)
+
+* **Request:** make the farm look like the owner's reference photos and video of Cambodian rice fields, with people working. **Decisions (asked):** CC0
+  assets; midday sky; after the Day 20 gate. The references are third-party material and were used only as visual reference.
+* **Built** (commit `445c123`): CC0 photo sky + HDR lighting (Poly Haven), CC0 mud / crack / grass textures (Poly Haven), decorative paddies to the horizon,
+  merged grass bunds, a canopy layer whose opacity is the simulated canopy cover, CC0 animated mannequins (Quaternius) dressed in a shader with checked shirts
+  and hats, activity by season (`activityFor`: transplanting, weeding, inspecting, harvesting in the last 10 days with sheaves and a carrier), a code-drawn
+  hand tractor at the seedling stage, clustered tree crowns. Code-drawn fallbacks for every asset. Sources: `frontend/public/assets/cc0/SOURCES.md`.
+* **Behaviour change, tested:** workers harvest bent over at the end of the season (were upright). GPU draw calls 75-90 (were 103; budget 120).
+* **Checked before the commit:** typecheck, Vitest 476, build, Playwright 3D specs 36/36 on both renderers, backend 783, secret scan, notices.
+* **Mistake caught on Day 21:** the screenshots for the owner's post showed the synthetic demonstration season with its notice cropped out; they were
+  replaced by screenshots of the real AquaCrop-OSPy run with the notice kept, and the post text was corrected.
+
+---
+
+## Day 21 - 2026-11-29 - Final day: full gate, final report, portfolio-ready documentation
+
+* **Full gate on the realism code:** attempt 0 interrupted by the end of the session (41 browser tests passed); attempt 1 **FAIL 18/19** (one GPU browser
+  test: "WebGL 2 is not available" after ~90 tests in one browser; next test passed); 3 isolated reproduction runs 45/45; a real leak found on the way
+  (`webgl2Available()` kept one WebGL context per 3D-view mount) and fixed (`ab74c2c`), cause of attempt 1 not proven; attempt 2 **PASS 19/19**
+  (backend 783, Vitest 476, Playwright 126/126). No test, assertion, timeout or retry was changed.
+* **Version 0.10.0**, CHANGELOG; backend, Vitest and build re-run after the change.
+* **Documents:** `docs/FINAL_REPORT.md`, `docs/CASE_STUDY.md`, README opening (screenshot, "Start here"), user guide 3D table, HANDOVER status (and a
+  corrupted path repaired), PROJECT_PLAN, RELEASE_READINESS.
+* **Honest images:** re-taken from the real AquaCrop-OSPy run with the source notice (`docs/evidence/day21/screens/`); a portfolio pack and a 28-second
+  screen recording were prepared for the owner outside the repository.
+* **Open (owner):** AquaCrop-OSPy licence question, G4 permission, CI billing, second computer, personal paths in old logs, public repository / `main` / tag.
+* **Not run:** second computer, real screen reader, GitHub workflow, full mutation run.
+

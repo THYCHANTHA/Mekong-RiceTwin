@@ -4,6 +4,12 @@ A Cambodian rice-paddy digital twin that couples a daily crop-and-water simulati
 (AquaCrop-OSPy) on real gridded weather (NASA POWER) for a verified point in Prey Veng province. You can scrub through the season, compare
 weather scenarios and test irrigation strategies, and every number on screen traces back to a hashed input.
 
+![The 3D farm at harvest time, driven by the AquaCrop-OSPy run of the recorded 2021 season (people, palms and sky are decorative)](docs/evidence/day21/screens/01_harvest_overview.jpg)
+
+**Start here:** [case study](docs/CASE_STUDY.md) (one page: the question, what it does, how it was checked, what it is not) ·
+[final report](docs/FINAL_REPORT.md) (gates, verification, open items) · [hand-over](docs/HANDOVER.md) (run, test, change) ·
+more screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/).
+
 > **Scientific status: PROVISIONAL - NOT LOCALLY CALIBRATED.** The crop model uses its default paddy-rice parameters (from Los Baños, Philippines). It has not
 > been calibrated or validated against Cambodian field measurements, because none exist in this project. Simulated yields are potential-level values, about
 > 2x the official national averages. Read [Scientific limitations](docs/LIMITATIONS.md) before using any number.
@@ -14,7 +20,8 @@ weather scenarios and test irrigation strategies, and every number on screen tra
 |---|---|---|
 | Daily rice growth (canopy, biomass, harvest index, phenology) and paddy water balance (rain, ponding, runoff, percolation, evaporation, transpiration) | backend `crop_engine/` | engine output; the water balance closes independently to < 1e-9 mm per day |
 | Weather pipeline: NASA POWER client, cache, quality checks, FAO-56 Penman-Monteith ETo | backend `weather/`, `eto/` | tested against the FAO-56 worked examples (within 0.05 mm/day) |
-| Interactive 3D farm: 6 bunded plots, about 1,500 instanced rice plants by growth stage, ponded water height from the model, canals, timeline, plot inspector | `/` | the visuals follow the selected day's simulated values; the scenery (palms, houses, people) is decorative and labelled as such |
+| Interactive 3D farm: 6 bunded plots, about 1,500 instanced rice plants by growth stage, ponded water height from the model, soil wetness and cracks, canopy closure, canals, timeline, plot inspector | `/` | the visuals follow the selected day's simulated values; the scenery is decorative and labelled as such |
+| Day 20 realism: CC0 midday sky, mud and grass textures, paddies to the horizon, animated workers who transplant, weed, inspect and harvest according to the season, a hand tractor at planting time | `/` | decorative; assets and sources in `frontend/public/assets/cc0/SOURCES.md`; code-drawn fallbacks |
 | Daily crop and paddy-water twin under the farm: days after planting, derived stage, canopy and biomass vs no-stress, grain formation, water stress (Tr / potential Tr), daily water in/out with the engine's balance check, season-to-date totals, charts that select the day for the whole page | `/` | contract fields only; no irrigation requirement is computed by the engine (stated on screen) |
 | Two data sources: a deterministic **synthetic demonstration** season, and the **local scientific** simulation | `/` | synthetic data are always labelled `SYNTHETIC DEMONSTRATION DATA - NOT MEASURED FARM OBSERVATIONS` |
 | Scenario Lab: NORMAL vs DROUGHT vs EXCESS WATER (controlled weather transformations), 17 metrics, charts, illustrative economics, 4 exports | `/?view=lab` | stress tests, not forecasts |

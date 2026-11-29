@@ -3,7 +3,23 @@
 All notable changes to Mekong RiceTwin. The project version is in `VERSION` (checked by `python scripts/version.py --check`); the result contract and the
 API have their own interface versions (`docs/release/VERSIONING.md`). Dates are development days of the 21-day plan. Nothing has been released or tagged.
 
-## [Unreleased] - Day 20 (2026-11-28)
+## [0.10.0] - 2026-11-29 - end of the 21-day plan (not released, no tag)
+
+### Added (Day 20 evening, owner's request)
+- 3D farm realism with CC0 assets (owner's decision): midday photo sky with image-based lighting, mud and grass textures, a crack pattern from a photograph,
+  decorative paddies to the horizon, animated workers whose activity follows the season (transplanting, weeding, inspecting, harvesting with sheaves and a
+  carrier), a code-drawn hand tractor at the seedling stage. Sources and licences: `frontend/public/assets/cc0/SOURCES.md`. Code-drawn fallbacks.
+- Canopy layer whose opacity is the simulated canopy cover (new display mapping, tested).
+- `docs/FINAL_REPORT.md`, `docs/CASE_STUDY.md`.
+
+### Changed
+- At the end of the season the decorative workers harvest bent over (were upright); the browser test states the new behaviour.
+- Bunds are one merged mesh per group; GPU draw calls 75-90 over the season (were 103).
+
+### Fixed
+- The WebGL 2 availability probe released its context only at garbage collection, one per mount of a 3D view (Day 21).
+
+## [Day 20] - 2026-11-28
 
 ### Changed
 - Licence: the project's own code and documentation are MIT-licensed (`LICENSE`; owner's decision). Third-party licences are unchanged

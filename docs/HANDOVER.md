@@ -1,4 +1,4 @@
-# Hand-over: Mekong RiceTwin 0.9.0
+# Hand-over: Mekong RiceTwin 0.10.0
 
 For whoever takes over the project (the owner, a collaborator, a reviewer). One page per question; every link leads to the detail.
 
@@ -39,16 +39,18 @@ Rules that keep the evidence trustworthy: never `--update` expected values to ma
 * Versions: `python scripts\version.py --set X.Y.Z`, then a CHANGELOG section ([VERSIONING](release/VERSIONING.md)).
 * Third-party notices: regenerate with `backend\.venv\Scripts\python.exe scripts\generate_notices.py` after any dependency change.
 
-## 5. Status on 2026-11-28 (Day 20)
+## 5. Status on 2026-11-29 (Day 21, end of the 21-day plan)
 | Area | State |
 |---|---|
-| Gates | G1-G3, G5-G9 **passed** (G9 on Day 20: full gate 19/19 at the first attempt, browser 124/124 on both renderers); **G4 blocked** (FAO's written permission) |
-| Tests | backend 783 passed (1 live test deselected by design), Vitest 474, Playwright 124 (62 per renderer), axe 0 violations, mutation checks in `docs/evidence/` |
+| Gates | G1-G3, G5-G9 **passed**; **G4 blocked** (FAO's written permission). Day 21 full gate on the final code: 19/19 steps (attempt 2; attempt 1 failed one GPU browser test, see `docs/evidence/day21/`) |
+| Tests | backend 783 passed (1 live test deselected by design), Vitest 476, Playwright 126 (63 per renderer), axe 0 violations, mutation checks in `docs/evidence/` |
 | Crop model | AquaCrop-OSPy 3.1.0, **PROVISIONAL - NOT LOCALLY CALIBRATED** (no field observations exist) |
-| Version | 0.9.0 (not released, no tag); licence of the project's own code: MIT |
+| Version | 0.10.0 (not released, no tag); licence of the project's own code: MIT; 3D assets CC0 (`frontend/public/assets/cc0/SOURCES.md`) |
 | GitHub | branch `wip/day10-g9-calibration-foundation` pushed (private repository); CI did not start: account payment or spending limit (owner: Billing & plans); local replay passes |
 | Deployment | none; public deployment stays disabled (licence and security conditions in `docs/deployment/DEPLOYMENT_READINESS.md`) |
-| Release check | `scriptselease_check.py`: machine checks pass; owner blockers listed (verdict NOT READY FOR RELEASE, by design) |
+| Release check | `scripts\release_check.py`: machine checks pass; owner blockers listed (verdict NOT READY FOR RELEASE, by design) |
+
+**Reading order for a reviewer:** [CASE_STUDY](CASE_STUDY.md) (one page), [FINAL_REPORT](FINAL_REPORT.md) (gates and verification), then this page.
 
 ## 6. Open items and who decides
 The authoritative list is [RELEASE_CHECKLIST.md](release/RELEASE_CHECKLIST.md) section 2; `scripts\release_check.py` prints the open ones.

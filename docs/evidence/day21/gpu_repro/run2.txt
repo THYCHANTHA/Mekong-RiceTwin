@@ -1,0 +1,25 @@
+[WebServer] INFO:     Started server process [9476]
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+
+
+Running 15 tests using 1 worker
+
+[1/15] [chromium-gpu] › e2e\decision.spec.ts:100:3 › G8: the Smart Farm Decision Lab › choose, configure, run, observe REAL candidates, switch strategies, see the 3D water and timeline follow, export
+[2/15] [chromium-gpu] › e2e\decision.spec.ts:182:3 › G8: the Smart Farm Decision Lab › a challenge loads editable settings; an impossible target is reported as NO_FEASIBLE_STRATEGY with nothing selected
+[3/15] [chromium-gpu] › e2e\decision.spec.ts:201:3 › G8: the Smart Farm Decision Lab › a failing API shows an error and NO data; an invalid configuration is explained
+[4/15] [chromium-gpu] › e2e\decision.spec.ts:219:3 › G8: the Smart Farm Decision Lab › PERFORMANCE record: search latency (cold and cached), strategy switching and frame rate (evidence, not a promise)
+[5/15] [chromium-gpu] › e2e\farm.spec.ts:98:3 › G5: interactive 3D farm driven by the selected simulation day › mounts, renders WebGL2 frames of the farm, shows camera controls and the synthetic notice, without browser errors
+[6/15] [chromium-gpu] › e2e\farm.spec.ts:153:3 › G5: interactive 3D farm driven by the selected simulation day › selected date updates with the slider, the date picker and next/prev
+[7/15] [chromium-gpu] › e2e\farm.spec.ts:172:3 › G5: interactive 3D farm driven by the selected simulation day › water surface in the scene follows ponded_water_mm of the selected day (including zero ponding)
+[8/15] [chromium-gpu] › e2e\farm.spec.ts:200:3 › G5: interactive 3D farm driven by the selected simulation day › rice stage and plant size change across the timeline
+[9/15] [chromium-gpu] › e2e\farm.spec.ts:223:3 › G5: interactive 3D farm driven by the selected simulation day › decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage
+[10/15] [chromium-gpu] › e2e\farm.spec.ts:264:3 › G5: interactive 3D farm driven by the selected simulation day › Day 20: the canopy layer follows the simulated canopy cover of the selected day (almost none when young, closed when ripe)
+[11/15] [chromium-gpu] › e2e\farm.spec.ts:279:3 › G5: interactive 3D farm driven by the selected simulation day › playback advances the date and pause stops it
+[12/15] [chromium-gpu] › e2e\farm.spec.ts:290:3 › G5: interactive 3D farm driven by the selected simulation day › a real click on a plot in the 3D view selects it and the inspector shows it
+[13/15] [chromium-gpu] › e2e\farm.spec.ts:308:3 › G5: interactive 3D farm driven by the selected simulation day › camera: dragging orbits the view and the top-view preset moves the camera overhead
+[14/15] [chromium-gpu] › e2e\farm.spec.ts:324:3 › G5: interactive 3D farm driven by the selected simulation day › without WebGL2 the page says so and the timeline still works
+[15/15] [chromium-gpu] › e2e\farm.spec.ts:339:3 › G5: interactive 3D farm driven by the selected simulation day › PERFORMANCE record: measured frame rate and scene complexity on this machine (evidence, not a promise)
+  15 passed (1.5m)

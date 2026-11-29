@@ -62,7 +62,10 @@ If the server fails, the page shows the error and **no data**: synthetic data ar
 | Inflow marker at the canal | irrigation on that day | Decision Lab runs only (the scientific baseline is rainfed) |
 | Drainage streams at the south bund | overtopping runoff on that day | |
 | Haze over the field | evapotranspiration relative to the season's maximum | |
-| Palms, tree line, houses, people, mist, sunrise sky, outer fringe of rice | **decorative, not simulated** | labelled in the scene overlay |
+| Leafy layer between the plants (Day 20) | canopy cover of the selected day: its opacity is the canopy cover (`min(0.92, 1.1 x cover)`) | almost invisible with a young crop; hides the water as the canopy closes |
+| What the people do (Day 20) | the growth stage and the days left in the season | transplanting (seedling), weeding (tillering), inspecting (flowering, grain filling), harvesting with sickles in the last 10 days (sheaves on the bunds, a worker carrying sheaves); a drawing convention, **not** a labour or calendar output |
+| Hand tractor in the field north of the farm (Day 20) | the seedling stage | puddling a neighbouring field; decorative |
+| Palms, tree line, houses, people, haze, midday sky, other paddies to the horizon, outer fringe of rice | **decorative, not simulated** | labelled in the scene overlay; the distant paddies show the same growth stage as the farm. Sky, textures and people are CC0 assets (`frontend/public/assets/cc0/SOURCES.md`); the scene falls back to code-drawn versions if a file cannot be loaded |
 
 The six plots are visual subdivisions of **one** field-average simulation; they are not separate fields.
 

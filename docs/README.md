@@ -1,6 +1,6 @@
 # docs/ index
 
-Start here: `../README.md` (overview, installation, running, testing), `HANDOVER.md` (one-page hand-over), `USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab), `LIMITATIONS.md` (all scientific limitations on one page).
+Start here: `../README.md` (overview, installation, running, testing), `CASE_STUDY.md` (one-page project story), `FINAL_REPORT.md` (Day 21 final report), `HANDOVER.md` (one-page hand-over), `USER_GUIDE.md` (3D farm, Scenario Lab, Decision Lab), `LIMITATIONS.md` (all scientific limitations on one page).
 
 Root documents (Day 1, appended each day): `../PROJECT_PLAN.md`, `../REQUIREMENTS.md`, `../ARCHITECTURE.md`, `../MODEL_ASSUMPTIONS.md`, `../DEVELOPMENT_LOG.md`.
 
