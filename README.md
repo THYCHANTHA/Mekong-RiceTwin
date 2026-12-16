@@ -4,12 +4,14 @@ A Cambodian rice-paddy digital twin that couples a daily crop-and-water simulati
 (AquaCrop-OSPy) on real gridded weather (NASA POWER) for a verified point in Prey Veng province. You can scrub through the season, compare
 weather scenarios and test irrigation strategies, and every number on screen traces back to a hashed input.
 
-![The 3D farm at harvest time, driven by the AquaCrop-OSPy run of the recorded 2021 season (people, palms and sky are decorative)](docs/evidence/day21/screens/01_harvest_overview.jpg)
+![Updated 3D farm at ripening on 22 Sep 2021, driven by AquaCrop-OSPy. The scene is illustrative; the landscape and worker photographs are decorative.](docs/evidence/current/01_harvest_overview.jpg)
+
+*Live capture from the AquaCrop-OSPy run. Decorative landscape photo by D. A. Mottl and worker photos by Marind, CC BY-SA 4.0 ([credits](frontend/public/assets/cambodia/SOURCES.md)).*
 
 **Try it live: [mekong-ricetwin.onrender.com](https://mekong-ricetwin.onrender.com)** (free server: the first visit after a quiet period takes about a minute; a Decision Lab search
 about a minute) · **Start here:** [case study](docs/CASE_STUDY.md) (one page: the question, what it does, how it was checked, what it is not) ·
 [final report](docs/FINAL_REPORT.md) (gates, verification, open items) · [hand-over](docs/HANDOVER.md) (run, test, change) ·
-more screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/) · [publishing the live demo](docs/deployment/DEPLOY_PUBLIC.md).
+original-release screenshots in [docs/evidence/day21/screens/](docs/evidence/day21/screens/) · [publishing the live demo](docs/deployment/DEPLOY_PUBLIC.md).
 
 > **Scientific status: PROVISIONAL - NOT LOCALLY CALIBRATED.** The crop model uses its default paddy-rice parameters (from Los Baños, Philippines). It has not
 > been calibrated or validated against Cambodian field measurements, because none exist in this project. Simulated yields are potential-level values, about
