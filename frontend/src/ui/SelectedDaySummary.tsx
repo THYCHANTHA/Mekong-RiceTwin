@@ -22,8 +22,11 @@ export function SelectedDaySummary() {
   const { scene } = useSimulation()
   const s = scene.scientific
   return (
-    <section className="summary" aria-label="Selected day values" data-testid="day-summary">
-      <h3>Selected day</h3>
+    <section className="summary panel-card" aria-label="Selected day values" data-testid="day-summary">
+      <div className="panel-heading">
+        <h3>Field conditions</h3>
+        <span className="panel-source">Live result</span>
+      </div>
       <table>
         <tbody>
           <Row label="Ponded water" value={fmtMm(s.pondedWaterMm)} field="daily.water.ponded_water_mm" testId="val-ponded" />

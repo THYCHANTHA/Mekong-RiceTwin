@@ -34,30 +34,35 @@ function SceneOverlay({ onPreset }: { onPreset: (p: CameraPreset) => void }) {
   const { scene, selectedPlot } = useSimulation()
   return (
     <>
-      <div className="hud hud-top-left" data-testid="water-hud">
-        <span className="hud-title">Ponded water (simulated)</span>
-        <span className="hud-value" data-testid="water-depth-readout" data-mm={scene.scientific.pondedWaterMm}>
-          {scene.scientific.pondedWaterMm > 0 ? fmtMm(scene.scientific.pondedWaterMm) : '0.0 mm - no standing water'}
-        </span>
+      <section className="hud hud-top-left" data-testid="water-hud" aria-label="Selected-day water status">
+        <div className="hud-heading">
+          <span className="hud-title">Ponded water</span>
+          <span className={`scene-status${scene.scientific.pondedWaterMm > 0 ? ' scene-status-water' : ''}`}>
+            {scene.scientific.pondedWaterMm > 0 ? 'Flooded' : 'Dry'}
+          </span>
+        </div>
+        <div className="hud-value-row">
+          <span className="hud-value" data-testid="water-depth-readout" data-mm={scene.scientific.pondedWaterMm}>
+            {scene.scientific.pondedWaterMm > 0 ? fmtMm(scene.scientific.pondedWaterMm) : '0.0 mm'}
+          </span>
+          {scene.visual.irrigationActive && <span className="hud-pulse" aria-hidden="true" />}
+        </div>
         <span className="hud-irrigation" data-testid="irrigation-hud" data-mm={scene.scientific.irrigationGrossMm} hidden={!scene.visual.irrigationActive}>
           Irrigation today (engine, field average): {fmtMm(scene.scientific.irrigationGrossMm)} gross
         </span>
-        <span className="hud-note">Water and bunds are drawn {VISUAL.WATER_VERTICAL_EXAGGERATION}&times; taller than real scale (display only).</span>
-        <span className="hud-note" data-testid="scenery-note">Sky, people, palms and houses are decorative scenery, not simulated.</span>
-      </div>
-      <div className="hud hud-top-right" role="group" aria-label="Camera" data-testid="camera-controls">
-        <span className="hud-title">Camera</span>
-        <button type="button" data-testid="cam-overview" onClick={() => onPreset('overview')}>
-          Overview
-        </button>
-        <button type="button" data-testid="cam-top" onClick={() => onPreset('top')}>
-          Top view
-        </button>
-        <button type="button" data-testid="cam-plot" disabled={!selectedPlot} onClick={() => onPreset('plot')}>
-          Focus plot
-        </button>
-        <span className="hud-note">Drag: orbit &middot; Right-drag: pan &middot; Wheel: zoom</span>
-      </div>
+        <span className="hud-note">Water & bunds are {VISUAL.WATER_VERTICAL_EXAGGERATION}&times; visual scale</span>
+        <span className="hud-note" data-testid="scenery-note">Cambodia-inspired, not georeferenced · animated workers and machinery are decorative, not measured</span>
+        <a className="hud-note photo-credit" data-testid="photo-credit" href="https://commons.wikimedia.org/wiki/File:Cambodia%27s_rice_fields.jpg" target="_blank" rel="noreferrer">Background photo: D. A. Mottl · CC BY-SA 4.0</a>
+      </section>
+      <section className="hud hud-top-right" role="group" aria-label="Camera" data-testid="camera-controls">
+        <span className="hud-title">View</span>
+        <div className="camera-presets">
+          <button type="button" data-testid="cam-overview" onClick={() => onPreset('overview')}>Overview</button>
+          <button type="button" data-testid="cam-top" onClick={() => onPreset('top')}>Top</button>
+          <button type="button" data-testid="cam-plot" disabled={!selectedPlot} onClick={() => onPreset('plot')}>Plot</button>
+        </div>
+        <span className="hud-note">Drag to orbit · Scroll to zoom</span>
+      </section>
     </>
   )
 }

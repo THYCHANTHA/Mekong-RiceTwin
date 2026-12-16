@@ -7,9 +7,9 @@ describe('profiling flags (default: nothing hidden)', () => {
     expect(parseHidden('?view=toolchain').size).toBe(0)
   })
   it('parses a comma list and ignores unknown names', () => {
-    expect([...parseHidden('?hide=mist,palms, sway,bogus')].sort()).toEqual(['mist', 'palms', 'sway'])
+    expect([...parseHidden('?hide=mist,canals, sway,bogus')].sort()).toEqual(['canals', 'mist', 'sway'])
   })
   it('knows every part the scene can drop', () => {
-    expect(new Set(PROFILE_PARTS)).toEqual(new Set(['mist', 'haze', 'sway', 'palms', 'trees', 'huts', 'farmers', 'fringe', 'plants', 'sky', 'canals']))
+    expect(new Set(PROFILE_PARTS)).toEqual(new Set(['mist', 'haze', 'sway', 'farmers', 'fringe', 'plants', 'sky', 'canals']))
   })
 })

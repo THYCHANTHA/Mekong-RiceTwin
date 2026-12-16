@@ -7,6 +7,7 @@ import { Component, Suspense, type ReactNode } from 'react'
  */
 const base = import.meta.env.BASE_URL
 const at = (path: string) => `${base}assets/cc0/${path}`
+const cambodiaAt = (path: string) => `${base}assets/cambodia/${path}`
 
 export const CC0 = {
   skyBackground: at('sky/kloofendal_48d_partly_cloudy_puresky_4k.jpg'),
@@ -20,6 +21,13 @@ export const CC0 = {
   personWoman: at('people/ual2_mannequin_f.glb'),
   personManWithClips: at('people/ual2_mannequin_m_farm.glb'),
 } as const
+
+export const CAMBODIA_PHOTO = cambodiaAt('cambodia-rice-fields.jpg')
+export const CAMBODIA_WORKER_SPRITES = [
+  cambodiaAt('workers/transplanting-worker-1.png'),
+  cambodiaAt('workers/transplanting-worker-2.png'),
+  cambodiaAt('workers/transplanting-worker-3.png'),
+]
 
 /** Which version of each asset-backed part is on screen: 'cc0' once its files are loaded, 'fallback' while loading or after a load error. */
 export const assetStatus: Record<string, 'cc0' | 'fallback'> = {}

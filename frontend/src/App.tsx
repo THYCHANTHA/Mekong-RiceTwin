@@ -40,8 +40,13 @@ export default function App() {
         Skip to main content
       </a>
       <header className="app-header">
-        <h1 className="app-title">Mekong RiceTwin</h1>
-        <span>{toolchain ? 'Toolchain shell (Day 2) - no agricultural data yet' : lab ? 'Scenario Lab - weather stress tests' : decision ? 'Decision Lab - irrigation strategies' : overview ? 'Agricultural overview' : 'Daily crop and paddy-water twin'}</span>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">M</span>
+          <div className="brand-copy">
+            <h1 className="app-title">Mekong RiceTwin</h1>
+            <span className="app-context">{toolchain ? 'Toolchain shell' : lab ? 'Scenario Lab' : decision ? 'Decision Lab' : overview ? 'Agricultural overview' : 'Crop & paddy-water twin'}</span>
+          </div>
+        </div>
         {!toolchain && (
           <nav className="app-nav" aria-label="Views">
             <a href="/?view=overview" aria-current={overview ? 'page' : undefined} data-testid="nav-overview">

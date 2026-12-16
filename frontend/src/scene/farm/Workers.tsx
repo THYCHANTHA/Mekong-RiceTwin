@@ -7,6 +7,7 @@ import {
   Float32BufferAttribute,
   Color,
   CylinderGeometry,
+  CatmullRomCurve3,
   DoubleSide,
   Group,
   LatheGeometry,
@@ -18,8 +19,12 @@ import {
   SkinnedMesh,
   SphereGeometry,
   TorusGeometry,
+  TubeGeometry,
   Vector2,
   Vector3,
+  RepeatWrapping,
+  SRGBColorSpace,
+  TextureLoader,
   type AnimationAction,
   type AnimationClip,
   type BufferGeometry,
@@ -419,22 +424,36 @@ function Sheaves({ visible, bundHeight }: { visible: boolean; bundHeight: number
 /* ---------- hand tractor puddling a neighbouring field (seedling stage) ---------- */
 
 const OPERATOR_LOOK: PersonLook = { body: 'man', height: 1.62, skin: '#8a5c3b', shirt: '#5b4a3a', check: '#d9cbb3', trousers: '#2d6f8f', hands: '#8a5c3b', feet: '#4a3a2a', hat: 'bucket', hatColour: '#24324a' }
-/** The puddled field: north of the farm, outside the cleared rectangle, in view from the default camera. */
-export const TRACTOR_FIELD = { x0: -26, x1: 10, z: -24, depth: 9 }
+/** The puddled field: foreground of the farm, outside the cleared rectangle, in view from the default camera. */
+export const TRACTOR_FIELD = { x0: -20, x1: 12, z: 20, depth: 9 }
 
 function TractorField() {
+  const [mud, mudNormal] = useLoader(TextureLoader, [CC0.mudGrey, CC0.mudNormal])
+  mud.wrapS = mud.wrapT = RepeatWrapping
+  mud.repeat.set(4, 2)
+  mud.colorSpace = SRGBColorSpace
+  mud.needsUpdate = true
+  mudNormal.wrapS = mudNormal.wrapT = RepeatWrapping
+  mudNormal.repeat.copy(mud.repeat)
+  mudNormal.needsUpdate = true
   const w = TRACTOR_FIELD.x1 - TRACTOR_FIELD.x0 + 4
   const cx = (TRACTOR_FIELD.x0 + TRACTOR_FIELD.x1) / 2
   return (
     <group name="tractor-field">
       <mesh position={[cx, 0.004, TRACTOR_FIELD.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow raycast={() => null}>
         <planeGeometry args={[w, TRACTOR_FIELD.depth]} />
-        <meshStandardMaterial color="#4b3a28" roughness={0.75} />
+        <meshStandardMaterial map={mud} normalMap={mudNormal} color="#a99a82" roughness={0.82} />
       </mesh>
       <mesh position={[cx, 0.03, TRACTOR_FIELD.z]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
-        <planeGeometry args={[w, TRACTOR_FIELD.depth]} />
-        <meshStandardMaterial color="#6f8597" transparent opacity={0.5} roughness={0.06} metalness={0.15} envMapIntensity={1.3} depthWrite={false} />
+        <planeGeometry args={[w * 0.94, TRACTOR_FIELD.depth * 0.82]} />
+        <meshStandardMaterial color="#718896" transparent opacity={0.46} roughness={0.055} metalness={0.18} envMapIntensity={1.4} depthWrite={false} />
       </mesh>
+      {[-1.4, -0.5, 0.5, 1.4].map((offset, i) => (
+        <mesh key={i} position={[cx - 10 + i * 6.2, 0.045, TRACTOR_FIELD.z + offset]} rotation={[-Math.PI / 2, 0, 0.08]} raycast={() => null}>
+          <planeGeometry args={[5.8, 0.055]} />
+          <meshStandardMaterial color="#4d4f35" transparent opacity={0.48} roughness={1} />
+        </mesh>
+      ))}
     </group>
   )
 }
@@ -476,7 +495,172 @@ function TractorWithOperator({ base, clips }: { base: Object3D; clips: Animation
   )
 }
 
-/** All CC0 people. Suspends while the two model files load (the code-drawn farmers are shown meanwhile, see Scenery.tsx). */
+function Buffalo({ offset }: { offset: number }) {
+  const legs = useMemo(() => Array.from({ length: 4 }, () => new Group()), [])
+  const hornMaterial = useMemo(() => new MeshStandardMaterial({ color: '#b8aa8a', roughness: 0.9 }), [])
+  const hornGeometries = useMemo(
+    () =>
+      [-1, 1].map(
+        (side) =>
+          new TubeGeometry(
+            new CatmullRomCurve3([
+              new Vector3(0.76, 1.28, side * 0.21),
+              new Vector3(0.98, 1.45, side * 0.34),
+              new Vector3(0.96, 1.72, side * 0.48),
+            ]),
+            12,
+            0.065,
+            6,
+            false,
+          ),
+      ),
+    [],
+  )
+  const legMaterial = useMemo(() => new MeshStandardMaterial({ color: '#282727', roughness: 1 }), [])
+  const hideMaterial = useMemo(() => new MeshStandardMaterial({ color: '#343333', roughness: 0.92 }), [])
+  useFrame(({ clock }) => {
+    if (prefersReducedMotion()) return
+    const t = clock.elapsedTime * 2.2 + offset
+    legs.forEach((leg, i) => {
+      leg.rotation.z = Math.sin(t + (i % 2) * Math.PI) * 0.12
+    })
+  })
+  useEffect(() => () => {
+    hornMaterial.dispose()
+    legMaterial.dispose()
+    hideMaterial.dispose()
+    hornGeometries.forEach((g) => g.dispose())
+  }, [hornMaterial, legMaterial, hideMaterial, hornGeometries])
+  return (
+    <group position={[0, 0, offset]}>
+      <mesh position={[0, 1.05, 0]} scale={[1.18, 0.72, 0.54]} material={hideMaterial} castShadow raycast={() => null}>
+        <sphereGeometry args={[1, 16, 12]} />
+      </mesh>
+      <mesh position={[-0.48, 1.35, 0]} scale={[0.52, 0.55, 0.57]} material={hideMaterial} castShadow raycast={() => null}>
+        <sphereGeometry args={[1, 14, 10]} />
+      </mesh>
+      <mesh position={[0.78, 0.91, 0]} rotation={[0, 0, -0.25]} scale={[0.46, 0.45, 0.35]} material={hideMaterial} castShadow raycast={() => null}>
+        <sphereGeometry args={[1, 14, 10]} />
+      </mesh>
+      <mesh position={[1.03, 0.78, 0]} rotation={[0, 0, -0.22]} scale={[0.32, 0.19, 0.25]} material={hideMaterial} raycast={() => null}>
+        <sphereGeometry args={[1, 12, 8]} />
+      </mesh>
+      {hornGeometries.map((geometry, i) => <mesh key={i} geometry={geometry} material={hornMaterial} castShadow raycast={() => null} />)}
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[1.18, 0.69, side * 0.15]} scale={[0.12, 0.065, 0.09]} material={legMaterial} raycast={() => null}>
+          <sphereGeometry args={[1, 8, 6]} />
+        </mesh>
+      ))}
+      {legs.map((_, i) => (
+        <group key={i} ref={(node) => { if (node) legs[i] = node }} position={[i < 2 ? 0.58 : -0.7, 0.8, i % 2 === 0 ? -0.31 : 0.31]}>
+          <mesh position={[0, -0.34, 0]} material={legMaterial} castShadow raycast={() => null}>
+            <cylinderGeometry args={[0.105, 0.075, 0.72, 8]} />
+          </mesh>
+          <mesh position={[0.025, -0.69, 0]} scale={[0.16, 0.1, 0.12]} material={hideMaterial} raycast={() => null}>
+            <sphereGeometry args={[1, 8, 6]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** Small code-drawn water-buffalo team and wooden plough; decorative only. */
+function BuffaloPlough({ base, clips }: { base: Object3D; clips: AnimationClip[] }) {
+  const operator = useMemo(() => buildPerson(base, OPERATOR_LOOK, { sickle: false, sheaf: false }), [base])
+  useEffect(() => () => operator.material.dispose(), [operator])
+  const { mixer, still } = usePersonAnimation(operator, clips, CARRY_CLIP, 0.7, 0.65)
+  const rig = useRef<Group>(null)
+  const t = useRef(0)
+  const darkWood = useMemo(() => new MeshStandardMaterial({ color: '#533a28', roughness: 0.95 }), [])
+  const rope = useMemo(() => new MeshStandardMaterial({ color: '#ad9870', roughness: 1 }), [])
+  const water = useMemo(() => new MeshStandardMaterial({ color: '#756e5d', transparent: true, opacity: 0.62, roughness: 0.2 }), [])
+  useEffect(() => () => { darkWood.dispose(); rope.dispose(); water.dispose() }, [darkWood, rope, water])
+  useFrame((_state, dt) => {
+    if (!rig.current) return
+    if (!still) {
+      const step = Math.min(dt, 0.1)
+      mixer.update(step)
+      t.current += step * 0.28
+    }
+    const length = 17
+    const u = (t.current + 3) % (length * 2)
+    const east = u < length
+    rig.current.position.set(east ? -17 + u : 0 - (u - length), 0, -14)
+    rig.current.rotation.y = east ? 0 : Math.PI
+  })
+  return (
+    <group ref={rig} name="buffalo-plough">
+      <mesh position={[-8.5, 0.025, 0]} rotation={[-Math.PI / 2, 0, 0]} material={water} raycast={() => null}>
+        <planeGeometry args={[21, 7]} />
+      </mesh>
+      <mesh position={[-0.15, 1.55, 0]} rotation={[Math.PI / 2, 0, 0]} material={darkWood} castShadow raycast={() => null}>
+        <cylinderGeometry args={[0.07, 0.07, 1.65, 8]} />
+      </mesh>
+      <Buffalo offset={-0.58} />
+      <Buffalo offset={0.58} />
+      <mesh position={[-2.2, 0.92, 0]} rotation={[0, 0, -0.22]} material={darkWood} castShadow raycast={() => null}>
+        <cylinderGeometry args={[0.045, 0.055, 3.4, 7]} />
+      </mesh>
+      <mesh position={[-3.55, 0.45, 0]} rotation={[0, 0, -0.18]} material={darkWood} castShadow raycast={() => null}>
+        <coneGeometry args={[0.35, 1.1, 5]} />
+      </mesh>
+      <mesh position={[-1.85, 0.84, 0]} rotation={[0, 0, 0.05]} material={rope} raycast={() => null}>
+        <cylinderGeometry args={[0.018, 0.018, 1.55, 5]} />
+      </mesh>
+      <primitive object={operator.holder} position={[-4.5, 0, 0]} rotation={[0, Math.PI / 2, 0]} />
+    </group>
+  )
+}
+
+function CombineHarvester({ visible }: { visible: boolean }) {
+  const rig = useRef<Group>(null)
+  const reel = useRef<Mesh>(null)
+  const green = useMemo(() => new MeshStandardMaterial({ color: '#71883c', roughness: 0.82 }), [])
+  const dark = useMemo(() => new MeshStandardMaterial({ color: '#2f312b', roughness: 0.95 }), [])
+  const glass = useMemo(() => new MeshStandardMaterial({ color: '#708d91', roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.78 }), [])
+  const header = useMemo(() => new MeshStandardMaterial({ color: '#ba9b43', roughness: 0.9 }), [])
+  useEffect(() => () => { green.dispose(); dark.dispose(); glass.dispose(); header.dispose() }, [green, dark, glass, header])
+  useFrame(({ clock }) => {
+    if (!prefersReducedMotion() && reel.current) reel.current.rotation.x = clock.elapsedTime * 0.9
+    if (rig.current) {
+      const x = prefersReducedMotion() ? 0 : Math.sin(clock.elapsedTime * 0.04) * 6
+      rig.current.position.x = x
+    }
+  })
+  return (
+    <group ref={rig} name="harvest-combine" visible={visible} position={[-8, 0, -14]}>
+      <mesh position={[-0.25, 1.38, 0]} material={green} castShadow raycast={() => null}>
+        <boxGeometry args={[2.8, 1.25, 1.65]} />
+      </mesh>
+      <mesh position={[-0.6, 2.08, 0.28]} material={green} castShadow raycast={() => null}>
+        <boxGeometry args={[1.45, 0.32, 1.35]} />
+      </mesh>
+      <mesh position={[-0.85, 2.2, -0.51]} material={glass} castShadow raycast={() => null}>
+        <boxGeometry args={[0.85, 0.95, 0.04]} />
+      </mesh>
+      <mesh position={[-0.85, 2.2, 0.51]} material={glass} castShadow raycast={() => null}>
+        <boxGeometry args={[0.85, 0.95, 0.04]} />
+      </mesh>
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[-0.1, 0.42, side * 0.91]} rotation={[Math.PI / 2, 0, 0]} material={dark} castShadow raycast={() => null}>
+          <cylinderGeometry args={[0.48, 0.48, 0.28, 12]} />
+        </mesh>
+      ))}
+      <mesh position={[1.55, 0.66, 0]} material={header} castShadow raycast={() => null}>
+        <boxGeometry args={[0.2, 0.22, 3.25]} />
+      </mesh>
+      <mesh ref={reel} position={[1.68, 0.91, 0]} rotation={[Math.PI / 2, 0, 0]} material={dark} castShadow raycast={() => null}>
+        <cylinderGeometry args={[0.62, 0.62, 3.35, 10, 1, true]} />
+      </mesh>
+      <mesh position={[1.75, 0.25, 0]} material={header} raycast={() => null}>
+        <boxGeometry args={[0.12, 0.1, 3.45]} />
+      </mesh>
+    </group>
+  )
+}
+
+/** Animated decorative field workers and equipment operators. */
 export function Workers({ stage, daysToSeasonEnd, bundHeight }: { stage: VisualStage; daysToSeasonEnd: number; bundHeight: number }) {
   const [woman, man] = useLoader(GLTFLoader, [CC0.personWoman, CC0.personManWithClips])
   const bases = useMemo(() => ({ woman: prepareBody(woman), man: prepareBody(man) }), [woman, man])
@@ -486,17 +670,21 @@ export function Workers({ stage, daysToSeasonEnd, bundHeight }: { stage: VisualS
   const tractor = showTractor(stage)
   useEffect(() => {
     farmState().scenery.tractorVisible = tractor
-  }, [tractor])
+    farmState().scenery.buffaloVisible = tractor
+    farmState().scenery.harvesterVisible = sheaves
+  }, [tractor, sheaves])
   useEffect(() => {
     const s = farmState().scenery
     s.farmers = LOOKS.length
+    s.peopleModel = 'cc0'
+    farmState().assets.people = 'cc0'
     s.farmerActivity = activity
     s.farmerPose = poseForActivity(activity)
     s.sheavesVisible = sheaves
     s.carriersVisible = sheaves ? 1 : 0
-    s.peopleModel = 'cc0'
-    farmState().assets.people = 'cc0'
-  }, [activity, sheaves])
+    s.tractorOperatorVisible = tractor
+    s.buffaloOperatorVisible = tractor
+  }, [activity, sheaves, tractor])
   return (
     <group name="workers">
       {LOOKS.map((look, i) => (
@@ -506,6 +694,8 @@ export function Workers({ stage, daysToSeasonEnd, bundHeight }: { stage: VisualS
       <Sheaves visible={sheaves} bundHeight={bundHeight} />
       {tractor && <TractorField />}
       {tractor && <TractorWithOperator base={bases.man} clips={clips} />}
+      {tractor && <BuffaloPlough base={bases.man} clips={clips} />}
+      <CombineHarvester visible={sheaves} />
     </group>
   )
 }

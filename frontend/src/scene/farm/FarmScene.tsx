@@ -74,7 +74,7 @@ interface Props {
 export function sceneDescription(state: SceneState): string {
   const s = state.scientific
   const water = s.pondedWaterMm > 0.05 ? `${s.pondedWaterMm.toFixed(1)} mm of standing water` : state.visual.soilCracks > 0.01 ? 'no standing water, drying soil with cracks' : 'no standing water'
-  return `3D view of the six rice plots on ${s.date}, day ${s.daysAfterPlanting} after planting: ${STAGE_LABEL[state.visual.stage].toLowerCase()} stage, canopy cover ${(s.canopyCoverFraction * 100).toFixed(0)} %, ${water}${state.visual.irrigationActive ? `, irrigation ${s.irrigationGrossMm.toFixed(0)} mm today` : ''}. Simulated field average; the palms, houses and people are decorative.`
+  return `3D view of a Cambodian rice-field landscape with real photographic landscape and field workers on ${s.date}, day ${s.daysAfterPlanting} after planting: ${STAGE_LABEL[state.visual.stage].toLowerCase()} stage, canopy cover ${(s.canopyCoverFraction * 100).toFixed(0)} %, ${water}${state.visual.irrigationActive ? `, irrigation ${s.irrigationGrossMm.toFixed(0)} mm today` : ''}. The scene is illustrative, not georeferenced; photographs and scenery are decorative. Six selectable areas are visualization subdivisions of one simulated field, not separate measured plots. People, livestock and machinery are not simulated.`
 }
 
 /** The 3D farm. Receives the selected-day SceneState as a prop and draws it; it holds no simulation data of its own. */

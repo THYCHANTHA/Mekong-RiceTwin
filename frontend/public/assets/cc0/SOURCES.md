@@ -22,8 +22,9 @@ The owner's reference photos and video were used **only as visual reference**. T
 Downloads (2026-11-28) were checked against the MD5 sums published by Poly Haven's API; the Quaternius archive's SHA-256 was
 `ec0e40d6d78fe9aaad59e322f40865a8675c22f0745e291622e54520391a9217` and its `License.txt` states CC0 1.0 Universal.
 
-Code-drawn on top of these (no asset): clothing colours and checked shirts (shader), hats and headscarf, sickle, sheaves, the hand tractor, palms,
-trees, houses, rice hills, canopy layer, water.
+Code-drawn on top of these (no asset): clothing colours and checked shirts (shader), hats and headscarf, sickle, sheaves, the hand tractor, buffalo team
+and plough, compact combine harvester, rice hills, canopy layer, water. The distant photographic landscape is separately licensed and
+credited in `../cambodia/SOURCES.md`.
 
 ## SHA-256 of the files as committed
 ```

@@ -7,17 +7,17 @@ export function SimulationControls() {
   const atEnd = timeline.index === timeline.dayCount - 1
   return (
     <div className="controls" role="group" aria-label="Simulation playback">
-      <button type="button" data-testid="btn-reset" onClick={() => dispatch({ type: 'reset' })} disabled={atStart && !timeline.playing} title="Back to the first day">
-        Reset
+      <button type="button" className="control-btn control-btn-icon" data-testid="btn-reset" onClick={() => dispatch({ type: 'reset' })} disabled={atStart && !timeline.playing} title="Back to the first day" aria-label="Reset to first day">
+        <span aria-hidden="true">|&lt;</span>
       </button>
-      <button type="button" data-testid="btn-prev" onClick={() => dispatch({ type: 'prev' })} disabled={atStart}>
-        Previous day
+      <button type="button" className="control-btn control-btn-icon" data-testid="btn-prev" onClick={() => dispatch({ type: 'prev' })} disabled={atStart} aria-label="Previous day">
+        <span aria-hidden="true">&lt;</span>
       </button>
-      <button type="button" data-testid="btn-play" onClick={() => dispatch({ type: 'toggle' })} aria-pressed={timeline.playing}>
+      <button type="button" className="control-btn control-btn-primary" data-testid="btn-play" onClick={() => dispatch({ type: 'toggle' })} aria-pressed={timeline.playing}>
         {timeline.playing ? 'Pause' : 'Play'}
       </button>
-      <button type="button" data-testid="btn-next" onClick={() => dispatch({ type: 'next' })} disabled={atEnd} aria-label="Next day">
-        Next day
+      <button type="button" className="control-btn control-btn-icon" data-testid="btn-next" onClick={() => dispatch({ type: 'next' })} disabled={atEnd} aria-label="Next day">
+        <span aria-hidden="true">&gt;</span>
       </button>
       <label className="speed">
         Speed

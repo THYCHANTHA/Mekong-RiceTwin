@@ -46,6 +46,7 @@ interface FarmHook {
     trees: number
     huts: number
     farmers: number
+    photographicWorkers: number
     farmerPose: string | null
     bundlesVisible: boolean
     mistLayers: number
@@ -53,6 +54,10 @@ interface FarmHook {
     sheavesVisible: boolean
     carriersVisible: number
     tractorVisible: boolean
+    buffaloVisible: boolean
+    tractorOperatorVisible: boolean
+    buffaloOperatorVisible: boolean
+    harvesterVisible: boolean
     peopleModel: string | null
   }
   assets: Record<string, string>
@@ -220,43 +225,51 @@ test.describe('G5: interactive 3D farm driven by the selected simulation day', (
     expect(errors).toEqual([])
   })
 
-  test('decorative scenery is built (people, palms, trees, houses), is labelled as not simulated, and the farmers change pose with the stage', async ({ page }) => {
+  test('animated workers and equipment operators are present and labelled as decorative', async ({ page }) => {
     const errors = trackBrowserErrors(page)
     await openFarm(page)
-    await expect(page.getByTestId('scenery-note')).toContainText('decorative scenery, not simulated')
+    await expect(page.getByTestId('scenery-note')).toContainText('animated workers and machinery are decorative, not measured')
+    await expect(page.getByTestId('photo-credit')).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Cambodia%27s_rice_fields.jpg')
+    await expect.poll(async () => (await hook(page))!.assets.landscape).toBe('photographic')
     await expect.poll(async () => (await hook(page))!.scenery.farmers).toBe(4)
     let sc = (await hook(page))!.scenery
-    expect(sc.palms).toBe(56)
-    expect(sc.trees).toBe(150)
+    expect(sc.palms).toBe(0)
+    expect(sc.trees).toBe(0)
+    expect(sc.huts).toBe(0)
     expect(sc.mistLayers).toBe(2)
+    expect(sc.photographicWorkers).toBe(0)
     // The decorative foreground fringe is the same crop at the same water depth as the simulated plots (not a different value).
     await goToDay(page, 60)
     await expect.poll(async () => (await hook(page))!.plots.F1?.waterVisible).toBe(true)
     const hh = (await hook(page))!
     expect(hh.plots.F1.waterY).toBeCloseTo(hh.plots.P1.waterY, 9)
-    expect(sc.huts).toBe(3)
-    // Day 20: the CC0 people, sky, ground and soil textures are the ones on screen (not the code-drawn fallbacks).
+    // CC0 animated workers and operators, sky, ground and soil textures plus the licensed landscape photo are on screen.
     await expect.poll(async () => (await hook(page))!.scenery.peopleModel).toBe('cc0')
-    await expect.poll(async () => (await hook(page))!.assets).toEqual({ sky: 'cc0', ground: 'cc0', soil: 'cc0', people: 'cc0' })
-    // Young crop: the workers transplant (bent over), seedling bundles lie in the water, a hand tractor puddles the neighbouring field.
+    await expect.poll(async () => (await hook(page))!.assets).toEqual({ sky: 'cc0', landscape: 'photographic', ground: 'cc0', soil: 'cc0', people: 'cc0' })
+    // Young crop: farmers bend to transplant and operators accompany the hand tractor and buffalo plough.
     await goToDay(page, 3)
-    await expect.poll(async () => (await hook(page))!.scenery.farmerActivity).toBe('transplanting')
     sc = (await hook(page))!.scenery
+    expect(sc.farmerActivity).toBe('transplanting')
     expect(sc.farmerPose).toBe('bending')
     expect(sc.bundlesVisible).toBe(true)
     expect(sc.tractorVisible).toBe(true)
+    expect(sc.buffaloVisible).toBe(true)
+    expect(sc.tractorOperatorVisible).toBe(true)
+    expect(sc.buffaloOperatorVisible).toBe(true)
     expect(sc.sheavesVisible).toBe(false)
-    // Day 20 behaviour change (owner's request, people working as in a real season; was "upright" on Days 6-19): in the last 10 days of the season the
-    // workers harvest bent over, sheaves lie on the bunds and one worker carries sheaves; no bundles, no tractor.
+    // In the harvest window, the field workers harvest, a carrier transports sheaves, and the tractor operators are gone.
     await goToDay(page, N - 5)
-    await expect.poll(async () => (await hook(page))!.scenery.farmerActivity).toBe('harvesting')
     sc = (await hook(page))!.scenery
+    expect(sc.farmerActivity).toBe('harvesting')
     expect(sc.farmerPose).toBe('bending')
     expect(sc.bundlesVisible).toBe(false)
     expect(sc.sheavesVisible).toBe(true)
     expect(sc.carriersVisible).toBe(1)
     expect(sc.tractorVisible).toBe(false)
-    // Scenery is cheap: instanced palms/trees keep the draw-call count modest.
+    expect(sc.tractorOperatorVisible).toBe(false)
+    expect(sc.buffaloOperatorVisible).toBe(false)
+    expect(sc.harvesterVisible).toBe(true)
+    // The local interactive scene stays within its draw-call budget.
     expect((await hook(page))!.drawCalls).toBeLessThan(120)
     expect(errors).toEqual([])
   })

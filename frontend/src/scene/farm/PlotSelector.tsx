@@ -54,11 +54,13 @@ export function PlotSelector({ selected, onSelect, lift }: Props) {
                 <lineBasicMaterial color={isSel ? '#ffd23a' : '#ffffff'} />
               </lineLoop>
             )}
-            <Html position={[-hw + 0.9, y + 0.4, -hd + 0.7]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
-              <span className={`plot-label${isSel ? ' plot-label-selected' : ''}`} data-testid={`plot-label-${p.id}`}>
-                {p.id}
-              </span>
-            </Html>
+            {active && (
+              <Html position={[-hw + 0.9, y + 0.4, -hd + 0.7]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+                <span className={`plot-label${isSel ? ' plot-label-selected' : ''}`} data-testid={`plot-label-${p.id}`}>
+                  {p.id}
+                </span>
+              </Html>
+            )}
           </group>
         )
       })}

@@ -71,9 +71,10 @@ independent API data on a ponded day, the season's driest day and a ripening day
 |---|---|---|
 | Canopy layer opacity (`scene/farm/CanopyFill.tsx`) | `min(0.92, 1.1 x canopy_cover_fraction)` of the selected day; height 45 % of the stage's hill height x plant scale, never below the water | `daily.crop.canopy_cover_fraction` |
 | Canopy layer colour | stage leaf colour (`HILL_SPECS`) with the same biomass/stress tint as the hills | as Day 14 |
-| Workers' activity (`viz/scenery.ts activityFor`) | seedling: transplanting; tillering: weeding; reproductive and ripening: inspecting; ripening within the last 10 simulated days: harvesting (sheaves, carrier) | visual stage, `daysToSeasonEnd` |
+| Worker activity (`viz/scenery.ts activityFor`) | seedling: transplanting; tillering: weeding; reproductive and ripening: inspecting; last 10 days: harvesting with sheaves and carrier | visual stage, `daysToSeasonEnd` |
 | Hand tractor | shown at the seedling stage only, in a decorative field outside the farm | visual stage |
-| Distant paddies | same visual stage colour as the farm; flooded look while the crop is a seedling and water stands on the farm | visual stage, `waterVisible` |
-
-The activity and the tractor are **drawing conventions**: not model outputs, not a labour estimate and not a recommended calendar. The soil colour and
+Hand-tractor and buffalo-plough operators appear with the seedling-stage equipment. Worker activity and equipment are **drawing conventions**: not model outputs,
+not a labour estimate and not a recommended calendar. The photographic background is decorative, not a simulated or georeferenced site. The landscape is
+Cambodia-inspired but is **not georeferenced** to the broad Google Maps country view;
+the six selectable zones share one field-average simulation and are not separate measured plots. The soil colour and
 crack opacity mappings of Day 14 are unchanged; only their textures changed (CC0 detail).

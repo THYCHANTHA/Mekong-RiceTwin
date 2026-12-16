@@ -81,7 +81,7 @@ export default function FarmCanvas({ state, selectedPlot, onSelectPlot, cameraRe
       <Suspense fallback={null}>
         {!hiddenParts().has('sky') && <SkyBackdrop />}
         <SceneLighting shadows={shadows} />
-        <FarmTerrain stage={state.visual.stage} flooded={state.visual.waterVisible} />
+        <FarmTerrain />
         <Scenery stage={state.visual.stage} daysToSeasonEnd={state.visual.daysToSeasonEnd} bundHeight={state.visual.bundHeight} />
         {!hiddenParts().has('mist') && <MistLayers />}
         {!hiddenParts().has('canals') && <IrrigationCanals />}

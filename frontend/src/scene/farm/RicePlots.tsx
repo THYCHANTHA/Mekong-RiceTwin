@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useLoader } from '@react-three/fiber'
 import { BoxGeometry, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, TextureLoader, type BufferGeometry, type Texture } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { BUND_WIDTH, FRINGE_LAYOUT, FIELD_DEPTH_Z, FIELD_WIDTH_X, PLOT_COLUMNS, PLOT_DEPTH_Z, PLOT_LAYOUTS, PLOT_ROWS, PLOT_WIDTH_X } from '../../viz/plots'
+import { BUND_WIDTH, FRINGE_LAYOUT, FIELD_DEPTH_Z, FIELD_WIDTH_X, PLOT_LAYOUTS } from '../../viz/plots'
 import type { SceneState } from '../../viz/sceneState'
 import { RicePlants } from './RicePlants'
 import { hiddenParts } from '../../viz/profileFlags'
@@ -36,9 +36,12 @@ function mergedBunds(boxes: Box[], h: number): BufferGeometry {
 }
 
 function fieldBundBoxes(): Box[] {
-  const xs = Array.from({ length: PLOT_COLUMNS + 1 }, (_, i) => -FIELD_WIDTH_X / 2 + BUND_WIDTH / 2 + i * (PLOT_WIDTH_X + BUND_WIDTH))
-  const zs = Array.from({ length: PLOT_ROWS + 1 }, (_, i) => -FIELD_DEPTH_Z / 2 + BUND_WIDTH / 2 + i * (PLOT_DEPTH_Z + BUND_WIDTH))
-  return [...zs.map((z) => ({ x: 0, z, w: FIELD_WIDTH_X, d: BUND_WIDTH })), ...xs.map((x) => ({ x, z: 0, w: BUND_WIDTH, d: FIELD_DEPTH_Z }))]
+  const edgeX = FIELD_WIDTH_X / 2 - BUND_WIDTH / 2
+  const edgeZ = FIELD_DEPTH_Z / 2 - BUND_WIDTH / 2
+  return [
+    ...[-1, 1].map((side) => ({ x: 0, z: side * edgeZ, w: FIELD_WIDTH_X, d: BUND_WIDTH })),
+    ...[-1, 1].map((side) => ({ x: side * edgeX, z: 0, w: BUND_WIDTH, d: FIELD_DEPTH_Z })),
+  ]
 }
 
 function fringeBundBoxes(): Box[] {
@@ -86,15 +89,15 @@ function Bunds({ boxes, height, name }: { boxes: Box[]; height: number; name: st
 const FIELD_BUNDS = fieldBundBoxes()
 const FRINGE_BUNDS = fringeBundBoxes()
 const FRINGE_ONLY = [FRINGE_LAYOUT]
+const FIELD_SURFACES = PLOT_LAYOUTS.map((plot) => ({ ...plot, widthX: plot.widthX + BUND_WIDTH, depthZ: plot.depthZ + BUND_WIDTH }))
 
 interface Props {
   state: SceneState
 }
 
-/** Soil beds, bunds, water and plants of all six plots. Every plot receives the SAME selected-day state (one simulated field-average result). */
+/** One continuous paddy surface, split into six invisible interaction/data zones that share the same field-average result. */
 export function RicePlots({ state }: Props) {
   const v = state.visual
-  const beds = useMemo(() => PLOT_LAYOUTS, [])
   const canopyProps = {
     stage: v.stage,
     canopyCoverFraction: state.scientific.canopyCoverFraction,
@@ -105,15 +108,15 @@ export function RicePlots({ state }: Props) {
   }
   return (
     <group name="rice-plots">
-      <SoilBeds layouts={beds} wetness={v.soilWetness} cracks={v.soilCracks} probe />
-      {beds.map((p) => (
+      <SoilBeds layouts={FIELD_SURFACES} wetness={v.soilWetness} cracks={v.soilCracks} probe />
+      {FIELD_SURFACES.map((p) => (
         <group key={p.id} name={`plot-${p.id}`}>
           <RicePlants layout={p} stage={v.stage} plantScale={v.plantScale} biomassFraction={v.biomassFraction} waterStress={v.waterStress} />
           <WaterSurface layout={p} height={v.waterHeight} visible={v.waterVisible} depthMm={state.scientific.pondedWaterMm} />
         </group>
       ))}
       <Bunds boxes={FIELD_BUNDS} height={v.bundHeight} name="bunds" />
-      {!hiddenParts().has('plants') && <CanopyFill layouts={beds} name="canopy-fill" probe {...canopyProps} />}
+      {!hiddenParts().has('plants') && <CanopyFill layouts={FIELD_SURFACES} name="canopy-fill" probe {...canopyProps} />}
       <group name="foreground-fringe" visible={!hiddenParts().has('fringe')}>
         {/* DECORATIVE: the same crop, stage and water depth as the plots, planted along the south bank. Not selectable, not a model plot. */}
         <SoilBeds layouts={[FRINGE_LAYOUT]} wetness={v.soilWetness} cracks={v.soilCracks} />

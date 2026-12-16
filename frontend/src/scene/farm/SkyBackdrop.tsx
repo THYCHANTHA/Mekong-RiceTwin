@@ -2,14 +2,12 @@ import { useEffect, useLayoutEffect, useMemo } from 'react'
 import { useLoader, useThree } from '@react-three/fiber'
 import { BackSide, Color, EquirectangularReflectionMapping, Euler, Mesh, PMREMGenerator, SRGBColorSpace, Scene, ShaderMaterial, SphereGeometry, TextureLoader, Vector3 } from 'three'
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
-import { AssetBoundary, CC0, assetStatus } from './cc0Assets'
+import { AssetBoundary, CAMBODIA_PHOTO, CC0, assetStatus } from './cc0Assets'
 import { farmState } from './farmTestHook'
 
 /*
- * Day 20 (owner's request, decided: midday like the reference photos): a bright tropical midday sky with cumulus clouds. The sky is a CC0 photograph
- * (Poly Haven "Kloofendal 48d Partly Cloudy (Pure Sky)", see public/assets/cc0/SOURCES.md): a 4k JPG as the background and its 1k HDR for image-based
- * lighting, so the water, leaves and people are lit by the same sky. Decorative only: it carries no data and does not change with the simulation (it does
- * not show the day's weather).
+ * Day 20: the Poly Haven CC0 HDR provides midday image-based lighting for the water, leaves and people. The Cambodian photo panorama added on Day 21 is the
+ * decorative background; neither image carries data or changes with the simulation.
  */
 
 /** Where the sun is in the sky photograph (fraction of width, fraction of height from the top), measured on the image. */
@@ -33,26 +31,45 @@ export const HORIZON_HAZE = '#a9b3c4'
 
 function PhotoSky() {
   const { scene } = useThree()
-  const background = useLoader(TextureLoader, CC0.skyBackground)
   const lighting = useLoader(HDRLoader, CC0.skyLighting)
   useLayoutEffect(() => {
-    background.mapping = EquirectangularReflectionMapping
-    background.colorSpace = SRGBColorSpace
     lighting.mapping = EquirectangularReflectionMapping
-    const prev = { background: scene.background, environment: scene.environment, intensity: scene.environmentIntensity }
-    scene.background = background
-    scene.backgroundRotation.copy(SKY_ROTATION)
+    const prev = { environment: scene.environment, intensity: scene.environmentIntensity }
     scene.environment = lighting
     scene.environmentRotation.copy(SKY_ROTATION)
     scene.environmentIntensity = 0.55
     assetStatus.sky = 'cc0'
     farmState().assets.sky = 'cc0'
     return () => {
-      scene.background = prev.background
       scene.environment = prev.environment
       scene.environmentIntensity = prev.intensity
     }
-  }, [scene, background, lighting])
+  }, [scene, lighting])
+  return null
+}
+
+function PhotoLandscape() {
+  const { scene } = useThree()
+  const photo = useLoader(TextureLoader, CAMBODIA_PHOTO)
+  useLayoutEffect(() => {
+    photo.mapping = EquirectangularReflectionMapping
+    photo.colorSpace = SRGBColorSpace
+    const previous = { background: scene.background, rotation: scene.backgroundRotation.clone() }
+    scene.background = photo
+    scene.backgroundRotation.set(0, Math.atan2(-25, -21), 0)
+    farmState().assets.landscape = 'photographic'
+    return () => {
+      if (scene.background === photo) scene.background = previous.background
+      scene.backgroundRotation.copy(previous.rotation)
+    }
+  }, [scene, photo])
+  return null
+}
+
+function MissingSkyLighting() {
+  useEffect(() => {
+    farmState().assets.sky = 'fallback'
+  }, [])
   return null
 }
 
@@ -122,11 +139,16 @@ function GradientSky() {
   return <mesh geometry={geometry} material={material} renderOrder={-10} frustumCulled={false} raycast={() => null} name="sky-dome" />
 }
 
-/** The sky: the CC0 photograph when it is loaded, the code-drawn gradient until then (or if it fails). */
+/** The CC0 HDR lights the scene; the Cambodian photograph supplies its distant background. */
 export function SkyBackdrop() {
   return (
-    <AssetBoundary name="sky" fallback={<GradientSky />}>
-      <PhotoSky />
-    </AssetBoundary>
+    <>
+      <AssetBoundary name="sky" fallback={<MissingSkyLighting />}>
+        <PhotoSky />
+      </AssetBoundary>
+      <AssetBoundary name="landscape" fallback={<GradientSky />}>
+        <PhotoLandscape />
+      </AssetBoundary>
+    </>
   )
 }

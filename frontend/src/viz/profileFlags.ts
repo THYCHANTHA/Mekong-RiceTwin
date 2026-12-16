@@ -1,8 +1,8 @@
 /**
- * PROFILING AID (Day 7). `/?hide=mist,palms` removes those scene parts so their cost can be measured (frontend/scripts/profile_scene.mjs).
- * With no `hide` parameter nothing changes. Recognised names: mist, haze, sway, palms, trees, huts, farmers, fringe, plants, sky, canals.
+ * PROFILING AID (Day 7). `/?hide=mist,canals` removes those scene parts so their cost can be measured (frontend/scripts/profile_scene.mjs).
+ * With no `hide` parameter nothing changes. Recognised names: mist, haze, sway, farmers, fringe, plants, sky, canals.
  */
-export const PROFILE_PARTS = ['mist', 'haze', 'sway', 'palms', 'trees', 'huts', 'farmers', 'fringe', 'plants', 'sky', 'canals'] as const
+export const PROFILE_PARTS = ['mist', 'haze', 'sway', 'farmers', 'fringe', 'plants', 'sky', 'canals'] as const
 export type ProfilePart = (typeof PROFILE_PARTS)[number]
 
 export function parseHidden(search: string): ReadonlySet<ProfilePart> {
